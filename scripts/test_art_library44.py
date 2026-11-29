@@ -110,6 +110,22 @@ class ArtLibraryTests(unittest.TestCase):
             api.assert_not_called()
         self.assertEqual(cf.MODEL,cf.REFERENCE_MODEL);self.assertFalse(art.CONFIG['text_only_fallback'])
 
+    def test_botanical_subject_is_required_not_a_garden_or_symbolism_mention(self):
+        cases=[('Fight Between a Tiger and a Buffalo','oil on fabric; Paris botanical garden; botanical accuracy was of little importance',False),
+            ('The Virgin and Child with a Monkey','engraving; botanical and zoological symbols',False),
+            ('Youth Playing a Lyre to a Maiden by a Fountain','etching; observation of botanical details',False),
+            ('Princess and attendant in trompe l’oeil window','tempera; appreciation of European botanical studies',False),
+            ('The Botanical Magazine: White Cape Coast Lily','hand-colored engraving; botanical illustration',True),
+            ('De Poolse Muts','watercolor; made this precise botanical study of a pink carnation',True)]
+        registry=lib.empty()
+        for i,(title,evidence,expected) in enumerate(cases):
+            with self.subTest(title=title):
+                work={'id':str(i),'genre_id':lib.genre_id('Ботаническая живопись'),'title':title,'genre_evidence':evidence}
+                registry['artworks'][str(i)]=work;self.assertEqual(lib.category_valid(work),expected)
+        report=lib.library_report(registry)
+        self.assertEqual(report['genres']['Ботаническая живопись'],2);self.assertEqual(report['artworks'],2)
+        self.assertEqual(report['category_review_required'],4);self.assertEqual(len(registry['artworks']),6)
+
     def test_empty_library_categories_precede_accumulated_topup_tasks(self):
         from datetime import datetime,timezone
         with tempfile.TemporaryDirectory() as temp:
