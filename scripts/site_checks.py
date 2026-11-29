@@ -317,7 +317,9 @@ def check_art_library(root,base='https://387.su'):
             data=response.read(1000001)
             if response.status!=200 or len(data)>1000000 or publication_hash(data)!=image['sha256']:raise RuntimeError('PUBLIC_ART_IMAGE_CHANGED')
     if actual['studies'] and 'Художественная мастерская' not in fetch(base+'/art/studies/'):raise RuntimeError('PUBLIC_ART_STUDIES_MISSING')
-    result={'artworks':len(actual['artworks']),'sets':len(actual['sets']),'studies':len(actual['studies']),'images_checked':len(images),'https':'verified'}
+    from scripts import art_library44
+    inventory=art_library44.library_report(actual)
+    result={'artworks':inventory['artworks'],'category_review_required':inventory['category_review_required'],'sets':len(actual['sets']),'studies':len(actual['studies']),'images_checked':len(images),'https':'verified'}
     print('[art-library-health] '+json.dumps(result),flush=True);return result
 
 

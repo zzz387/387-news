@@ -140,7 +140,7 @@ def build(state,root,reserve=(),preview=False):
                 from scripts import mosaic44
                 if not preview and not mosaic44.approval_valid(state):mosaic44.approve(state)
                 images=mosaic44.materialize(state,articles,working)
-                data['mosaic_revision']=2;data['illustrations']=list(images.values())
+                data['mosaic_revision']=3 if date>=mosaic44.CONFIG.get('magazine_front_from','9999-12-31') else 2;data['illustrations']=list(images.values())
                 current={row['article_slug']:row for row in images.values() if row.get('protocol')==2}
                 for a in articles:a['artwork44']=current.get(a['slug'])
                 complete=len(current)==len(articles) and bool(articles)
@@ -336,7 +336,7 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
         images=mosaic44.materialize(sub,articles,work,items)
         bound={r.get('article_slug'):r for r in images.values() if r.get('protocol')==2}
         if not bound:return False
-        updated=copy.deepcopy(data);updated['illustrations']=list(images.values());updated['mosaic_revision']=2
+        updated=copy.deepcopy(data);updated['illustrations']=list(images.values());updated['mosaic_revision']=3 if date>=mosaic44.CONFIG.get('magazine_front_from','9999-12-31') else 2
         updated['art44']={'status':'COMPLETE' if len(bound)==len(rows) else 'ARTWORK_INCOMPLETE','required':len(rows),'ready':len(bound),'missing':len(rows)-len(bound),'emergency_text':len(bound)!=len(rows),'provider_status':mosaic44.provider_status()}
         updated['art44']['bindings']=[{**{k:item[k] for k in ('key','date','article_id','text_hash','prompt_version','description_hash','genre','ratio','protocol')},'article_slug':a['slug']} for item,a in zip(items,articles)]
         for slug,page in before.items():

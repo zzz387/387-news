@@ -43,11 +43,17 @@ def issue_id(state):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}',value):raise ValueError('ART_ISSUE_ID_INVALID')
     return value
 
-def genre_matches(genre,tokens):
+def genre_matches(genre,tokens,title=""):
     text=''.join(c for c in unicodedata.normalize('NFKD',tokens) if not unicodedata.combining(c)).casefold().replace('-',' ')
     techniques={'Акварель':r'watercolou?r|akvarel','Масло':r'\boil\b|huile|\bolie\b',
         'Темпера':r'tempera','Пастель':r'pastel','Офорт':r'etching|radering|eau.forte',
         'Графика тушью':r'\bink\b|туш|blæk|encre','Линогравюра':r'linocut|linoleum|linolsnit'}
+    if genre=='Ботаническая живопись':
+        # A mention of a garden or botanical symbolism is not a plant study.
+        name=title.casefold()
+        plant_title=bool(re.search(r'\b(botanical|flora|flowers?|plantae|tulips?|lilies|lily|lillium|narcissus|arum|rhododendron|orchids?|roses?|iris)\b',name))
+        precise_study=bool(re.search(r'\b(?:this|precise) botanical (?:study|illustration) of\b',text))
+        return 'botanical' in text and (plant_title or precise_study)
     if genre in techniques:return bool(re.search(techniques[genre],text))
     if genre=='Конструктивизм':return bool(re.search(r'\b(?:constructivis(?:m|t)|konstruktivis(?:m|t))',text))
     if genre=='Романтизм':return bool(re.search(r'\b(?:romantic(?:ism)?|romantik)\b',text))
@@ -317,7 +323,7 @@ class Museum:
                     if 'www.artic.edu' in self.blocked_hosts:break
                     tokens=' '.join(str(x) for x in (row.get('style_titles') or []) if x)+' '+str(row.get('medium_display') or '')+' '+str(row.get('place_of_origin',''))
                     if not any(t in str(row.get('artwork_type_title','')).casefold() for t in ('painting','drawing','print')):continue
-                    if row.get('is_public_domain') is not True or not row.get('image_id') or not genre_matches(genre,tokens):continue
+                    if row.get('is_public_domain') is not True or not row.get('image_id') or not genre_matches(genre,tokens,row.get('title','')):continue
                     if not row.get('artist_title') or not row.get('date_display') or not row.get('title'):continue
                     yield {'museum':'Art Institute of Chicago','museum_id':'aic:'+str(row['id']),'title':row['title'],'artist':row['artist_title'],'year':row['date_display'],
                         'source_url':'https://www.artic.edu/artworks/'+str(row['id']),'license':'CC0','license_url':'https://www.artic.edu/open-access/open-access-images',
@@ -339,7 +345,7 @@ class Museum:
                     image=(row.get('images') or {}).get('web',{}).get('url')
                     if image and urlparse(image).hostname in self.blocked_hosts:break
                     if row.get('type') not in ('Painting','Drawing','Print'):continue
-                    if row.get('share_license_status')!='CC0' or not image or not genre_matches(genre,tokens):continue
+                    if row.get('share_license_status')!='CC0' or not image or not genre_matches(genre,tokens,row.get('title','')):continue
                     authors=row.get('creators') or [];artist='; '.join(str(a.get('description') or '') for a in authors if a.get('description'))
                     if not artist or not row.get('creation_date') or not row.get('title'):continue
                     mid='cma:'+str(row['id'])
@@ -402,7 +408,7 @@ class Museum:
                     if not all((identity,title,artist,year)):continue
                     if genre=='Кубизм' and curated_smk_cubist(identity,artist,title,year):
                         evidence='Cubism — curated Juan Gris painting '+identity+'; '+evidence
-                    if not genre_matches(genre,evidence):continue
+                    if not genre_matches(genre,evidence,title):continue
                     mid='smk:'+identity
                     if mid in self.known_ids:continue
                     self.known_ids.add(mid)
@@ -417,6 +423,10 @@ def safe_code(exc):
     value=str(exc)
     return value if re.fullmatch(r'[A-Z_0-9]+',value) else 'HTTP_'+str(exc.code) if isinstance(exc,HTTPError) else type(exc).__name__
 
+def category_valid(work):
+    """Retain museum metadata, but do not count/assign a mismatched category."""
+    return work.get('genre_id')!=GENRES['Ботаническая живопись'][0] or genre_matches('Ботаническая живопись',work.get('genre_evidence',''),work.get('title',''))
+
 def ingest(root,registry,work,raw,state,persist):
     from PIL import Image
     if re.search(r'(?i)unknown|unidentified|anonymous|неизвест',str(work.get('artist',''))):raise ValueError('ART_AUTHOR_UNESTABLISHED')
@@ -425,6 +435,7 @@ def ingest(root,registry,work,raw,state,persist):
     if work.get('genre_id') not in {g[0] for g in GENRES.values()}:raise ValueError('ART_GENRE_UNSUPPORTED')
     if not rights_valid(work):raise ValueError('ART_RIGHTS_UNVERIFIED')
     if work.get('license')=='Public Domain Mark' and (work.get('public_domain') is not True or work.get('rights_evidence')!='https://creativecommons.org/publicdomain/mark/1.0/'):raise ValueError('ART_RIGHTS_UNVERIFIED')
+    if not category_valid(work):raise ValueError('ART_CATEGORY_EVIDENCE_REQUIRED')
     if known(registry,work):return None
     original_hash=digest(raw)
     if any(w['original_sha256']==original_hash for w in registry['artworks'].values()):return None
@@ -494,7 +505,7 @@ def available_works(root,registry,issue,issue_date,genre,article_id=None):
     for group in registry['sets'].values():
         known=any(u['issue_id']==group['issue_id'] and u['artwork_id'] in group['artwork_ids'] for u in uses.values())
         if not known and (day-date.fromisoformat(group['issue_date'])).days<14:blocked.update(group['artwork_ids'])
-    return [w for w in registry['artworks'].values() if w['genre_id']==gid and w['id'] not in blocked and file_valid(root,w)
+    return [w for w in registry['artworks'].values() if w['genre_id']==gid and category_valid(w) and w['id'] not in blocked and file_valid(root,w)
         and not (genre=='Кубизм' and not genre_matches(genre,w.get('genre_evidence','')))]
 
 
@@ -629,9 +640,9 @@ def queue_topups(root,registry):
             registry['topup_done'].setdefault(task,{'artwork_id':wid,'completed_at':work['added_at']})
 
 def library_report(registry):
-    counts={g:sum(w['genre_id']==genre_id(g) for w in registry['artworks'].values()) for g in GENRES}
-    return {'target_per_genre':70,'artworks':len(registry['artworks']),'genres':counts,'complete':all(n>=70 for n in counts.values()),
-        'pending_topups':len(set(registry['topup_tasks'])-set(registry['topup_done']))}
+    counts={g:sum(w['genre_id']==genre_id(g) and category_valid(w) for w in registry['artworks'].values()) for g in GENRES}
+    return {'target_per_genre':70,'artworks':sum(counts.values()),'category_review_required':sum(not category_valid(w) for w in registry['artworks'].values()),'genres':counts,'complete':all(n>=70 for n in counts.values()),
+        'pending_topups':len(set(registry.get('topup_tasks',{}))-set(registry.get('topup_done',{})))}
 
 def prefill_genres(registry,at):
     counts=library_report(registry)['genres'];journals=registry['prefill_log']
@@ -708,8 +719,8 @@ def render(root,registry):
         groups[gid]=label
     body='<p>Открытая коллекция музейных произведений. Референсы помогают изучать художественный язык; иллюстрации газеты создаются отдельно.</p><ul class="art-genres">'
     for gid,label in groups.items():
-        count=sum(w['genre_id']==gid for w in registry['artworks'].values());body+='<li><a href="/art/'+gid+'/">'+escape(label)+'</a> · '+str(count)+'</li>'
-        works=sorted((w for w in registry['artworks'].values() if w['genre_id']==gid),key=lambda w:w['added_at'],reverse=True)
+        count=sum(w['genre_id']==gid and category_valid(w) for w in registry['artworks'].values());body+='<li><a href="/art/'+gid+'/">'+escape(label)+'</a> · '+str(count)+'</li>'
+        works=sorted((w for w in registry['artworks'].values() if w['genre_id']==gid and category_valid(w)),key=lambda w:w['added_at'],reverse=True)
         sets=sorted((s for s in registry['sets'].values() if s['genre_id']==gid),key=lambda s:s['selected_at'],reverse=True)
         used={i:s for s in sets for i in s['artwork_ids']}
         content='<a href="/art/">Все направления</a><p>Произведений: '+str(len(works))+'</p><h2>Наборы по выпускам</h2>'
