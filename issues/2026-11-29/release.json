@@ -81,7 +81,7 @@
   "prepared_at": "2026-11-29T06:00:01.160898+03:00",
   "release_not_before": "2026-11-29T06:00:00+03:00",
   "brief_policy_revision": 2,
-  "mosaic_revision": 2,
+  "mosaic_revision": 3,
   "illustrations": [
     {
       "key": "6a7756ce74e2b2a2e6f83ef99c436f9039204d5591b12a8bdca1955b80de63a2",
@@ -6273,7 +6273,7 @@
     }
   ],
   "light_count": 8,
-  "homepage_hash": "d8bd72ec0135b75143dc36f79e053f57697518eab3550e36a405866a29ae3fc2",
+  "homepage_hash": "2b25a3f095e80bd389adae59e16e8fd0f7f6d66896d5d3b993ecfbbe56b971e2",
   "overview_hash": "bcd4a0a8cf9fb6c626cd7b72d2837e863a35a82f420217c62e5342fc38cc520d",
   "markdown_hash": "e0a91dcd262287e998feac3dbde8c0c33a00d29ddac00633bb6cec285a9bff70"
 }
