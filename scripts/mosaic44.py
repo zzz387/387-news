@@ -10,11 +10,11 @@ STYLES={
  'family':['Акварель','Импрессионизм','Пастель'],
  'health':['Символизм','Метафизическая живопись','Сюрреализм'],
  'yoga':['Японская гравюра','Минималистичная живопись','Графика тушью'],
- 'sport':['Футуризм','Экспрессионизм','Плакатная графика'],
+ 'sport':['Футуризм','Экспрессионизм','Плакатная графика','Линогравюра'],
  'moscow':['Офорт','Историческая живопись','Ар-нуво'],
  'architecture':['Конструктивизм','Кубизм','Ар-деко'],
  'nature':['Натурализм','Линогравюра','Ботаническая живопись'],
- 'history':['Романтизм','Графика тушью','Темпера'],
+ 'history':['Романтизм','Графика тушью','Темпера','Масло','Офорт'],
  'philosophy':['Символизм','Метафизическая живопись','Абстракционизм'],
  'economy':['Геометрическая абстракция','Супрематизм','Коллаж'],
  'technology':['Конструктивизм','Индустриальная графика','Кубизм'],
@@ -62,14 +62,15 @@ def reference_genres(date):
         if date+'/'+lib.genre_id(g) in registry['sets'] or lib.available_works(p.ROOT,registry,date,date,g)}
 
 
-def plan(articles,date,existing=()):
+def plan(articles,date,existing=(),all_articles=None):
+    if all_articles is None:all_articles=date>=CONFIG.get('magazine_front_from','9999-12-31')
     pending=list(articles);selected=[];themes=Counter();genres=Counter()
-    while pending and len(selected)<CONFIG['maximum_tiles']:
+    while pending and (all_articles or len(selected)<CONFIG['maximum_tiles']):
         def rank(article):
             subject=theme(article);interest=article.get('reader_interest',3)
             return (themes[subject],-interest,hashlib.sha256(article.get('title','').encode()).hexdigest())
-        article=min(pending,key=rank);pending.remove(article)
-        if any(selection43.duplicate({'article':article},{'article':other['_article']}) for other in selected):continue
+        article=pending[0] if all_articles else min(pending,key=rank);pending.remove(article)
+        if not all_articles and any(selection43.duplicate({'article':article},{'article':other['_article']}) for other in selected):continue
         subject=theme(article);choices=issue_styles(subject,date);genre=min(choices,key=lambda x:(genres[x],choices.index(x)))
         i=len(selected);ratio=RATIOS[i%len(RATIOS)]
         descriptor={'title':re.sub(r'\s+',' ',article['title']).strip(),'summary':re.sub(r'\s+',' ',article.get('teaser','')).strip(),'idea':re.sub(r'\s+',' ',article['title']).strip(),
@@ -207,10 +208,8 @@ def prepare_items(state,items,persist=lambda:None,allow_request=True):
     saved['plan']=items;state['assembly_status44']='ART_GENERATION';persist()
     from scripts import news
     budget=news.runtime.ACTIVE_BUDGET
-    # Match the existing mosaic selection; retain full plan order for HTML assembly.
-    selected=plan([{'title':i['descriptor']['title'],'teaser':i['descriptor'].get('summary','')} for i in items],state['date'])
-    front={i['descriptor']['title'] for i in selected}
-    for item in sorted(items,key=lambda i:i['descriptor']['title'] not in front):
+    # First usable picture for every approved article precedes optional improvements.
+    for item in items:
         if item['key'] in saved.get('rejected_keys',{}):continue
         public=cached(p.ROOT,state['date']).get(item['key'])
         if public and valid_image(p.ROOT,state['date'],item['key'],public) and not object_valid(saved['objects'].get(item['key'],{})):
@@ -240,12 +239,12 @@ def prepare_items(state,items,persist=lambda:None,allow_request=True):
                 item['color_match']=art_reference44.compare(item['palette'],art_reference44.profile(data))
             if any(obj.get('sha256')==digest for obj in saved['objects'].values()):raise ValueError('IMAGE_NOT_UNIQUE')
             saved['objects'][item['key']]={'webp':base64.b64encode(data).decode(),'sha256':digest,'width':width,'height':height,
-                'size':len(data),'genre':item['genre'],'provider':CONFIG['provider'],'model':CONFIG['reference_model'] if item.get('reference_images') else CONFIG['model'],'status':'READY',
-                **{k:item[k] for k in ('reference_assignment_id','reference_title','reference_artist','reference_use_date','generation_mode','reference_status','reference_set_id','reference_artwork_ids','reference_sha256','selected_reference_id','reference_images_sent','reference_selection_version','reference_selection_score','reference_selection_reason','palette','art_movement','medium','color_match','artwork_license','reference_attribution','reference_source_url','reference_adaptation','reference_transport') if k in item},
+                'size':len(data),'genre':item['genre'],'provider':CONFIG['provider'],'model':item.get('generated_model',CONFIG['reference_model'] if item.get('reference_images') else CONFIG['model']),'status':'READY',
+                **{k:item[k] for k in ('fallback_reason','reference_assignment_id','reference_title','reference_artist','reference_use_date','generation_mode','reference_status','reference_set_id','reference_artwork_ids','reference_sha256','selected_reference_id','reference_images_sent','reference_selection_version','reference_selection_score','reference_selection_reason','palette','art_movement','medium','color_match','artwork_license','reference_attribution','reference_source_url','reference_adaptation','reference_transport') if k in item},
                 'article_id':item['article_id'],'date':state['date'],'text_hash':item['text_hash'],'prompt':item['prompt'],
                 'path':'assets/illustrations/'+state['date']+'/'+item['key']+'.webp'}
             persist()  # Keep the first usable result even if its one color retry fails.
-            if item.get('color_match',{}).get('status')=='COLOR_MISMATCH' and not saved.setdefault('color_retries',{}).get(item['key']) and budget.remaining_seconds()>120 and color_retry_available(state,items,budget):
+            if item.get('generation_mode')!='FALLBACK_TEXT_ONLY' and item.get('color_match',{}).get('status')=='COLOR_MISMATCH' and not saved.setdefault('color_retries',{}).get(item['key']) and budget.remaining_seconds()>120 and color_retry_available(state,items,budget):
                 saved['color_retries'][item['key']]=True;persist()
                 retry=dict(item,color_retry=True)
                 before_retry=budget.ledger.get('cloudflare_ai',{}).get('requests',0)
@@ -342,9 +341,12 @@ def valid_image(root,date,key,row):
     except (KeyError,TypeError,OSError):return False
 
 def render(articles,date,root=None):
-    root=Path(root or p.ROOT);images=cached(root,date);items=plan(articles,date,images.values())
+    root=Path(root or p.ROOT);images=cached(root,date);magazine=date>=CONFIG.get('magazine_front_from','9999-12-31');items=plan(articles,date,images.values(),all_articles=magazine)
     if not items:return ''
     output=['<section class="art-front" data-issue-date="'+date+'" aria-labelledby="art-front-heading"><div class="art-front-heading"><h2 id="art-front-heading">На первой полосе</h2><a href="#contents">Все статьи номера ↓</a></div><div class="art-mosaic" data-tile-count="'+str(len(items))+'">']
+    anchors=set()
+    if magazine:
+        output=['<section class="art-front" id="contents" data-layout="magazine" data-issue-date="'+date+'" aria-labelledby="art-front-heading"><div class="art-front-heading"><h2 id="art-front-heading">На первой полосе</h2></div><div class="art-mosaic" data-tile-count="'+str(len(items))+'">']
     widths={8:[7,5,4,4,4,5,3,4],9:[7,5,4,4,4,3,3,3,3],10:[7,5,4,4,4,5,3,4,6,6],11:[7,5,4,4,4,3,3,3,3,6,6],12:[7,5,4,4,4,5,3,4,3,3,3,3]}.get(len(items),[6]*len(items))
     for i,item in enumerate(items):
         article=item['_article'];url='/issues/'+date+'/articles/'+article['slug']+'/'
@@ -357,7 +359,13 @@ def render(articles,date,root=None):
             elif not (root/path).is_file() or hashlib.sha256((root/path).read_bytes()).hexdigest()!=image.get('sha256'):image=None
         if image:
             media='<img src="/'+escape(image['path'],quote=True)+'" width="'+str(image['width'])+'" height="'+str(image['height'])+'" alt="'+escape('Художественная иллюстрация: '+article['title'],quote=True)+'" loading="'+('eager' if i<2 else 'lazy')+'" decoding="async">'
-        output.append('<a class="art-tile art-tile-'+str(i%8)+' '+('has-art' if image else 'text-art')+'" href="'+escape(url,quote=True)+'" data-art-key="'+item['key']+'" style="--art-ratio:'+item['ratio'].replace(':','/')+';--tile-span:'+str(widths[i])+'"><span class="art-media"><span class="art-fallback" aria-hidden="true">'+escape(article['title'])+'</span>'+media+'</span><span class="art-caption"><span class="meta">'+escape(article.get('category',''))+'</span><strong>'+escape(article['title'])+'</strong>'+('<small>Иллюстрация ИИ · '+escape(item['genre'])+'</small>' if image else '')+'</span></a>')
+        anchor={'Семья':'family','Москва и путешествия':'moscow','Здоровье и движение':'health'}.get(article.get('category'),article['slug'])
+        if anchor in anchors:anchor=article['slug']
+        anchors.add(anchor)
+        article_id=(' id="'+escape(anchor,quote=True)+'"') if magazine else ''
+        output.append('<a'+article_id+' class="art-tile art-tile-'+str(i%8)+' '+('has-art' if image else 'text-art')+'" href="'+escape(url,quote=True)+'" data-art-key="'+item['key']+'" style="--art-ratio:'+item['ratio'].replace(':','/')+';--tile-span:'+str(widths[i])+'"><span class="art-media"><span class="art-fallback" aria-hidden="true">'+escape(article['title'])+'</span>'+media+'</span><span class="art-caption"><span class="meta">'+escape(article.get('category',''))+'</span><strong>'+escape(article['title'])+'</strong>'+('<span class="art-teaser">'+escape(article.get('teaser',''))+'</span>' if magazine else '')+('<small>Иллюстрация ИИ · '+escape(item['genre'])+'</small>' if image else '')+'</span></a>')
+    if magazine:
+        output.extend('<span class="visually-hidden" id="'+anchor+'"></span>' for anchor in ('family','health','moscow') if anchor not in anchors)
     return ''.join(output)+'</div></section><script src="/assets/mosaic.js" defer></script>'
 
 def from_overview(page):
@@ -369,13 +377,30 @@ def from_overview(page):
         if not link:continue
         articles.append({'title':link.text(),'slug':link.attrs['href'].strip('/').split('/')[-1],
             'teaser':next((n.text() for n in nodes if n.tag=='p'),''),'category':next((n.text() for n in nodes if 'meta' in n.attrs.get('class','').split()),'Общество')})
+    if not articles:
+        for node in document.root.all():
+            if node.tag!='a' or 'art-tile' not in node.attrs.get('class','').split():continue
+            nodes=list(node.all());href=node.attrs.get('href','')
+            if '/articles/' not in href:continue
+            articles.append({'title':next((n.text() for n in nodes if n.tag=='strong'),''),'slug':href.strip('/').split('/')[-1],
+                'teaser':next((n.text() for n in nodes if 'art-teaser' in n.attrs.get('class','').split()),''),
+                'category':next((n.text() for n in nodes if 'meta' in n.attrs.get('class','').split()),'Общество')})
     return articles
+
+def update_front(page,articles,date,root=None):
+    front=render(articles,date,root)
+    if 'class="art-front"' in page:
+        page=re.sub(r'<section class="art-front".*?</section>(?:<script src="/assets/mosaic.js" defer></script>)?',lambda _:front,page,count=1,flags=re.S)
+    else:page=re.sub(r'<section class="front-grid">.*?</section>',lambda _:front,page,count=1,flags=re.S)
+    if date>=CONFIG.get('magazine_front_from','9999-12-31'):
+        page=re.sub(r'<section id="contents">.*?</section>','',page,count=1,flags=re.S)
+    return page
 
 def enhance(page,date,root=None):
     articles=from_overview(page)
     if '/assets/mosaic.css' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/assets/mosaic.css"></head>',1)
-    if 'class="art-front"' in page:return page
-    return re.sub(r'<section class="front-grid">.*?</section>',lambda _:render(articles,date,root),page,count=1,flags=re.S)
+    if date<CONFIG.get('magazine_front_from','9999-12-31') and 'class="art-front"' in page:return page
+    return update_front(page,articles,date,root)
 
 def materialize(state,articles,root,items=None):
     date=state['date'];folder=Path(root)/'assets/illustrations'/date;folder.mkdir(parents=True,exist_ok=True)
@@ -399,7 +424,7 @@ def materialize(state,articles,root,items=None):
             continue
         images[item['key']]={**{k:item[k] for k in ('key','article_id','description_hash','genre','ratio','prompt_version','date','text_hash','protocol','article_slug')},
             **{k:row[k] for k in ('sha256','width','height','provider','model')},
-            **{k:row[k] for k in ('reference_assignment_id','reference_title','reference_artist','reference_use_date','generation_mode','reference_status','reference_set_id','reference_artwork_ids','reference_sha256','selected_reference_id','reference_images_sent','reference_selection_version','reference_selection_score','reference_selection_reason','palette','art_movement','medium','color_match','artwork_license','reference_attribution','reference_source_url','reference_adaptation','reference_transport') if k in row},'path':file.relative_to(root).as_posix()}
+            **{k:row[k] for k in ('fallback_reason','reference_assignment_id','reference_title','reference_artist','reference_use_date','generation_mode','reference_status','reference_set_id','reference_artwork_ids','reference_sha256','selected_reference_id','reference_images_sent','reference_selection_version','reference_selection_score','reference_selection_reason','palette','art_movement','medium','color_match','artwork_license','reference_attribution','reference_source_url','reference_adaptation','reference_transport') if k in row},'path':file.relative_to(root).as_posix()}
     (folder/'manifest.json').write_text(json.dumps({'date':date,'images':images,'provider_status':provider_status()},ensure_ascii=False,indent=2)+'\n')
     return images
 
@@ -426,9 +451,11 @@ def color_retry_available(state,items,budget):
     if CONFIG.get('provider')!='cloudflare_workers_ai':return budget.can_request()
     saved=state['art44'];keys=saved.get('required_repair_keys') or [i['key'] for i in items]
     missing=sum(not object_valid(saved['objects'].get(key,{})) for key in keys)
+    if missing:return False
     ledger=budget.ledger.get('cloudflare_ai',{});reserve=CONFIG.get('reserve_neurons_per_request',256)
     observed=ledger.get('observed_account_neurons')
     if not isinstance(observed,(int,float)):return False
     return ledger.get('reserved_neurons',0)+(missing+1)*reserve<=CONFIG['image_neuron_budget'] and observed+(missing+1)*reserve<=10000-CONFIG.get('account_headroom',1500)
+
 
 

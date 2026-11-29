@@ -100,5 +100,8 @@
     "stage": "all",
     "source_model": "@cf/black-forest-labs/flux-1-schnell",
     "pilot_slugs": []
-  }
+  },
+  "magazine_front_from": "2026-11-29",
+  "fallback_enabled": true,
+  "fallback_model": "@cf/black-forest-labs/flux-1-schnell"
 }

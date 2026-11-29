@@ -353,11 +353,7 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
             file=work/'issues'/date/'articles'/slug/'index.html';file.write_text(changed)
             updated['pages'][slug]['html']=digest_bytes(changed.encode())
         overview=(root/'issues'/date/'index.html').read_text()
-        front=mosaic44.render(articles,date,work)
-        if 'class="art-front"' in overview:
-            overview=re.sub(r'<section class="art-front".*?</section>(?:<script src="/assets/mosaic.js" defer></script>)?',lambda _:front,overview,count=1,flags=re.S)
-        else:
-            overview=re.sub(r'<section class="front-grid">.*?</section>',lambda _:front,overview,count=1,flags=re.S)
+        overview=mosaic44.update_front(overview,articles,date,work)
         if '/assets/mosaic.css' not in overview:overview=overview.replace('</head>','<link rel="stylesheet" href="/assets/mosaic.css"></head>',1)
         (work/'issues'/date/'index.html').write_text(overview);updated['overview_hash']=digest_bytes(overview.encode())
         projected=layout43.homepage(overview,date);updated['homepage_hash']=digest_bytes(projected.encode())
@@ -373,4 +369,5 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
             (root/'index.html').write_bytes((work/'index.html').read_bytes())
     print('[art-backfill44] '+json.dumps({'date':date,'images':len(bound),'articles':len(rows),'complete':len(bound)==len(rows),'changed':changed,'article_text_unchanged':True,'other_archives_unchanged':True}),flush=True)
     return changed
+
 

@@ -221,6 +221,30 @@ class Policy44Tests(unittest.TestCase):
         with self.assertRaises(ValueError):rt.merge_snapshot(ledger,dict(newer,cloudflare_ai={'day':'2026-11-21','account_hash':'other','requests':9,'reserved_neurons':-1}))
         self.assertEqual(ledger,before)
 
+    def test_magazine_front_contains_every_full_title_teaser_and_navigation_once(self):
+        from scripts import mosaic44 as art,source_dom41
+        for count in (17,23):
+            with self.subTest(count=count),tempfile.TemporaryDirectory() as temp:
+                s=issue(count,12);s['brief_policy_revision']=2;target=root(temp)
+                for row in s['candidates']:
+                    row['article']['teaser']='Краткая аннотация: '+row['article']['title']
+                    row['checks']['final43']['input_hash']=e.fingerprint(row)
+                with patch.dict(art.CONFIG,magazine_front_from=s['date']):
+                    synthetic_art(s);pub.build(s,target)
+                    page=(target/'index.html').read_text();articles=art.from_overview(page)
+                    self.assertEqual(len(articles),count)
+                    self.assertNotIn('class="toc"',page);self.assertNotIn('В этом выпуске ·',page)
+                    doc=source_dom41.Document();doc.feed(page);nodes=list(doc.root.all())
+                    cards=[n for n in nodes if 'art-tile' in n.attrs.get('class','').split()]
+                    self.assertEqual(len(cards),count)
+                    for card,article in zip(cards,articles):
+                        self.assertIn('/articles/'+article['slug']+'/',card.attrs['href'])
+                        self.assertTrue(article['title']);self.assertTrue(article['teaser'])
+                        self.assertEqual(sum(n.tag=='img' for n in card.all()),1)
+                    for anchor in ('contents','family','health','moscow'):
+                        self.assertEqual(sum(n.attrs.get('id')==anchor for n in nodes),1)
+                    self.assertEqual(art.from_overview(art.enhance(page,s['date'],target)),articles)
+
     def test_art_backfill_is_idempotent_and_preserves_all_editorial_text(self):
         from scripts import mosaic44 as art
         for n in (8,13,25):
@@ -744,4 +768,5 @@ class Policy44Tests(unittest.TestCase):
             self.assertTrue(e.high_risk(named(title)))
 
 if __name__=='__main__':unittest.main()
+
 
