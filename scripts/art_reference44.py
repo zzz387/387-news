@@ -129,6 +129,17 @@ def prompt(item):
     if len(text)>2200:raise ValueError('ART_PROMPT_TOO_LONG')
     return text
 
+def text_prompt(item):
+    """Honest emergency text guidance: no attachment is claimed or sent."""
+    style=direction(item['genre']);descriptor=item['descriptor']
+    subject=descriptor.get('visual_subject_en') or descriptor.get('source_title_en') or descriptor.get('title','')
+    palette=item.get('palette');colors=description(palette) if isinstance(palette,dict) else 'Choose expressive colors appropriate to this subject and movement; no generic green wash.'
+    traits='; '.join(str(v) for k,v in style.items() if k not in ('art_movement','medium'))
+    return (f"Create an original fine-art editorial illustration, not a photograph. ARTICLE SUBJECT: {subject[:650]}. "
+        f"MOVEMENT: {style['art_movement']}. MEDIUM: {style['medium']}. CHARACTERISTICS: {traits[:450]}. "
+        f"COLOR DIRECTION: {colors[:600]}. COMPOSITION: {item.get('composition','Original asymmetric composition')}. "
+        "Independent original scene; do not invent facts. No plastic surfaces, artificial glow, excessive symmetry, text, letters, signatures, logos or watermarks.")[:2048]
+
 def comparison(root,state,items,baseline,output):
     """Only approved public texts' artwork and openly licensed museum images; no private drafts."""
     import base64,shutil
@@ -163,5 +174,6 @@ def comparison(root,state,items,baseline,output):
         body+='<pre>'+escape(json.dumps({'palette':r['palette'],'color_match':r['color_match']},ensure_ascii=False,indent=2))+'</pre></section>'
     (output/'index.html').write_text(body+'</html>')
     return rows
+
 
 

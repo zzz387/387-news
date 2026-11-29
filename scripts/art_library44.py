@@ -637,8 +637,12 @@ def prefill_genres(registry,at):
     counts=library_report(registry)['genres'];journals=registry['prefill_log']
     pending={t['genre'] for k,t in registry['topup_tasks'].items() if k not in registry['topup_done']}
     def last(g):return max((r for r in journals.values() if r['genre']==g),key=lambda r:r['at'],default={})
+    demand=__import__('collections').Counter(u['genre'] for u in registry['reference_assignments'].values())
+    def tier(g):
+        n=counts[g];return 0 if n==0 else 1 if n<5 else 2 if n<15 else 3 if n<70 else 4
+    def successful(g):return max((r['at'] for r in journals.values() if r['genre']==g and r.get('added')),default='')
     return sorted((g for g in GENRES if last(g).get('retry_after','')<=at.isoformat() and (counts[g]<70 or g in pending)),
-        key=lambda g:(g not in pending,counts[g],last(g).get('at','')))
+        key=lambda g:(tier(g),-demand[g],successful(g),last(g).get('at',''),g))
 
 def library_prefill(root,state,persist=lambda:None,limit=20,seconds=180,requests=80):
     """One resumable, bounded museum-only batch. Journals are immutable and shared."""
@@ -646,7 +650,7 @@ def library_prefill(root,state,persist=lambda:None,limit=20,seconds=180,requests
     before=len(registry['artworks']);client=Museum(seconds=min(180,seconds),requests=min(80,requests));client.gap_seconds=1;limit=min(30,max(1,limit));at=datetime.now(timezone.utc)
     journals=registry['prefill_log'];pending=[(k,v) for k,v in registry['topup_tasks'].items() if k not in registry['topup_done']]
     counts=library_report(registry)['genres']
-    genres=prefill_genres(registry,at)
+    genres=prefill_genres(registry,at);attempted=[]
     for genre in genres:
         if len(registry['artworks'])-before>=limit or client.left<4 or time.monotonic()>=client.deadline:break
         history=[r for r in journals.values() if r['genre']==genre];recent=max(history,key=lambda r:r['at'],default={})
@@ -681,8 +685,9 @@ def library_prefill(root,state,persist=lambda:None,limit=20,seconds=180,requests
         cursors={k:(1 if v>100 else v) for k,v in cursors.items()}
         entry={'genre':genre,'at':stamp(),'next_page':page,'next_pages':cursors,'checked_ids':sorted(client.checked_ids),
             'added':added,'code':'ADDED' if added else reason,'retry_after':(at+__import__('datetime').timedelta(minutes=30 if added else 360)).isoformat()}
-        journals[digest((genre+entry['at']).encode())]=entry;persist()
-    render(root,registry);persist();report=library_report(registry);report['added']=len(registry['artworks'])-before
+        entry['source_failures']=list(dict.fromkeys(client.failures));entry['next_search']={'query':GENRES[genre][1],'pages':cursors,'retry_after':entry['retry_after'],'blocked_hosts':sorted(client.blocked_hosts)}
+        journals[digest((genre+entry['at']).encode())]=entry;attempted.append({k:entry[k] for k in ('genre','code','source_failures','next_search')});persist()
+    render(root,registry);persist();report=library_report(registry);report['added']=len(registry['artworks'])-before;report['search_results']=attempted;report['code']='ADDED' if report['added'] else 'NO_NEW_WORKS'
     print('[art-library-prefill] '+json.dumps(report,ensure_ascii=False),flush=True);return report
 
 def render(root,registry):
@@ -890,5 +895,6 @@ if __name__=='__main__':
     parser.add_argument('--probe-source',action='store_true',required=True)
     parser.add_argument('--output',required=True)
     args=parser.parse_args();probe_source(args.output)
+
 
 

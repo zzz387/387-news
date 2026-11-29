@@ -51,7 +51,14 @@ def check(root,date,output,*,expected_count=12,overview_path="/",viewports=(320,
                         page.goto(base+path,wait_until='networkidle')
                         if page.evaluate('document.documentElement.scrollWidth>innerWidth+1'):raise ValueError('BROWSER_MOSAIC_HORIZONTAL_OVERFLOW')
                         tiles=page.locator('.art-tile');links=tiles.evaluate_all('(nodes)=>nodes.map(n=>n.getAttribute("href"))')
-                        if not min(8,expected_count)<=len(links)<=12 or len(set(links))!=len(links):raise ValueError('BROWSER_MOSAIC_LINKS')
+                        magazine=page.locator('.art-front[data-layout="magazine"]').count()>0
+                        if (len(links)!=expected_count if magazine else not min(8,expected_count)<=len(links)<=12) or len(set(links))!=len(links):raise ValueError('BROWSER_MOSAIC_LINKS')
+                        if magazine:
+                            if page.locator('article.toc').count() or 'В этом выпуске ·' in page.locator('main').inner_text():raise ValueError('BROWSER_DUPLICATE_CONTENTS')
+                            if tiles.locator('.art-media').evaluate_all('(nodes)=>nodes.some(n=>n.getBoundingClientRect().height<100)'):raise ValueError('BROWSER_CARD_MEDIA_COLLAPSED')
+                            if tiles.locator('.art-teaser').count()!=expected_count or tiles.locator('strong').count()!=expected_count:raise ValueError('BROWSER_CARD_COPY')
+                            if any(page.locator('#'+anchor).count()!=1 for anchor in ('contents','family','health','moscow')):raise ValueError('BROWSER_CARD_ANCHORS')
+                            if width<=390 and page.locator('.art-mosaic').evaluate('(n)=>getComputedStyle(n).gridTemplateColumns.split(" ").length')!=1:raise ValueError('BROWSER_CARD_MOBILE_COLUMNS')
                         if page.locator('.front-grid').count():raise ValueError('BROWSER_OLD_FRONT_REMAINS')
                         if page.locator('#light-news .light-item').count()>12:raise ValueError('BROWSER_TOO_MANY_BRIEFS')
                         tiles.first.focus()
@@ -159,3 +166,4 @@ def main():
 
 
 if __name__=='__main__': main()
+

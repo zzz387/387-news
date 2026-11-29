@@ -7,6 +7,8 @@ from scripts.generation_runtime import GenerationPaused
 
 MODEL='@cf/black-forest-labs/flux-2-klein-4b'
 REFERENCE_MODEL='@cf/black-forest-labs/flux-2-klein-4b'
+FALLBACK_MODEL='@cf/black-forest-labs/flux-1-schnell'
+FALLBACK_REASONS={'CF_MODEL_BUDGET_INSUFFICIENT','CF_HTTP_500','CF_HTTP_502','CF_HTTP_503','CF_HTTP_504'}
 BASE='https://api.cloudflare.com/client/v4'
 _LAST=0
 
@@ -81,7 +83,7 @@ def api(path,data=None,images=None):
             details=safe_errors(json.loads(exc.read(8192)))
         except Exception:pass
         print('[cf-api-error] '+json.dumps({'stage':stage,'http_status':code,'errors':details}),flush=True)
-        if code in (429,503):raise GenerationPaused('CF_HTTP_'+str(code)) from None
+        if code in (429,500,502,503,504):raise GenerationPaused('CF_HTTP_'+str(code)) from None
         error=RuntimeError(authentication_code(details) or output_rejection_code(details) or 'CF_HTTP_'+str(code));error.stage=stage
         raise error from None
     if result.get('success') is False or result.get('errors'):
@@ -127,11 +129,27 @@ def prompt(item):
     return art_reference44.prompt(item)
 
 def generate(item,budget,config):
+    # Missing/invalid references, auth, rights and shared rate limits never trigger fallback.
+    try:
+        raw=_generate(item,budget,config)
+        item.update(generated_model=REFERENCE_MODEL,generation_mode='REFERENCE',reference_images_sent=1)
+        return raw
+    except (GenerationPaused,RuntimeError) as exc:
+        reason=str(exc)
+        if reason not in FALLBACK_REASONS or not config.get('fallback_enabled'):raise
+        fallback=dict(item,generation_mode='FALLBACK_TEXT_ONLY',fallback_reason=reason)
+        raw=_generate(fallback,budget,config,fallback=True)
+        item.update(fallback);item.pop('reference_transport',None)
+        item.update(generated_model=FALLBACK_MODEL,reference_images_sent=0)
+        return raw
+
+def _generate(item,budget,config,fallback=False):
     global _LAST
     if status(config)!='READY':raise RuntimeError(status(config))
     protected()
     references=item.get('reference_images')
     if item.get('generation_mode')=='TEXT_ONLY' or not references:raise RuntimeError('CF_ONE_REFERENCE_REQUIRED')
+    if fallback and (config.get('fallback_model')!=FALLBACK_MODEL or item.get('fallback_reason') not in FALLBACK_REASONS):raise RuntimeError('CF_FALLBACK_NOT_AUTHORIZED')
     images=[];input_tiles=0;model=MODEL
     if references is not None:
         if len(references)!=1:raise RuntimeError('CF_ONE_REFERENCE_REQUIRED')
@@ -166,6 +184,9 @@ def generate(item,budget,config):
             images.append(encoded)
         model=REFERENCE_MODEL
     if config.get('reference_required') and item.get('protocol')==2 and item.get('date','')>=config.get('first_reference_issue','9999-12-31') and not images:raise RuntimeError('CF_ONE_REFERENCE_REQUIRED')
+    if fallback:
+        from scripts import art_reference44
+        model=FALLBACK_MODEL;images=[];input_tiles=0;item['prompt']=art_reference44.text_prompt(item)
     date=item.get('date')
     if not date and os.getenv('CF_FREE_SMOKE')!='true':raise RuntimeError('CF_FINAL_APPROVAL_DATE_REQUIRED')
     if date and date<config['first_automatic_issue'] and date not in ('2026-11-20','2026-11-21'):raise RuntimeError('CF_DATE_NOT_AUTHORIZED')
@@ -179,16 +200,19 @@ def generate(item,budget,config):
         ledger['cloudflare_ai']={'day':day,'account_hash':key,'reserved_neurons':0,'estimated_neurons':0,'requests':0,'observed_account_neurons':None,'cooldown_until':current.get('cooldown_until',0)}
     state=ledger['cloudflare_ai'];last_error=None
     width,height={'3:2':(768,512),'4:5':(768,960),'1:1':(896,896),'3:4':(768,1024),'16:9':(1024,576)}.get(item.get('ratio'),(1024,768))
-    for attempt in range(config.get('max_retries_per_article',2)):
-        if state.get('cooldown_until',0)>time.time():raise GenerationPaused('CF_COOLDOWN')
+    attempts=1 if fallback else config.get('max_retries_per_article',2)
+    for attempt in range(attempts):
+        if state.get('cooldown_until',0)>time.time() and not (fallback and state.get('cooldown_reason')=='MODEL_UNAVAILABLE'):raise GenerationPaused('CF_COOLDOWN')
         used=free_usage();state['observed_account_neurons']=used
-        reserve=config.get('reserve_neurons_per_request',256)
+        reserve=min(config.get('reserve_neurons_per_request',256),math.ceil(2*(4.8*4+9.6*config['steps']))) if fallback else config.get('reserve_neurons_per_request',256)
         if images:
             # Current published Klein tile pricing, doubled, within the same
             # configured per-request ceiling; never rewrite historical reserves.
             forecast=5.37*input_tiles+26.05*math.ceil(width/512)*math.ceil(height/512)
             reserve=min(reserve,math.ceil(2*forecast))
         if state['reserved_neurons']+reserve>config['image_neuron_budget'] or used+reserve>10000-config.get('account_headroom',1500):
+            if not fallback and state['reserved_neurons']<config['image_neuron_budget'] and used<10000-config.get('account_headroom',1500):raise GenerationPaused('CF_MODEL_BUDGET_INSUFFICIENT')
+            state['cooldown_reason']='FREE_QUOTA'
             state['cooldown_until']=(datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)+timedelta(days=1,minutes=5)).timestamp();budget.persist();raise GenerationPaused('CF_FREE_QUOTA_EXHAUSTED')
         if budget.remaining_seconds()<90:raise GenerationPaused('CF_STAGE_TIME_LIMIT')
         time.sleep(max(0,config.get('request_gap_seconds',3)-(time.monotonic()-_LAST)))
@@ -196,6 +220,7 @@ def generate(item,budget,config):
         try:
             if images:
                 result=api('/accounts/'+account+'/ai/run/'+model,{'prompt':prompt(item),'width':width,'height':height},images=images)
+            elif fallback:result=api('/accounts/'+account+'/ai/run/'+model,{'prompt':item['prompt'],'steps':config['steps']})
             else:raise RuntimeError('CF_ONE_REFERENCE_REQUIRED')
             data=base64.b64decode(result['result']['image'],validate=True)
             if not data:raise ValueError()
@@ -206,7 +231,7 @@ def generate(item,budget,config):
                 if not 0<w<=2048 or not 0<h<=2048:raise ValueError()
             estimate=5.37*input_tiles+26.05*math.ceil(w/512)*math.ceil(h/512) if images else 4.8*math.ceil(w/512)*math.ceil(h/512)+9.6*config['steps']
             state['estimated_neurons']+=estimate
-            state['reserved_neurons']+=max(0,(math.ceil(2*estimate) if images else estimate)-reserve)
+            state['reserved_neurons']+=max(0,math.ceil(2*estimate)-reserve)
             try:state['observed_account_neurons']=free_usage()
             except Exception:state['usage_after_pending']=True
             budget.persist()
@@ -214,8 +239,8 @@ def generate(item,budget,config):
             return data
         except GenerationPaused as exc:
             last_error=exc
-            if '429' in str(exc):state['cooldown_until']=time.time()+1800;budget.persist();raise
-            if attempt+1>=config.get('max_retries_per_article',2):state['cooldown_until']=time.time()+300;budget.persist();raise
+            if '429' in str(exc):state['cooldown_reason']='RATE_LIMIT';state['cooldown_until']=time.time()+1800;budget.persist();raise
+            if attempt+1>=attempts:state['cooldown_reason']='MODEL_UNAVAILABLE';state['cooldown_until']=time.time()+300;budget.persist();raise
             time.sleep(3*(attempt+1))
         except (KeyError,ValueError,TypeError):raise RuntimeError('CF_IMAGE_INVALID') from None
     raise last_error or RuntimeError('CF_IMAGE_MISSING')
@@ -246,5 +271,6 @@ def diagnose(config,probe=False):
         code=result['status'] if re.fullmatch('[A-Z_0-9]+',result['status']) else 'CF_PROBE_FAILED'
         with open(os.environ['GITHUB_ENV'],'a') as stream:stream.write('NEWS_CF_PROBE_STATUS='+code+'\n')
     print('[cloudflare-capability] '+json.dumps(result),flush=True);return result
+
 
 

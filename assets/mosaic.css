@@ -10,3 +10,16 @@
 @media(max-width:600px){.art-mosaic .art-tile{grid-column:span 1;grid-row:auto;align-self:stretch}.art-mosaic .art-tile:first-child{grid-column:span 2}.art-mosaic .art-media{flex:1 1 auto;min-height:150px}.art-mosaic[data-tile-count="8"] .art-tile:last-child,.art-mosaic[data-tile-count="10"] .art-tile:last-child,.art-mosaic[data-tile-count="12"] .art-tile:last-child{grid-column:span 2}}
 
 .article-art44{margin:22px 0 30px}.article-art44 img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#eeeade}.article-art44 figcaption{font:11px/1.5 Arial,sans-serif;color:var(--quiet);margin-top:7px}
+
+
+/* Current magazine front; archived mosaics retain their existing layout. */
+.art-front[data-layout="magazine"] .art-mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:30px 24px}
+.art-front[data-layout="magazine"] .art-mosaic .art-tile{grid-column:auto;grid-row:auto;align-self:start}
+.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.art-front[data-layout="magazine"] .art-media{width:100%;aspect-ratio:3/2;min-height:0;flex:none}
+.art-front[data-layout="magazine"] .art-caption{min-width:0}
+.art-front[data-layout="magazine"] .art-caption strong{font-size:clamp(23px,2vw,31px);line-height:1.2}
+.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child strong{font-size:clamp(29px,3vw,44px)}
+.art-front[data-layout="magazine"] .art-teaser{display:block;font:17px/1.55 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:1024px){.art-front[data-layout="magazine"] .art-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child{display:flex}}
+@media(max-width:600px){.art-front[data-layout="magazine"] .art-mosaic{grid-template-columns:minmax(0,1fr);gap:28px}.art-front[data-layout="magazine"] .art-mosaic .art-tile,.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child{grid-column:auto}.art-front[data-layout="magazine"] .art-caption strong{font-size:25px}.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child strong{font-size:30px}}

@@ -110,6 +110,42 @@ class ArtLibraryTests(unittest.TestCase):
             api.assert_not_called()
         self.assertEqual(cf.MODEL,cf.REFERENCE_MODEL);self.assertFalse(art.CONFIG['text_only_fallback'])
 
+    def test_empty_library_categories_precede_accumulated_topup_tasks(self):
+        from datetime import datetime,timezone
+        with tempfile.TemporaryDirectory() as temp:
+            state=self.stock(temp,4);registry=state['art_library44']['registry']
+            registry['topup_tasks']={str(i):{'genre':'Импрессионизм'} for i in range(30)}
+            ordered=lib.prefill_genres(registry,datetime(2026,11,29,tzinfo=timezone.utc))
+            self.assertEqual(ordered[-1],'Импрессионизм')
+            self.assertEqual(len(ordered),len(lib.GENRES))
+
+    def test_model_fallback_requires_primary_failure_and_reports_zero_visual_inputs(self):
+        from scripts import news
+        from datetime import datetime,timezone
+        with tempfile.TemporaryDirectory() as temp,patch.object(art.p,'ROOT',Path(temp)):
+            state=self.stock(temp,1);state['date']='2026-11-29';item=self.items(1)[0]
+            item.update(date=state['date'],article_id='article',text_hash='text',protocol=2,ratio='3:2')
+            lib.prepare_references(temp,state,[item]);posts=[];raw=picture(55)
+            def api(path,data=None,images=None):
+                if path.endswith('/subscriptions'):return {'result':[]}
+                if path=='/graphql':return {'data':{'viewer':{'accounts':[{'aiInferenceAdaptiveGroups':[{'sum':{'totalNeurons':100}}]}]}}}
+                posts.append((path,data,images))
+                if path.endswith(cf.REFERENCE_MODEL):raise runtime.GenerationPaused('CF_HTTP_503')
+                return {'result':{'image':base64.b64encode(raw).decode()}}
+            ledger={'day':datetime.now(timezone.utc).date().isoformat(),'requests':0,'models':{}}
+            budget=runtime.RequestBudget(ledger,run_limit=24,day_limit=220,gap=0,seconds=1000)
+            env={'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':'zzz387/387-news','GITHUB_REF_NAME':'main','CLOUDFLARE_ACCOUNT_ID':'a'*32,'CLOUDFLARE_API_TOKEN':'SYNTHETIC'}
+            with patch.dict(os.environ,env),patch.object(cf,'api',side_effect=api),patch.object(cf.time,'sleep'):
+                self.assertEqual(cf.generate(item,budget,art.CONFIG),raw)
+            self.assertEqual(len(posts),3);self.assertTrue(all(len(p[2])==1 for p in posts[:2]))
+            self.assertTrue(posts[-1][0].endswith(cf.FALLBACK_MODEL));self.assertIsNone(posts[-1][2])
+            self.assertNotIn('attached',posts[-1][1]['prompt'].lower());self.assertEqual(set(posts[-1][1]),{'prompt','steps'})
+            self.assertEqual(item['reference_images_sent'],0);self.assertEqual(item['generation_mode'],'FALLBACK_TEXT_ONLY')
+            self.assertEqual(item['generated_model'],cf.FALLBACK_MODEL);self.assertEqual(item['fallback_reason'],'CF_HTTP_503')
+            with patch.object(cf,'_generate',side_effect=RuntimeError('CF_HTTP_403')) as generate:
+                with self.assertRaisesRegex(RuntimeError,'CF_HTTP_403'):cf.generate(item,budget,art.CONFIG)
+                self.assertEqual(generate.call_count,1)
+
     def test_new_issue_uses_at_most_six_suitable_genres(self):
         rows=[{'id':str(i),'article':{'title':word+' '+str(i),'teaser':word,'blocks':[]}} for i,word in enumerate(art.THEMES)]
         with patch.object(art,'reference_genres',return_value={'Акварель','Конструктивизм'}):
@@ -527,10 +563,12 @@ class ArtLibraryTests(unittest.TestCase):
         state={'art44':{'objects':{},'required_repair_keys':[str(i) for i in range(11)]}}
         budget=SimpleNamespace(ledger={'cloudflare_ai':{'reserved_neurons':4096,'observed_account_neurons':2244}})
         with patch.object(art,'object_valid',side_effect=lambda obj:bool(obj.get('ready'))):
-            self.assertTrue(art.color_retry_available(state,[{'key':'0'}],budget))
+            self.assertFalse(art.color_retry_available(state,[{'key':'0'}],budget))
             budget.ledger['cloudflare_ai']['reserved_neurons']=4608
             self.assertFalse(art.color_retry_available(state,[{'key':'0'}],budget))
             state['art44']['objects']={str(i):{'ready':True} for i in range(10)}
+            self.assertFalse(art.color_retry_available(state,[{'key':'10'}],budget))
+            state['art44']['objects']['10']={'ready':True}
             self.assertTrue(art.color_retry_available(state,[{'key':'10'}],budget))
             budget.ledger['cloudflare_ai']['observed_account_neurons']=None
             self.assertFalse(art.color_retry_available(state,[{'key':'10'}],budget))
@@ -581,5 +619,6 @@ class ArtLibraryTests(unittest.TestCase):
             self.assertEqual(fetch.call_count,1)
 
 if __name__=='__main__':unittest.main()
+
 
 
