@@ -1035,8 +1035,16 @@
   },
   "b1af77f308526fd1e17fd743523c08c722e9a9bb1f08593c4d82d575729f7789": {
     "artwork_id": "b1af77f308526fd1e17fd743523c08c722e9a9bb1f08593c4d82d575729f7789",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-11-29",
+    "history": [
+      {
+        "artwork_id": "b1af77f308526fd1e17fd743523c08c722e9a9bb1f08593c4d82d575729f7789",
+        "date": "2026-11-29",
+        "issue_id": "2026-11-29",
+        "article_id": "f4fb1a4631e93a05f864155212fee0ce24e4e9e890c5ab00037158283c273c1e",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "f3f9f67dc46651409607c2867afeb4fd398052189b446b4911bfd1917e083885": {
     "artwork_id": "f3f9f67dc46651409607c2867afeb4fd398052189b446b4911bfd1917e083885",
@@ -1569,8 +1577,16 @@
   },
   "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a": {
     "artwork_id": "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-11-29",
+    "history": [
+      {
+        "artwork_id": "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a",
+        "date": "2026-11-29",
+        "issue_id": "2026-11-29",
+        "article_id": "0c9786160417374b1c5847769ec0dba8e3d7ee427f5af273abb91f2a564d5551",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "f5785a761d0bcf043d976301ade27d2cf79c49d6357d51c24738ea1e8a62b7c7": {
     "artwork_id": "f5785a761d0bcf043d976301ade27d2cf79c49d6357d51c24738ea1e8a62b7c7",
@@ -1639,6 +1655,71 @@
   },
   "d1fadf4902cedced5c10558edac0c03745403d195b3e928dfb8324cc7952f2ca": {
     "artwork_id": "d1fadf4902cedced5c10558edac0c03745403d195b3e928dfb8324cc7952f2ca",
+    "last_used": null,
+    "history": []
+  },
+  "7db55bb52940a91d1bbf6c1ddaefdcaa08a533488a216a3cb0ee4e32c1ab70bf": {
+    "artwork_id": "7db55bb52940a91d1bbf6c1ddaefdcaa08a533488a216a3cb0ee4e32c1ab70bf",
+    "last_used": null,
+    "history": []
+  },
+  "de97fd261a99f63f4382f7bcbc57fa675ab030621e960c5b547875f9e58a903f": {
+    "artwork_id": "de97fd261a99f63f4382f7bcbc57fa675ab030621e960c5b547875f9e58a903f",
+    "last_used": null,
+    "history": []
+  },
+  "268ce33e5740684ac605adb248c41e683fa9c1312c6831bd1684d7e67cb644af": {
+    "artwork_id": "268ce33e5740684ac605adb248c41e683fa9c1312c6831bd1684d7e67cb644af",
+    "last_used": null,
+    "history": []
+  },
+  "e92183078714cf84076a3f5907801e30b4d886bd5cdcb9e9c036d233d90f7f36": {
+    "artwork_id": "e92183078714cf84076a3f5907801e30b4d886bd5cdcb9e9c036d233d90f7f36",
+    "last_used": null,
+    "history": []
+  },
+  "e121e44fc888baacbd7734bb659425179cfcf2680b26abaff35ea6007f21e02b": {
+    "artwork_id": "e121e44fc888baacbd7734bb659425179cfcf2680b26abaff35ea6007f21e02b",
+    "last_used": null,
+    "history": []
+  },
+  "cf02d51cbdb9d2154d15c4bf98955dc2df887fc56774c1457f918fd7967a4a44": {
+    "artwork_id": "cf02d51cbdb9d2154d15c4bf98955dc2df887fc56774c1457f918fd7967a4a44",
+    "last_used": null,
+    "history": []
+  },
+  "8e6fbd8233dbf9648bb6bd2269ae2129100078d598ffe4652658e4fcf17fba7f": {
+    "artwork_id": "8e6fbd8233dbf9648bb6bd2269ae2129100078d598ffe4652658e4fcf17fba7f",
+    "last_used": null,
+    "history": []
+  },
+  "d5956a52c9fbfc32b0c239f33f587b44a430743a75861cf0f04e0d5ac3ca05a0": {
+    "artwork_id": "d5956a52c9fbfc32b0c239f33f587b44a430743a75861cf0f04e0d5ac3ca05a0",
+    "last_used": null,
+    "history": []
+  },
+  "20b41ad486d208769f2de601802bc30ddebe63cc2561a315e9a7dd28aa3ab6e0": {
+    "artwork_id": "20b41ad486d208769f2de601802bc30ddebe63cc2561a315e9a7dd28aa3ab6e0",
+    "last_used": null,
+    "history": []
+  },
+  "36f52e69eb25d39d22d24ca4ad166ce24b047ab710b2b7b9c1cf96354f3d376e": {
+    "artwork_id": "36f52e69eb25d39d22d24ca4ad166ce24b047ab710b2b7b9c1cf96354f3d376e",
+    "last_used": null,
+    "history": []
+  },
+  "5a6890b67749d50d5c4c486f600bcc37f6933286bb737ff9ba1471b94f1442b6": {
+    "artwork_id": "5a6890b67749d50d5c4c486f600bcc37f6933286bb737ff9ba1471b94f1442b6",
+    "last_used": null,
+    "history": []
+  },
+  "bd0e70d9c7a6b79d61390cc55305f061746c0e54a66391c68308ee44e7916877": {
+    "artwork_id": "bd0e70d9c7a6b79d61390cc55305f061746c0e54a66391c68308ee44e7916877",
+    "last_used": null,
+    "history": []
+  },
+  "194b6763d28e3824a7665247c163bb8b7d3605ccc28aac83b705e3873978bb4e": {
+    "artwork_id": "194b6763d28e3824a7665247c163bb8b7d3605ccc28aac83b705e3873978bb4e",
     "last_used": null,
     "history": []
   }
