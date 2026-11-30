@@ -630,7 +630,7 @@ def archive_card(day,no,rows,slug=None):
 
 
 def render_archive():
-    entries=[];months=('января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря')
+    entries=[]
     for directory in (ROOT/'issues').glob('20??-??-??'):
         if not (directory/'index.html').is_file():continue
         page=(directory/'index.html').read_text();issue={}
@@ -640,6 +640,9 @@ def render_archive():
         rows=archive_articles(directory,issue);entries.append((directory.name,no,rows))
     entries.sort(reverse=True);latest=datetime.fromisoformat(entries[0][0]) if entries else datetime.now(TZ)
     out=[page_header('Архив выпусков','Архив всех выпусков 387 News','/archive/',latest,entries[0][1] if entries else 1),'<main class="wrap archive"><h1>Архив 387 News</h1>']
+    if entries:
+        version=re.search(r'data-policy-version="([0-9.]+)"',(ROOT/'issues'/entries[0][0]/'index.html').read_text())
+        if version:out[0]=out[0].replace('Редакция 2.0','Редакция '+version[1])
     for day,no,rows in entries:out.append(archive_card(day,no,rows))
     from scripts import special_publication41
     out.append(special_publication41.archive_cards(ROOT));out.append('</main>'+page_footer());return ''.join(out)
