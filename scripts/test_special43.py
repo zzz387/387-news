@@ -77,7 +77,7 @@ class Special43Tests(unittest.TestCase):
             self.assertEqual((root/'index.html').read_bytes(),home)
             self.assertEqual(original,{str(f.relative_to(root)):f.read_bytes() for f in (root/'issues/2026-10-26').rglob('*') if f.is_file()})
             self.assertEqual(len(list((root/'issues/2026-10-26-v41/articles').glob('*/article.md'))),8)
-            self.assertIn('редакция4.3',(root/'archive/index.html').read_text())
+            self.assertIn('№003-R',(root/'archive/index.html').read_text())
             for file in [root/'archive/index.html',root/'issues/2026-10-26-v41/index.html']+list((root/'issues/2026-10-26-v41/articles').glob('*/index.html')):
                 self.assertNotIn('/#family',file.read_text())
             def fetch(url):

@@ -515,23 +515,23 @@ def copy_icons(destination,source=None):
 def plural(n,forms):
     return forms[2] if 11<=n%100<=14 else forms[0] if n%10==1 else forms[1] if 2<=n%10<=4 else forms[2]
 
-def navigation(context='news',articles=(),date=None):
+def navigation(context='news',articles=(),date=None,root=None):
     overview='<a href="/">Обзор номера</a>'
     if articles and date:
         overview='<details class="issue-menu"><summary>Обзор номера <span aria-hidden="true">▾</span></summary><ul>'+''.join('<li><a href="/issues/'+escape(date,quote=True)+'/articles/'+escape(a['slug'],quote=True)+'/">'+escape(a['title'])+'</a></li>' for a in articles)+'</ul></details>'
-    links=('<a href="/archive/">Архив</a>'+('' if context=='art-index' or (not context.startswith('art') and not (ROOT/'art/index.html').is_file()) else '<a href="/art/">Искусство</a>'))
+    links=('<a href="/archive/">Архив</a>'+('' if context=='art-index' or (not context.startswith('art') and not (Path(root or ROOT)/'art/index.html').is_file()) else '<a href="/art/">Искусство</a>'))
     return '<nav class="topics wrap" aria-label="Навигация">'+('' if context.startswith('art') else overview)+links+'</nav>'
 
 
-def with_navigation(page,context='news',articles=(),date=None):
-    return re.sub(r'<nav class="topics wrap"[^>]*>.*?</nav>',lambda _:navigation(context,articles,date),page,count=1,flags=re.S)
+def with_navigation(page,context='news',articles=(),date=None,root=None):
+    return re.sub(r'<nav class="topics wrap"[^>]*>.*?</nav>',lambda _:navigation(context,articles,date,root),page,count=1,flags=re.S)
 
 
 def page_header(title, description, canonical, date_obj, no, root=''):
     date_ru = date_obj.strftime('%d.%m.%Y')
     page=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d36"><title>{escape(title)} — 387 News</title><meta name="description" content="{escape(description[:165],quote=True)}"><link rel="canonical" href="https://387.su{escape(canonical,quote=True)}"><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script></head><body class="edition-compact"><div class="readingprogress"></div><div class="top"><div class="wrap"><span>Ежедневная газета · Москва</span><span>{date_ru} · № {no:03d} · Редакция 2.0</span></div></div><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header>'''
     context='art-index' if canonical=='/art/' else 'art-genre' if canonical.startswith('/art/') else 'news'
-    return icons(page)+navigation(context)
+    return icons(page)+navigation(context,root=root)
 
 
 def page_footer():

@@ -100,7 +100,7 @@ def render_article(date,no,article,root,*,moment=None,policy_version="4.1"):
     moment=moment or datetime.fromisoformat(date+'T'+policy.RELEASE_TIME).replace(tzinfo=policy.TZ)
     link=f'/issues/{date}/articles/{article["slug"]}/'
     author=(article['primary_source']['author'] or article['primary_source']['publisher']+' · автор не указан') if article['mode']!='INDEPENDENT_ARTICLE' else 'Редакция 387 News'
-    out=[news.page_header(article['title'],article['teaser'],link,moment,no).replace('Редакция 2.0','Редакция '+policy_version),
+    out=[news.page_header(article['title'],article['teaser'],link,moment,no,root=root).replace('Редакция 2.0','Редакция '+policy_version),
          '<main class="wrap"><article class="article-shell" data-policy-version="'+policy_version+'">',
          '<div class="meta">'+escape(article['category'])+' · '+escape(article['kind'])+'</div>',
          '<h1>'+escape(article['title'])+'</h1>']

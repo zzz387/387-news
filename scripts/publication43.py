@@ -15,7 +15,7 @@ def reader_chrome(page,root=None):
     from scripts import mosaic44
     articles=mosaic44.from_overview(page) if 'class="art-front"' in page else []
     date=re.search(r'data-issue-date="(\d{4}-\d{2}-\d{2})"',page)
-    return news.with_navigation(news.icons(page),articles=articles,date=date[1] if date else None)
+    return news.with_navigation(news.icons(page),articles=articles,date=date[1] if date else None,root=root)
 
 
 
@@ -301,7 +301,7 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
     sub['assembly_status44']='EDITORIAL_APPROVED'
     sub['art44']['approval']={'date':date,'manifest_hash':p.digest(data),'signature':p.digest([{'id':r['id'],'article':mosaic44.final_text(r['article'])} for r in rows])}
     if mosaic44.CONFIG.get('references_enabled') and date>=mosaic44.CONFIG.get('first_reference_issue','9999-12-31'):
-        from scripts import art_library44,news
+        from scripts import art_library44
         reference_state={'date':date,'issue_id':data.get('issue_id',date),'art_library44':parent.setdefault('art_library44',{})}
         budget=news.runtime.ACTIVE_BUDGET
         sub['art_library44']=reference_state['art_library44']

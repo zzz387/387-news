@@ -129,8 +129,9 @@ class TargetTwelve43Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             import shutil
             target=root(temp);shutil.copytree(p.ROOT/'issues/2026-10-29',target/'issues/2026-10-29')
+            shutil.copytree(p.ROOT/'art',target/'art')
             shutil.copyfile(p.ROOT/'archive/index.html',target/'archive/index.html')
-            archive_row=next(row for row in (target/'archive/index.html').read_text().split('<div class="archive-card">') if '/issues/2026-10-29/' in row).split('<div class="archive-card">')[0]
+            archive_row=next(row for row in re.findall(r'<section class="archive-card archive-edition">.*?</section>',(target/'archive/index.html').read_text(),re.S) if '/issues/2026-10-29/' in row)
             before={str(f.relative_to(target)):f.read_bytes() for f in (target/'issues/2026-10-29').rglob('*') if f.is_file()}
             s=state(12);s['date']='2026-10-30';pub.build(s,target)
             self.assertEqual(before,{str(f.relative_to(target)):f.read_bytes() for f in (target/'issues/2026-10-29').rglob('*') if f.is_file()})

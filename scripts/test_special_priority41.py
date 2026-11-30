@@ -56,7 +56,9 @@ class PriorityTests(unittest.TestCase):
         prepare=daily.split('  prepare:\n',1)[1].split('  deploy:\n',1)[0]
         self.assertNotIn('needs.special-003-r',prepare)
         self.assertNotIn('needs: special-003-r',prepare)
-        self.assertIn("always() && needs.prepare.result == 'success'",daily)
+        self.assertIn("needs.prepare.result == 'success'",daily)
+        self.assertIn("contains(github.event.head_commit.message, '[layout-only]')",daily)
+        self.assertIn("vars.NEWS_RELEASE_APPROVED == 'true'",daily)
         self.assertIn("needs.monitor.outputs.verified == 'true'",daily)
         self.assertIn("|| '387-news-stage-v31'",daily)
         self.assertEqual(daily.count('- cron:'),6)
