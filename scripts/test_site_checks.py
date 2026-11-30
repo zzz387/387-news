@@ -12,6 +12,30 @@ except ImportError:
     import site_checks as check
 
 class PublicSiteTests(unittest.TestCase):
+    def test_typographic_icons_menu_and_public_package(self):
+        from scripts import news,source_dom41
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'site';root.mkdir();news.copy_icons(root)
+            page=news.icons('<html><head></head><body>'+news.navigation(articles=[{'title':'Один','slug':'one'},{'title':'Два','slug':'two'}],date='2026-11-30')+'</body></html>')
+            self.assertEqual(page.count('href="/favicon.svg"'),1)
+            doc=source_dom41.Document();doc.feed(page)
+            self.assertEqual(sum(n.tag=='li' for n in doc.root.all()),2)
+            with Image.open(root/'favicon.ico') as icon:self.assertEqual(icon.ico.sizes(),{(16,16),(32,32),(48,48)})
+            with Image.open(root/'apple-touch-icon.png') as icon:self.assertEqual(icon.size,(180,180))
+            check.package(root,Path(temp)/'package')
+            self.assertTrue((Path(temp)/'package/favicon.svg').is_file())
+
+    def test_archive_keeps_legacy_links_and_real_teasers(self):
+        from scripts import news
+        with tempfile.TemporaryDirectory() as temp,patch.object(news,'ROOT',Path(temp)):
+            issue=Path(temp)/'issues/2026-11-30';issue.mkdir(parents=True)
+            (issue/'index.html').write_text('<main data-issue-number="37"><article class="toc"><h3><a href="/issues/2026-11-30/articles/one/index.html">Реальный заголовок</a></h3><p>Опубликованная аннотация</p></article></main>')
+            page=news.render_archive()
+            self.assertIn('№037 · 30 ноября 2026',page);self.assertIn('Опубликованная аннотация',page)
+            self.assertIn('/articles/one/',page);self.assertNotIn('/articles/index.html/',page)
+            self.assertNotIn('Выпуск 387 News',page);self.assertIn('Читать →',page)
+
     def test_static_delivery_is_verified_without_touching_archived_articles(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);(root/'assets').mkdir();(root/'assets/style.css').write_text('body{}\n')

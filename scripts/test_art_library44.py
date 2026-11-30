@@ -524,7 +524,11 @@ class ArtLibraryTests(unittest.TestCase):
             self.assertIn('Выпуск №29',page);self.assertIn('/issues/2026-11-23/',page);self.assertIn('Вся коллекция',page)
             for work in reg['artworks'].values():
                 self.assertIn(work['path'],page);self.assertIn(work['source_url'],page);self.assertEqual((work['width'],work['height']),(80,60))
-            self.assertIn('ещё не назначено',page)
+            self.assertIn('<details class="art-usage">',page)
+            self.assertLess(page.index('class="art-gallery"'),page.index('class="art-usage"'))
+            catalogue=(Path(temp)/'art/index.html').read_text()
+            self.assertIn('class="art-previews"',catalogue)
+            self.assertEqual(len(list((Path(temp)/'art').glob('*/index.html'))),len(lib.GENRES))
 
     def test_momus_linked_rights_are_bound_to_actual_item_and_attributed(self):
         source='https://www.searchculture.gr/aggregator/edm/momus/000179-1260'

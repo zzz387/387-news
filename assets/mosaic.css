@@ -23,3 +23,5 @@
 .art-front[data-layout="magazine"] .art-teaser{display:block;font:17px/1.55 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:1024px){.art-front[data-layout="magazine"] .art-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child{display:flex}}
 @media(max-width:600px){.art-front[data-layout="magazine"] .art-mosaic{grid-template-columns:minmax(0,1fr);gap:28px}.art-front[data-layout="magazine"] .art-mosaic .art-tile,.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child{grid-column:auto}.art-front[data-layout="magazine"] .art-caption strong{font-size:25px}.art-front[data-layout="magazine"] .art-mosaic .art-tile:first-child strong{font-size:30px}}
+
+.art-front[data-layout="magazine"]{padding-top:0;margin-top:12px;border-top:0}.art-front[data-layout="magazine"]>h2.visually-hidden{margin:0;padding:0}

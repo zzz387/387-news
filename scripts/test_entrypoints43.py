@@ -48,6 +48,12 @@ print('SCRIPT_SOURCE_FOOTER_VALIDATED')
         self.assertEqual(result.returncode,0,result.stderr);self.assertIn('SCRIPT_SOURCE_FOOTER_VALIDATED',result.stdout)
 
 class CompactRunnerTests(unittest.TestCase):
+    def test_render_only_museum_change_does_not_request_live_api(self):
+        from scripts import ci_scope
+        before='def render(): return 1\ndef ingest(): return 2\n'
+        self.assertFalse(ci_scope.museum_changed(before,before.replace('return 1','return 3')))
+        self.assertTrue(ci_scope.museum_changed(before,before.replace('return 2','return 4')))
+
     def test_quick_scope_and_failure_exit_preserve_ci_protection(self):
         import contextlib,io
         from scripts import run_tests,ci_scope

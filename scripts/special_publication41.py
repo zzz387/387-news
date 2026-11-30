@@ -34,10 +34,8 @@ def archive_cards(root):
     if not path.is_file():return ''
     meta=metadata(path)
     if not meta:raise p.Blocked('SPECIAL_PUBLIC_CONTRACT_INVALID')
-    return ('<section class="special-editions"><h2>Специальные выпуски</h2><div class="archive-card"><div>'
-        '<div class="meta">№003-R · '+meta['date']+'</div><h2><a href="/issues/'+sc.SLUG+'/">'
-        'Внеочередное переиздание от 26 октября 2026 года</a></h2><p>8 материалов · редакция'+meta['policy_version']+'</p></div>'
-        '<a href="/issues/'+sc.SLUG+'/">Читать переиздание →</a></div></section>')
+    return '<section class="special-editions"><h2>Специальные выпуски</h2>'+news.archive_card(meta['date'],'003-R',news.archive_articles(path.parent),sc.SLUG)+'</section>'
+
 
 
 def sitemap_urls(root):
@@ -81,6 +79,7 @@ def build(state,root):
         work=Path(temp)
         for name in ('issues','archive','assets'):shutil.copytree(root/name,work/name)
         if (root/'art').is_dir():shutil.copytree(root/'art',work/'art')
+        news.copy_icons(work,root)
         shutil.copyfile(root/'index.html',work/'index.html')
         issue=work/'issues'/sc.SLUG
         existing=issue.exists()

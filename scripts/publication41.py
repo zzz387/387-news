@@ -205,6 +205,7 @@ def build(state,root,preview=False):
         working=Path(directory)
         for name in ('assets','archive','issues','art'):
             if (root/name).is_dir(): shutil.copytree(root/name,working/name)
+        news.copy_icons(working,root)
         previous=news.ROOT; news.ROOT=working
         try:
             no=news.get_next_number(); issue=working/'issues'/date; issue.mkdir(parents=True)
@@ -222,6 +223,7 @@ def build(state,root,preview=False):
             validate_local_release(working,date)
         finally: news.ROOT=previous
         if not preview:
+            news.copy_icons(root,working)
             shutil.move(str(issue),str(root/'issues'/date))
             for name in ('index.html','archive/index.html','sitemap.xml'):
                 (root/name).write_bytes((working/name).read_bytes())

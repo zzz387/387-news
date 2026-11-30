@@ -12,9 +12,11 @@ except ImportError:
 def digest_bytes(data):return hashlib.sha256(data).hexdigest()
 
 def reader_chrome(page,root=None):
-    menu='<a href="/">Обзор номера</a><a href="/archive/">Архив</a>'
-    if root is not None and (Path(root)/'art/index.html').is_file():menu+='<a href="/art/">Искусство</a>'
-    return re.sub(r'(<nav class="topics wrap"[^>]*>).*?(</nav>)',lambda m:m[1]+menu+m[2],page,count=1,flags=re.S)
+    from scripts import mosaic44
+    articles=mosaic44.from_overview(page) if 'class="art-front"' in page else []
+    date=re.search(r'data-issue-date="(\d{4}-\d{2}-\d{2})"',page)
+    return news.with_navigation(news.icons(page),articles=articles,date=date[1] if date else None)
+
 
 
 def public_article(record):
@@ -127,6 +129,7 @@ def build(state,root,reserve=(),preview=False):
         for name in ('assets','archive','issues','art'):
             if (root/name).is_dir():shutil.copytree(root/name,working/name)
         (working/'archive').mkdir(exist_ok=True);(working/'issues').mkdir(exist_ok=True)
+        news.copy_icons(working,root)
         previous=news.ROOT;news.ROOT=working
         preserved_home=(root/'index.html').read_bytes() if historical_recovery(date) and (root/'index.html').is_file() else None
         try:
@@ -172,6 +175,7 @@ def build(state,root,reserve=(),preview=False):
             validate(working,date)
         finally:news.ROOT=previous
         if not preview:
+            news.copy_icons(root,working)
             (root/'issues').mkdir(exist_ok=True);(root/'archive').mkdir(exist_ok=True)
             shutil.move(str(issue),str(root/'issues'/date))
             illustration_dir=working/'assets/illustrations'/date
@@ -332,6 +336,7 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
         work=Path(temp)
         for name in ('assets','issues','archive','art'):
             if (root/name).is_dir():shutil.copytree(root/name,work/name)
+        news.copy_icons(work,root)
         (work/'index.html').write_bytes((root/'index.html').read_bytes())
         images=mosaic44.materialize(sub,articles,work,items)
         bound={r.get('article_slug'):r for r in images.values() if r.get('protocol')==2}

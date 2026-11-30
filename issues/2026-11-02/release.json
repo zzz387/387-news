@@ -6,23 +6,23 @@
   "kind": "articles",
   "pages": {
     "feature-01": {
-      "html": "bacb3bb8575eda3689d51dec64c3da32aefc1b8d6288ad425648f053ddbc0e4d",
+      "html": "64c2ed0fb6112e445aa859f6f4d74bb5d7d7865a9e2a55a8b6def1f98f15537e",
       "markdown": "7cf9779e6c622a32a9b3c6409f8879aae41be926a099ba647b3ff79b32cd7269"
     },
     "feature-02": {
-      "html": "2cc761d3a39686c97a07d822cc6f7082ed5e79481e6a6f5403881394555f3d40",
+      "html": "d4a70db2cc31a82065d09b40fc744d3ba91781b19a55221785b1edf14a8efe3b",
       "markdown": "f390b07ee48cfaf60dde8e129bba170ea7c1d50550b8e5fe5af73971df22d146"
     },
     "feature-03": {
-      "html": "a4c278a1270a85dea316eb36c8a139597ff4968cbd9590c47192aea4349ac99e",
+      "html": "f5ec91aed964a7f714e598e8049a4ab88de7f8fc7fde54b6d48bd25c0a675da3",
       "markdown": "f7cfd3b40b5e3ee15ebb50b5ef8191fcd6d89e48e2afac36ec7274456e6c1ba5"
     },
     "feature-04": {
-      "html": "06b665bf43bc335e733af71b198cf685e16cd35ec000a2c58673bead18ccb287",
+      "html": "4dded3aa9f4ba8c1f752b592e485b8c580c59d312eccdf19b4e34ee094f5eaa3",
       "markdown": "e26ad0c39f8a094b865d1e494179b795b9554d62726118f4f342a2fecf6a34c3"
     },
     "feature-05": {
-      "html": "fddfc6a8ad967cb13953af601b952ccaaa7625b2377f43c5a61d9ad1142b7f1e",
+      "html": "2f5e71d3402d5bdf1cb9a9ab282c0b01656dfaec2422600e8e27373716f3aa17",
       "markdown": "f21dc81523f3fd6d23d538b9823667614764425dcf708ac593a15913b50e4fc7"
     }
   },
@@ -31,7 +31,7 @@
   "release_not_before": "2026-11-02T06:00:00+03:00",
   "light_news": [],
   "light_count": 0,
-  "homepage_hash": "587c1b408054dfb392a5a9300df1a8aa7e34423235fd9ba463c520607461a586",
-  "overview_hash": "7e2a437d20a6f289155fd2f5445051afde9a204cecdfeb37dc92a3219a75886d",
+  "homepage_hash": "436d4c7c28b876ed49e45af09611e5e126051af54d24679e7a1f11fca844358c",
+  "overview_hash": "89ebe787934331dbf76596bb02e7105ba4be4b0dc376a76dba1faf013c86ee51",
   "markdown_hash": "5a644115d3b39536517b479573863af9b2a029d19b1c249107911e880e939540"
 }

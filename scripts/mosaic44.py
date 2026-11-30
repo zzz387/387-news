@@ -346,7 +346,7 @@ def render(articles,date,root=None):
     output=['<section class="art-front" data-issue-date="'+date+'" aria-labelledby="art-front-heading"><div class="art-front-heading"><h2 id="art-front-heading">На первой полосе</h2><a href="#contents">Все статьи номера ↓</a></div><div class="art-mosaic" data-tile-count="'+str(len(items))+'">']
     anchors=set()
     if magazine:
-        output=['<section class="art-front" id="contents" data-layout="magazine" data-issue-date="'+date+'" aria-labelledby="art-front-heading"><div class="art-front-heading"><h2 id="art-front-heading">На первой полосе</h2></div><div class="art-mosaic" data-tile-count="'+str(len(items))+'">']
+        output=['<section class="art-front" id="contents" data-layout="magazine" data-issue-date="'+date+'" aria-labelledby="art-front-heading"><h2 class="visually-hidden" id="art-front-heading">Статьи номера</h2><div class="art-mosaic" data-tile-count="'+str(len(items))+'">']
     widths={8:[7,5,4,4,4,5,3,4],9:[7,5,4,4,4,3,3,3,3],10:[7,5,4,4,4,5,3,4,6,6],11:[7,5,4,4,4,3,3,3,3,6,6],12:[7,5,4,4,4,5,3,4,3,3,3,3]}.get(len(items),[6]*len(items))
     for i,item in enumerate(items):
         article=item['_article'];url='/issues/'+date+'/articles/'+article['slug']+'/'
@@ -375,14 +375,14 @@ def from_overview(page):
         if node.tag!='article' or 'toc' not in node.attrs.get('class','').split():continue
         nodes=list(node.all());link=next((n for n in nodes if n.tag=='a' and '/articles/' in n.attrs.get('href','')),None)
         if not link:continue
-        articles.append({'title':link.text(),'slug':link.attrs['href'].strip('/').split('/')[-1],
+        articles.append({'title':link.text(),'slug':link.attrs['href'].strip('/').removesuffix('/index.html').split('/')[-1],
             'teaser':next((n.text() for n in nodes if n.tag=='p'),''),'category':next((n.text() for n in nodes if 'meta' in n.attrs.get('class','').split()),'Общество')})
     if not articles:
         for node in document.root.all():
             if node.tag!='a' or 'art-tile' not in node.attrs.get('class','').split():continue
             nodes=list(node.all());href=node.attrs.get('href','')
             if '/articles/' not in href:continue
-            articles.append({'title':next((n.text() for n in nodes if n.tag=='strong'),''),'slug':href.strip('/').split('/')[-1],
+            articles.append({'title':next((n.text() for n in nodes if n.tag=='strong'),''),'slug':href.strip('/').removesuffix('/index.html').split('/')[-1],
                 'teaser':next((n.text() for n in nodes if 'art-teaser' in n.attrs.get('class','').split()),''),
                 'category':next((n.text() for n in nodes if 'meta' in n.attrs.get('class','').split()),'Общество')})
     return articles
@@ -400,7 +400,8 @@ def enhance(page,date,root=None):
     articles=from_overview(page)
     if '/assets/mosaic.css' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/assets/mosaic.css"></head>',1)
     if date<CONFIG.get('magazine_front_from','9999-12-31') and 'class="art-front"' in page:return page
-    return update_front(page,articles,date,root)
+    from scripts import news
+    return news.with_navigation(update_front(page,articles,date,root),articles=articles,date=date)
 
 def materialize(state,articles,root,items=None):
     date=state['date'];folder=Path(root)/'assets/illustrations'/date;folder.mkdir(parents=True,exist_ok=True)

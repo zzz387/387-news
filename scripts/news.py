@@ -495,9 +495,43 @@ def slugify(value, index):
     return f'feature-{index:02d}'
 
 
+FAVICON_LINKS='<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+
+
+def icons(page):
+    return page if 'href="/favicon.svg"' in page else page.replace('</head>',FAVICON_LINKS+'</head>',1)
+
+
+def copy_icons(destination,source=None):
+    import shutil
+    destination=Path(destination);destination.mkdir(parents=True,exist_ok=True)
+    for name in ('favicon.svg','favicon.ico','apple-touch-icon.png'):
+        origin=Path(source or ROOT)/name
+        if not origin.is_file():origin=Path(__file__).resolve().parents[1]/name
+        target=destination/name
+        if origin.is_file() and origin.resolve()!=target.resolve():shutil.copyfile(origin,target)
+
+
+def plural(n,forms):
+    return forms[2] if 11<=n%100<=14 else forms[0] if n%10==1 else forms[1] if 2<=n%10<=4 else forms[2]
+
+def navigation(context='news',articles=(),date=None):
+    overview='<a href="/">Обзор номера</a>'
+    if articles and date:
+        overview='<details class="issue-menu"><summary>Обзор номера <span aria-hidden="true">▾</span></summary><ul>'+''.join('<li><a href="/issues/'+escape(date,quote=True)+'/articles/'+escape(a['slug'],quote=True)+'/">'+escape(a['title'])+'</a></li>' for a in articles)+'</ul></details>'
+    links=('<a href="/archive/">Архив</a>'+('' if context=='art-index' or (not context.startswith('art') and not (ROOT/'art/index.html').is_file()) else '<a href="/art/">Искусство</a>'))
+    return '<nav class="topics wrap" aria-label="Навигация">'+('' if context.startswith('art') else overview)+links+'</nav>'
+
+
+def with_navigation(page,context='news',articles=(),date=None):
+    return re.sub(r'<nav class="topics wrap"[^>]*>.*?</nav>',lambda _:navigation(context,articles,date),page,count=1,flags=re.S)
+
+
 def page_header(title, description, canonical, date_obj, no, root=''):
     date_ru = date_obj.strftime('%d.%m.%Y')
-    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d36"><title>{escape(title)} — 387 News</title><meta name="description" content="{escape(description[:165],quote=True)}"><link rel="canonical" href="https://387.su{escape(canonical,quote=True)}"><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script></head><body class="edition-compact"><div class="readingprogress"></div><div class="top"><div class="wrap"><span>Ежедневная газета · Москва</span><span>{date_ru} · № {no:03d} · Редакция 2.0</span></div></div><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header><nav class="topics wrap" aria-label="Рубрики"><a href="/">Обзор номера</a><a href="/#contents">Все статьи</a><a href="/#family">Семья</a><a href="/#moscow">Москва</a><a href="/#health">Здоровье</a><a href="/archive/">Архив</a></nav>'''
+    page=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d36"><title>{escape(title)} — 387 News</title><meta name="description" content="{escape(description[:165],quote=True)}"><link rel="canonical" href="https://387.su{escape(canonical,quote=True)}"><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script></head><body class="edition-compact"><div class="readingprogress"></div><div class="top"><div class="wrap"><span>Ежедневная газета · Москва</span><span>{date_ru} · № {no:03d} · Редакция 2.0</span></div></div><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header>'''
+    context='art-index' if canonical=='/art/' else 'art-genre' if canonical.startswith('/art/') else 'news'
+    return icons(page)+navigation(context)
 
 
 def page_footer():
@@ -565,36 +599,50 @@ def get_next_number():
     return max(nums+[1])+1
 
 
+def archive_articles(directory,issue=None):
+    """Only already published titles/teasers; missing legacy teasers stay empty."""
+    from scripts import mosaic44,source_dom41
+    rows=(issue or {}).get('articles') or mosaic44.from_overview((directory/'index.html').read_text())
+    prepared=[{k:a.get(k,'') for k in ('title','teaser','slug')} for a in rows if a.get('slug')]
+    if prepared:return prepared
+    rows=[]
+    for file in sorted((directory/'articles').glob('*/index.html')):
+        doc=source_dom41.Document();doc.feed(file.read_text());nodes=list(doc.root.all())
+        title=next((n.text() for n in nodes if n.tag=='h1'),'')
+        teaser=next((n.text() for n in nodes if 'dek' in n.attrs.get('class','').split()),'')
+        if title:rows.append({'slug':file.parent.name,'title':title,'teaser':teaser})
+    return rows
+
+
+def archive_card(day,no,rows,slug=None):
+    months=('января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря')
+    number=f'{no:03d}' if isinstance(no,int) else str(no)
+    slug=slug or day
+    out=[];dt=datetime.fromisoformat(day);stamp=f'{dt.day} {months[dt.month-1]} {dt.year}'
+    out.append(f'<section class="archive-card archive-edition"><header><div><h2>№{number} · {stamp}</h2><p>{len(rows)} {plural(len(rows),('статья','статьи','статей'))}</p></div><a href="/issues/{slug}/">Читать →</a></header>')
+    for i,a in enumerate(rows):
+        if i==3:out.append('<details class="archive-more"><summary>Показать все статьи</summary>')
+        out.append('<article><h3><a href="/issues/'+slug+'/articles/'+escape(a['slug'],quote=True)+'/">'+escape(a['title'])+'</a></h3>'+('<p>'+escape(a['teaser'])+'</p>' if a['teaser'] else '')+'</article>')
+    if len(rows)>3:out.append('</details>')
+    if not rows:out.append('<p>Обзор источников · <a href="/issues/'+day+'/">Проверенные ссылки</a></p>')
+    out.append('</section>')
+    return ''.join(out)
+
+
 def render_archive():
-    entries = []
+    entries=[];months=('января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря')
     for directory in (ROOT/'issues').glob('20??-??-??'):
-        if not (directory/'index.html').exists():
-            continue
-        try:
-            issue = json.loads((directory/'issue.json').read_text(encoding='utf-8'))
-            no = issue['number']
-            title = escape(issue['articles'][0]['title'])
-            desc = f'{len(issue["articles"])} материалов'
-        except (FileNotFoundError, KeyError, ValueError):
-            text=(directory/'index.html').read_text(encoding='utf-8')
-            number=re.search(r'data-issue-number="(\d+)"',text)
-            count=re.search(r'data-article-count="(\d+)"',text)
-            if number and count:
-                no=int(number.group(1)); title='Обзор источников' if 'data-issue-kind="source_digest"' in text else 'Выпуск 387 News'; desc='Проверенные ссылки · без новых статей' if 'data-issue-kind="source_digest"' in text else count.group(1)+' материалов'
-            else:
-                no, title, desc = 1, 'Пилотный выпуск 387 News', '10 материалов'
-        entries.append((directory.name,no,title,desc))
-    entries.sort(reverse=True)
-    latest_date = datetime.fromisoformat(entries[0][0]) if entries else datetime.now(TZ)
-    no = entries[0][1] if entries else 1
-    r = [page_header('Архив выпусков','Архив всех выпусков 387 News','/archive/',latest_date,no), '<main class="wrap archive"><div class="overline">Ретроспектива номеров</div><h1>Архив 387 News</h1>']
-    for dt, num, title, desc in entries:
-        r.append(f'<div class="archive-card"><div><div class="meta">№ {num:03d} · {escape(dt)}</div><h2><a href="/issues/{dt}/">{title}</a></h2><p>{desc}</p></div><a href="/issues/{dt}/">Обзор выпуска →</a></div>')
-    try: from scripts import special_publication41
-    except ImportError: import special_publication41
-    r.append(special_publication41.archive_cards(ROOT))
-    r.append('</main>'+page_footer())
-    return ''.join(r)
+        if not (directory/'index.html').is_file():continue
+        page=(directory/'index.html').read_text();issue={}
+        if (directory/'issue.json').is_file():issue=json.loads((directory/'issue.json').read_text())
+        number=re.search(r'data-issue-number="(\d+)"',page)
+        no=issue.get('number') or (int(number[1]) if number else 1)
+        rows=archive_articles(directory,issue);entries.append((directory.name,no,rows))
+    entries.sort(reverse=True);latest=datetime.fromisoformat(entries[0][0]) if entries else datetime.now(TZ)
+    out=[page_header('Архив выпусков','Архив всех выпусков 387 News','/archive/',latest,entries[0][1] if entries else 1),'<main class="wrap archive"><h1>Архив 387 News</h1>']
+    for day,no,rows in entries:out.append(archive_card(day,no,rows))
+    from scripts import special_publication41
+    out.append(special_publication41.archive_cards(ROOT));out.append('</main>'+page_footer());return ''.join(out)
 
 
 def sitemap():
