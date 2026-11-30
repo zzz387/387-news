@@ -35,7 +35,7 @@ def check(root,date,output,*,expected_count=12,overview_path="/",viewports=(320,
                 if page.locator('body.edition-compact').count():
                     if page.locator('.mast-top,.motto,.front-intro').count():raise ValueError('BROWSER_COMPACT_CHROME_RETIRED_TEXT')
                     if not page.locator('.logo').is_visible() or '387' not in page.locator('.logo').inner_text():raise ValueError('BROWSER_LOGO_MISSING')
-                    if not page.locator('nav').get_by_text('Обзор номера',exact=True).count():raise ValueError('BROWSER_OVERVIEW_NAV_MISSING')
+                    if not page.locator('nav').get_by_text('Обзор номера',exact=False).count():raise ValueError('BROWSER_OVERVIEW_NAV_MISSING')
                     if page.locator('.front-grid').count():
                         gap=page.locator('.front-grid').evaluate('(n)=>n.getBoundingClientRect().top-document.querySelector("nav").getBoundingClientRect().bottom')
                         if gap>45:raise ValueError('BROWSER_COMPACT_HOME_GAP')

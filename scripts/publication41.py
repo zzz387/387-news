@@ -100,7 +100,7 @@ def render_article(date,no,article,root,*,moment=None,policy_version="4.1"):
     moment=moment or datetime.fromisoformat(date+'T'+policy.RELEASE_TIME).replace(tzinfo=policy.TZ)
     link=f'/issues/{date}/articles/{article["slug"]}/'
     author=(article['primary_source']['author'] or article['primary_source']['publisher']+' · автор не указан') if article['mode']!='INDEPENDENT_ARTICLE' else 'Редакция 387 News'
-    out=[news.page_header(article['title'],article['teaser'],link,moment,no).replace('Редакция 2.0','Редакция '+policy_version),
+    out=[news.page_header(article['title'],article['teaser'],link,moment,no,root=root).replace('Редакция 2.0','Редакция '+policy_version),
          '<main class="wrap"><article class="article-shell" data-policy-version="'+policy_version+'">',
          '<div class="meta">'+escape(article['category'])+' · '+escape(article['kind'])+'</div>',
          '<h1>'+escape(article['title'])+'</h1>']
@@ -205,6 +205,7 @@ def build(state,root,preview=False):
         working=Path(directory)
         for name in ('assets','archive','issues','art'):
             if (root/name).is_dir(): shutil.copytree(root/name,working/name)
+        news.copy_icons(working,root)
         previous=news.ROOT; news.ROOT=working
         try:
             no=news.get_next_number(); issue=working/'issues'/date; issue.mkdir(parents=True)
@@ -222,6 +223,7 @@ def build(state,root,preview=False):
             validate_local_release(working,date)
         finally: news.ROOT=previous
         if not preview:
+            news.copy_icons(root,working)
             shutil.move(str(issue),str(root/'issues'/date))
             for name in ('index.html','archive/index.html','sitemap.xml'):
                 (root/name).write_bytes((working/name).read_bytes())

@@ -34,10 +34,8 @@ def archive_cards(root):
     if not path.is_file():return ''
     meta=metadata(path)
     if not meta:raise p.Blocked('SPECIAL_PUBLIC_CONTRACT_INVALID')
-    return ('<section class="special-editions"><h2>Специальные выпуски</h2><div class="archive-card"><div>'
-        '<div class="meta">№003-R · '+meta['date']+'</div><h2><a href="/issues/'+sc.SLUG+'/">'
-        'Внеочередное переиздание от 26 октября 2026 года</a></h2><p>8 материалов · редакция'+meta['policy_version']+'</p></div>'
-        '<a href="/issues/'+sc.SLUG+'/">Читать переиздание →</a></div></section>')
+    return '<section class="special-editions"><h2>Специальные выпуски</h2>'+news.archive_card(meta['date'],'003-R',news.archive_articles(path.parent),sc.SLUG)+'</section>'
+
 
 
 def sitemap_urls(root):
@@ -81,6 +79,7 @@ def build(state,root):
         work=Path(temp)
         for name in ('issues','archive','assets'):shutil.copytree(root/name,work/name)
         if (root/'art').is_dir():shutil.copytree(root/'art',work/'art')
+        news.copy_icons(work,root)
         shutil.copyfile(root/'index.html',work/'index.html')
         issue=work/'issues'/sc.SLUG
         existing=issue.exists()
@@ -91,21 +90,21 @@ def build(state,root):
             html=pub.render_article(date,3,article,root,moment=moment,policy_version=version).replace('/issues/'+date+'/', '/issues/'+sc.SLUG+'/')
             html=html.replace('№ 003','№003-R').replace('№003<','№003-R<')
             html=html.replace('<main class="wrap">','<main class="wrap"><p class="special-edition">387 News №003-R · переиздание от 26 октября 2026 · опубликовано '+date+' '+clock+'</p>',1)
-            if version=='4.3':html=publication43.reader_chrome(html)
+            if version=='4.3':html=publication43.reader_chrome(html,work)
             path.write_text(html);path.with_name('article.md').write_text(pub.markdown(article))
         title='387 News №003-R — внеочередное переиздание от 26 октября 2026 года'
-        html=news.page_header(title,'Восемь самостоятельных материалов по редакционной политике'+version,'/issues/'+sc.SLUG+'/',moment,3)
+        html=news.page_header(title,'Восемь самостоятельных материалов по редакционной политике'+version,'/issues/'+sc.SLUG+'/',moment,3,root=work)
         html+='<main class="wrap" data-policy-version="'+version+'" data-special-edition="003-R" data-issue-number="3" data-article-count="8" data-published-at="'+escape(moment.isoformat(),quote=True)+'">'
         html+='<h1>'+title+'</h1><p>Опубликовано '+date+' в '+clock+'. <a href="/issues/2026-10-26/">Оригинальный выпуск№003</a></p><section class="contents">'
         for a in articles:html+='<article class="toc"><div><h2><a href="/issues/'+sc.SLUG+'/articles/'+a['slug']+'/">'+escape(a['title'])+'</a></h2><p>'+escape(a['teaser'])+'</p></div></article>'
         html+='</section><p><a href="/archive/">Все выпуски</a> · <a href="/">Текущая ежедневная газета</a></p></main>'+news.page_footer()
-        if version=='4.3':html=publication43.reader_chrome(html).replace('Редакция 2.0','Редакция 4.3')
+        if version=='4.3':html=publication43.reader_chrome(html,work).replace('Редакция 2.0','Редакция 4.3')
         (issue/'index.html').write_text(html)
         previous=news.ROOT
         try:
             news.ROOT=work
             archive=news.render_archive()
-            if version=='4.3':archive=publication43.reader_chrome(archive).replace('Редакция 2.0','Редакция 4.3')
+            if version=='4.3':archive=publication43.reader_chrome(archive,work).replace('Редакция 2.0','Редакция 4.3')
             (work/'archive/index.html').write_text(archive)
             (work/'sitemap.xml').write_text(news.sitemap())
         finally:news.ROOT=previous
@@ -116,6 +115,7 @@ def build(state,root):
             actual={p.relative_to(old):p.read_bytes() for p in old.rglob('*') if p.is_file()}
             if wanted!=actual:raise p.Blocked('SPECIAL_IMMUTABLE_ARCHIVE_CHANGED')
             return False
+        news.copy_icons(root,work)
         shutil.move(str(issue),str(root/'issues'/sc.SLUG))
         for name in ('archive/index.html','sitemap.xml'):(root/name).write_bytes((work/name).read_bytes())
     return True

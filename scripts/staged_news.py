@@ -505,6 +505,7 @@ def _assemble_files(state, release, root):
     paths[1].write_text(news.render_overview(release,no,ordered),encoding='utf-8')
     paths[2].write_text(news.render_archive(),encoding='utf-8')
     (root/'sitemap.xml').write_text(news.sitemap(),encoding='utf-8')
+    news.copy_icons(root)
     news.validate_local_links(files+paths)
     print(f'[build] validated site, issue №{no:03d}, date {date}',flush=True)
     return True

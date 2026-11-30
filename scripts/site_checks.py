@@ -21,7 +21,7 @@ except ImportError:
     import news
 
 PUBLIC_DIRS = ('assets','archive','issues','art')
-PUBLIC_FILES = ('index.html','CNAME','robots.txt','sitemap.xml')
+PUBLIC_FILES = ('index.html','CNAME','robots.txt','sitemap.xml','favicon.svg','favicon.ico','apple-touch-icon.png')
 PRIVATE_SUFFIXES = {'.enc','.pem','.key','.env'}
 
 

@@ -711,31 +711,44 @@ def render(root,registry):
     date=current['issue_date'];number=current.get('issue_number') or 0
     def page(title,canonical,body):
         header=news.page_header(title,title,canonical,datetime.fromisoformat(date),number)
-        header=header.replace('<a href="/archive/">Архив</a></nav>','<a href="/archive/">Архив</a><a href="/art/">Искусство</a></nav>')
         header=re.sub(r'<span>[^<]* · №[^<]*</span>','<span>Музейная коллекция</span>',header,count=1)
-        return header.replace('</head>','<link rel="stylesheet" href="/assets/art.css"></head>')+'<main class="wrap art-library"><h1>'+escape(title)+'</h1>'+body+'</main>'+news.page_footer()
+        return header.replace('</head>','<link rel="stylesheet" href="/assets/art.css"></head>')+'<main class="wrap art-library"><h1'+(' class="visually-hidden"' if canonical=='/art/' else '')+'>'+escape(title)+'</h1>'+body+'</main>'+news.page_footer()
     groups={}  # Only verified, nonempty genre collections.
     for label,(gid,_) in GENRES.items():
         groups[gid]=label
-    body='<p>Открытая коллекция музейных произведений. Референсы помогают изучать художественный язык; иллюстрации газеты создаются отдельно.</p><ul class="art-genres">'
+    body=''
+    def figure(w,preview=False):
+        image='<img loading="lazy" decoding="async" src="/'+w['path']+'" width="'+str(w['width'])+'" height="'+str(w['height'])+'" alt="'+escape(w['title'],quote=True)+'">'
+        if preview:return '<a href="/art/'+w['genre_id']+'/#'+w['id']+'" aria-label="'+escape(w['title']+' · '+w['artist'],quote=True)+'">'+image+'</a>'
+        return '<figure id="'+w['id']+'">'+image+'<figcaption><strong>'+escape(w['title'])+'</strong><p>'+escape(w['artist'])+' · '+escape(str(w['year']))+'</p><p>'+escape(w['museum'])+' · <a href="'+escape(w['source_url'],quote=True)+'">Музейный оригинал</a> · <a href="'+escape(w['license_url'],quote=True)+'">'+escape(w['license'])+'</a> · Уменьшено, преобразовано в WebP</p></figcaption></figure>'
     for gid,label in groups.items():
-        count=sum(w['genre_id']==gid and category_valid(w) for w in registry['artworks'].values());body+='<li><a href="/art/'+gid+'/">'+escape(label)+'</a> · '+str(count)+'</li>'
         works=sorted((w for w in registry['artworks'].values() if w['genre_id']==gid and category_valid(w)),key=lambda w:w['added_at'],reverse=True)
-        sets=sorted((s for s in registry['sets'].values() if s['genre_id']==gid),key=lambda s:s['selected_at'],reverse=True)
-        used={i:s for s in sets for i in s['artwork_ids']}
-        content='<a href="/art/">Все направления</a><p>Произведений: '+str(len(works))+'</p><h2>Наборы по выпускам</h2>'
-        for s in sets:
-            is_study=s['issue_id'].startswith('art-study-');url='/art/studies/' if is_study else '/issues/'+s['issue_id']+'/'
-            label='Художественная проба · '+s['issue_date'] if is_study else 'Выпуск '+('№'+str(s['issue_number'])+' · ' if s.get('issue_number') else '')+s['issue_date']
-            heading='<a href="'+url+'">'+escape(label)+'</a>' if is_study or (root/url.strip('/')/'index.html').is_file() else escape(label)+' · готовится'
-            content+='<section class="art-set"><h3>'+heading+'</h3><ul>'+''.join('<li><a href="#'+i+'">'+escape(registry['artworks'][i]['title'])+'</a></li>' for i in s['artwork_ids'])+'</ul></section>'
-        content+='<h2>Вся коллекция</h2><div class="art-gallery">'
-        for w in works:
-            assigned=used.get(w['id']);status=('Назначено: '+assigned['issue_id']) if assigned else 'В запасе · ещё не назначено выпуску'
-            content+='<figure id="'+w['id']+'"><img loading="lazy" src="/'+w['path']+'" width="'+str(w['width'])+'" height="'+str(w['height'])+'" alt="'+escape(w['title'],quote=True)+'"><figcaption><strong>'+escape(w['title'])+'</strong> · '+escape(w['artist'])+' · '+escape(str(w['year']))+'<p>'+escape(w['museum'])+' · <a href="'+escape(w['source_url'],quote=True)+'">Музейный оригинал</a> · <a href="'+escape(w['license_url'],quote=True)+'">'+escape(w['license'])+'</a> · Уменьшено, преобразовано в WebP</p><small>Добавлено '+escape(w['added_at'][:10])+' · '+escape(status)+'</small></figcaption></figure>'
-        folder=target/gid;folder.mkdir(exist_ok=True);(folder/'index.html').write_text(page(groups[gid],'/art/'+gid+'/',content+'</div>'))
-    body+='</ul>'
-    if registry['studies']:body+='<p><a href="/art/studies/">Пробы генерации по музейным референсам</a></p>'
+        count=len(works);url='/art/'+gid+'/'
+        if works:
+            body+='<section class="art-category"><h2><a href="'+url+'">'+escape(label)+' · '+str(count)+' '+news.plural(count,('произведение','произведения','произведений'))+'</a></h2><div class="art-previews">'+''.join(figure(w,True) for w in works[:8])+'</div>'
+            if count>8:body+='<details><summary>Показать все произведения</summary><div class="art-previews">'+''.join(figure(w,True) for w in works[8:])+'</div></details>'
+            body+='<a class="art-all" href="'+url+'">Всё направление →</a></section>'
+        else:body+='<p class="art-empty"><a href="'+url+'">'+escape(label)+'</a> · коллекция пополняется</p>'
+        content='<a href="/art/">← Все направления</a><p>'+str(count)+' '+news.plural(count,('произведение','произведения','произведений'))+'</p><h2 class="visually-hidden">Вся коллекция</h2><div class="art-gallery">'+''.join(figure(w) for w in works)+'</div>'
+        sets=sorted((v for v in registry['sets'].values() if v['genre_id']==gid),key=lambda v:v['selected_at'],reverse=True)
+        if sets:
+            content+='<details class="art-usage"><summary>Использование в выпусках ▾</summary>'
+            for item in sets:
+                link='/art/studies/' if item['issue_id'].startswith('art-study-') else '/issues/'+item['issue_id']+'/'
+                name='Выпуск '+('№'+str(item['issue_number']) if item.get('issue_number') else '')+' · '+item['issue_date']
+                heading='<a href="'+link+'">'+escape(name)+'</a>' if (root/link.strip('/')/'index.html').is_file() else escape(name)+' · готовится'
+                content+='<section class="art-set"><h3>'+heading+'</h3><ul>'+''.join('<li><a href="#'+wid+'">'+escape(registry['artworks'][wid]['title'])+'</a></li>' for wid in item['artwork_ids'])+'</ul></section>'
+            content+='</details>'
+        uses=[u for u in registry.get('reference_uses',{}).values() if u['artwork_id'] in {w['id'] for w in works}]
+        if uses:
+            content+='<details class="art-usage"><summary>Использование произведений ▾</summary><ul>'
+            for use in sorted(uses,key=lambda u:u['date'],reverse=True):
+                work=registry['artworks'][use['artwork_id']];link='/issues/'+use['issue_id']+'/'
+                label=escape(use['issue_id'])
+                if (root/link.strip('/')/'index.html').is_file():label='<a href="'+link+'">'+label+'</a>'
+                content+='<li>'+label+' · '+escape(use['date'])+' · <a href="#'+work['id']+'">'+escape(work['title'])+'</a></li>'
+            content+='</ul></details>'
+        folder=target/gid;folder.mkdir(exist_ok=True);(folder/'index.html').write_text(page(groups[gid],url,content))
     (target/'index.html').write_text(page('Искусство','/art/',body))
     if registry['studies'] or any(s['issue_id'].startswith('art-study-') for s in registry['sets'].values()):
         body='<p>Технические художественные пробы на основе уже опубликованных статей. Это не новый выпуск газеты.</p><div class="art-gallery">'

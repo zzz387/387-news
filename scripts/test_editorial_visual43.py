@@ -190,13 +190,14 @@ class LightAndLayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target=Path(temp)
             for folder in ('assets','issues','archive','art'):shutil.copytree(p.ROOT/folder,target/folder)
+            pub.news.copy_icons(target,p.ROOT)
             shutil.copyfile(p.ROOT/'index.html',target/'index.html')
             before={str(f.relative_to(target)):f.read_bytes() for f in (target/'issues').rglob('*') if f.is_file()}
             previous=(target/'index.html').read_text()
             changed,date=pub.refresh_home(target);text=(target/'index.html').read_text()
             self.assertEqual(changed,previous!=pub.layout43.homepage((target/'issues'/date/'index.html').read_text(),date))
             self.assertNotIn('mast-top',text);self.assertNotIn('Каждый день есть что открыть',text);self.assertNotIn('front-intro',text)
-            self.assertIn('visually-hidden',text);self.assertIn('Обзор номера</a>',text);self.assertIn('Ежедневная газета · Москва',text)
+            self.assertIn('visually-hidden',text);self.assertIn('class="issue-menu"',text);self.assertIn('Обзор номера',text);self.assertIn('Ежедневная газета · Москва',text)
             self.assertEqual(before,{str(f.relative_to(target)):f.read_bytes() for f in (target/'issues').rglob('*') if f.is_file()})
             from scripts import mosaic44
             with patch.object(site_checks,'fetch',side_effect=web(target)),patch.object(site_checks,'check_public_image',side_effect=lambda base,row:self.assertTrue(mosaic44.valid_image(target,date,row['key'],row))):self.assertEqual(site_checks.check_site(expected_date=date)['https'],'verified')
