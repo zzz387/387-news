@@ -121,7 +121,7 @@ def draw(state,root,now,target=None):
     reconcile(state,root);target=target or e.CONFIG['article_target'];known={r['url'] for r in state['candidates']}
     history=sel.recent(root,state['date']);selected=sel.composition(state)
     pending=list(available(state,state['date'],include_reserved=True))
-    draw_report={'available':len(pending),'taken':0,'existing_candidate':0,'duplicate_story':0,'unselected':0}
+    draw_report={'available':len(pending),'taken':0,'existing_candidate':0,'duplicate_story':0,'unselected':0,'existing_statuses':{},'restored_reviewed':0}
     state['stock_draw43']=draw_report
     from scripts import policy44
     while pending and (policy44.active(state) or len(selected)<target):
@@ -135,7 +135,13 @@ def draw(state,root,now,target=None):
         if policy44.active(state) and row.get('stock_prepared_for')==state['date'] and len(selected)>=e.CONFIG['minimum_articles'] and all(n>=2 for n in policy44.counts(selected).values()):continue
         previous=next((r for r in state['candidates'] if r['url']==row['url']),None)
         recover_unwritten=(previous is not None and previous.get('status') in ('discovered','preparing','retryable_error') and not previous.get('article'))
-        if previous is not None and previous.get('status')!='reserve_ready' and not recover_unwritten:
+        prior_gate=(previous or {}).get('checks',{}).get('final43',{})
+        rejected=prior_gate.get('approved') is False or any(prior_gate.get(k) is False for k in e.CHECKS)
+        recover_reviewed=(previous is not None and previous.get('article') and previous.get('source') and previous.get('rights') is not None
+            and previous.get('mode')==row.get('mode') and not e.eligible(previous) and not rejected
+            and identity(previous)==identity(row) and e.fingerprint(previous)==e.fingerprint(row))
+        if previous is not None and previous.get('status')!='reserve_ready' and not recover_unwritten and not recover_reviewed:
+            status=previous.get('status','unknown');draw_report['existing_statuses'][status]=draw_report['existing_statuses'].get(status,0)+1
             draw_report['existing_candidate']+=1;continue
         if any(sel.duplicate(row,r) for r in selected+history):
             draw_report['duplicate_story']+=1;continue
@@ -146,6 +152,10 @@ def draw(state,root,now,target=None):
                 previous.clear();previous.update(copy.deepcopy(row))
                 previous['history']=old_history+previous.get('history',[])+[{'code':'REVIEWED_STOCK_RECOVERED','previous_progress':old_progress}]
             previous['status']='ready';previous['stock_origin']=identity(row);selected.append(previous)
+            if recover_reviewed:
+                previous['checks']=copy.deepcopy(row['checks']);previous['ready_checked_at']=row['ready_checked_at']
+                previous.setdefault('history',[]).append({'code':'IDENTICAL_REVIEWED_STOCK_PROOF_RESTORED','input_hash':e.fingerprint(row)})
+                draw_report['restored_reviewed']+=1
         else:
             saved=copy.deepcopy(row);saved['stock_origin']=identity(row);saved['status']='ready'
             state['candidates'].append(saved);selected.append(saved);known.add(row['url'])

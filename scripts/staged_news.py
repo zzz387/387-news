@@ -631,6 +631,9 @@ def main():
         persist()  # arm always() upload BEFORE any generation
         if state is None:
             raise RuntimeError('Encrypted draft missing; run plan first')
+        if os.getenv('NEWS_OWNER_BACKLOG_RECOVERY_DATE')==date:
+            from scripts import policy44
+            policy44.authorize_backlog_recovery(state);persist()
         ready=False
         art_publication_date=None
         if os.getenv('NEWS_HISTORICAL_RECOVERY_DATE')==date:

@@ -50,6 +50,8 @@ def context(phase, preview, date, event, root=None, now=None, check_public=None)
     now = moscow(now)
     if date:
         datetime.strptime(date,'%Y-%m-%d')
+    if date=='2026-12-03' and os.getenv('NEWS_OWNER_BACKLOG_RECOVERY_DATE')==date:
+        return 'run',preview,date
     if phase in ('backfill_issue_art','library_prefill') and date:
         if not preview and date<now.date().isoformat() and not edition_exists(root,now.date().isoformat()):
             print('[release-context] ARTWORK_YIELD_TO_UNPUBLISHED_DAILY',flush=True)
