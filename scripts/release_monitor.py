@@ -55,7 +55,7 @@ def find_incident(date,request=github,*,kind='release'):
     return existing
 
 
-def incident(date,code,healthy,request=github,*,recovery_attempts=None,public_check_code=None):
+def incident(date,code,healthy,request=github,*,recovery_attempts=None,public_check_code=None,editorial_standard=None):
     datetime.strptime(date,'%Y-%m-%d')
     if code not in CODES:raise ValueError('Unknown public diagnostic code')
     marker=f'<!-- 387-news-release:{date} -->'
@@ -63,6 +63,12 @@ def incident(date,code,healthy,request=github,*,recovery_attempts=None,public_ch
     attempts=max(incident_attempts((existing or {}).get('body','')),recovery_attempts or 0)
     if type(attempts) is not int or not 0<=attempts<=3:raise ValueError('RECOVERY_COUNT_INVALID')
     if attempts:marker+='\n<!-- 387-news-recoveries: '+str(attempts)+' -->'
+    # Counts only: keep missing topics durable without publishing draft content.
+    previous=re.search(r'<!-- 387-news-editorial: (.*?) -->',(existing or {}).get('body',''))
+    if editorial_standard:
+        summary={k:editorial_standard[k] for k in ('main_articles','topic_deficits','total_topic_deficit','light_notes','compliant') if k in editorial_standard}
+        marker+='\n<!-- 387-news-editorial: '+json.dumps(summary,sort_keys=True)+' -->'
+    elif previous:marker+='\n'+previous[0]
     if healthy:
         if existing and existing.get('state')!='closed':
             request('PATCH',f'issues/{existing["number"]}',{'state':'closed',
@@ -89,7 +95,7 @@ def evaluate(root,status,now=None,check_public=None):
     if now.hour<6:
         return {'date':today,'code':'NOT_PREPARED','verified':False,'alert':False,'not_due':True,'publication_status':'WAITING_FOR_RELEASE'}
     editorial=status.get('editorial_standard',{}) if status.get('date')==today else {}
-    admission={'editorial_status':editorial['admission_status'],'editorial_standard':editorial} if editorial.get('admission_status') in ('STRICT_EDITORIAL_APPROVED','RELAXED_EDITORIAL_APPROVED','EDITORIAL_DEFICIT') else {}
+    admission={'editorial_status':editorial['admission_status'],'editorial_standard':editorial} if editorial.get('admission_status') in ('STRICT_EDITORIAL_APPROVED','RELAXED_EDITORIAL_APPROVED','OWNER_RECOVERY_APPROVED','EDITORIAL_DEFICIT') else {}
     try:
         public=check_public(expected_date=today)
         if isinstance(public,dict) and public.get('editorial_standard'):
@@ -160,7 +166,7 @@ def main():
     result['waiting_for_authorized_special_priority']=os.getenv('SPECIAL_PRIORITY_HOLD')=='true' and os.getenv('NEWS_POLICY_VERSION') not in ('4.3','4.4')
     try:
         if result['verified'] or result['alert']:
-            result['incident']=incident(result['date'],result['code'],result['verified'])
+            result['incident']=incident(result['date'],result['code'],result['verified'],editorial_standard=result.get('editorial_standard'))
     except HTTPError as exc:
         result['notification_error']='GitHub HTTP '+str(exc.code)
     except Exception as exc:

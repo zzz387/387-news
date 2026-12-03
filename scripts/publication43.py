@@ -79,7 +79,8 @@ def validate(root,date,allow_missing_art=False):
     if render_light(light) and render_light(light) not in page:raise p.Blocked('PUBLIC_LIGHT_CHANGED')
     if data['policy_version']=='4.4' and not data.get('preview'):
         from scripts import policy44
-        policy44.require({'policy_version':'4.4','brief_policy_revision':data.get('brief_policy_revision',1)},[policy44.from_html(f.read_text()) for f in pages],light)
+        policy44.require({'policy_version':'4.4','date':date,'backlog_recovery44':data.get('backlog_recovery44'),'brief_policy_revision':data.get('brief_policy_revision',1)},[policy44.from_html(f.read_text()) for f in pages],light)
+        if data.get('backlog_recovery44') and data.get('art44',{}).get('missing',1):raise p.Blocked('RECOVERY_ARTWORK_REQUIRED')
     if count==0:
         rows=data.get('sources',[])
         if not rows or 'Обзор источников' not in page:raise p.Blocked('EMPTY_RESERVE')
@@ -138,6 +139,10 @@ def build(state,root,reserve=(),preview=False):
                   'kind':'articles' if articles else 'source_digest','minimum_articles':e.CONFIG['minimum_articles'],
                   'standard_issue':len(articles)>=e.CONFIG['minimum_articles'],'preview':preview,'pages':{},'source_links_version':1,'prepared_at':datetime.now(p.TZ).isoformat(),'release_not_before':date+'T06:00:00+03:00'}
             if version=='4.4':data['brief_policy_revision']=state.get('brief_policy_revision',2)
+            if policy44.backlog_recovery(state):
+                data['backlog_recovery44']=copy.deepcopy(state['backlog_recovery44'])
+                data['admission_reason']=policy44.BACKLOG_RECOVERY['admission_reason']
+                data['editorial_standard']=policy44.require(state,records)
             if historical_recovery(date):data['recovered_at']=datetime.now(p.TZ).isoformat()
             if version=='4.4':
                 from scripts import mosaic44
@@ -147,6 +152,7 @@ def build(state,root,reserve=(),preview=False):
                 current={row['article_slug']:row for row in images.values() if row.get('protocol')==2}
                 for a in articles:a['artwork44']=current.get(a['slug'])
                 complete=len(current)==len(articles) and bool(articles)
+                if policy44.backlog_recovery(state) and not complete and not preview:raise p.Blocked('RECOVERY_ARTWORK_REQUIRED')
                 data['art44']={'status':'COMPLETE' if complete else 'ARTWORK_INCOMPLETE','required':len(articles),'ready':len(current),'missing':len(articles)-len(current),'emergency_text':not complete,'provider_status':mosaic44.provider_status()}
             for a in articles:
                 file=issue/'articles'/a['slug']/'index.html';file.parent.mkdir(parents=True)

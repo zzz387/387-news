@@ -5,6 +5,24 @@ from scripts import policy41 as p
 
 REVISION=4
 GROUPS=('family','health','sport')
+BACKLOG_RECOVERY={'date':'2026-12-03','main_articles':9,'light_notes':12,'admission_reason':'OWNER_APPROVED_BACKLOG_RECOVERY'}
+
+def backlog_recovery(state):
+    return state.get('date')==BACKLOG_RECOVERY['date'] and state.get('backlog_recovery44')==BACKLOG_RECOVERY
+
+def authorize_backlog_recovery(state):
+    """Explicit owner authorization, restored production checkpoint only."""
+    import os
+    from scripts import selection43,light43
+    if not (os.getenv('NEWS_OWNER_BACKLOG_RECOVERY_DATE')==state.get('date')==BACKLOG_RECOVERY['date']
+            and os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')=='zzz387/387-news'
+            and os.getenv('GITHUB_REF_NAME')=='main' and not state.get('preview')):
+        raise p.Blocked('BACKLOG_RECOVERY_NOT_AUTHORIZED')
+    rows=selection43.composition(state);notes=light43.ready(state)
+    if len(rows)!=9 or len(notes)!=12:raise p.Blocked('BACKLOG_RECOVERY_COMPOSITION_CHANGED')
+    state['backlog_recovery44']=copy.deepcopy(BACKLOG_RECOVERY)
+    require(state,rows,notes)
+    return state['backlog_recovery44']
 PATTERNS={
  'family':r'воспитан|родител|реб[её]н|дет(?:и|ей|ям|ьми|ях)\b|детск|детств|дошколь|школьни|супруж|супруг|материнств|отцовств|\bбрак\b|marital relationship|couple relationship|married|семейн.{0,18}(?:игр|традиц|отношен|досуг|занят)|parent(?:ing|s)?\b|children|child(?:hood|care)?\b|kids?\b|child development|family (?:activit|relationship|game|tradition)|marital|marriage',
  'health':r'здоров.{0,12}питан|рацион|нутриц|диет|пищев|долголет|медицин|лечени|клиническ|профилакт|заболеван|(?:режим|качество|недостаток|гигиена).{0,12}сн|\bсон\b|\bсна\b|здоров(?:ье|ья|ью)|human health|healthy (?:eating|diet|habits)|public health|healthcare|nutrition|dietary|hygiene|dental|dentist|tooth|teeth|handwash|wash(?:ing)? (?:your )?hands|стоматолог|гигиен|мыть.{0,15}рук|зуб(?:ы|ов|н|а|у)|medicine|medical|\bhealth(?:y)?\b|врач|пациент|симптом|бессон|diabetes|hypertension|asthma|dehydration|insulin|symptom|clinical|disease|longevity|sleep|cardiovascular',
@@ -63,12 +81,13 @@ def standard(state,rows=None,notes=None):
     total=sum(deficits.values());light_ok=len(notes)>=8 and not invalid
     strict=len(rows)>=8 and total==0 and light_ok
     relaxed=len(rows)>=11 and total<=3 and light_ok
-    reason='STRICT_EDITORIAL_STANDARD' if strict else 'RELAXED_TOPIC_DEFICIT' if relaxed else 'EDITORIAL_DEFICIT'
+    recovery=backlog_recovery(state) and len(rows)==9 and len(notes)==12 and light_ok
+    reason=BACKLOG_RECOVERY['admission_reason'] if recovery else 'STRICT_EDITORIAL_STANDARD' if strict else 'RELAXED_TOPIC_DEFICIT' if relaxed else 'EDITORIAL_DEFICIT'
     return {'policy_version':'4.4','main_articles':len(rows),'topics':groups,'main_deficit':max(0,8-len(rows)),
         'topic_deficits':deficits,'total_topic_deficit':total,'light_notes':len(notes),'light_deficit':max(0,8-len(notes)),
         'light_compliant':light_ok,'strict_compliant':strict,'relaxed_compliant':relaxed,
-        'admission_reason':reason,'admission_status':'STRICT_EDITORIAL_APPROVED' if strict else 'RELAXED_EDITORIAL_APPROVED' if relaxed else 'EDITORIAL_DEFICIT',
-        'compliant':strict or relaxed}
+        'admission_reason':reason,'admission_status':'OWNER_RECOVERY_APPROVED' if recovery else 'STRICT_EDITORIAL_APPROVED' if strict else 'RELAXED_EDITORIAL_APPROVED' if relaxed else 'EDITORIAL_DEFICIT',
+        'compliant':strict or relaxed or recovery}
 
 def require(state,rows=None,notes=None):
     result=standard(state,rows,notes)

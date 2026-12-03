@@ -7,6 +7,18 @@ from scripts import stock43 as stock,staged_news as stage,editorial43 as e,sourc
 from scripts import test_daily43 as fixture,test_editorial_visual43 as visual
 
 class StockRecoveryTests(unittest.TestCase):
+    def test_identical_approved_stock_recovers_only_a_stale_status(self):
+        for damaged in (False,True):
+            with self.subTest(damaged=damaged),tempfile.TemporaryDirectory() as temp:
+                s=fixture.state();row=fixture.ready(99);stock.ensure(s)['records']=[copy.deepcopy(row)]
+                previous=copy.deepcopy(row);previous['status']='deferred'
+                if damaged:previous['checks']['final43']['facts']=False
+                else:previous['checks']={}
+                s['candidates']=[previous];before=copy.deepcopy(previous['article'])
+                stock.draw(s,fixture.root(temp),fixture.NOW)
+                self.assertEqual(e.eligible(previous),not damaged);self.assertEqual(before,previous['article'])
+                self.assertEqual(s['stock_draw43']['restored_reviewed'],int(not damaged))
+
     def env(self):return dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='zzz387/387-news',GITHUB_REF_NAME='main')
 
     def test_expected_download_failure_is_not_an_empty_inventory(self):

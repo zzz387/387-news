@@ -37,6 +37,30 @@ def synthetic_art(state):
         state['art44']['objects'][item['key']]={'webp':base64.b64encode(data).decode(),'sha256':hashlib.sha256(data).hexdigest(),'width':width,'height':height,'provider':'synthetic-test','model':'no-api'}
 
 class Policy44Tests(unittest.TestCase):
+    def test_owner_recovery_is_date_scoped_checked_and_requires_complete_art(self):
+        s=issue(9,12);s['date']='2026-12-03';s['candidates']=[main_row(i) for i in range(4,13)]
+        original=copy.deepcopy([r['article'] for r in s['candidates']])
+        self.assertFalse(v.standard(s)['compliant'])
+        env=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='zzz387/387-news',GITHUB_REF_NAME='main',NEWS_OWNER_BACKLOG_RECOVERY_DATE=s['date'])
+        with patch.dict(os.environ,env):v.authorize_backlog_recovery(s)
+        report=v.require(s);self.assertEqual(report['admission_reason'],'OWNER_APPROVED_BACKLOG_RECOVERY')
+        self.assertEqual(report['total_topic_deficit'],4);self.assertFalse(report['strict_compliant']);self.assertFalse(report['relaxed_compliant'])
+        moved=copy.deepcopy(s);moved['date']='2026-12-04';self.assertFalse(v.standard(moved)['compliant'])
+        bad=copy.deepcopy(s);bad['light43']['records']=bad['light43']['records'][:7];self.assertFalse(v.standard(bad)['compliant'])
+        rejected=copy.deepcopy(s);rejected['candidates'][0]['checks']['final43']['facts']=False;self.assertFalse(v.standard(rejected)['compliant'])
+        with tempfile.TemporaryDirectory() as temp:
+            target=root(temp)
+            with self.assertRaisesRegex(e.p.Blocked,'RECOVERY_ARTWORK_REQUIRED'):pub.build(s,target)
+            from scripts import mosaic44
+            with patch.dict(mosaic44.CONFIG,references_enabled=False):synthetic_art(s)
+            self.assertTrue(pub.build(s,target));data=pub.validate(target,s['date'])
+            self.assertEqual((data['article_count'],data['light_count'],data['art44']['ready']),(9,12,9))
+            self.assertEqual(data['admission_reason'],'OWNER_APPROVED_BACKLOG_RECOVERY')
+            from scripts import mosaic44
+            with patch.object(site_checks,'fetch',side_effect=web(target)),patch.object(site_checks,'check_public_image',side_effect=lambda base,row:self.assertTrue(mosaic44.valid_image(target,s['date'],row['key'],row))):
+                self.assertEqual(site_checks.check_site(expected_date=s['date'])['https'],'verified')
+            self.assertEqual(original,[r['article'] for r in s['candidates']])
+
     def test_capacity_backoff_resumes_one_unfinished_operation_without_rewriting_or_429_bypass(self):
         from scripts import daily43 as daily,mosaic44
         for mode,expected_calls in [('capacity',2),('still_unavailable',2),('global429',1),('deadline',1)]:

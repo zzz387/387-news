@@ -286,11 +286,16 @@ def finalize(state,root,persist,clock,release,preview=False,allow_request=True,a
     budget=__import__('scripts.news',fromlist=['runtime']).runtime.ACTIVE_BUDGET
     import time
     stage_deadline=budget.deadline if budget else None
-    historical=publication43.historical_recovery(state['date'])
+    from scripts import policy44
+    recovery=policy44.backlog_recovery(state)
+    historical=publication43.historical_recovery(state['date']) or recovery
     if budget and not historical:
         budget.deadline=min(budget.deadline,time.monotonic()+max(0,(release-clock()).total_seconds()-120))
     prepare(state,persist,allow_request=allow_request and not preview and (clock()<release or historical))
     report=art_report(state)
+    if recovery and not report['complete'] and not preview:
+        state['assembly_status44']='ART_GENERATION'
+        pipeline.status(state,'APPROVED','resume_missing_art','ARTWORK_INCOMPLETE');persist();return False
     state['art44']['emergency_text']=not report['complete']
     state['assembly_status44']='READY_FOR_PUBLICATION' if report['complete'] or provider_status()!='READY' or clock()>=release else 'ART_GENERATION'
     remaining=(release-clock()).total_seconds()

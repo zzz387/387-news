@@ -464,6 +464,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       NEWS_HISTORICAL_RECOVERY_DATE: ${{ inputs.phase == 'recover_missing_issue' && inputs.target_date == '2026-11-20' && '2026-11-20' || '' }}
+      NEWS_OWNER_BACKLOG_RECOVERY_DATE: ${{ ((inputs.phase == 'recover_missing_issue' && inputs.target_date == '2026-12-03') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-dec03]'))) && '2026-12-03' || '' }}
       CF_FREE_SMOKE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[cf-art]') || contains(github.event.head_commit.message, '[art-nov22]')) }}
       DRAFT_ENCRYPTION_KEY: ${{ secrets.DRAFT_ENCRYPTION_KEY }}
       NEWS_RELEASE_APPROVED: ${{ vars.NEWS_RELEASE_APPROVED }}
@@ -522,6 +523,7 @@ jobs:
             phase=backfill_issue_art
             MANUAL_DATE=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("Europe/Moscow")).date())')
           fi
+          if [[ "$NEWS_OWNER_BACKLOG_RECOVERY_DATE" == '2026-12-03' ]]; then phase=run; MANUAL_DATE=2026-12-03; fi
           PHASE="$phase" PREVIEW="$preview" TARGET_DATE="$MANUAL_DATE" python scripts/release_queue.py
       - name: Find previously saved encrypted checkpoint
         id: checkpoint

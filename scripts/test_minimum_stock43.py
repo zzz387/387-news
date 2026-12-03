@@ -13,6 +13,7 @@ class MinimumStockTests(unittest.TestCase):
             with self.subTest(drafted=drafted),tempfile.TemporaryDirectory() as temp:
                 s=self.make(bank=1);row=copy.deepcopy(stock.ensure(s)['records'][0]);row['status']='preparing'
                 if not drafted:row.pop('article')
+                else:row['article']['teaser']+=' A different unfinished draft.'
                 row['checks']={};row['progress']={'preserved_attempt':1};s['candidates']=[row]
                 stock.draw(s,fixture.root(temp),fixture.NOW)
                 self.assertEqual(e.eligible(row),not drafted)
