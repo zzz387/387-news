@@ -242,6 +242,7 @@ def check_v43(base,home,expected_date=None):
     for image in data.get('illustrations',[]):check_public_image(base,image)
     editorial={}
     if data['policy_version']=='4.4':
+        from scripts import policy44
         editorial=policy44.require({'policy_version':'4.4','date':date,'publication44':data.get('publication44'),'historical_classification44':not data.get('publication44'),'backlog_recovery44':data.get('backlog_recovery44'),'brief_policy_revision':data.get('brief_policy_revision',1)},actual_articles,light)
         if data.get('backlog_recovery44') and (data.get('art44',{}).get('missing',1) or len(data.get('illustrations',[]))!=len(actual_articles)):raise RuntimeError('RECOVERY_ARTWORK_REQUIRED')
     return dict(https='verified',issue_date=date,articles=count,kind=data['kind'],policy_version=data['policy_version'],expected_date=expected_date,status='ok',**({'editorial_standard':editorial} if editorial else {}))

@@ -53,6 +53,8 @@ class Policy44Tests(unittest.TestCase):
                 with patch.object(daily43,'reserve_rows',return_value=sources),patch.object(news.runtime,'ACTIVE_BUDGET',None),patch.dict(os.environ,NEWS_RELEASE_APPROVED='true',GITHUB_REF_NAME='main'):
                     self.assertTrue(daily43.advance(s,s['date'],False,SimpleNamespace(ROOT=target),now=after))
                 data=pub.validate(target,s['date']);self.assertEqual(data['publication_mode'],mode);self.assertEqual(data['article_count'],n)
+                with patch.object(site_checks,'fetch',side_effect=web(target)):
+                    self.assertEqual(site_checks.check_site(expected_date=s['date'])['https'],'verified')
                 self.assertFalse(pub.build(s,target,preview=True))
         s=issue(5,8);s['date']='2026-12-04';s['candidates'][0]['checks']['final43']['facts']=False
         v.admit_due(s,after);self.assertEqual(v.require(s)['main_articles'],4)
@@ -61,10 +63,12 @@ class Policy44Tests(unittest.TestCase):
         from scripts.priorities43 import excluded_personal_topic as excluded
         for title in ('Беговые тренировки перед марафоном','Лучшие кроссовки для бега','Trail running shoes','Recovery after running','Лыжные марафоны','Cross-country skiing races'):
             self.assertTrue(excluded({'title':title}),title)
-        for title in ('Велосипедные маршруты','Йога и гибкость','Плавание и ходьба','Кардиотренировки без бега','Running water in the city','Runtime compiler'):
+        for title in ('Велосипедные маршруты','Йога и гибкость','Плавание и ходьба','Кардиотренировки без бега','Running water in the city','Running costs of healthcare','Blade Runner anniversary','Runtime compiler'):
             self.assertFalse(excluded({'title':title}),title)
         row={'article':{'title':'Сон и здоровье сердца','teaser':'Результаты исследования','blocks':[{'text':'Регулярный сон поддерживает здоровье. Участники иногда занимались бегом. Врач объяснил результаты. Режим отдыха был одинаковым.'}]}}
         self.assertFalse(excluded(row))
+        row['source']={'title':'Физическая подготовка','blocks':[{'text':'Running training improves running performance. Runners prepare for marathons.'}]}
+        self.assertTrue(excluded(row))
         running=main_row(42);running['article']['title']='Беговые часы для марафона';running['checks']['final43']['input_hash']=e.fingerprint(running)
         s=issue(0,8);s['candidates']=[running]
         self.assertEqual(sel.ready(s),[]);self.assertEqual(stock43.reuse_block(running,s['date']),'EXCLUDED_PERSONAL_TOPIC')
