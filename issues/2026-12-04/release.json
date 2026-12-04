@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-04",
+  "number": 41,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "429ae73403abd244ff01e625a648594638ee9b44c5b068ccd6af1e0af04d142d",
+      "markdown": "aefa7ba751d4a648fa12855c71ac9816899201beb494d85c0a3da7f546ca1457"
+    },
+    "feature-02": {
+      "html": "e36d39d9779ade6689b314e6a0d520bb9ed0f1efce16e15fd70ba2069de5383b",
+      "markdown": "0a76e294bd7042bd42b88d136c5d9abe52f0e14cd935faec7e04843366ed18b1"
+    },
+    "feature-03": {
+      "html": "d02609871365b28458e6d0088ab0696a2827f3440b7c8b12dbec7f880e765c7e",
+      "markdown": "42cddcafc8b6047c189ee8dcc057aad2a7b644a36614e9170b12084cd5816952"
+    },
+    "feature-04": {
+      "html": "906bf020f074016e9eda835189cb7be917ed35f5d80967c37a0558c011f25250",
+      "markdown": "5e13357bf96625183cc97c891f1905e8fe96587ee5729f8360a2ff99a9ad2db8"
+    },
+    "feature-05": {
+      "html": "719bf8f44117e31c6db531af48954ab1e252730e3a0a0d275fc244269ffee2bf",
+      "markdown": "eec322b1141c5ac0490911b12e9f0e6f561a7f507dff0857e00889d69526c826"
+    },
+    "feature-06": {
+      "html": "6c80af6aaadddc202ac1ff5a444eafd693bc0be06e1b5ee7c51d8d7d6bb4adae",
+      "markdown": "1e7dea6b5d3c668addf88cb32dcce1070cb69a0f010e80959018aefa39c133a1"
+    },
+    "feature-07": {
+      "html": "6c63ed5f884d9baa8d9f44cf7395bc3863084edad60eef23e6b95c58389cb12e",
+      "markdown": "dcab9f57b921c76875d2007fd1c6e856dc92c67f961b591e9d9c2a9797ca34ef"
+    },
+    "feature-08": {
+      "html": "8724fb0f178762b8c8dc5a396947119552c48479a7884e14541ec79e84e25a0f",
+      "markdown": "4d5ec6c8de0bf302f169ea268a1e0726596c253b6d372a80b7a6618633c216a2"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-04T15:16:44.508977+03:00",
+  "release_not_before": "2026-12-04T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 8,
+    "released_at": "2026-12-04T15:16:31.282791+03:00",
+    "release_not_before": "2026-12-04T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 1,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 5,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "d7282ca6a55d92e0c336170c7dd0fa72a3842cf069d69f85c2b36f8576f6822a",
+        "date": "2026-12-04",
+        "article_id": "8059fafd25068dee31bee2fba389b6a448ada9c91cd4cb0adf687add60e0eae8",
+        "text_hash": "c95778eb81a929479221aa9e0bc290cb3b6690f3729a5e5d7a56973e476bc08f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b49591598480f85bd55e83a3e2f10f106dc4bedb338c3c933d3f1ea8b86861f5",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "202ec1c2c3778f76f05f765495295ac8bb0dd8c8881dd1abc0cbf2c168b8335b",
+        "date": "2026-12-04",
+        "article_id": "0df2c15f8787d46d26d9b41ed5066b4b9e8b1f8ff1d5659c9ae90c27c4e94583",
+        "text_hash": "856a9601f8f5cee9fca4d53eaeba42b86744998c3e26ae4c9f50254b381e3527",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "453172dc18d7758531510244dc56b607867390ea183e94f722d1832935eefaf2",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "44a6cc34aa81880945761b0e4057be42ca7c80b431e1fae029100e45acfb48b9",
+        "date": "2026-12-04",
+        "article_id": "6b7c6b701d7ba061a7e17af24b9211e7050a920b3a9b7c3f2674de5e8255422a",
+        "text_hash": "c892da8be2168be7618cb8350cd1a853e8a87feec6d3d173c4961506fe8c7f86",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "91c0662b08a1b1e20767d64b69564d071c1b26ebda85ea9f7e40a07e1cd69732",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "c15e753f99278582ccdc81a9166f508cea9fee288af1d26f215f9d0330c66efc",
+        "date": "2026-12-04",
+        "article_id": "79ca4011f48e36e23befcd975f5737a630295b1625bc837deecd13e28c757e3e",
+        "text_hash": "622b5ccb536345a69fc06c2fae8c8a3830d6f712edc54923f056f2af1739e478",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "119e5c5ce08717c5d7f72b41b898e2d8f6284771167f00c467776c884e0e457e",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "7b8a517930a8581a5dda8d026083e6195a330d5cb4f9649c22a26f5e6817b73c",
+        "date": "2026-12-04",
+        "article_id": "ee13f7371979253e2743e8edba93dda597b9e88855dcc0256359ddce86bb6605",
+        "text_hash": "357cd9e228ebc6cdeb0e0ae937e7a20fdb29c5f67641871b84568464281f5a76",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9786ccaea3fa12b81a698e9243cc166c50c3e1cffcec21695b08f9f45d7175ea",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "e44c1e1692cd18e9f926ba21e75bf04c97d6e655d811c32801a7c0062c887a91",
+        "date": "2026-12-04",
+        "article_id": "19d3dd14d857c15bc33784626c4f7aa02bd2cbbacd91c27b2836850d03602a8a",
+        "text_hash": "642e8100a8a28c248fad92d90ba1986c30a4a92cdcf78522c0da7fc428f0c99f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "752d4f999657159311302583406e23f2631747683d5b34eff684073808f61fcc",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "468fecfb553aa319741fedc8cbcdc2d98f461c4477a8fb17331c8d5f0d012c54",
+        "date": "2026-12-04",
+        "article_id": "9ad8c1b8e29afe4f89f52f55aa7f10337dbe3ab5f8ea2b44fbb88800417a586b",
+        "text_hash": "e3015985b2719992de5f2a10bcc5541a2761201471cb58421ca27a55bf649095",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "58d374a1833da9ec787cc8737b5d4d4e927e985a13de90bd8b8a1061728608e7",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "f98cfe8b6284a1f41a33e4a0b2a9fe66b520e0b7905e80deecc174cc3651b838",
+        "date": "2026-12-04",
+        "article_id": "cf896f1976d9b435665846a3b956ae827197f12e92e7563e5370e4e510d95f92",
+        "text_hash": "607b9446cc08733bac4267f98f0be0890c03b818c381bf3cdd3c9dbbf8aedd9e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7540ff994ca9ed0586305aa7eaf5554484eccd246244afd834c1f1c553bf20f0",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Криптовалютные схемы",
+      "text": "Мошенники предлагают пользователям мессенджеров высокую доходность в криптовалюте USDT под видом международных торговых операций. Эксперты предупреждают, что подобные предложения не имеют отношения к реальному блокчейну.",
+      "source": {
+        "url": "https://expert.ru/ekonomika/moshenniki-zashli-v-usdt",
+        "title": "Мошенники зашли в USDT",
+        "publisher": "expert.ru",
+        "language": "ru",
+        "published": "2026-12-03T21:50:00+03:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Инициатива о новогодней музыке",
+      "text": "В общественных местах предлагают заменить зарубежные праздничные мелодии на советские хиты. По мнению авторов инициативы, это поможет популяризировать отечественное творчество.",
+      "source": {
+        "url": "https://moskvichmag.ru/gorod/jingle-bells-ranit-sluh-yampolskaya-prizvala-vklyuchat-v-obshhestvennyh-mestah-sovetskuyu-muzyku/",
+        "title": "«Jingle Bells ранит слух»: Ямпольская призвала включать в общественных местах советскую музыку",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-03T15:35:49+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Древнеегипетская царица Хатшепсут",
+      "text": "Правительница Хатшепсут в пятнадцатом веке до нашей эры правила Египтом в царских регалиях. Позже ее изображения систематически уничтожались преемником.",
+      "source": {
+        "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
+        "title": "Why don’t voters elect women? Women do lead, and lead well",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-03T11:00:00.000Z"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Питьевая вода для детей в Африке",
+      "text": "В Центральноафриканской Республике при поддержке российских благотворителей была обустроена водяная скважина. Теперь доступ к чистой воде получили 180 учеников православной школы.",
+      "source": {
+        "url": "https://foma.ru/180-afrikanskih-detej-poluchili-dostup-k-pitevoj-vode-blagodarya-uchastiyu-russkoj-czerkvi.html",
+        "title": "180 африканских детей получили доступ к питьевой воде благодаря участию Русской Церкви - Православный журнал",
+        "publisher": "Православный журнал «Фома»",
+        "language": "ru",
+        "published": "2026-12-03T10:38:56+03:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Студенческий активизм",
+      "text": "Активизм движения Students for Life of America охватывает колледжи и университеты. Организация предлагает студентам обучающие программы для поддержки пролайф-инициатив.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/student-pro-life-abortion-politics-dobbs-college-activism/",
+        "title": "Student Pro-Lifers Try to Change Hearts the Old-Fashioned Way - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-02T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "История Флавия Аэция",
+      "text": "Флавий Аэций, известный как последний из римлян, был единственным полководцем, победившим Аттилу в открытом сражении. Несмотря на военные заслуги, он был убит через три года после своей великой победы.",
+      "source": {
+        "url": "https://firstthings.com/tell-the-stories-of-your-people/",
+        "title": "Tell the Stories of Your People",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-03T06:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Следы таяния льдов Гренландии",
+      "text": "Ученые использовали модель COCO, чтобы проследить пути талых вод ледяного щита Гренландии в океане. Исследование показало, что сток влияет на скорость прибрежных течений, увеличивая их примерно на 10 процентов.",
+      "source": {
+        "url": "https://eos.org/research-spotlights/where-does-meltwater-from-greenlands-ice-sheet-end-up",
+        "title": "Where Does Meltwater from Greenland’s Ice Sheet End Up? - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-03T14:10:24+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Минералы для энергетического перехода",
+      "text": "В апреле 2026 года в Шри-Ланке состоялся саммит, посвященный вопросам добычи графита. Этот материал является ключевым компонентом анодов в литий-ионных аккумуляторах, необходимых для современной энергетики.",
+      "source": {
+        "url": "https://eos.org/opinions/insights-from-underground-rethinking-critical-mineral-stewardship",
+        "title": "Insights from Underground: Rethinking Critical Mineral Stewardship - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-03T14:09:16+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "2da893807044700eb63bae783381558f1caccce567cc292f948f831b1de5c8e1",
+  "overview_hash": "5b370243a545f2b554f35c962ba8860eaf2c0d7619f629cf0bff3063f3d00e86",
+  "markdown_hash": "1e376f16dc733ab6135c0d1afb741e9a1b3ab801a40d3fe881468a91039eb7f8"
+}
