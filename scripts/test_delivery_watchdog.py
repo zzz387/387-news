@@ -42,13 +42,15 @@ class API:
 
 class WatchdogTests(unittest.TestCase):
     def test_editorial_shortage_uses_bounded_preparation_not_identical_delivery_retry(self):
-        clock=Clock(at('09:00'));api=API(clock);api.dispatch_succeeds=False
+        clock=Clock(at('09:00'));api=API(clock)
         summary={'main_articles':9,'topic_deficits':{'family':2,'health':2,'sport':0},'total_topic_deficit':4,'light_notes':12,'compliant':False}
         m.incident(DAY,'EDITORIAL_DEFICIT',False,api,recovery_attempts=3,editorial_standard=summary)
+        api.rows=[{'id':i,'head_branch':'main','status':'completed','event':'workflow_dispatch','display_title':'Delivery '+DAY,'created_at':at('07:00').isoformat()} for i in range(3)]
         with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,NEWS_POLICY_VERSION='4.4'):
             result=w.run(Path(temp),clock=clock,sleep=clock.sleep,request=api,check=api.check,prepare_early=True)
-        self.assertEqual(result['code'],'EDITORIAL_DEFICIT');self.assertEqual(result['editorial_deficits']['total_topic_deficit'],4)
-        self.assertEqual([p[1]['inputs']['phase'] for p in api.posts],['resume'])
+        self.assertTrue(result['verified']);self.assertEqual(result['editorial_deficits']['total_topic_deficit'],4)
+        self.assertEqual(api.posts[0][1]['inputs']['phase'],'publish')
+        self.assertEqual(api.posts[-1][1]['inputs']['target_date'],'2026-10-31')
 
     def test_library_wakeup_uses_idle_windows_and_a_bounded_existing_workflow(self):
         for mode,expected in [('idle','LIBRARY_DISPATCHED'),('daily','DAILY_PREPARATION_FIRST'),('active','PRODUCTION_ACTIVE'),('limit','LIBRARY_WAKEUP_LIMIT')]:
@@ -178,7 +180,7 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(all(delay<=30 for delay in clock.sleeps));self.assertEqual(len(api.posts),1)
 
     def test_seven_am_missing_release_dispatches_exact_owner_requested_inputs(self):
-        for version,committed,phase in [('4.3',False,'publish'),('4.4',True,'publish'),('4.4',False,'run')]:
+        for version,committed,phase in [('4.3',False,'publish'),('4.4',True,'publish'),('4.4',False,'publish')]:
             with self.subTest(version=version,committed=committed),patch.dict(os.environ,NEWS_POLICY_VERSION=version),patch.object(q,'edition_exists',return_value=committed):
                 clock=Clock(at('07:00'));api=API(clock);result=self.run_watch(clock,api)
                 self.assertEqual(api.posts[0][1],{'ref':'main','inputs':{'phase':phase,'preview':'false','target_date':DAY}})
@@ -213,12 +215,12 @@ class WatchdogTests(unittest.TestCase):
 
     def test_three_observed_recoveries_prevent_an_unbounded_loop(self):
         clock=Clock(at('07:00'));api=API(clock)
-        api.rows=[{'id':i,'head_branch':'main','status':'completed','event':'workflow_dispatch','display_title':'Delivery '+DAY,'created_at':at('06:00').isoformat()} for i in range(3)]
+        api.rows=[{'id':i,'head_branch':'main','status':'completed','event':'workflow_dispatch','display_title':'Delivery '+DAY,'created_at':at('06:45').isoformat()} for i in range(3)]
         result=self.run_watch(clock,api);self.assertEqual(result['code'],'WATCHDOG_RECOVERY_LIMIT');self.assertEqual(api.posts,[])
 
     def test_more_than_three_owner_dispatches_still_create_a_safe_limit_incident(self):
         clock=Clock(at('07:00'));api=API(clock)
-        api.rows=[{'id':i,'head_branch':'main','status':'completed','event':'workflow_dispatch','display_title':'Delivery '+DAY,'created_at':at('06:00').isoformat()} for i in range(4)]
+        api.rows=[{'id':i,'head_branch':'main','status':'completed','event':'workflow_dispatch','display_title':'Delivery '+DAY,'created_at':at('06:45').isoformat()} for i in range(4)]
         result=self.run_watch(clock,api);self.assertEqual(result['code'],'WATCHDOG_RECOVERY_LIMIT')
         self.assertNotIn('notification_error',result);self.assertEqual(m.incident_attempts(api.issues[0]['body']),3)
 

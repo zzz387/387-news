@@ -108,8 +108,12 @@ def reserve_delivery(state, now):
         status(state,'BLOCKED','enable_release','RELEASE_DISABLED')
         return False
     if state.get('delivery_attempts',0)>=MAX_DELIVERY_ATTEMPTS:
-        status(state,'BLOCKED','inspect_pages_incident','DELIVERY_RETRY_LIMIT')
-        return False
+        retry=state.get('delivery_retry_after')
+        if not retry or now<datetime.fromisoformat(retry)+timedelta(hours=1):
+            status(state,'BLOCKED','inspect_pages_incident','DELIVERY_RETRY_LIMIT');return False
+        # A later bounded technical recovery window; model/quota counters stay intact.
+        state['delivery_attempts_total']=state.get('delivery_attempts_total',0)+state['delivery_attempts']
+        state['delivery_attempts']=0
     retry=state.get('delivery_retry_after')
     if retry and now<datetime.fromisoformat(retry):
         status(state,'RETRY_PENDING','retry_delivery','DELIVERY_COOLDOWN')

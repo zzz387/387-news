@@ -104,6 +104,12 @@ def production_artifacts():
         if len(batch)<100: return result
     raise RuntimeError('PRODUCTION_ARTIFACT_PAGINATION_LIMIT')
 
+def preparation_date(root,proposed,records,now=None):
+    pending=unfinished_date(root,proposed,records);today=moscow(now).date().isoformat()
+    # Preserve old ciphertext, but an unavailable old issue cannot occupy every
+    # preparation window of a new day. Explicit historical recovery stays separate.
+    return proposed if pending<today<=proposed else pending
+
 
 
 def wait_until_release(date,clock=None,sleep=time.sleep,maximum_wait=600,lead_seconds=0):
@@ -128,7 +134,7 @@ def main():
             and os.environ.get('GITHUB_REF_NAME')=='main'):
         if os.getenv('NEWS_POLICY_VERSION') in ('4.3','4.4'):
             # Keep old ciphertext artifacts under their original dates; don't relabel as today.
-            date=unfinished_date(news.ROOT,date,production_artifacts())
+            date=(preparation_date if os.getenv('NEWS_POLICY_VERSION')=='4.4' else unfinished_date)(news.ROOT,date,production_artifacts())
             print('[release-context] policy43 resumes the oldest unpublished checkpoint before advancing dates')
         else:date=unfinished_date(news.ROOT,date,production_artifacts())
     with open(os.environ['GITHUB_OUTPUT'],'a') as output:

@@ -128,6 +128,7 @@ def inspect_publisher(row,session,*,article_limit=2,exclude=(),now=None,preferre
         seen=set();items=[x for x in items if owned(x['url'],row) and article_link(x) and not advertising_story(x) and not(x['url'] in seen or seen.add(x['url'])) and x['url'].rstrip('/') not in {row['homepage'].rstrip('/'),home.rstrip('/')} and x['url'] not in exclude]
         from scripts import selection43
         from scripts import priorities43,policy44
+        items=[item for item in items if not priorities43.excluded_personal_topic(item)]
         def item_group(item):
             if preferred_group not in policy44.GROUPS:return priorities43.classify(item)['group']
             group=policy44.subject(item)
@@ -148,6 +149,7 @@ def inspect_publisher(row,session,*,article_limit=2,exclude=(),now=None,preferre
                 report['article_checks']+=1
                 report['last_checked_url']=item['url']
                 src=session.fetch(item['url'])
+                if priorities43.excluded_personal_topic({'source':src}):raise p.Blocked('EXCLUDED_PERSONAL_TOPIC')
                 if not owned(src.get('canonical',src['url']),row):raise p.Blocked('PUBLISHER_REDIRECT_UNVERIFIED')
                 if preferred_group in policy44.GROUPS:
                     actual_group=policy44.subject({'source':src})
@@ -354,7 +356,7 @@ def apply_verification(config,report):
             'scope':'public_discovery_only','full_originals_verified':result.get('eligible',0),
             'code':result.get('code') or result.get('last_article_code') or ('VERIFIED_DISCOVERY' if verified else 'NO_VERIFIED_ARTICLE_LINKS')}
         row['enabled']=False
-        if verified:
+        if verified and row.get('disabled_reason')!='OWNER_EXCLUDED_RUNNING':
             row['discovery']['feeds']=[result['verified_feed']] if result.get('verified_feed') else []
             row['discovery']['feed_urls_are_hints']=False
             eligible.append(row)

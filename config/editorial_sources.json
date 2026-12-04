@@ -4709,7 +4709,7 @@
         "feed_urls_are_hints": false,
         "manual_search": true
       },
-      "enabled": true,
+      "enabled": false,
       "access": {
         "public_only": true,
         "respect_robots": true,
@@ -4737,7 +4737,8 @@
         "scope": "public_discovery_only",
         "full_originals_verified": 0,
         "code": "SOURCE_ACCESS_RESTRICTED"
-      }
+      },
+      "disabled_reason": "OWNER_EXCLUDED_RUNNING"
     },
     {
       "id": "bicycling",
@@ -4956,7 +4957,7 @@
         "feed_urls_are_hints": false,
         "manual_search": true
       },
-      "enabled": true,
+      "enabled": false,
       "access": {
         "public_only": true,
         "respect_robots": true,
@@ -4986,7 +4987,8 @@
         "scope": "full_originals_verified",
         "full_originals_verified": 2,
         "code": "VERIFIED_FULL_ORIGINALS"
-      }
+      },
+      "disabled_reason": "OWNER_EXCLUDED_RUNNING"
     },
     {
       "id": "cuprum",

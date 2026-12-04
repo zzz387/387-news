@@ -10,7 +10,9 @@ def text(row):
     return ' '.join(str(x) for x in [row.get('title',''),row.get('text',''),row.get('summary',''),article.get('title',''),article.get('teaser',''),
         ' '.join(b.get('text','') for b in article.get('blocks',[])),source.get('title',''),source.get('description',''),source.get('section','')])
 
-def excluded(row):
+def excluded(row,*,personal=True):
+    from scripts.priorities43 import excluded_personal_topic
+    if personal and excluded_personal_topic(row):return 'EXCLUDED_PERSONAL_TOPIC'
     source=row.get('source',{})
     value=text(row).casefold()
     # Benign institutional mentions and animal names are not criminal events.

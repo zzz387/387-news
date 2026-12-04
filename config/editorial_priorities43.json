@@ -76,10 +76,10 @@
     },
     {
       "id": 13,
-      "name": "Кардиотренировки и физиология",
+      "name": "Кардиотренировки без бега, силовые упражнения и физиология",
       "group": "C",
       "category": "Здоровье и движение",
-      "pattern": "кардио|вынослив|физиолог.{0,15}нагруз|трениров|cardio|aerobic|endurance|exercise|physical training|strength training|training load|running|fitness|workout|muscle.{0,20}(?:exercise|training|strength)|\\bбег\\b|бегун|забег|марафон|jogging"
+      "pattern": "кардио|вынослив|физиолог.{0,15}нагруз|трениров|cardio|aerobic|endurance|exercise|physical training|strength training|training load|fitness|workout|muscle.{0,20}(?:exercise|training|strength)|силов.{0,15}(?:упражнен|нагруз)|resistance training|swimming|walking|плаван|ходьб"
     },
     {
       "id": 14,
@@ -93,7 +93,7 @@
       "name": "Йога, подвижность и восстановление",
       "group": "C",
       "category": "Здоровье и движение",
-      "pattern": "йог|подвижност|мобильност|гибкост|восстановлен.{0,15}(нагруз|трениров)|yoga|mobility|stretching|recovery after (?:exercise|training|running|workout)"
+      "pattern": "йог|подвижност|мобильност|гибкост|восстановлен.{0,15}(нагруз|трениров)|yoga|mobility|stretching|recovery after (?:exercise|training|workout)"
     },
     {
       "id": 16,
