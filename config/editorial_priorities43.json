@@ -79,7 +79,7 @@
       "name": "Кардиотренировки без бега, силовые упражнения и физиология",
       "group": "C",
       "category": "Здоровье и движение",
-      "pattern": "кардиотрениров|силов.{0,15}(?:упражнен|нагруз|трениров)|спортивн.{0,12}физиолог|плаван|ходьб|cardio|strength training|resistance training|swimming|walking|exercise physiology"
+      "pattern": "кардио|вынослив|физиолог.{0,15}нагруз|трениров|cardio|aerobic|endurance|exercise|physical training|strength training|training load|fitness|workout|muscle.{0,20}(?:exercise|training|strength)|силов.{0,15}(?:упражнен|нагруз)|resistance training|swimming|walking|плаван|ходьб"
     },
     {
       "id": 14,

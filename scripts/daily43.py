@@ -116,7 +116,7 @@ def advance(state,date,preview,ops,persist=lambda:None,now=None,check_public=Non
             state['editorial_standard44']=admission
             print('[editorial-standard44] '+json.dumps(admission),flush=True)
             if not selected:
-                reserve=reserve_rows(state,current)
+                reserve=reserve_rows(state,current,refresh=True)
                 if not reserve:
                     pipeline.status(state,'BLOCKED','refresh_verified_reserve','NO_SAFE_RESERVE');persist();return False
                 state.update(issue_kind='source_digest',selected_ids=[],articles={},audit_passed=True)

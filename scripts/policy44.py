@@ -119,7 +119,9 @@ def require(state,rows=None,notes=None):
     from scripts import selection43,light43
     rows=selection43.ready(state) if rows is None else rows;notes=light43.ready(state) if notes is None else notes
     result=standard(state,rows,notes)
-    if timed_admission(state,rows,notes):
+    timed=timed_admission(state,rows,notes)
+    if state.get('publication44') and not timed:raise p.Blocked('PUBLICATION_MODE_INVALID')
+    if timed:
         result.update(goals_met=result['strict_compliant'],compliant=True,publication_allowed=True,
             publication_mode=state['publication44']['mode'],admission_reason='AFTER_RELEASE_VERIFIED',admission_status='TIMED_PUBLICATION_APPROVED')
     if not result['compliant']:raise p.Blocked('EDITORIAL_STANDARD_NOT_MET')

@@ -15,10 +15,14 @@ def excluded_personal_topic(row):
     """Primary subject, never a bare 'run' substring or an incidental mention."""
     from scripts import policy44
     title,teaser,body=policy44.texts(row)
+    return _excluded_texts(title,teaser,body,str(row.get('source',{}).get('title','')))
+
+@lru_cache(maxsize=2048)
+def _excluded_texts(title,teaser,body,source_title):
     def hit(text):
         text=re.sub(r'(?i)без бега|вместо бега|without (?:running|jogging)|non.running','',text)
-        return bool(RUNNING.search(text) or re.search(r'(?i)бегов\w*|\bsprinting\b',text)) and not NON_RUNNING.search(text)
-    if hit(title) or hit(str(row.get('source',{}).get('title',''))):return True
+        return bool(RUNNING.search(text) or re.search(r'(?i)бегов\w*|\bбега(?:ть|ет|ют|йте|ешь|я)\b|\bsprinting\b',text)) and not NON_RUNNING.search(text)
+    if hit(title) or hit(source_title):return True
     sentences=[s for s in re.split(r'[.!?;\n]+',body) if s.strip()];hits=sum(hit(s) for s in sentences)
     return bool((hits>=2 and hits/max(1,len(sentences))>=.3) or (hit(teaser) and hits and hits/max(1,len(sentences))>=.5))
 CORE_GROUPS=('A','B','C')

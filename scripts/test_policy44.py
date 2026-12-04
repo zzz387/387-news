@@ -46,6 +46,8 @@ class Policy44Tests(unittest.TestCase):
                 before=datetime.fromisoformat('2026-12-04T05:30:00+03:00');after=before.replace(hour=6,minute=1)
                 self.assertFalse(v.admit_due(s,before));self.assertFalse(v.standard(s)['compliant'])
                 self.assertTrue(v.admit_due(s,after));report=v.require(s);self.assertEqual(report['publication_mode'],mode)
+                malformed=copy.deepcopy(s);malformed['publication44']['articles']+=1
+                with self.assertRaisesRegex(e.p.Blocked,'PUBLICATION_MODE_INVALID'):v.require(malformed)
                 target=root(temp)
                 sources=[{'url':'https://example.org/verified','title':'Проверенный первоисточник','publisher':'Fixture','checked_at':after.isoformat(),'content_hash':'a'*64}]
                 with patch.object(daily43,'reserve_rows',return_value=sources),patch.object(news.runtime,'ACTIVE_BUDGET',None),patch.dict(os.environ,NEWS_RELEASE_APPROVED='true',GITHUB_REF_NAME='main'):

@@ -8,6 +8,13 @@ from scripts import health41 as health,editorial41 as e,policy41 as p
 
 
 class StabilizeTests(unittest.TestCase):
+    def test_old_unavailable_checkpoint_does_not_take_a_new_days_preparation(self):
+        from scripts import release_queue as q
+        with tempfile.TemporaryDirectory() as temp:
+            records=[{'name':'387news31-production-2026-12-04','workflow_run':{'head_branch':'main'}}]
+            now=datetime.fromisoformat('2026-12-05T05:30:00+03:00')
+            self.assertEqual(q.preparation_date(Path(temp),'2026-12-05',records,now),'2026-12-05')
+
     def test_dynamic_checkpoint_tracks_next_day_and_oldest_unfinished_date(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'issues/2026-11-03').mkdir(parents=True)

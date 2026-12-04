@@ -169,7 +169,7 @@ class TopicDiscoveryTests(unittest.TestCase):
         report=s['discovery43']['last_run'];self.assertEqual(report['missing_candidate_groups'],[]);self.assertLessEqual(report['article_checks'],8)
 
     def test_common_english_personal_topic_metadata_is_recognized(self):
-        for title,group in [('Family rituals and time together','A'),('Helping kids learn','A'),('Fitness and recovery after a workout','C'),('Heart health and disease prevention','C'),('Подготовка к забегу и марафону','C'),('Пять небоскрёбов у площади Гагарина','B')]:
+        for title,group in [('Family rituals and time together','A'),('Helping kids learn','A'),('Fitness and recovery after a workout','C'),('Heart health and disease prevention','C'),('Подготовка к забегу и марафону','general'),('Cardio workouts without running','C'),('Пять небоскрёбов у площади Гагарина','B')]:
             self.assertEqual(pr.classify({'title':title})['group'],group,title)
 
     def test_only_publisher_publication_field_can_fill_missing_date_not_updated(self):
