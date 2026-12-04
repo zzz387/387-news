@@ -112,7 +112,8 @@ def unique_ready(rows):
 def ready(state):
     try:from scripts import editorial43
     except ImportError:import editorial43
-    rows=editorial43.select_ready(state)
+    from scripts.priorities43 import excluded_personal_topic
+    rows=[r for r in editorial43.select_ready(state) if not excluded_personal_topic(r)]
     return rows if state.get('special43_revision') else unique_ready(rows)
 
 
@@ -137,7 +138,7 @@ def recent(root,date,days=14):
 
 def order(state,history=(),limit=None,exclude_ids=()):
     from scripts import priorities43
-    selected=ready(state);planned=list(selected);pending=[r for r in state['candidates'] if r.get('status') in ('preparing','retryable_error','discovered') and r['id'] not in exclude_ids and not r.get('for_light_only')];result=[]
+    selected=ready(state);planned=list(selected);pending=[r for r in state['candidates'] if r.get('status') in ('preparing','retryable_error','discovered') and r['id'] not in exclude_ids and not r.get('for_light_only') and not priorities43.excluded_personal_topic(r)];result=[]
     category=Counter(r.get('category_hint') or r.get('category','') for r in selected)
     places=Counter(profile(r)['place'] for r in selected);publishers=Counter(profile(r)['publisher'] for r in selected);orgs=Counter(profile(r)['organisation'] for r in selected)
     space=sum(profile(r)['space'] for r in selected)

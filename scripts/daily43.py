@@ -41,6 +41,8 @@ def reserve_rows(state,now,fetch=None,refresh=False):
                 row['checked_at']=source['access_checked_at'];cache[row['url']]=copy.deepcopy(row)
             except Exception as exc:
                 print('[reserve43] '+json.dumps({'code':getattr(exc,'code',type(exc).__name__),'usable':False}),flush=True);continue
+        from scripts.priorities43 import excluded_personal_topic
+        if excluded_personal_topic(row):continue
         rows.append(row)
         if len(rows)>=8:break  # digest display size, never a minimum article count
     return rows
@@ -100,8 +102,31 @@ def advance(state,date,preview,ops,persist=lambda:None,now=None,check_public=Non
     release=datetime.fromisoformat(date+'T06:00').replace(tzinfo=p.TZ)
     budget=news.runtime.ACTIVE_BUDGET
     if policy44.active(state):
+        # The final scheduled wake-up is a delivery appointment, not another
+        # twelve-minute writing batch that can cross the release time.
+        remaining=(release-current).total_seconds()
+        if now is None and not preview and 0<remaining<=600 and os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REF_NAME')=='main':
+            from scripts import release_queue
+            release_queue.wait_until_release(date);current=clock()
         from scripts import mosaic44
-        selected=selection43.composition(state);admission=policy44.standard(state,selected)
+        selected=selection43.composition(state)
+        if current>=release:
+            policy44.admit_due(state,current)
+            admission=policy44.require(state,selected)
+            state['editorial_standard44']=admission
+            print('[editorial-standard44] '+json.dumps(admission),flush=True)
+            if not selected:
+                reserve=reserve_rows(state,current)
+                if not reserve:
+                    pipeline.status(state,'BLOCKED','refresh_verified_reserve','NO_SAFE_RESERVE');persist();return False
+                state.update(issue_kind='source_digest',selected_ids=[],articles={},audit_passed=True)
+                if not pipeline.reserve_delivery(state,current):persist();return False
+                publication43.build(state,root,reserve,preview=preview)
+                pipeline.status(state,'PUBLISHING','commit_and_deploy');persist();return not preview
+            state['selected_ids']=[r['id'] for r in selected];state['articles']={r['id']:r['article'] for r in selected}
+            mosaic44.approve(state)
+            return mosaic44.finalize(state,root,persist,clock,release,preview,allow_request=False,allow_wait=False)
+        admission=policy44.standard(state,selected)
         replenish=(current<release-timedelta(minutes=10) and admission['strict_compliant'] and budget and budget.can_request()
                    and (os.getenv('GEMINI_API_KEY') or editor is not None)
                    and len(stock43.available(state,date))<e.CONFIG.get('article_stock_target',20))
@@ -152,6 +177,7 @@ def advance(state,date,preview,ops,persist=lambda:None,now=None,check_public=Non
         prepare_light()
         attempted_ids=set();extra_searches=0;capacity_retries=0
         while True:
+            if active44 and clock()>=release:break
             stock43.balance(state,root,clock())
             if due and len(selection43.composition(state))>=minimum and (not active44 or policy44.standard(state)['strict_compliant' if clock()<release else 'compliant']):break
             banking=len(selection43.composition(state))>=e.CONFIG['article_target'] and (not active44 or all(n>=2 for n in policy44.counts(selection43.composition(state)).values()))
@@ -242,6 +268,8 @@ def advance(state,date,preview,ops,persist=lambda:None,now=None,check_public=Non
                 print('[candidate43] '+json.dumps({'id':record['id'],'status':record['status'],'code':getattr(exc,'code',type(exc).__name__),'draft_present':bool(record.get('article'))}),flush=True)
             persist()
         prepare_light()
+    if active44 and clock()>=release:
+        return advance(state,date,preview,ops,persist,now=clock(),check_public=check_public,delivery_only=True)
     stock43.draw(state,root,clock())
     stock43.balance(state,root,clock())
     selected=selection43.composition(state)

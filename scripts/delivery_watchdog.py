@@ -187,14 +187,17 @@ def run(root,*,clock=queue.moscow,sleep=time.sleep,request=monitor.github,check=
                 import re
                 saved=re.search(r'<!-- 387-news-editorial: (.*?) -->',incident.get('body',''))
                 deficits=json.loads(saved[1]) if saved else {}
-                if prepare_early and os.getenv('NEWS_POLICY_VERSION')=='4.4' and deficits.get('compliant') is False:
+                if deficits:result['editorial_deficits']=deficits
+                if now<release and prepare_early and os.getenv('NEWS_POLICY_VERSION')=='4.4' and deficits.get('compliant') is False:
                     # A thematic shortage needs useful preparation, not another
                     # identical Delivery attempt. Existing daily limits/backoff apply.
                     result['editorial_deficits']=deficits
                     result['preparation']=prepare_date(date,now,request)
                     code='EDITORIAL_DEFICIT';break
-                if attempts>=MAX_RECOVERIES:code='WATCHDOG_RECOVERY_LIMIT';break
                 prior=recoveries(rows,date)
+                last=max((datetime.fromisoformat(r['created_at'].replace('Z','+00:00')) for r in prior),default=None)
+                if attempts>=MAX_RECOVERIES and (last is None or now<last+timedelta(hours=1)):
+                    code='WATCHDOG_RECOVERY_LIMIT';break
                 retry_after=max((datetime.fromisoformat(r['created_at'].replace('Z','+00:00'))+RECOVERY_GAP for r in prior),default=now)
                 if now>=retry_after:
                     # Recheck the site and active producers immediately before the one POST.
@@ -202,7 +205,7 @@ def run(root,*,clock=queue.moscow,sleep=time.sleep,request=monitor.github,check=
                     if any(r['status'] in ACTIVE for r in productions(request)):active=True
                     else:
                         attempts+=1
-                        phase='publish' if queue.edition_exists(root,date) or os.getenv('NEWS_POLICY_VERSION')!='4.4' else 'run'
+                        phase='publish'
                         request('POST',f'actions/workflows/{WORKFLOW}/dispatches',{'ref':'main','inputs':{'phase':phase,'preview':'false','target_date':date}})
                         result.update(recovery_dispatched=True,publication_status='PUBLISHING',code='RECOVERY_DISPATCHED')
                         print('[delivery-watchdog] '+json.dumps(dict(result,recovery_attempts=attempts)),flush=True)

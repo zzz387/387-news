@@ -186,7 +186,7 @@ def prepare(state,persist=lambda:None,allow_request=True):
     if not approval_valid(state):
         saved['code']='ART_NOT_EDITORIAL_APPROVED';persist();return art_report(state)
     items=article_plans(state)
-    if CONFIG.get('references_enabled') and state['date']>=CONFIG.get('first_reference_issue','9999-12-31'):
+    if allow_request and CONFIG.get('references_enabled') and state['date']>=CONFIG.get('first_reference_issue','9999-12-31'):
         from scripts import art_library44
         from scripts import news
         budget=news.runtime.ACTIVE_BUDGET

@@ -64,5 +64,8 @@
     "INDEPENDENT_ARTICLE"
   ],
   "reserve_articles": 2,
-  "news_event_hours": 72
+  "news_event_hours": 72,
+  "excluded_personal_topics": [
+    "running, jogging, marathons, trail running and cross-country ski racing"
+  ]
 }

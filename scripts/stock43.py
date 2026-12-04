@@ -58,6 +58,8 @@ def reconcile(state,root):
     return stock
 
 def reuse_block(row,date,used=()):
+    from scripts.priorities43 import excluded_personal_topic
+    if excluded_personal_topic(row):return 'EXCLUDED_PERSONAL_TOPIC'
     from scripts import brief_selection44
     if row.get('light_kind') and brief_selection44.excluded(row):return 'BRIEF_UNSUITABLE'
     if row.get('stock_published') or source_urls(row)&set(used):return 'ALREADY_PUBLISHED'

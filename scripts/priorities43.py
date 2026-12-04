@@ -8,6 +8,19 @@ from urllib.parse import urlparse
 from scripts import policy41 as p
 
 RULES_VERSION=4
+RUNNING=re.compile(r'(?i)\b(?:running|jogging|runners?|marathons?|half.marathons?|ultramarathons?|trail.?running|cross.country skiing|nordic skiing)\b|\bбег(?:а|ом|у|е)?\b|бегун\w*|пробежк\w*|забег\w*|(?:ультра|полу)?марафон\w*|трейлраннинг|лыжн\w*.{0,25}(?:гонк|марафон)')
+NON_RUNNING=re.compile(r'(?i)running (?:water|out|software|code|a business|for office)|марафон.{0,15}(?:чтени|лекци|переговор|программ)|(?:software|computer|программ|сервер).{0,20}running')
+
+def excluded_personal_topic(row):
+    """Primary subject, never a bare 'run' substring or an incidental mention."""
+    from scripts import policy44
+    title,teaser,body=policy44.texts(row)
+    def hit(text):
+        text=re.sub(r'(?i)без бега|вместо бега|without (?:running|jogging)|non.running','',text)
+        return bool(RUNNING.search(text) or re.search(r'(?i)бегов\w*|\bsprinting\b',text)) and not NON_RUNNING.search(text)
+    if hit(title) or hit(str(row.get('source',{}).get('title',''))):return True
+    sentences=[s for s in re.split(r'[.!?;\n]+',body) if s.strip()];hits=sum(hit(s) for s in sentences)
+    return bool((hits>=2 and hits/max(1,len(sentences))>=.3) or (hit(teaser) and hits and hits/max(1,len(sentences))>=.5))
 CORE_GROUPS=('A','B','C')
 
 CONFIG=json.loads((p.ROOT/'config/editorial_priorities43.json').read_text())
@@ -16,6 +29,7 @@ PATTERNS={i:re.compile(d['pattern'],re.I) for i,d in DIRECTIONS.items()}
 
 
 def classify(row):
+    if excluded_personal_topic(row):return {'group':'general','direction':None,'additional_directions':[],'category':'Общество','signals':{}}
     article=row.get('article',{});source=row.get('source',{})
     title=' '.join(str(x or '') for x in (article.get('title'),row.get('title'),source.get('title'),row.get('topic_key')))
     text=title+' '+str(article.get('teaser',''))+' '+str(row.get('summary',''))

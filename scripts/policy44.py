@@ -1,5 +1,6 @@
 """Policy4.4 on the existing controller: content subjects and explicit deficits."""
 import copy,re
+from datetime import datetime
 from collections import Counter
 from scripts import policy41 as p
 
@@ -26,7 +27,8 @@ def authorize_backlog_recovery(state):
 PATTERNS={
  'family':r'воспитан|родител|реб[её]н|дет(?:и|ей|ям|ьми|ях)\b|детск|детств|дошколь|школьни|супруж|супруг|материнств|отцовств|\bбрак\b|marital relationship|couple relationship|married|семейн.{0,18}(?:игр|традиц|отношен|досуг|занят)|parent(?:ing|s)?\b|children|child(?:hood|care)?\b|kids?\b|child development|family (?:activit|relationship|game|tradition)|marital|marriage',
  'health':r'здоров.{0,12}питан|рацион|нутриц|диет|пищев|долголет|медицин|лечени|клиническ|профилакт|заболеван|(?:режим|качество|недостаток|гигиена).{0,12}сн|\bсон\b|\bсна\b|здоров(?:ье|ья|ью)|human health|healthy (?:eating|diet|habits)|public health|healthcare|nutrition|dietary|hygiene|dental|dentist|tooth|teeth|handwash|wash(?:ing)? (?:your )?hands|стоматолог|гигиен|мыть.{0,15}рук|зуб(?:ы|ов|н|а|у)|medicine|medical|\bhealth(?:y)?\b|врач|пациент|симптом|бессон|diabetes|hypertension|asthma|dehydration|insulin|symptom|clinical|disease|longevity|sleep|cardiovascular',
- 'sport':r'велосип|велоспорт|веломаршрут|йог|подвижност|растяжк|гибкост|кардио|вынослив|трениров|физическ.{0,18}(?:активност|нагруз)|спорт(?:а|ом|у|е)?\b|спорт(?:ивн|смен)|\bбег(?:а|ом)?\b|ходьб|плаван|гимнастик|exercise|fitness|walking|swimming|pilates|mobility|бегун|марафон|триатлон|triathl|\bironman\b|бегов|бегат|атлет|силов.{0,12}нагруз|physical (?:activity|exercise|training)|cycling|yoga|workout|endurance|aerobic|running|stretching|strength training'}
+ 'sport':r'велосип|велоспорт|веломаршрут|йог|подвижност|растяжк|гибкост|кардио|вынослив|трениров|физическ.{0,18}(?:активност|нагруз)|спорт(?:а|ом|у|е)?\b|спорт(?:ивн|смен)|ходьб|плаван|гимнастик|exercise|fitness|walking|swimming|pilates|mobility|атлет|силов.{0,12}нагруз|physical (?:activity|exercise|training)|cycling|yoga|workout|endurance|aerobic|stretching|strength training'}
+LEGACY_SPORT_RX=re.compile('велосип|велоспорт|веломаршрут|йог|подвижност|растяжк|гибкост|кардио|вынослив|трениров|физическ.{0,18}(?:активност|нагруз)|спорт(?:а|ом|у|е)?\\b|спорт(?:ивн|смен)|\\bбег(?:а|ом)?\\b|ходьб|плаван|гимнастик|exercise|fitness|walking|swimming|pilates|mobility|бегун|марафон|триатлон|triathl|\\bironman\\b|бегов|бегат|атлет|силов.{0,12}нагруз|physical (?:activity|exercise|training)|cycling|yoga|workout|endurance|aerobic|running|stretching|strength training',re.I)
 RX={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
 ART=re.compile(r'(?i)картин|худож|живопис|пейзаж|полотн|o.keeffe|painting|artwork')
 POWER=re.compile(r'(?i)электропитан|резервн.{0,15}питан|кухонн.{0,20}техник|бытов.{0,15}(?:техник|прибор)|power supply|battery backup|fridgeguard|электростанц')
@@ -41,10 +43,11 @@ def texts(row):
     if a:return str(a.get('title','')),str(a.get('teaser','')),' '.join(b.get('text','') for b in a.get('blocks',[]))
     return str(row.get('title') or src.get('title','')),str(row.get('summary','')),' '.join(b.get('text','') for b in src.get('blocks',[]))
 
-def subject(row):
+def subject(row,legacy=False):
     title,teaser,body=texts(row);sentences=[s for s in re.split(r'[.!?;\n]+',body) if len(s.strip())>12]
     scores={}
     for group,rx in RX.items():
+        if legacy and group=='sport':rx=LEGACY_SPORT_RX
         t=len(rx.findall(title));h=len(rx.findall(teaser));hits=sum(bool(rx.search(s)) for s in sentences)
         share=hits/max(1,len(sentences))
         supported=(t and hits and share>=.1) or (h and hits>=2 and share>=.15) or (hits>=3 and share>=.25 and rx.search(body[:1000]))
@@ -69,15 +72,38 @@ def category(row,fallback='Общество'):
     if POWER.search(title):return 'Технологии'
     return fallback if fallback not in ('Семья','Здоровье и движение') else 'Общество'
 
-def counts(rows):return {g:sum(subject(r)==g for r in rows) for g in GROUPS}
+def counts(rows,legacy=False):return {g:sum(subject(r,legacy)==g for r in rows) for g in GROUPS}
+
+def admit_due(state,now):
+    """Freeze a general timed format, only from the existing verified selection."""
+    from scripts import selection43,light43
+    release=datetime.fromisoformat(state['date']+'T06:00:00').replace(tzinfo=p.TZ)
+    if now<release:return False
+    rows=selection43.composition(state);notes=light43.ready(state)
+    state['publication44']={'mode':'FULL' if len(rows)>=8 else 'REDUCED' if rows else 'LINK_DIGEST',
+        'articles':len(rows),'light_notes':len(notes),'released_at':now.isoformat(),'release_not_before':release.isoformat()}
+    return True
+
+def timed_admission(state,rows,notes):
+    marker=state.get('publication44',{})
+    if not marker:return False
+    from scripts.priorities43 import excluded_personal_topic
+    try:
+        release=datetime.fromisoformat(state['date']+'T06:00:00').replace(tzinfo=p.TZ)
+        stamp=datetime.fromisoformat(marker['released_at'])
+        expected='FULL' if len(rows)>=8 else 'REDUCED' if rows else 'LINK_DIGEST'
+        return (stamp>=release and marker['release_not_before']==release.isoformat() and marker['mode']==expected
+            and marker['articles']==len(rows) and marker['light_notes']==len(notes)
+            and not any(excluded_personal_topic(r) for r in list(rows)+list(notes)))
+    except (ValueError,TypeError,KeyError):return False
 
 def standard(state,rows=None,notes=None):
     from scripts import selection43,light43
     rows=selection43.ready(state) if rows is None else rows;notes=light43.ready(state) if notes is None else notes
-    groups=counts(rows);deficits={g:max(0,2-groups[g]) for g in GROUPS}
+    groups=counts(rows,state.get('historical_classification44',False));deficits={g:max(0,2-groups[g]) for g in GROUPS}
     modern=state.get('brief_policy_revision',2)>=2
     from scripts import brief_selection44
-    invalid=modern and (len(notes)>12 or any(brief_selection44.excluded(r) for r in notes))
+    invalid=modern and (len(notes)>12 or any(brief_selection44.excluded(r,personal=not state.get('historical_classification44')) for r in notes))
     total=sum(deficits.values());light_ok=len(notes)>=8 and not invalid
     strict=len(rows)>=8 and total==0 and light_ok
     relaxed=len(rows)>=11 and total<=3 and light_ok
@@ -90,7 +116,12 @@ def standard(state,rows=None,notes=None):
         'compliant':strict or relaxed or recovery}
 
 def require(state,rows=None,notes=None):
+    from scripts import selection43,light43
+    rows=selection43.ready(state) if rows is None else rows;notes=light43.ready(state) if notes is None else notes
     result=standard(state,rows,notes)
+    if timed_admission(state,rows,notes):
+        result.update(goals_met=result['strict_compliant'],compliant=True,publication_allowed=True,
+            publication_mode=state['publication44']['mode'],admission_reason='AFTER_RELEASE_VERIFIED',admission_status='TIMED_PUBLICATION_APPROVED')
     if not result['compliant']:raise p.Blocked('EDITORIAL_STANDARD_NOT_MET')
     return result
 

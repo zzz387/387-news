@@ -50,7 +50,7 @@ def validate(root,date,allow_missing_art=False):
     count=data.get('article_count');kind=data.get('kind')
     if type(count) is not int or count<0:raise p.Blocked('PUBLIC_COUNT_INVALID')
     if kind not in ('articles','source_digest') or (count==0)!=(kind=='source_digest'):raise p.Blocked('PUBLIC_KIND_MISMATCH')
-    if not data.get('preview') and data.get('minimum_articles',1)>=8 and count<data['minimum_articles']:raise p.Blocked('MINIMUM_ARTICLES_NOT_MET')
+    if not data.get('preview') and not data.get('publication44') and data.get('minimum_articles',1)>=8 and count<data['minimum_articles']:raise p.Blocked('MINIMUM_ARTICLES_NOT_MET')
     pages=list((issue/'articles').glob('*/index.html'))
     if len(pages)!=count or len(data.get('pages',{}))!=count:raise p.Blocked('PUBLIC_ARTICLE_COUNT')
     for slug,hashes in data['pages'].items():
@@ -79,7 +79,7 @@ def validate(root,date,allow_missing_art=False):
     if render_light(light) and render_light(light) not in page:raise p.Blocked('PUBLIC_LIGHT_CHANGED')
     if data['policy_version']=='4.4' and not data.get('preview'):
         from scripts import policy44
-        policy44.require({'policy_version':'4.4','date':date,'backlog_recovery44':data.get('backlog_recovery44'),'brief_policy_revision':data.get('brief_policy_revision',1)},[policy44.from_html(f.read_text()) for f in pages],light)
+        policy44.require({'policy_version':'4.4','date':date,'publication44':data.get('publication44'),'historical_classification44':not data.get('publication44'),'backlog_recovery44':data.get('backlog_recovery44'),'brief_policy_revision':data.get('brief_policy_revision',1)},[policy44.from_html(f.read_text()) for f in pages],light)
         if data.get('backlog_recovery44') and data.get('art44',{}).get('missing',1):raise p.Blocked('RECOVERY_ARTWORK_REQUIRED')
     if count==0:
         rows=data.get('sources',[])
@@ -119,7 +119,7 @@ def build(state,root,reserve=(),preview=False):
     records=selection43.composition(state);articles=[]
     version='4.4' if policy44.active(state) else '4.3'
     if version=='4.4' and not preview:policy44.require(state,records)
-    if len(records)<e.CONFIG['minimum_articles'] and not preview and (records or e.CONFIG['minimum_articles']>=8):raise p.Blocked('MINIMUM_ARTICLES_NOT_MET')
+    if len(records)<e.CONFIG['minimum_articles'] and not preview and not state.get('publication44') and (records or e.CONFIG['minimum_articles']>=8):raise p.Blocked('MINIMUM_ARTICLES_NOT_MET')
     for i,r in enumerate(records,1):
         a=public_article(r);a['slug']=news.slugify(a['title'],i);articles.append(a)
     if not articles and not reserve:raise p.Blocked('NO_SAFE_RESERVE')
@@ -139,6 +139,11 @@ def build(state,root,reserve=(),preview=False):
                   'kind':'articles' if articles else 'source_digest','minimum_articles':e.CONFIG['minimum_articles'],
                   'standard_issue':len(articles)>=e.CONFIG['minimum_articles'],'preview':preview,'pages':{},'source_links_version':1,'prepared_at':datetime.now(p.TZ).isoformat(),'release_not_before':date+'T06:00:00+03:00'}
             if version=='4.4':data['brief_policy_revision']=state.get('brief_policy_revision',2)
+            if state.get('publication44'):
+                data['publication44']=copy.deepcopy(state['publication44'])
+                data['publication_mode']=state['publication44']['mode']
+                data['editorial_standard']=policy44.require(state,records)
+                data['admission_reason']=data['editorial_standard']['admission_reason']
             if policy44.backlog_recovery(state):
                 data['backlog_recovery44']=copy.deepcopy(state['backlog_recovery44'])
                 data['admission_reason']=policy44.BACKLOG_RECOVERY['admission_reason']
@@ -167,7 +172,7 @@ def build(state,root,reserve=(),preview=False):
             rows=[{k:r.get(k,'') for k in ('url','title','publisher','published','checked_at')} for r in reserve] if not articles else []
             if not articles:data['sources']=rows
             for permanent,target in ((True,issue/'index.html'),(False,working/'index.html')):
-                page=reader_chrome(render.render_overview(date,no,articles,permanent,policy_version=version),working) if articles else overview(date,no,rows,permanent)
+                page=reader_chrome(render.render_overview(date,no,articles,permanent,policy_version=version),working) if articles else overview(date,no,rows,permanent).replace('data-policy-version="4.3"','data-policy-version="'+version+'"').replace('Редакция 4.3','Редакция '+version)
                 target.write_text(page.replace('</main>',render_light(light)+'</main>',1))
             markdown=('# Обзор источников\n\nПроверенные ссылки; не полноценные статьи. Без генерации Gemini.\n\n'+'\n'.join('- ['+r['title']+']('+r['url']+') — '+r['publisher']+'; '+(r.get('published') or 'дата не сохранена') for r in rows)) if not articles else '# Выпуск '+date+'\n\n'+'\n'.join('- ['+a['title']+'](/issues/'+date+'/articles/'+a['slug']+'/)' for a in articles)
             if light:markdown+='\n\n# НЕ ВСЁ ТАК СЕРЬЁЗНО\n\nМаленькие новости, от которых мир становится интереснее\n\n'+'\n\n'.join('## '+x['title']+'\n\n'+x['text']+'\n\nИсточник: ['+x['source']['publisher']+']('+x['source']['url']+')' for x in light)

@@ -37,6 +37,38 @@ def synthetic_art(state):
         state['art44']['objects'][item['key']]={'webp':base64.b64encode(data).decode(),'sha256':hashlib.sha256(data).hexdigest(),'width':width,'height':height,'provider':'synthetic-test','model':'no-api'}
 
 class Policy44Tests(unittest.TestCase):
+    def test_timed_full_reduced_and_digest_keep_goals_separate_and_quality_strict(self):
+        from datetime import datetime
+        from scripts import daily43,mosaic44
+        for n,mode in ((9,'FULL'),(5,'REDUCED'),(0,'LINK_DIGEST')):
+            with self.subTest(n=n),tempfile.TemporaryDirectory() as temp:
+                s=issue(n,8);s['date']='2026-12-04';s['candidates']=[main_row(i) for i in range(4,4+n)]
+                before=datetime.fromisoformat('2026-12-04T05:30:00+03:00');after=before.replace(hour=6,minute=1)
+                self.assertFalse(v.admit_due(s,before));self.assertFalse(v.standard(s)['compliant'])
+                self.assertTrue(v.admit_due(s,after));report=v.require(s);self.assertEqual(report['publication_mode'],mode)
+                target=root(temp)
+                sources=[{'url':'https://example.org/verified','title':'Проверенный первоисточник','publisher':'Fixture','checked_at':after.isoformat(),'content_hash':'a'*64}]
+                with patch.object(daily43,'reserve_rows',return_value=sources),patch.object(news.runtime,'ACTIVE_BUDGET',None),patch.dict(os.environ,NEWS_RELEASE_APPROVED='true',GITHUB_REF_NAME='main'):
+                    self.assertTrue(daily43.advance(s,s['date'],False,SimpleNamespace(ROOT=target),now=after))
+                data=pub.validate(target,s['date']);self.assertEqual(data['publication_mode'],mode);self.assertEqual(data['article_count'],n)
+                self.assertFalse(pub.build(s,target,preview=True))
+        s=issue(5,8);s['date']='2026-12-04';s['candidates'][0]['checks']['final43']['facts']=False
+        v.admit_due(s,after);self.assertEqual(v.require(s)['main_articles'],4)
+
+    def test_personal_running_filter_keeps_other_sports_and_incidental_mentions(self):
+        from scripts.priorities43 import excluded_personal_topic as excluded
+        for title in ('Беговые тренировки перед марафоном','Лучшие кроссовки для бега','Trail running shoes','Recovery after running','Лыжные марафоны','Cross-country skiing races'):
+            self.assertTrue(excluded({'title':title}),title)
+        for title in ('Велосипедные маршруты','Йога и гибкость','Плавание и ходьба','Кардиотренировки без бега','Running water in the city','Runtime compiler'):
+            self.assertFalse(excluded({'title':title}),title)
+        row={'article':{'title':'Сон и здоровье сердца','teaser':'Результаты исследования','blocks':[{'text':'Регулярный сон поддерживает здоровье. Участники иногда занимались бегом. Врач объяснил результаты. Режим отдыха был одинаковым.'}]}}
+        self.assertFalse(excluded(row))
+        running=main_row(42);running['article']['title']='Беговые часы для марафона';running['checks']['final43']['input_hash']=e.fingerprint(running)
+        s=issue(0,8);s['candidates']=[running]
+        self.assertEqual(sel.ready(s),[]);self.assertEqual(stock43.reuse_block(running,s['date']),'EXCLUDED_PERSONAL_TOPIC')
+        from scripts import brief_selection44
+        self.assertEqual(brief_selection44.excluded(running),'EXCLUDED_PERSONAL_TOPIC')
+
     def test_owner_recovery_is_date_scoped_checked_and_requires_complete_art(self):
         s=issue(9,12);s['date']='2026-12-03';s['candidates']=[main_row(i) for i in range(4,13)]
         original=copy.deepcopy([r['article'] for r in s['candidates']])
@@ -112,7 +144,7 @@ class Policy44Tests(unittest.TestCase):
         s=issue();s['brief_policy_revision']=2;s['candidates']=rows
         with tempfile.TemporaryDirectory() as temp,patch.object(sel,'composition',return_value=rows),patch.object(catalog43,'refresh',side_effect=AssertionError('Do not search after due admission')),patch.object(stock43,'draw',side_effect=AssertionError('Do not add more accepted articles')),patch.object(news,'gemini',side_effect=AssertionError('Do not rewrite')),patch.object(mosaic44,'finalize',return_value=True) as final:
             self.assertTrue(daily.advance(s,s['date'],False,SimpleNamespace(ROOT=root(temp)),now=NOW))
-            final.assert_called_once();self.assertEqual(s['editorial_standard44']['admission_reason'],'RELAXED_TOPIC_DEFICIT')
+            final.assert_called_once();self.assertEqual(s['editorial_standard44']['admission_reason'],'AFTER_RELEASE_VERIFIED')
             self.assertEqual(s['editorial_standard44']['topics'],{'family':2,'health':0,'sport':1})
             self.assertEqual(len(s['articles']),13)
 
@@ -451,12 +483,12 @@ class Policy44Tests(unittest.TestCase):
             self.assertNotIn(images[0].name,fallback);self.assertIn('art-fallback',fallback)
     def test_content_subjects_table(self):
         cases=[]
-        for expected,titles in [('family',['Развитие детей','Общение с детьми','Счастливое детство','A child learns through play','Kids and parents']),('sport',['История спорта','Физиология бега','Плавание для взрослых','Walking and physical activity'])]:
+        for expected,titles in [('family',['Развитие детей','Общение с детьми','Счастливое детство','A child learns through play','Kids and parents']),('sport',['История спорта','Физиология силовой тренировки','Плавание для взрослых','Walking and physical activity'])]:
             cases += [('article',title,title+'. '+title+' — основная тема исследования.',expected) for title in titles]
         cases += [('source','Newborn baby health','Health concerns can include symptoms. Medical advice explains when parents should seek help. The guidance discusses healthcare and symptoms.','health'),
                   ('source','Healthy teeth and gums','Brush your teeth. Dental care matters. Your dentist can help with oral hygiene.','health'),
                   ('source','Best way to wash your hands','Handwashing is ordinary hygiene. Wash your hands carefully. Handwashing helps reduce spread.','health'),
-                  ('source','Magnus Ditlev sets an Ironman record','The athlete completed the Ironman distance. The report describes swimming, cycling and running. The record was recorded at the finish.','sport')]
+                  ('source','Athletes improve strength training endurance','The athlete completed the Ironman distance. The report describes swimming, cycling and running. The record was recorded at the finish.','sport')]
         for field,title,text,expected in cases:
             with self.subTest(subject=expected,title=title):self.assertEqual(v.subject({field:{'title':title,'blocks':[{'text':text}]}}),expected)
 
@@ -495,7 +527,7 @@ class Policy44Tests(unittest.TestCase):
                 editor=__import__('unittest.mock',fromlist=['Mock']).Mock();editor.finish.side_effect=finish
                 budget=SimpleNamespace(deadline=float('inf'),can_request=lambda:not editor.finish.called,remaining_requests=lambda:0)
                 with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,NEWS_CATALOG_REFRESH='true'),patch.object(daily43,'discover'),patch.object(catalog43,'refresh') as discovery,patch.object(news.runtime,'ACTIVE_BUDGET',budget):
-                    daily43.advance(s,s['date'],False,SimpleNamespace(ROOT=root(temp)),now=NOW,editor=editor)
+                    daily43.advance(s,s['date'],False,SimpleNamespace(ROOT=root(temp)),now=NOW.replace(hour=4),editor=editor)
                 editor.finish.assert_called_once();discovery.assert_not_called()
                 self.assertEqual(v.standard(s)['main_articles'],len(indexes)+1)
                 self.assertEqual(v.standard(s)['light_notes'],11)
@@ -606,7 +638,7 @@ class Policy44Tests(unittest.TestCase):
         clock=Clock(at('07:00'));api=API(clock)
         with patch.dict(os.environ,NEWS_POLICY_VERSION='4.4'):
             result=watch.run(Path('/unused'),clock=clock,sleep=clock.sleep,request=api,check=api.check)
-        self.assertTrue(result['verified']);self.assertEqual(api.posts[0][1]['inputs']['phase'],'run')
+        self.assertTrue(result['verified']);self.assertEqual(api.posts[0][1]['inputs']['phase'],'publish')
         self.assertEqual(len(api.posts),1)
 
 
