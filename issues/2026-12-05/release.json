@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-05",
+  "number": 42,
+  "policy_version": "4.4",
+  "article_count": 9,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "ef87263b483567a454da80e98287608482b168c739c1ce7cec90fd22ab3d79d2",
+      "markdown": "919016abb4c6ae8e30028191773322b48aa178470f655ec40cf5decc9f55409c"
+    },
+    "feature-02": {
+      "html": "d46a0de03b7a5bfd1e856a27103e9b6ae6e36ea78a51c9179772725c60b5ffb4",
+      "markdown": "fe58452eab28bac24748e2383fd881eb550e4d18901bdc9d4888d62b3d4a9a14"
+    },
+    "feature-03": {
+      "html": "2f339b5ef63c78fe5c6d06848aff75ce1f7420a28f6ea4d54dc6c75bb43a1e11",
+      "markdown": "778888fb59b44d78c90a52d041512e9b3dca97f6fad2fbae8ca185fa1c3b760e"
+    },
+    "feature-04": {
+      "html": "c136077953cb6676c1ca86e5d6bc5571c47b5c10fdd11ef745ed950cf23149ef",
+      "markdown": "35d34be96b8e2fc9a1c86a6be7504e2c9922699aafa8fc57889886b53e65173a"
+    },
+    "feature-05": {
+      "html": "6f5b2f575856a63b6537d39ed91396632883285dc62cf0b7804115cc7ca19a2f",
+      "markdown": "3d9e6f762d5d484b80844c57bcc7608e89aab0e83caf1973ceec84852fba5c93"
+    },
+    "feature-06": {
+      "html": "5047d6d9eed7a1dfffa5f5df011a344c705b99c09b805ee29a3faca8b6b3e1e2",
+      "markdown": "57dd665b7d6bfd6e324083eb977ec490727166a9d04a3359efdee0257412dab7"
+    },
+    "feature-07": {
+      "html": "a33c6897320280c5db7ad94c30c4d85889c0e4a260d2a4d3504d0108098a7100",
+      "markdown": "7978a42de56913c423127a7ec9ea4c64d9b5ed04c59b22c81f3ac0b37a467cd4"
+    },
+    "feature-08": {
+      "html": "aaf3f2a0296368058160b2450367f83cf1e5e2e781901a0963639406da39c3fb",
+      "markdown": "f84fcd9f16037c08302a75db38decae5a62ae8f5e4341233a350076c02bfd8eb"
+    },
+    "feature-09": {
+      "html": "d8077f423692d0f4e6e849adb7d8116f15eb904dd6bb752cab80721f2dfabcec",
+      "markdown": "f488d10a589fd2acd60149fed31c6822ff5d152eaa4b25b32e044d463b00a9ed"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-05T06:00:13.121390+03:00",
+  "release_not_before": "2026-12-05T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 9,
+    "light_notes": 10,
+    "released_at": "2026-12-05T06:00:00.000170+03:00",
+    "release_not_before": "2026-12-05T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 9,
+    "topics": {
+      "family": 1,
+      "health": 0,
+      "sport": 1
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 2,
+      "sport": 1
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 10,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 9,
+    "ready": 0,
+    "missing": 9,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "febe98dab1e1bd8ec4f4530a63c325f9fa2c31cf99230f08fb61e92fa41b80e4",
+        "date": "2026-12-05",
+        "article_id": "9936f3c5114e9079761b149833db55c0c6592849ea39e740be7c0673c197b073",
+        "text_hash": "63150f866cb38416b245df804ed13dcfe07593f7d72a28bad2b34e922c361d1a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "bf3d33b2d82b905101e0d812dc6fdfe8c1aa2af0f8ae63f0821f75535fb03db1",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "7d9f2dbb5e3762f4f033d2eb5d90aa6c096e7c787a739fb15652fdec74bdbee1",
+        "date": "2026-12-05",
+        "article_id": "dec534d423d5604e5dddedca65e11b67c7cba35089a1927cd02d3a5454ba9dd5",
+        "text_hash": "0edf32138dca1ce99e753d260a73485ec71ef5c54083754eb0465649b9e96ec9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9b829f5e53d1fb0bd1ae070938de1dc6c86043011cb6cee07c457f6fad8675d6",
+        "genre": "Конструктивизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "46d5d1b23e849772def6802d63c0df88f0fb445d739fc5b0ff81bc4f26864d2c",
+        "date": "2026-12-05",
+        "article_id": "845460445a62d8e13cea8cceb5f0dbb0a273fae611942db7b2c07f84054b9dde",
+        "text_hash": "48824e274dec4fa06f930aea4ec07fff0c1688147c196360c3478ff7f5779ec0",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7ab550136f1582cc1ae692a8fd2cd6840219cc950878eb3c14f91c10a6f8f8f1",
+        "genre": "Символизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "f101748bb6024cf8be9cddb5034adf810755a48e58a8c06bffcc5d6fe9d54766",
+        "date": "2026-12-05",
+        "article_id": "94275a47697328d947a0932b9d78a6f5241eaad50f658debfa76d63b3b3df4aa",
+        "text_hash": "1233edf1e52736891f584ee3a32002caaa071be2e8e4a0668d0694f7990327de",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8f4a6a417d95cf2b04bba9795d1910d0acd0a5f66d62e3e7fe1ef03582e938f7",
+        "genre": "Романтизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "be935a4da052f52fb9c5f8fa948b7948d77c5ea285d5d3ab782ed65754a9d30e",
+        "date": "2026-12-05",
+        "article_id": "90122e5447d18c162805131b6609f37a88609f716dc1852f18ec6cf514e00d4d",
+        "text_hash": "a5c69addccdaf649792b4755dd65181a8d3578cb428207d66d6c3abef7032324",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ee2e1c2cea7e6ec4d7583380b8613b34c454662c46f3358812df5a71a9c2b595",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "759418cc438625e5d2c022542a28355b23154447a84792dbbff820881b01d96a",
+        "date": "2026-12-05",
+        "article_id": "dd683ce9ba85c04fad8e1176af33c6536f4a83e54a4ff2eb16c910a31768dcf2",
+        "text_hash": "96891cf109c5f8230abf8c5aabb3c20ccddd0e2b3fd68caccebbb04f64b4bb49",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "cb51c344c268484122df8227c42b8bcf8dd1829448117a0d31ed8b009e3b592d",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "40e3fde400cbd466835fc6d5ae0170e44e5ac3960e87e5f6d36475a870ec10c6",
+        "date": "2026-12-05",
+        "article_id": "aee376299adf165c93eb53e54c406307a05dfbe98e4d44fbde365cc5d4635e16",
+        "text_hash": "3be79057be4a6bdac897d3a5476657a378220f5d48a9f53823150704f4384b45",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "907fce71b8d4e4be7937bc4e404851c216d2097bcb75fe772785d810912dbad8",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "e4565f493f4a751136c047dcc5b5b40d53ea93089ee70d735b65f10f8a644427",
+        "date": "2026-12-05",
+        "article_id": "1bdd21c221f8ea52aa940ba2a7f24bfea450458f131688fad8455a3d74e7b509",
+        "text_hash": "0197889146c7ec356223302540a72e138af5a4aa457ced03e7eb0f0a1bddfa6e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8b032ab31406aeefa1bce0767e24e20737149a8bb1ec6e3a527b4421c5c9ec88",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "9dc93028806bafebf6cb2ecf974e41465e742f5b4f495a44bdb3318231eaf49b",
+        "date": "2026-12-05",
+        "article_id": "2e44da4fee74e43124bb7a82ea9167cfdd0bb210f3948513b040111ace6a335f",
+        "text_hash": "1fbfbe73f7bc13571889c7ecf2b073f6b48931c4d6e5270a659b23b70668626a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "1131d8b0e2725ab1c6970eaa0189fe5547664086bad96b54cb62585bcc7c6f8e",
+        "genre": "Футуризм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "Общественная деятельность Энид Вуртман",
+      "text": "Социальный работник Энид Вуртман много лет посвятила поддержке советских евреев и реэмигрантов. В 1977 году она вместе с мужем переехала на постоянное жительство в Иерусалим.",
+      "source": {
+        "url": "https://firstthings.com/enid-wurtmans-book-of-life/",
+        "title": "Enid Wurtman’s Book of Life",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-03T14:36:06+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Археологические раскопки древних гробниц",
+      "text": "В августе 2025 года команда археологов приступила к исследованию городища Ла-Онрадес в Гватемале. В ходе раскопок исследователям удалось обнаружить сохранившиеся царские погребения эпохи майя.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/",
+        "title": "Two intact royal tombs discovered in Guatemalan jungle",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-03T20:35:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Исследование минимального феноменального опыта",
+      "text": "Немецкий философ Томас Метцингер занимается изучением состояний чистого сознания и изменённых состояний психики. С 2020 года под его руководством реализуется исследовательский проект Minimal Phenomenal Experience.",
+      "source": {
+        "url": "https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind",
+        "title": "What altered states reveal about the shape of the mind",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-04T11:00:00.000Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Долгая дорога к гарпии",
+      "text": "Перуанский гид по птицам Уоррен Перес рассказал о сложном маршруте ради наблюдения за гарпией. Путешествие в национальный парк Самирия включало поездки на машине, катере, тук-туке и каноэ.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/people/birding-in-peru-bbc-wild-lives-podcast",
+        "title": "“We almost jumped into the water.” In search of the world’s most powerful bird of prey",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-04T11:35:32+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Традиции выходов в свет эпохи Регентства",
+      "text": "В Великобритании эпохи Регентства девушек, впервые официально представленных светскому обществу, называли дебютантками. Дебют обычно происходил по достижении 18 лет и открывал возможность посещения балов и поиска жениха.",
+      "source": {
+        "url": "https://www.mentalfloss.com/literature/books/what-does-out-mean-pride-and-prejudice?utm_source=RSS",
+        "title": "What Being “Out” Meant for the Young Women in ‘Pride and Prejudice’",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-04T01:00:00Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Воссоединение триптиха Паоло Уччелло",
+      "text": "На выставке во Флоренции впервые за долгое время собраны вместе три панели живописного триптиха Паоло Уччелло «Битва при Сан-Романо». Левая панель с изображением начала битвы была приобретена Лондонской национальной галереей в 1857 году.",
+      "source": {
+        "url": "https://www.smithsonianmag.com:443/smart-news/after-his-death-in-1492-lorenzo-de-medici-art-collection-was-scattered-across-the-world-this-florence-exhibition-is-bringing-it-back-together-for-the-first-time-in-centuries-180989980/",
+        "title": "After His Death in 1492, Lorenzo de’ Medici’s Art Collection Was Scattered Across the World. This Florence Exhibition Is Bringing It Back Together for the First Time in Centuries",
+        "publisher": "Smithsonian Magazine",
+        "language": "en",
+        "published": "2026-12-04T08:10:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Дагеротип феодала Симадзу Нариакира",
+      "text": "Феодальный правитель Симадзу Нариакира первым в Японии приобрёл дагеротипный аппарат в 1848 году. Однако его собственный фотопортрет удалось получить только спустя девять лет после этого.",
+      "source": {
+        "url": "https://www.theartnewspaper.ru/posts/20261204-lwcv/",
+        "title": "Реальность и ее имитация: Япония как с картинки",
+        "publisher": "The Art Newspaper Russia",
+        "language": "ru",
+        "published": "2026-12-04T14:48:00+03:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Совместная выработка возобновляемой энергии",
+      "text": "Использование сочетания ветровой и солнечной энергетики помогает компенсировать сезонные и суточные колебания выработки. По данным аналитического центра Ember, в 2025 году ветровые и солнечные электростанции суммарно произвели 17% мировой электроэнергии.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/",
+        "title": "How renewables can work together for cheaper power",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-02T12:01:00-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Сценическое признание Гвен Стефани",
+      "text": "Во время выступления в концертном комплексе Borgata Event Center Гвен Стефани призналась публике, что не любит исполнять песню Ex-Girlfriend. Тем не менее она решила сыграть этот трек 2000 года ради своих поклонников.",
+      "source": {
+        "url": "https://www.mentalfloss.com/entertainment/music/gwen-stefani-favorite-least-favorite-gwen-stefani-songs?utm_source=RSS",
+        "title": "Gwen Stefani's Favorite (and Least Favorite) Gwen Stefani Songs",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-03T23:35:47Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Усадка фарфора при обжиге",
+      "text": "Создание фарфоровых скульптур требует точных расчетов, так как при обжиге объем изделий существенно меняется. В процессе термической обработки фарфор усаживается на 15–20%.",
+      "source": {
+        "url": "https://www.theartnewspaper.ru/posts/20261204-mwqg/",
+        "title": "Анна Волкова: «Моя задача — создать изящный образ, а не ботаническую копию»",
+        "publisher": "The Art Newspaper Russia",
+        "language": "ru",
+        "published": "2026-12-04T16:14:00+03:00"
+      }
+    }
+  ],
+  "light_count": 10,
+  "homepage_hash": "1df19263b44a4f73f59dfe123eaf40baf7df54951e590281a672461eced41060",
+  "overview_hash": "156f1d430f33eb9ea6f79f396a6b97dcca004295a2c58bf62c251b89b3090ae4",
+  "markdown_hash": "e961d09f3f6ab1e4b73da2bd970b69dbba0073a5ddb4325193f8bc69a47e8367"
+}
