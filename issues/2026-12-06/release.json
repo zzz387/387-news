@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-06",
+  "number": 43,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "e82dc35ff0d8a3e6338f957a2b1f64e6cfb9a751e9225770d5e924e2083a96c6",
+      "markdown": "172e7b3e267072c357ca35dbf43e8d3e20f045992381fb84bc293495c37d5da9"
+    },
+    "feature-02": {
+      "html": "9e67b67dcc7083950f44ebbe3c44146a231a62c3c30f8199a04907c6c3c7f401",
+      "markdown": "29b8c38d789026974f0e21ca3c76b67420052b086dd36f66ec58a46c95cf4940"
+    },
+    "feature-03": {
+      "html": "403eaf14f60f56e1157d89ca5e97c19370d4fa5c1c21988b9f2db032318a0fda",
+      "markdown": "ecd42aa823a8cf7f6feb7dd28ab1707f43308ebeca48a0aec144250fb4beffe0"
+    },
+    "feature-04": {
+      "html": "f8967415a3c52bc25eddf84c0b3f960b813c90ac8f4982d694894b1caf0213fe",
+      "markdown": "38ddf4ff14a215758007fd6e86728d06ca3a931dcaaad8257f8fe2c2ea0b6ed6"
+    },
+    "feature-05": {
+      "html": "f00bce4f2888d47f2d01e71397c5e0401658e8ad1959e64b1480f85514e7172d",
+      "markdown": "3b7bd44412103adadf63a3117b5b78b81615e84cd95bff2c89957f1a4678f312"
+    },
+    "feature-06": {
+      "html": "2c060503eecc770d051da3c5bef46717f617421fd721b309c19aa5674f51a1d3",
+      "markdown": "c958f386b976ada97e7866abf7238eee2779a94758d2e52d682fd08c9b9878c9"
+    },
+    "feature-07": {
+      "html": "7f55273702943d4c4afdf25095c07e06ad9c517a0ccf0bdc47ef9c5ae3f031cb",
+      "markdown": "65acb99ef3c07f489743804f6ae638430aa7f4f8f641cdf32604bdd747e4c673"
+    },
+    "feature-08": {
+      "html": "119539d585a675f6b50bb6599856c4e19998de48470568cd90c387d828402b49",
+      "markdown": "1e5cb27bb67bcff47b899b1464b9f4199f8b0bde49823963404f9fc12d0366a9"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-06T06:00:15.661607+03:00",
+  "release_not_before": "2026-12-06T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 8,
+    "released_at": "2026-12-06T06:00:00.000161+03:00",
+    "release_not_before": "2026-12-06T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "bd44ec7568c5d223f95543dbb6f12e6e4e340dd567b98126e525274ede2f3625",
+        "date": "2026-12-06",
+        "article_id": "1533e3fea0b405c589fa496c916d0eccc916e61685c065b284a09c7a52ac9c9c",
+        "text_hash": "a7c24d0b93e64a39b7337e6701f2e8233cf777ef6ff6826d6a99e591e7bc897e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4dbd7ac3e60b5c214e837383f695da813a99abc944bbbcc5d1ec275296256876",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "ab7efb5d00e143db4df1dbf559a2af4e9eaf85c2d16b62083e28ec315da7fc24",
+        "date": "2026-12-06",
+        "article_id": "2fbdd383fddc12f0a6c67cfab6aee3c315f23c2a1eb8612c20dd938f5d3b01f1",
+        "text_hash": "2a6cc6e6af9c2f9c3797a4459fa5680edec9df2340bdf442a8cdf1b04f1fd7a3",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "08a0ca068501808093ea17fed66392021c04392c0f527a7edb2c657b96f2c40f",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "166628e1834aa846e42342cd0736e40000ebe43dd58addd087eb3938ffc5a40f",
+        "date": "2026-12-06",
+        "article_id": "3385bdc812d7fddc42a3681dbbbab7c5e171257aa04412d4336fefa2bec49e61",
+        "text_hash": "3df1c933afa626caf1876ee4d8c6749d661fc4a2db847ffb6d7a6d72d6b8c6b6",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "e09609d6f4ed129f576c8c8f3b8fceaff5bfef6c9c37e48f6da5308491db5962",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "e5a234e651c1d023605ded804487f2757eb1bf711543270eaa2a7900ac97f684",
+        "date": "2026-12-06",
+        "article_id": "613272be20ec77b6c536c5df39b5e0f3ff57cae97b462df5c88d085efbd33f79",
+        "text_hash": "97274b0440cbe3dfba1d93285ecf80ba358b9440e300d1668ad636816c6860a3",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d2dee2de2efc5421557feb6633d1d4526be113de2bf557865802de5e68fefa56",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "93f402e2f5d93b9da44eabea8cd59bfe364b8f17c5abfb78fffbfe085ea09f67",
+        "date": "2026-12-06",
+        "article_id": "35579f26d393dfdf50d70d2b2758523c072370322d4ad8c8652eb82dd53f0bc9",
+        "text_hash": "6d9a5700d86f8f2fc98a57122a0fb349c89032ef4ae4152326738e77b787aa46",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ca5737a01cc3efad3c3ffe479095a4b6cfbf67c7253626af0b3ad87ceb68a2a7",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "2fe16c90274a22e90227b789f572ee4fe042aa43c3ed7577540107031f931f86",
+        "date": "2026-12-06",
+        "article_id": "43c62b32426f2eaf6b658c0c043f32b9f966877c8f59f0e5209b1d9d41f1bf97",
+        "text_hash": "10f500d485e57be29575275d77c8cc3e2c73e12b633f8557a2e5dc9774a51027",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "adc4c488f894dd391b08d965d7cd75b8151032e6a9e6d5997237144cc5e7b5ad",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "680a0c0730d16683b877062ed0ba7ccf7283ef0250b823ed9b139dde62d3ea28",
+        "date": "2026-12-06",
+        "article_id": "c7341d276330ca6f06d8c89e520fc1e41cc1ce4fcec3e2b7edb5a41b26b45bd5",
+        "text_hash": "bc96ec5bd537473ef314e7865a1a7029bfca9ebe74db65ec0d243270bbe75966",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "34e34e67f20a4051cef36b8944aa681a6cd7248209a77ece1bb8190bf80adfa2",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "2a6233b2ed3371aaa774c1737dc22c74b86cdf373d854584e70823f851eefdf8",
+        "date": "2026-12-06",
+        "article_id": "d5c8685baed31e551f01a2092b821a7a8963c4b6b70c95154ceac742dee9fff7",
+        "text_hash": "edf4d50c2088f5c05cec724742de885ea6e2a6f294f171e279ded329817ea8e8",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "2928bf504c7520f37b9489791cfdfe6d36bae9251f6a0ed658e7e874223c874e",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Развитие мозга через игру",
+      "text": "Эксперты отмечают исключительную важность раннего возраста для формирования мозга ребенка. Особую роль в этом процессе играют интерактивные занятия и общение с родителями.",
+      "source": {
+        "url": "https://www.unicef.org/parenting/child-development/building-babies-brains-through-play-class",
+        "title": "Building babies’ brains through play: Mini Parenting Master Class",
+        "publisher": "UNICEF Parenting",
+        "language": "en",
+        "published": ""
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Новые рождественские альбомы",
+      "text": "В преддверии зимних праздников музыканты представили свежие рождественские релизы в самых разных жанрах. Среди новинок выделяются джазовые аранжировки классических произведений и новые авторские композиции.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/new-christmas-music-2026-john-rutter-johnnyswim-vince-guaraldi/",
+        "title": "It’s The Most Wonderful Time of the Year—for New Music - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-04T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Вопросы о Рождественском посте",
+      "text": "Опубликован материал, посвященный традициям и ограничениям Рождественского поста. Священнослужители отвечают на популярные вопросы верующих о том, как правильно провести этот период.",
+      "source": {
+        "url": "https://foma.ru/chego-nelzja-delat-v-rozhdestvenskij-post.html",
+        "title": "Чего нельзя делать в Рождественский пост?",
+        "publisher": "Православный журнал «Фома»",
+        "language": "ru",
+        "published": "2026-11-27T18:20:59+03:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Секрет древних рисунков",
+      "text": "Исследователи применили ультрафиолетовую флуоресценцию для изучения наскальной живописи в пещере Шове. Выяснилось, что рисунки сохранились благодаря естественному слою кальция.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/research-roundup-6-cool-science-stories-we-almost-missed-8/",
+        "title": "Research roundup: 6 cool science stories we almost missed",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-04T17:10:18+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Роскошные шахматные наборы из Вены",
+      "text": "Венское ателье представило коллекцию шахмат ручной работы с использованием редких материалов. Самая дорогая модель серии украшена тысячами бриллиантов.",
+      "source": {
+        "url": "https://salon.ru/news/shah-i-mat-samye-roskoshnye-shahmaty-80382",
+        "title": "Шах и мат: самые роскошные шахматы",
+        "publisher": "salon.ru",
+        "language": "ru",
+        "published": "2026-11-29"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Введение прикорма для младенцев",
+      "text": "Специалисты по детскому питанию рекомендуют начинать знакомство ребенка с твердой пищей примерно в возрасте шести летеней, продолжая при этом грудное вскармливание. Первые продукты должны быть тщательно измельчены и богаты питательными веществами.",
+      "source": {
+        "url": "https://www.unicef.org/parenting/food-and-nutrition/first-foods-for-baby",
+        "title": "Your baby’s first foods: Mini Parenting Master Class",
+        "publisher": "UNICEF Parenting",
+        "language": "en",
+        "published": ""
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Продажи автомобилей через маркетплейсы",
+      "text": "По прогнозам экспертов, онлайн-продажи машин на российском рынке продолжат расти. Ожидается, что к 2029 году доля таких сделок может достигнуть десяти процентов.",
+      "source": {
+        "url": "https://expert.ru/avto/avtodilery-delyat-prodazhi-s-marketpleysami",
+        "title": "Автодилеры делят продажи с маркетплейсами",
+        "publisher": "expert.ru",
+        "language": "ru",
+        "published": "2026-12-04T20:20:16+03:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Подкаст о вере и чудесах",
+      "text": "В новом выпуске православного подкаста священник обсуждает с ведущим отношение к церковным чудесам, мощам и мироточению. Слушателям предлагают разобраться, где проходит граница между искренней верой и суеверием.",
+      "source": {
+        "url": "https://foma.ru/ne-veryu-v-chudesa-s-ikonami-i-moshhami-ya-ne-istinnyj-pravoslavnyj.html",
+        "title": "Не верю в чудеса с иконами и мощами. Я не истинный православный?",
+        "publisher": "Православный журнал «Фома»",
+        "language": "ru",
+        "published": "2026-12-03T12:01:00+03:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "a80b1720ad64f44b6ab90a10d8f69d1aad7642e036148fcfb0381d5d62ecea2d",
+  "overview_hash": "471b65b5127805740a80efae66392c60f89761e187e4fd2f7dc63b792333a702",
+  "markdown_hash": "c790c66ebc45c6042f7c77597adb5f4b742e1c9193e34a3b8236e56ef4fdba83"
+}
