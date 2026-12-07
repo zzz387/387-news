@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-07",
+  "number": 44,
+  "policy_version": "4.4",
+  "article_count": 9,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "6ae61e8d2d25219c28a1a582854f883c7fb128f16f9665279559f398dfa33cf1",
+      "markdown": "b8ceffe63dcf8f62fb5b8014f4c73b6a5b6e2f399105b2db1a6770eb313cebef"
+    },
+    "feature-02": {
+      "html": "cc2464682d0b9d5f263f705d2c02effbd149b2b6ac8610fa5dc9b1da20470272",
+      "markdown": "c4265438375ba9090eb0ff0c5df4a3754707c79390b40d9d608355f22019b639"
+    },
+    "feature-03": {
+      "html": "24627e8f5d327051af7afd3732df99978cdd01d546c505d31b94ba685a829916",
+      "markdown": "3ffa97e38800549571b56e2fa243e3ef2955e0bc12b648bc11cce08e1ae30ad0"
+    },
+    "feature-04": {
+      "html": "4f0b560e793bc7fb0a31c715e4e8869ab7b82713c9db84c865b32966f752ecb2",
+      "markdown": "c786f966bf909966a6d06becea819d3fdb1e67273cb8037e066b93a07b93a5fa"
+    },
+    "feature-05": {
+      "html": "7b61b2c35534c8bf19770ae8227da21f2fd9007758d1d4ee6eef3a9a45d79755",
+      "markdown": "7c5157304c63dddb918bba338f97d8d2f07d61cc4ffbf597e339d89a5f31b586"
+    },
+    "feature-06": {
+      "html": "30404ec9f1f9e40fa6b36782c1dde424f4d39fb4da028f8bbd504aed1afbaf9b",
+      "markdown": "82467c712fc62af9273bafa60070f1867c64fbc555af9adfff7f9986f73567f1"
+    },
+    "feature-07": {
+      "html": "bea376ada37d469cc15649be021160831116f62fc7eceb5dd6f06c4e90ce8628",
+      "markdown": "875dbf8bc4108aa4a535549d49669f6c7c5e1b5bc58b0e9876e697678986dee5"
+    },
+    "feature-08": {
+      "html": "a09cae63208d9c2a14d758358621873d228936c19f956b0bed1fb73f339bd5ef",
+      "markdown": "490ff9a35334bebe196377d0e4f4630aaa126d6930deddf136fdc32e14c9c770"
+    },
+    "feature-09": {
+      "html": "67d94139f68cd7c77a4187eff594f77d31b1fbf143620e5e875a4e0164b80b6b",
+      "markdown": "372bc029934975f321c2250d2612a8d2ff1fc7e1e45027046411b4e1a2457e70"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-07T06:00:12.370712+03:00",
+  "release_not_before": "2026-12-07T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 9,
+    "light_notes": 8,
+    "released_at": "2026-12-07T06:00:00.000171+03:00",
+    "release_not_before": "2026-12-07T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 9,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 9,
+    "ready": 0,
+    "missing": 9,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "0655ed31183a08c004421c279352cbb516e903d149d5b1561395616ccb5affcc",
+        "date": "2026-12-07",
+        "article_id": "9bf9267833057e1a6e77cf44733043f6b8445b8036cbc889ef1c1cc6a7aa3665",
+        "text_hash": "bdcf3c4330231960ba8cf4a63e0669f3e31261a46ba96276f3edc8770849cdb9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d31e7de125736da5fe7d8f19a3677aad14cb456fe82c697627a06327181215bd",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "7169ef111466f5a96b3168ef69424a8afbe6c875fcf8ca2c76fb70167c50b57c",
+        "date": "2026-12-07",
+        "article_id": "b496a7ea94615e464eb8d8f6d62f84f0add7d5a36cbb8c8b3c309eedbae806ea",
+        "text_hash": "47b1b853c72f98b500cd3878b9c92f67202f32b121d07493013bab4091cc75eb",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "cd28144332752e04c7195f043b8d7069133659414ac4e6efe506710b778cd1a7",
+        "genre": "Конструктивизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "89091aac0c2936ee24c698d39536dad192785380d491f9c03c62661611a7a1cc",
+        "date": "2026-12-07",
+        "article_id": "8d9ba526d2fe3c6a1a9400d456545c25589d0f2937c5c0112ab886d1f4a8c6d1",
+        "text_hash": "a6249d0cc3f1512b27aec0e793a5249a9fecc5be038efdd17df9a398d1112742",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b7ef976a08ca76c9ce82d600899dc89c837fd32ab96ba529696580588cba2d67",
+        "genre": "Конструктивизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "d0ae06f0046cbc16c1d278c46e51d38ea6a21f4203df3ac12dc351cc077b466d",
+        "date": "2026-12-07",
+        "article_id": "a0537286129b927eb8656cf99c9d40b8b9fd0879f6211e23049058783b856d10",
+        "text_hash": "ff336a91ee879d92ab85478a9803d201b3c03998472d5089303c4cd21a81de97",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "add1dd9c48a46ca0a20a0296d87695ee2d7a9d9bac9a51e14672c285a7356436",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "e756ffba200718ff73319590e07e39b6f1044c53bad03d9294c99f02b5ac6c91",
+        "date": "2026-12-07",
+        "article_id": "ff6ac320d22881df1653e5ab5f65bffbc98fc317e7cb7562869183f0c88cc0bd",
+        "text_hash": "4aade799cb7db252995999202ee707a46ccb6eef62008b278b94094a4a39f9a6",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "08bc23622bec1b5608f4eb36f76bb933f432172ba5ea35c2534c586a772787df",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "37607d90833212225700bb798874cc61d324492ba53a9ab1058cc4ee461556d7",
+        "date": "2026-12-07",
+        "article_id": "1956a68813e6e3fd048a9ee2fb1822b04a105fb6d2b2155b710c012c47731d2e",
+        "text_hash": "43444ab2e24f283f48d378b450ecc659f61ad17552e8a9e66a7e6e637549ef22",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ebdb6f6ae536a91d8ad1867619f66fd9914f821f4b183b76c4a37cd48df41fbf",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "494c0941a656945309b4da7db3c69082b03a5947271bde3125739c9337c4d748",
+        "date": "2026-12-07",
+        "article_id": "9551343c2d6d6735ef38d12fe18f67c0f096e826ee286b4e198c5f4283c8ec45",
+        "text_hash": "bc38733e93a43c7323a2ef1205b68f50b043c26bda5dfabeb430473533438973",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "26628c4e7a8477df5c39b3dca68acf01026086e440f6e1e358ee9656e19d6fef",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "35eeccca2c86ef2a6f853a24b8863d585b87bb63def4e9ab48a7019756c2a22d",
+        "date": "2026-12-07",
+        "article_id": "486e711f5305e56b237be3c39bbbe26657e2ef0a42be22ad1922dd4798e4ded2",
+        "text_hash": "32699cb6141d4b2203f4499a634a229f48c5e33cba49499201e4641feda7acd4",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d766a78dd66d726f92b98fd9198fbd8240f212784d0e754acc252860980b6443",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "47de5a5e51586f0ce2b67150d55ed07749c9950b4036bc10ebccff3744cff1b9",
+        "date": "2026-12-07",
+        "article_id": "bcb76ac8dbf68a9aa979dc0bfb9733d657893a6b4ac0a58c4603f2115deda9e2",
+        "text_hash": "b307eba3748baf759aaf0dbc44d837cc7ca6961acf28ae0357fe033a36468143",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d5bbfd097f586e1dd33cd8edfba8f291cb73b656f63620ffd41a5fb86075a87c",
+        "genre": "Романтизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "Обнаружена телеграмма о нападении на Перл-Харбор",
+      "text": "Национальный архив США вернул историческую девятисловную телеграмму, отправленную из Перл-Харбора в Вашингтон в день начала нападения. Сообщение, подтверждающее атаку японских сил, было получено официальными лицами в столице 7 декабря 1941 года.",
+      "source": {
+        "url": "https://www.smithsonianmag.com:443/smart-news/a-nine-word-telegram-reporting-the-pearl-harbor-attack-has-been-discovered-85-years-after-the-date-which-will-live-in-infamy-180989984/",
+        "title": "A Nine-Word Telegram Reporting the Pearl Harbor Attack Has Been Discovered, 85 Years After the ‘Date Which Will Live in Infamy’",
+        "publisher": "Smithsonian Magazine",
+        "language": "en",
+        "published": "2026-12-04T15:17:40-05:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Закон о реформе разрешительной системы в США",
+      "text": "Президент США Дональд Трамп подписал Bipartisan American Affordability and Jobs Act (BAAJA). Документ вносит изменения в национальное экологическое законодательство, включая закон о национальной экологической политике, чтобы ускорить реализацию энергетических инфраструктурных проектов.",
+      "source": {
+        "url": "https://eos.org/research-and-developments/trump-signs-baaja-making-sweeping-changes-to-energy-permitting",
+        "title": "Trump Signs BAAJA, Making Sweeping Changes to Energy Permitting - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-04T19:10:40+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Рекордные продажи поэмы Байрона",
+      "text": "В 1814 году новая поэма лорда Байрона «Корсар» разошлась тиражом 10 000 экземпляров в день публикации. Издатель назвал такой результат беспрецедентным.",
+      "source": {
+        "url": "https://www.mentalfloss.com/literature/books/books-people-regency-era-were-reading?utm_source=RSS",
+        "title": "8 Books People of the Regency Era Were Reading",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-06T15:00:01Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Плато Маскарен в Индийском океане",
+      "text": "Подводное плато Маскарен, по площади сопоставимое с Тунисом, сформировалось около 66 миллионов лет назад в процессе раскола суперконтинента Гондвана. Этот регион, скрытый под водой, отличается наличием крупных массивов морских трав и разнообразных эндемичных видов животных.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/mascarene-plateau-guide",
+        "title": "A lost world the size of Tunisia is hiding beneath the Indian Ocean – that's teeming with incredible wildlife and home to active volcanoes",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-05T15:22:52+00:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Вопросы крещения в православной традиции",
+      "text": "Протоиерей Михаил Самохин дал пояснение по поводу принятия крещения подростками из мусульманских семей. Для проведения таинства необходимо согласие родителей и присутствие крестных родителей, являющихся православными христианами.",
+      "source": {
+        "url": "https://foma.ru/mne-12-roditeli-musulmane-kak-krestitsya.html",
+        "title": "Мне 12. Родители мусульмане. Как креститься?",
+        "publisher": "Православный журнал «Фома»",
+        "language": "ru",
+        "published": "2026-12-05T06:02:00+03:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Смерть миллиардера",
+      "text": "Уоррен Баффетт, известный американский инвестор, скончался в возрасте 96 лет.",
+      "source": {
+        "url": "https://firstthings.com/the-death-of-the-authors/",
+        "title": "The Death of the Author(s)",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-05T09:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Находка в древнем Перге",
+      "text": "Археологи обнаружили в древнем городе Перге на территории современной Турции мраморную статую женщины в натуральную величину. Скульптура датируется вторым веком нашей эры и выполнена в стиле пудицития, олицетворяющем скромность.",
+      "source": {
+        "url": "https://www.smithsonianmag.com:443/smart-news/this-ancient-city-was-once-the-sculpture-capital-of-the-roman-empire-archaeologists-excavating-its-ruins-just-discovered-a-life-size-statue-of-a-mysterious-woman-180989989/",
+        "title": "This Ancient City Was Once the Sculpture Capital of the Roman Empire. Archaeologists Excavating Its Ruins Just Discovered a Life-Size Statue of a Mysterious Woman",
+        "publisher": "Smithsonian Magazine",
+        "language": "en",
+        "published": "2026-12-04T15:13:36-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Определение поколения Z",
+      "text": "Исследовательский центр Pew определяет поколение Z как людей, родившихся в период с 1997 по 2012 год.",
+      "source": {
+        "url": "https://firstthings.com/whats-really-drawing-gen-z-men-to-catholicism/",
+        "title": "What’s Really Drawing Gen-Z Men to Catholicism?",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-04T06:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "54efae146dd379cd0e1f76419c06d3fc06de10fcda940b6dc425b3ecc4e82215",
+  "overview_hash": "4aef4218072c8700ca88532e2b381552c087601286ffccfb50966a8f29798aab",
+  "markdown_hash": "cbd8f4711bbf0d67dd5218007110c7bf25d695cc3a4ef22680f1b49f016ba181"
+}
