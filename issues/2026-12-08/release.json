@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-08",
+  "number": 45,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "b78c70f4ac5dfebba5dea4093af42659f941db6dec550ad87e9391ef520e9f77",
+      "markdown": "c398877f17aa3e2427b2836231d47b90ccf8c08de0a97adf1ec900ba70bd2a11"
+    },
+    "feature-02": {
+      "html": "90a8e9f765c12e92b4318af2cf6a429f6644d7e02f984cec9b88d26dabad3301",
+      "markdown": "3eb1cefea62b42c518e43d6380e53e0ca59adfb4407f4a2d1e77a4d0d81cb975"
+    },
+    "feature-03": {
+      "html": "2cb44b7aa7858b0838b7f9f8eb7092e28c0a791a70f160b87f51a7f55a499864",
+      "markdown": "ba85b02a482f09f490417355fe0622abdcdddd3f3b10383f67d09bbf9297a340"
+    },
+    "feature-04": {
+      "html": "fb412b541016ecd2143b473c840375f207f9b603c23defc2e4412b8e6b548aa5",
+      "markdown": "3eae62dcd28ccee82367a78dbba8ffc9b25593457d99a31de1bbb630daabd52c"
+    },
+    "feature-05": {
+      "html": "cf97ce5a809604c9ee9091bf61aa32aba7cebb9b2c58fce506d077caf87faf13",
+      "markdown": "caad3b434d8633d9d00bd895af4edc4a7606abc04c6705e4d964581ba83d250a"
+    },
+    "feature-06": {
+      "html": "fb2671bbe27ff4778f8311f400ddd16a98d7bc922ec494152f02731321b782bb",
+      "markdown": "27d408d45406b0527bb686b10df3772d7855eb5e790a0ea4e02e9d5b00f09726"
+    },
+    "feature-07": {
+      "html": "d615f48cb10405813a2242d443ddf796213998e5c3edfebdfb283ed3611ab94f",
+      "markdown": "bba068794debdf1fdfb52db2eaeb9cf9e84bdfc489650c608729ceb483a103b8"
+    },
+    "feature-08": {
+      "html": "705f2242119dfea40d7ca39b25047ec384bc75656e77d17863076ff70cf33903",
+      "markdown": "34f52c0f816eb947163f83fb029606b5a5365cc71395e72a0bc0398a2c581c99"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-08T06:00:14.274304+03:00",
+  "release_not_before": "2026-12-08T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 4,
+    "released_at": "2026-12-08T06:00:00.000206+03:00",
+    "release_not_before": "2026-12-08T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 0,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 2,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 6,
+    "light_notes": 4,
+    "light_deficit": 4,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "1b81cd0a5fcbfc64c60a8b7c0ba85f60a4a9dbfdc85984390db25ccc6dc5f175",
+        "date": "2026-12-08",
+        "article_id": "f8a192d5b5ee50a8bef61b2215024ae1d14fd549846e57c581f31561a0ac0a68",
+        "text_hash": "19a577bc7a96be1d123fe36326e61f57674b7034f15ed3305105d28460c0fe71",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ecd7cb33dc89ff58779627d34afef0bc18e85b8b2bd6196b9cdd51d0b04a2e8d",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "9ee806f856d2097f19ad50e6b241d28842feeb2cbdf0bbb846a6a349e17a3cb9",
+        "date": "2026-12-08",
+        "article_id": "ebbfa8685303ada4d1d7110435e79419af90ae574aa87e1cdaf801c5e591d7ed",
+        "text_hash": "0f69e436df43137b1e771ad8e3aa78d5139797104b8964a6eb837b79b7ce971d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "3e2348158cf6df6a470aeadd469463c1386e176666d58ce9586b9a626f1bd3ae",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "e8f0f210f6fc39c2e40782e00b725c095fb1b5aa662b00d91419e11cbb6667a6",
+        "date": "2026-12-08",
+        "article_id": "0c084f59e3cd2b596ec72f7e53e28b17b7a2fe308eddd323864f188c63244e3e",
+        "text_hash": "b66eb5256d3b5fbcc650785207e2bd4af0c5ddd9edd1275eb47511a51d29100d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "0c37a6b203ad79eeb3763b25ae322abe8a2e6ecceb983fb3c73b7a58d4e66e8c",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "cee6e534d85dd64a583d8363d646200232c86b1082495a27f416a6589f343680",
+        "date": "2026-12-08",
+        "article_id": "155346b4529ca3f497898230f884f750328d6c59179b50f0271b6e543eb95621",
+        "text_hash": "f801e4c299f921262f0075517cac99fa18c3ba71fa7e4af5f65948158d505408",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "636f24865d6df49d70874913ee0ee579decc883be8aebd566fb51129dab6ee95",
+        "genre": "Символизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "8423c80e7402b1125da864703b563914cae4495a0d82569a8bcc34a043acf1fb",
+        "date": "2026-12-08",
+        "article_id": "f0710339eb36b3255102ba846c257d950ee48273656d8f286109621cef2f36d9",
+        "text_hash": "21b8c7219fcedbca7135d14feeb07226f1f78c0ae07cc6c5f52bc2d18cb49212",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "fba09aebb601e64f6261078d0f89818d294f9c9e5f3fb12848f0e1a66a25623b",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "17516902021bc075a42cc8c2cb66e53e5d14fc11b32cec5a003b6c7a050b808b",
+        "date": "2026-12-08",
+        "article_id": "b8e73e41e3944d8f80961f3b01bd019a42040fc4215ba6bc552fc54527ea4ef2",
+        "text_hash": "d9caa5523c15fd5680941e4239e3f44f1c212a210f2aded90a836a3d5a1f1753",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "fbf9de638613c864f1cd96d29acf589136a3b4cc8362d81bd4f28a6ce1b6dded",
+        "genre": "Футуризм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "43d34a92c97371098b9107c7375d50783148f7f8d0c7844de0588a24cd7b51d4",
+        "date": "2026-12-08",
+        "article_id": "b34a6b5966335e6237ee28a60274126a0d9eda2bc2a8acb09496ca5cbdb43176",
+        "text_hash": "244ee9d09815cdd67b07e92117ee4308e0b6cccea5c79187363175dc399f0fe2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "cc3106c75cf585b81c9b9e727a29220f6ddd88ca1bf8b61f68f1a5c50633aaf3",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "39dd855a840631381ef40dc6ede84abdac0fa95c76c3b84d4a326589c5c81cae",
+        "date": "2026-12-08",
+        "article_id": "afc15ac7c9013cd3a0fd9b9d883e23a9e3f0d76165b96adff634c29ecead322a",
+        "text_hash": "2837a1535b79f0218621e2481b8f5379ed79b0554d1838e697376fec3422351f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "a07f75833d6560d865ba21be839af3dcd74d36c4130d346d21accd63ee19a135",
+        "genre": "Конструктивизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Удивительные птицы-носороги",
+      "text": "Семейство птиц-носорогов насчитывает около 62 известных видов, обитающих в тропических и субтропических регионах Африки, Азии и Меланезии. Самым мелким представителем является красный карликовый птиц-носорог длиной около 30 см, а самым тяжелым — африканский кафрский рогатый ворон, масса которого достигает 6,3 кг.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/hornbill-bird-guide",
+        "title": "It mates for life, has one of the most extraordinary beaks in the world and can grow as tall as a full length mirror",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-06T19:33:51+00:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Необычная праздничная инсталляция в Москве",
+      "text": "Перед новогодними праздниками около московского ресторана «Северяне» на Большой Никитской установили инсталляцию в виде скелета неизвестного науке существа. Арт-объект сочетает в себе череп с рогами и туловище, напоминающее доисторическую рыбу, дополненное светящимися глазами и инейным покрытием.",
+      "source": {
+        "url": "https://moskvichmag.ru/gorod/okolo-restorana-severyane-ustanovili-installyatsiyu-v-vide-skeleta-nevedomogo-gibrida/",
+        "title": "Около ресторана «Северяне» установили инсталляцию в виде скелета неведомого гибрида",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-07T16:43:02+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Новый тактический фонарь от Olight",
+      "text": "Компания Olight выпустила новый многофункциональный тактический фонарь ArkTac Ultra, объединяющий пять различных типов подсветки и встроенную лазерную указку. Устройство получило прочный алюминиевый корпус, класс водонепроницаемости IPX7 и программируемую тыльную кнопку.",
+      "source": {
+        "url": "https://www.popularmechanics.com/adventure/outdoor-gear/a74577328/olight-arktac-ultra-flashlight-review/",
+        "title": "The New Tactical Flashlight From Olight Provides Serious Utility in a Sleek Frame",
+        "publisher": "Popular Mechanics",
+        "language": "en",
+        "published": "2026-12-07T21:31:46Z"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Перезапуск бренда «Эльдорадо»",
+      "text": "Сеть магазинов «Эльдорадо» решила сменить формат и превратиться в хард-дискаунтер под названием «Эльдо». В ассортименте обновленной торговой сети появятся товары для спорта, хобби, детей, животных и автомобилистов. Окончательный переход на новую концепцию намечен на 2027 год.",
+      "source": {
+        "url": "https://moskvichmag.ru/gorod/eldorado-prevratitsya-v-hard-diskaunter-eldo/",
+        "title": "«Эльдорадо» превратится в хард-дискаунтер «Эльдо»",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-07T07:55:35+00:00"
+      }
+    }
+  ],
+  "light_count": 4,
+  "homepage_hash": "4627e860054c08806c14eb63af90b01705d02ac8fec836660a1fc513ca2d2998",
+  "overview_hash": "e1ca72404f39c1fd57f36710fc03a9134558579e29fff5456c1e73f57b60e5e6",
+  "markdown_hash": "8caaeb46372d8a77640eb29f844c53c1134bc6d3acf953232ebe59dbb3fc8f03"
+}
