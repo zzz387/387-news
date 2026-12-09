@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-09",
+  "number": 46,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "232535a1e632084389de0c4efbba39a3d945faa9655c3ba424bcbc064022a142",
+      "markdown": "b982518d98b8ec06a60149896e61fe08587fbb2706fb10de4807d3c396eed103"
+    },
+    "feature-02": {
+      "html": "616122733a3d1a96148d57e4f7f4f1ac689a6fc191c44c15b10384d77f863411",
+      "markdown": "9d241b6041f03f156cd9a3d8a2025f1345753d40c8649eb46199a4e854621385"
+    },
+    "feature-03": {
+      "html": "bac209ce3875379e37d8bbad128ca2f3030d8b95d67e18e65875e9e56c01830f",
+      "markdown": "72301e74028edcf80eeb98847ed94de6649db7d044b1c3ca6abf1f54d3e590bf"
+    },
+    "feature-04": {
+      "html": "92e8c4880fcca352af2c9258d7b98390efc3aae549c5d5fd9228c93b3915ee7d",
+      "markdown": "ac758618d6c3951a923746ab5ded65f2b68583347adab5474458bf29146f1b1b"
+    },
+    "feature-05": {
+      "html": "39909f6506a019b9083126a9e5c857ae487b2717e546f8739ecb07fa27e41b32",
+      "markdown": "f140ae39fceb4753af76be94555977bd464b456d22f39b2eac62980b8d0487ab"
+    },
+    "feature-06": {
+      "html": "3cb5200c4531073d3f42e7ce6a0805bf33a6f295db70008ad5adbe5ee90a311f",
+      "markdown": "4fc74595c326952d721e50e06996c0b1ca3e596ed3d5cb7836f69fa8660a869c"
+    },
+    "feature-07": {
+      "html": "2cb5f086a9d032937cc978b9595a0ee401e2452216b5770be6663105c592dd45",
+      "markdown": "9c48c1a5fcee4f1e56b7571d91b85429b73491853436dedf71198a071d3fb087"
+    },
+    "feature-08": {
+      "html": "ef81a1eed6b2ee91ca89856b19f0061ab87dcc15b73a0599f5325e056e031786",
+      "markdown": "a703bb31eb32f31d8be70c21a2cff826e6a0ab9f33f6af829fd452e08800e542"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-09T06:00:13.889198+03:00",
+  "release_not_before": "2026-12-09T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 5,
+    "released_at": "2026-12-09T06:00:00.000182+03:00",
+    "release_not_before": "2026-12-09T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 3,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 5,
+    "light_deficit": 3,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "520ca7ffc8fdec2862e226d1f7edbbfe6a6551328351ade857fc3f28f4487fa1",
+        "date": "2026-12-09",
+        "article_id": "839d2b59c21ccbfad2cd4510a6a66ad8473c9fba7e2b33568767c29489e8ae0f",
+        "text_hash": "826a73818764a690aa950ed1b555afd5ca886029966cad0e406416353a982790",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b3e1ee225d46a5d7580eda4ecb7863b6751eb1150ea2c8a6f9f7778a298a17e9",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "89d03ad9d1535b0a69d4c0948b0ea79dd10f34dffd47cdf9c15e68cded1052d5",
+        "date": "2026-12-09",
+        "article_id": "fc87dc769c7b24ebb76f68b510b3b11eb7a7964d4dee5d4c18ea6dc0d8d5583f",
+        "text_hash": "1362bab5708e5d09583019b583bad8d2280f621eb9741c2aeec68fafdfcbde11",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "3d64b21cc71d402c36308342c681b55a73ae4701655298a117c0da62e9176bd4",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "1fc4915e32c6f606011c2e525b0ef24e1dc8db871a8189f2adbb6ca7547d413a",
+        "date": "2026-12-09",
+        "article_id": "08ba02cb840e6156a67a74fe4f45ed3d895467509349d19deb32b0f96e38682a",
+        "text_hash": "3eeb7acf37ba8b23fc4c6bcfaa18b2a32e43b9d40010a7d2bc92659f2c02ec37",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7fb5276de3ba9f01337f8024634b52154f628d2e17a49e076ccbcd01e4eeb848",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "799a026b741e1a40e78fd33fb03e2bd54158a9fe1203ab32e740b1d81e0f2d37",
+        "date": "2026-12-09",
+        "article_id": "d81e9cb8a2098a6f049a4fb9d1ab8b049137a14bb88bb6867c08712fd685a4d9",
+        "text_hash": "e41ea02230718f5b4035353b13e62330d2d5907f9c86ff8452461567e537ba38",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8bdeef5b0874c6cf1533a0a92f7a3aa89dbc6d101cf697921c33a2ace2b62634",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "323ee4d046af6fd6ee62cd7a41883a930614c8e9806c9d91c68e47c20a39ed2b",
+        "date": "2026-12-09",
+        "article_id": "6fb22b13f454ff00cc2add7f8b091756dc10752d4cb4708b2d163c94185eb036",
+        "text_hash": "2631006a8fa2ab9a5d4825e90f09b9424f44093b5f375bab0718600409e45529",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "58b108bae577686b30b9ef5b3aac25ab475ece88ee5c01fee384cf442cc06be7",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "a261b03f47686ffeff0f1002ba996b918c39f47353cee23f24f4faad8b5f6933",
+        "date": "2026-12-09",
+        "article_id": "a20e4dbfe59459200081600c2b341e3bc259230d17c775948cc785307505f286",
+        "text_hash": "c33d93eb902aa06f13029fed7c16196d823926f5d0b9a0ce4369d1d830e457a0",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "14aa963baba497023629e6edd10198be5229959c21ca88052d56c74f58a6c346",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "431b5b443cc96d5cb165af8421b2c1a6e7b8db146fbefa7ceda97d5e2ac7740b",
+        "date": "2026-12-09",
+        "article_id": "ce97fe0ad1807f5e16f7bb5bb358efd8a31b4df76937b6f95042c409a97907b6",
+        "text_hash": "43151dbe4dcd3f579fd729d68edb5a9b0086ce628061835dc051c0eef46b979e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b490a754820ad7b002551b0567001680c12b6eef69755561f85751ab3fc8e7f0",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "ff5e0c5047269b9c350a97552b17dfe77330cbef64a1a9b8a3b6efba655c98bd",
+        "date": "2026-12-09",
+        "article_id": "45657d9299004ce84bbb2c09cbbae982fa9303be288747f821482e5ac9442ae8",
+        "text_hash": "2a7790b424cfec02f146c74be0e658db90ec1c546aa81b9debb002aea45f45c2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "af0f7b165613cd44d91448ccd42ed2992d53dd2a23576b0237a54ee7384fbdda",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "История успеха электронных питомцев",
+      "text": "Цифровые питомцы Тамагочи с момента своего появления разошлись по миру тиражом 100 миллионов экземпляров. Их популярность вновь выросла благодаря взрослым пользователям, стремящимся поделиться воспоминаниями о детстве с новым поколением.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream/",
+        "title": "Why nostalgia and retro tech went mainstream this year",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-08T04:40:15-05:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Оценка возможностей Центра Годдарда",
+      "text": "Национальные академии наук, инженерии и медицины США опубликовали независимый доклад о состоянии Центра космических полетов имени Годдарда NASA. В отчете отмечается, что сокращения штата и быстрая реорганизация инфраструктуры создали определенные риски для будущих космических миссий.",
+      "source": {
+        "url": "https://eos.org/research-and-developments/cuts-and-closures-compromised-goddards-mission",
+        "title": "Cuts and Closures Compromised Goddard’s Mission - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-04T18:58:06+00:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Инициатива по ограничению продажи пиротехники",
+      "text": "В Государственную Думу поступило предложение ограничить розничную продажу фейерверков для граждан. Инициаторы предлагают разрешить использование пиротехники только профессиональным командам в специально отведенных зонах.",
+      "source": {
+        "url": "https://moskvichmag.ru/gorod/radost-moskvicha-v-gosdume-predlozhili-zapretit-prodazhu-pirotehniki-na-novyj-god/",
+        "title": "Радость москвича: в Госдуме предложили запретить продажу пиротехники на Новый год",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-08T09:11:31+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Скорость реакции в птичьих стаях",
+      "text": "Ученые установили, что стаи птиц меняют направление движения быстрее, чем это могла бы сделать отдельная особь. Время реакции отдельного скворца составляет около 38 миллисекунд, в то время как коллективный поворот всей стаи может происходить за 15 миллисекунд.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/how-flocks-of-birds-fly-close-together",
+        "title": "\"Each individual must follow three basic rules: move in the same direction as your neighbour, stay close to them, and avoid collisions.\" Sounds simple enough",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-07T16:49:29+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Исторический контекст беженцев",
+      "text": "Конвенция о статусе беженцев 1951 года была принята для урегулирования последствий масштабных перемещений населения в Европе после Второй мировой войны. Документ закрепил ключевые правовые критерии для защиты лиц, спасающихся от преследований.",
+      "source": {
+        "url": "https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative",
+        "title": "Deciding who belongs is not a state’s prerogative",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-07T11:00:00.000Z"
+      }
+    }
+  ],
+  "light_count": 5,
+  "homepage_hash": "3ed3c5663f8d4c6063dcf48cf1a7f1698356ca65fabcee2a0769c9055091d1dd",
+  "overview_hash": "9eb9a9187a8702b859155f975b29fdeb6bb34ace8f98391e59fdabc608fa52a4",
+  "markdown_hash": "569f66e43f27f03e55453a582f47ea306683d7b1380c853b8bd6337c9107e8d5"
+}
