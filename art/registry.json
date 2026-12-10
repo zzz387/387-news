@@ -44408,6 +44408,137 @@
           "www.artic.edu"
         ]
       }
+    },
+    "303656041be6c4bf3829e7dbc1d9cdc54bb9a54cb0a6c08a0b7c9ab1dccfe829": {
+      "genre": "Графика тушью",
+      "at": "2026-12-10T18:16:09.924892+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 7,
+        "smk/ink": 3,
+        "cleveland": 2
+      },
+      "checked_ids": [
+        "aic:15190",
+        "aic:79064",
+        "aic:94035"
+      ],
+      "added": [],
+      "code": "TimeoutError",
+      "retry_after": "2026-12-11T00:15:52.226170+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Ink",
+        "pages": {
+          "aic": 7,
+          "smk/ink": 3,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-11T00:15:52.226170+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "7644b14dbe2784d01778ba2a8656d7d26ea08f9620a72337aad0f336bf796fc1": {
+      "genre": "Японская гравюра",
+      "at": "2026-12-10T18:16:26.709587+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "smk/japanesewoodblock": 3
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "TimeoutError",
+      "retry_after": "2026-12-11T00:15:52.226170+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Japanese woodblock",
+        "pages": {
+          "aic": 4,
+          "smk/japanesewoodblock": 3
+        },
+        "retry_after": "2026-12-11T00:15:52.226170+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "78986bb6b7c6cbb999e63887d70217a5a0fac6b0dc935e7d2ef65d75a24a0871": {
+      "genre": "Акварель",
+      "at": "2026-12-10T18:16:43.574764+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 2
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "TimeoutError",
+      "retry_after": "2026-12-11T00:15:52.226170+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 4,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-11T00:15:52.226170+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "5c97891c337b140e299835ede20d4b61ef77150a2764a8db84c30e94ed6f30e4": {
+      "genre": "Масло",
+      "at": "2026-12-10T18:17:01.655413+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 2
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "TimeoutError",
+      "retry_after": "2026-12-11T00:15:52.226170+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Oil on canvas",
+        "pages": {
+          "aic": 5,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-11T00:15:52.226170+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "27a334d4e586d0f87914ebc370de0fede387e10d84154fc0222d3d522df9d3a5": {
+      "genre": "Офорт",
+      "at": "2026-12-10T18:17:18.534421+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 2
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "TimeoutError",
+      "retry_after": "2026-12-11T00:15:52.226170+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Etching",
+        "pages": {
+          "aic": 4,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-11T00:15:52.226170+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
