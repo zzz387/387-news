@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-10",
+  "number": 47,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "9d97e40f75845dca347bb00fe01b3efd88cf44b58d21d06651347ac42df29ca2",
+      "markdown": "771d5911476be97ea9f46272612a7951e51b44cc8cb0710e63804577e604b0b4"
+    },
+    "feature-02": {
+      "html": "aa5237ef4f993cbf1e0215a929b2fc44ed2cebcfbe94a010f6c587b311a227a2",
+      "markdown": "5929cd77b21ff310ea030eb60401b878fc87c78c97333ddfbffcb90f70de1e9f"
+    },
+    "feature-03": {
+      "html": "a009a786c1a237f136492f42292a1526a62c58711a8eee63f85eacafee6b0664",
+      "markdown": "2e3a90394a817ff28517a02759ab5fd3852f0f672df9f64de7ed5fa41ddaee8b"
+    },
+    "feature-04": {
+      "html": "e27c83dd6912f93a96730128ea7f59ec9db35563182b77f5c9dbb02013d3c77b",
+      "markdown": "07ee71703f1991880f6b14e6bc6428277dd302113f7ca21086d0634b4f8c2d0a"
+    },
+    "feature-05": {
+      "html": "7b14709d21c79a12b12bfcbb92d1ea5dea1840580bb2ad354d1da8e3ec233ffd",
+      "markdown": "7a9655a59586510997fbe1307683d7f46b4e49465e21391f38dec36a23466e97"
+    },
+    "feature-06": {
+      "html": "6e77f621f651bf2985cd7fd13ff944c516eb2ed9c5b18b89e5dafd5f9913f280",
+      "markdown": "77242efad332a3716db6df699cf7351a31c8216bf0d134e5ca732608aa7c7b24"
+    },
+    "feature-07": {
+      "html": "ca9c6a23755cd61b06838ff5b1c76a3e497bdbe54737fc2bd8e742594e647987",
+      "markdown": "f7dc724dbfddebd2a8653de23896e4860503fd862ea7601f20a257512f847a8c"
+    },
+    "feature-08": {
+      "html": "3c8875169f84f34f3ca1c8e3ec9ad9e91fc1de56ae9874c0cabf9e886878bbf2",
+      "markdown": "58a2d0514eb21ddc060421715547d19f6316db272bb7aee293502ff95a4b4ded"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-10T06:00:12.243172+03:00",
+  "release_not_before": "2026-12-10T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 8,
+    "released_at": "2026-12-10T06:00:00.000179+03:00",
+    "release_not_before": "2026-12-10T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 3,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "ccf6efb7b5c7fad43452dc2f2329bc69e45c8c7f8b38ea3b8117ce1f03132201",
+        "date": "2026-12-10",
+        "article_id": "2639884ca601906b4eaa5f1ef2cdf9afbdd447122fee99d3bc5fc1f33a7dc8f6",
+        "text_hash": "2aba47f70e4b218947ad55d184d35f4a94044630627d90326464179a93ce7b80",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d689124f23cf822739f9aeff47001587c2ad68a1f007dbad9f70d3f8bae6f02e",
+        "genre": "Символизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "fc7920b74527b2c21e5992fdc0959a0efa2a58b104ec8d33a3657c336de0ed8e",
+        "date": "2026-12-10",
+        "article_id": "49e7c6b3809c46f1371441e740efcbc44496d0b1517be8b8ed3e2af9ea904ae0",
+        "text_hash": "f8bb50e0c5a4f43d846c7e5c39258b0e04ba3eeea599df057029e98059c46523",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c247f653dc12a4ed021973f6786238c164bd06d79817c4e3cd4b34a22cd294e3",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "a6153333b99ed23b91a52425d97f1f567c7f206d0d81b16c0c7a1bbeff70d899",
+        "date": "2026-12-10",
+        "article_id": "f6f234a7dd46e16ae98df12c90326df11651f01a03809a8112760cd49a5a8fac",
+        "text_hash": "0a5e228a3ac6273fba98cc00bc813d199018d5eb7d7eacc3b69e3978b78d36ea",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "2970c0e45899436d5ac70ce4a03daadef211e9b773097efb208223fa532ea25e",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "0bbab200b71585fbfef8b299be221b9fa5b1eb789a958b1fd97ce5d02dba20df",
+        "date": "2026-12-10",
+        "article_id": "2b5abb33d8af2671cd18e01523283c212df47ac5facf706a3e9666fdf8152014",
+        "text_hash": "2aa2c75f3d019b6db77eac29948dfd907dc68483964d51a7921c23c3b71912bb",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "3652470a92de86d01341cd9c582ab3f1526459ff7483544def73ed09fa324e4e",
+        "genre": "Символизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "79c66fec44b0baeec6a31d3dfb9a9ba008970d8842aac515709c675424ca7bca",
+        "date": "2026-12-10",
+        "article_id": "f017ea5f75e2823befefe3a5422948b948debbde0d7fdf9f9fdae3825096cb22",
+        "text_hash": "8bb0ff4d4f3b1ac10ce94f1fa109489ecfe59e08f6bc59e82a3137ca453b708a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b4368f9628098fd4c1588a9f0fb0bbeaa9a7609a6e146236c1eea049e6acbaa2",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "8df65aae2cdf2a63be3d0e1d993d4cb45a2cc300c0985b8fd278fa91ae8363cc",
+        "date": "2026-12-10",
+        "article_id": "b159e577aee1155ae213e2e2e20c9c888754e28ea135651c81a931ae5a4c46b3",
+        "text_hash": "19dc068d8be5f4e417f22c6ba868016635164e422e351184e52b5381e5fc55a2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "16facbd78027a78861247e045158cfb1f083c7dc45bcf1eb9d587e4d464167cc",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "e6777676a7ce3c571e52d83285be3e01f378bc96bf9e456eb293ded8dcc52b16",
+        "date": "2026-12-10",
+        "article_id": "034637fc942964de11ecdce344b698950aaab9759b1f2c3cc5c28296982ac58a",
+        "text_hash": "109fd965c5553ca99597583c64b91d75012e82b6344a7fa2a3054665f5a1d680",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "32936a1a72445e0bf47be7607cbd43a852a55cfe6b3facc9ac9fda5b54858bf9",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "0122b47e909ae19350bb906a676cf961ea1c02f773c9216417dfed7b44132311",
+        "date": "2026-12-10",
+        "article_id": "ad8b8cc1e75a2e0cc580e53ca59ba167531130e2047acc52ad044644a9753c1b",
+        "text_hash": "e4f7642ec7487c91c77ecea89279c961a5fbd4669757cd57225e7f6cd7292980",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d3c3e3af7976ca53a3a67329dd1c960f4c68eee9b0b61c4249e8679534f4b32e",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Новые двигатели для низких орбит",
+      "text": "Разрабатываются электрические двигатели, способные использовать атмосферные газы в качестве топлива для поддержания спутников на сверхнизких орбитах. Эта технология позволит аппаратам дольше оставаться в космосе, не полагаясь на ограниченные запасы ксенона.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
+        "title": "Air-breathing engines are in a race for the lowest Earth orbits",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-04T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Карьера модели Верушки",
+      "text": "Верушка фон Лендорф оставила значимый след в мире высокой моды и фотографии. Ее совместные работы с Ричардом Аведоном и участие в кинофильме «Фотоувеличение» сделали ее одной из самых узнаваемых фигур индустрии своего времени.",
+      "source": {
+        "url": "https://apollo-magazine.com/veruschka-model-fashion-vogue-richard-avedon-blow-up/",
+        "title": "In praise of Veruschka, model citizen",
+        "publisher": "Apollo Magazine",
+        "language": "en",
+        "published": "2026-11-27T15:38:51+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Меркантилизм в древнем Адене",
+      "text": "В период с X по XV век порт Аден в Йемене был ключевым торговым центром. Купцы из Индии, Африки и арабских стран обменивались там текстилем, пряностями, золотом и другими товарами.",
+      "source": {
+        "url": "https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role",
+        "title": "We need to rethink global capitalism to see Asia’s role",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-08T11:00:00.000Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Ранний путь телеведущего Стивена Малхерна",
+      "text": "Стивен Малхерн в возрасте 17 лет стал одним из самых молодых участников британского клуба иллюзионистов Magic Circle. До начала телевизионной карьеры он работал аниматором в компании Butlin’s, выступая перед аудиторией до двух тысяч человек.",
+      "source": {
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/06/stephen-mulhern-presenter-magician-looks-back-interview-the-accidental-tourist-ant-dec",
+        "title": "Stephen Mulhern looks back: ‘Simon Cowell stood in front of me, nose to nose, and said, Not. Good’",
+        "publisher": "the Guardian",
+        "language": "en",
+        "published": "2026-12-06T14:00:59.000Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Творчество Франца Марка",
+      "text": "Немецкий художник Франц Марк, один из основателей объединения «Синий всадник», в своем творчестве часто обращался к образу животных. Он стремился передать их внутренний мир через яркую цветовую палитру и экспрессивные формы.",
+      "source": {
+        "url": "https://apollo-magazine.com/franz-marc-blue-rider-painter-exhibition-review/",
+        "title": "The animal passions of Franz Marc",
+        "publisher": "Apollo Magazine",
+        "language": "en",
+        "published": "2026-10-26T11:44:00+00:00"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Жизнь без смартфона",
+      "text": "Опубликована книга Огаст Лэмм, посвященная опыту отказа от использования смартфонов и современных цифровых устройств. Автор утверждает, что такой выбор позволяет вернуть внимание и повысить качество повседневной жизни.",
+      "source": {
+        "url": "https://firstthings.com/the-case-for-ditching-your-smartphone/",
+        "title": "The Case for Ditching Your Smartphone",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-08T06:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Судебное разбирательство в отношении архиепископа",
+      "text": "Суд епископов официально признал архиепископа Стивена Вуда виновным в нарушении пастырских обетов. При этом обвинения в аморальном сексуальном поведении были отклонены за отсутствием доказательств.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/acna-archbishop-steve-wood-guilty-not-guilty-trial-sexual-immorality/",
+        "title": "ACNA Archbishop Guilty of Violating Vows, Not Guilty of Sexual Misconduct - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-03T15:12:10+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Клуб библиофилов Гролье в Нью-Йорке",
+      "text": "Клуб Гролье, основанный в Манхэттене, на протяжении многих лет является местом притяжения для любителей книг и коллекционеров редких изданий. Он служит площадкой для изучения истории книгопечатания и сохранения литературного наследия.",
+      "source": {
+        "url": "https://apollo-magazine.com/grolier-club-new-york-thomas-phillipps-bibliophile/",
+        "title": "Inside the Grolier Club, a book lover’s paradise in Manhattan",
+        "publisher": "Apollo Magazine",
+        "language": "en",
+        "published": "2026-10-26T12:30:00+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "790ba6c6101408078cfaff6e2377cfc5a641b12c5e6cf1ecf0599efacb4eceaa",
+  "overview_hash": "56f41d2870e40df804f85d572391f1642e8bf6fc9dcc681761d63c539539ac76",
+  "markdown_hash": "bf2199913a1e59ecef693f32fa253573103934c8a532da54970b033fccfe3542"
+}
