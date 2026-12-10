@@ -9,35 +9,35 @@
   "preview": false,
   "pages": {
     "feature-01": {
-      "html": "9d97e40f75845dca347bb00fe01b3efd88cf44b58d21d06651347ac42df29ca2",
+      "html": "bb139c683f8997a944cdc3df77cb1478eefb251e0f4b0ae3e84ac6dae06a1c05",
       "markdown": "771d5911476be97ea9f46272612a7951e51b44cc8cb0710e63804577e604b0b4"
     },
     "feature-02": {
-      "html": "aa5237ef4f993cbf1e0215a929b2fc44ed2cebcfbe94a010f6c587b311a227a2",
+      "html": "fa074a2ebd97d0388241c06ed3da12916e20e5a0c4a2e74a1c3bd9b802cc6b99",
       "markdown": "5929cd77b21ff310ea030eb60401b878fc87c78c97333ddfbffcb90f70de1e9f"
     },
     "feature-03": {
-      "html": "a009a786c1a237f136492f42292a1526a62c58711a8eee63f85eacafee6b0664",
+      "html": "b76eff5d50aeb8bd5b0470f4d8d5677dbc16398dd180d57651c47fca4853dda3",
       "markdown": "2e3a90394a817ff28517a02759ab5fd3852f0f672df9f64de7ed5fa41ddaee8b"
     },
     "feature-04": {
-      "html": "e27c83dd6912f93a96730128ea7f59ec9db35563182b77f5c9dbb02013d3c77b",
+      "html": "2b7791e380618ce4aca6d15531852c72c2afe7e6570a7aaca38b47664c10a21b",
       "markdown": "07ee71703f1991880f6b14e6bc6428277dd302113f7ca21086d0634b4f8c2d0a"
     },
     "feature-05": {
-      "html": "7b14709d21c79a12b12bfcbb92d1ea5dea1840580bb2ad354d1da8e3ec233ffd",
+      "html": "8a4f17e9b772a3f97b9ac93b537d4aec7716d8bffd8f102e28c30a303a858eee",
       "markdown": "7a9655a59586510997fbe1307683d7f46b4e49465e21391f38dec36a23466e97"
     },
     "feature-06": {
-      "html": "6e77f621f651bf2985cd7fd13ff944c516eb2ed9c5b18b89e5dafd5f9913f280",
+      "html": "f26a112a73ab8197209e8a52256b78e818360a119bf58e857d89a183dc192e05",
       "markdown": "77242efad332a3716db6df699cf7351a31c8216bf0d134e5ca732608aa7c7b24"
     },
     "feature-07": {
-      "html": "ca9c6a23755cd61b06838ff5b1c76a3e497bdbe54737fc2bd8e742594e647987",
+      "html": "1990fd6f62d31a6eb28c244d32443dc4340823e3663fc07f4ce504318c6ce58f",
       "markdown": "f7dc724dbfddebd2a8653de23896e4860503fd862ea7601f20a257512f847a8c"
     },
     "feature-08": {
-      "html": "3c8875169f84f34f3ca1c8e3ec9ad9e91fc1de56ae9874c0cabf9e886878bbf2",
+      "html": "837ba6148ed37a87483a82c5dc1909db7fe19aa409312fb9186f68bdd1893738",
       "markdown": "58a2d0514eb21ddc060421715547d19f6316db272bb7aee293502ff95a4b4ded"
     }
   },
@@ -82,13 +82,2782 @@
   },
   "admission_reason": "AFTER_RELEASE_VERIFIED",
   "mosaic_revision": 3,
-  "illustrations": [],
+  "illustrations": [
+    {
+      "key": "ccf6efb7b5c7fad43452dc2f2329bc69e45c8c7f8b38ea3b8117ce1f03132201",
+      "article_id": "2639884ca601906b4eaa5f1ef2cdf9afbdd447122fee99d3bc5fc1f33a7dc8f6",
+      "description_hash": "d689124f23cf822739f9aeff47001587c2ad68a1f007dbad9f70d3f8bae6f02e",
+      "genre": "Символизм",
+      "ratio": "3:2",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "2aba47f70e4b218947ad55d184d35f4a94044630627d90326464179a93ce7b80",
+      "protocol": 2,
+      "article_slug": "feature-01",
+      "sha256": "fdae35285c56653a039cfcdd56d5c37b1304c90fc71513e0b49b5bf66e23a6c7",
+      "width": 768,
+      "height": 512,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "ec4a94f354c52b2c8a4134f58581afb9b2594d1ad89261868a9f43f8373531b1",
+      "reference_title": "The Race Track (Death on a Pale Horse)",
+      "reference_artist": "Albert Pinkham Ryder (American, 1847–1917)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/ec4a94f354c52b2c8a4134f58581afb9b2594d1ad89261868a9f43f8373531b1",
+      "reference_artwork_ids": [
+        "080abad448e544ca3d67ba00b4835c2e88709f8e10e57d5723bcca21d516943b"
+      ],
+      "reference_sha256": [
+        "3b7a2e34a6f135c5518565bd6b331a4e8282f8dd06a0d19736e45df78a2decfa"
+      ],
+      "selected_reference_id": "080abad448e544ca3d67ba00b4835c2e88709f8e10e57d5723bcca21d516943b",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.69368,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.5624,
+        "palette_diversity": 1,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "3b7a2e34a6f135c5518565bd6b331a4e8282f8dd06a0d19736e45df78a2decfa",
+        "groups": [
+          {
+            "color": "#584d25",
+            "share": 0.1032,
+            "lab": [
+              32.955,
+              -1.303,
+              25.152
+            ]
+          },
+          {
+            "color": "#19120b",
+            "share": 0.0994,
+            "lab": [
+              5.993,
+              1.926,
+              4.484
+            ]
+          },
+          {
+            "color": "#20170e",
+            "share": 0.0969,
+            "lab": [
+              8.582,
+              2.92,
+              6.967
+            ]
+          },
+          {
+            "color": "#1f140c",
+            "share": 0.0914,
+            "lab": [
+              7.391,
+              4.233,
+              6.174
+            ]
+          },
+          {
+            "color": "#2a2011",
+            "share": 0.0877,
+            "lab": [
+              13.021,
+              2.319,
+              11.727
+            ]
+          },
+          {
+            "color": "#6a5e31",
+            "share": 0.0862,
+            "lab": [
+              40.068,
+              -1.748,
+              27.359
+            ]
+          },
+          {
+            "color": "#271b0f",
+            "share": 0.0858,
+            "lab": [
+              10.92,
+              3.997,
+              9.904
+            ]
+          },
+          {
+            "color": "#2b2817",
+            "share": 0.0849,
+            "lab": [
+              15.968,
+              -1.865,
+              11.702
+            ]
+          },
+          {
+            "color": "#3e3519",
+            "share": 0.0785,
+            "lab": [
+              22.446,
+              -0.401,
+              18.976
+            ]
+          },
+          {
+            "color": "#362a14",
+            "share": 0.0777,
+            "lab": [
+              17.877,
+              2.191,
+              16.358
+            ]
+          },
+          {
+            "color": "#796c3e",
+            "share": 0.0586,
+            "lab": [
+              45.823,
+              -1.683,
+              27.496
+            ]
+          },
+          {
+            "color": "#201b11",
+            "share": 0.0495,
+            "lab": [
+              10.042,
+              0.464,
+              7.426
+            ]
+          }
+        ],
+        "dominant": [
+          "#584d25"
+        ],
+        "secondary": [
+          "#584d25",
+          "#19120b",
+          "#20170e",
+          "#1f140c",
+          "#2a2011",
+          "#6a5e31",
+          "#271b0f",
+          "#2b2817",
+          "#3e3519",
+          "#362a14",
+          "#796c3e"
+        ],
+        "accent": [
+          "#201b11"
+        ],
+        "temperature": "warm",
+        "saturation": "high",
+        "saturation_value": 0.557,
+        "lightness": 18.83,
+        "dark_share": 0.77,
+        "light_share": 0.0,
+        "contrast": "moderate",
+        "contrast_value": 37.6
+      },
+      "art_movement": "symbolism",
+      "medium": "painting",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MISMATCH",
+        "lab_distance": 50.711,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.557,
+        "generated_saturation": 0.697,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "fdae35285c56653a039cfcdd56d5c37b1304c90fc71513e0b49b5bf66e23a6c7",
+          "groups": [
+            {
+              "color": "#6a3120",
+              "share": 0.1388,
+              "lab": [
+                27.753,
+                23.98,
+                22.514
+              ]
+            },
+            {
+              "color": "#dd6c18",
+              "share": 0.1106,
+              "lab": [
+                58.196,
+                39.762,
+                61.144
+              ]
+            },
+            {
+              "color": "#2a1c22",
+              "share": 0.0971,
+              "lab": [
+                12.21,
+                8.099,
+                -1.381
+              ]
+            },
+            {
+              "color": "#8d3919",
+              "share": 0.0926,
+              "lab": [
+                35.323,
+                33.89,
+                36.373
+              ]
+            },
+            {
+              "color": "#f28c1f",
+              "share": 0.0884,
+              "lab": [
+                67.827,
+                31.945,
+                67.815
+              ]
+            },
+            {
+              "color": "#37383d",
+              "share": 0.0756,
+              "lab": [
+                23.597,
+                0.77,
+                -3.253
+              ]
+            },
+            {
+              "color": "#bd3e17",
+              "share": 0.0745,
+              "lab": [
+                44.702,
+                49.328,
+                48.798
+              ]
+            },
+            {
+              "color": "#eda730",
+              "share": 0.0702,
+              "lab": [
+                73.454,
+                16.104,
+                66.943
+              ]
+            },
+            {
+              "color": "#362830",
+              "share": 0.0699,
+              "lab": [
+                17.988,
+                8.172,
+                -2.687
+              ]
+            },
+            {
+              "color": "#85633a",
+              "share": 0.0657,
+              "lab": [
+                44.542,
+                8.637,
+                28.439
+              ]
+            },
+            {
+              "color": "#be8b3b",
+              "share": 0.0601,
+              "lab": [
+                61.421,
+                11.419,
+                48.926
+              ]
+            },
+            {
+              "color": "#f7c73d",
+              "share": 0.0563,
+              "lab": [
+                82.358,
+                4.07,
+                71.0
+              ]
+            }
+          ],
+          "dominant": [
+            "#6a3120"
+          ],
+          "secondary": [
+            "#6a3120",
+            "#dd6c18",
+            "#2a1c22",
+            "#8d3919",
+            "#f28c1f",
+            "#37383d",
+            "#bd3e17",
+            "#eda730",
+            "#362830",
+            "#85633a",
+            "#be8b3b",
+            "#f7c73d"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "high",
+          "saturation_value": 0.697,
+          "lightness": 44.07,
+          "dark_share": 0.325,
+          "light_share": 0.087,
+          "contrast": "high",
+          "contrast_value": 68.62
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "3b7a2e34a6f135c5518565bd6b331a4e8282f8dd06a0d19736e45df78a2decfa",
+        "wire_sha256": "a3518d7bb290df8b2400f194aec6f4b1b90f3008b0a95a5a64a70b25e7074f7d",
+        "decoded_pixels_sha256": "9649b431c5dd3d96351e1340117d4a36fd64bdfff85a916d1767981155313275",
+        "width": 480,
+        "height": 379
+      },
+      "path": "assets/illustrations/2026-12-10/ccf6efb7b5c7fad43452dc2f2329bc69e45c8c7f8b38ea3b8117ce1f03132201.webp"
+    },
+    {
+      "key": "fc7920b74527b2c21e5992fdc0959a0efa2a58b104ec8d33a3657c336de0ed8e",
+      "article_id": "49e7c6b3809c46f1371441e740efcbc44496d0b1517be8b8ed3e2af9ea904ae0",
+      "description_hash": "c247f653dc12a4ed021973f6786238c164bd06d79817c4e3cd4b34a22cd294e3",
+      "genre": "Акварель",
+      "ratio": "4:5",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "f8bb50e0c5a4f43d846c7e5c39258b0e04ba3eeea599df057029e98059c46523",
+      "protocol": 2,
+      "article_slug": "feature-02",
+      "sha256": "74062503fd10418b0e728519b4bfccd356cb2d6e78f18a46b7d94b4ad679f459",
+      "width": 768,
+      "height": 960,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "66430b0e954346025ab62255e9348e1fcbcfa420b61397bf88636721177813d5",
+      "reference_title": "The Ruby Range, Nevada",
+      "reference_artist": "Thomas Moran (American, born England, 1837–1926)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/66430b0e954346025ab62255e9348e1fcbcfa420b61397bf88636721177813d5",
+      "reference_artwork_ids": [
+        "d8272924df3a0cb40cd11f054ba208aa0d272226695b587869ecc30f19446de8"
+      ],
+      "reference_sha256": [
+        "811a985585e7ea065741b54f58a1c8e1a789311f685f73f468f2770552eabe2a"
+      ],
+      "selected_reference_id": "d8272924df3a0cb40cd11f054ba208aa0d272226695b587869ecc30f19446de8",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.70016,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.57166,
+        "palette_diversity": 1,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "811a985585e7ea065741b54f58a1c8e1a789311f685f73f468f2770552eabe2a",
+        "groups": [
+          {
+            "color": "#a39b8a",
+            "share": 0.1467,
+            "lab": [
+              64.213,
+              -0.052,
+              9.965
+            ]
+          },
+          {
+            "color": "#b0a99a",
+            "share": 0.1057,
+            "lab": [
+              69.426,
+              -0.119,
+              8.637
+            ]
+          },
+          {
+            "color": "#aea696",
+            "share": 0.0955,
+            "lab": [
+              68.368,
+              0.094,
+              9.317
+            ]
+          },
+          {
+            "color": "#a8a291",
+            "share": 0.0907,
+            "lab": [
+              66.68,
+              -0.822,
+              9.62
+            ]
+          },
+          {
+            "color": "#b2ad9f",
+            "share": 0.0874,
+            "lab": [
+              70.771,
+              -0.696,
+              7.826
+            ]
+          },
+          {
+            "color": "#918979",
+            "share": 0.084,
+            "lab": [
+              57.359,
+              0.151,
+              9.659
+            ]
+          },
+          {
+            "color": "#c5c3bf",
+            "share": 0.0691,
+            "lab": [
+              78.846,
+              -0.029,
+              2.25
+            ]
+          },
+          {
+            "color": "#e0ddd4",
+            "share": 0.0666,
+            "lab": [
+              88.12,
+              -0.552,
+              4.771
+            ]
+          },
+          {
+            "color": "#aca292",
+            "share": 0.0644,
+            "lab": [
+              67.042,
+              0.858,
+              9.625
+            ]
+          },
+          {
+            "color": "#d0cecb",
+            "share": 0.0644,
+            "lab": [
+              82.841,
+              0.148,
+              1.731
+            ]
+          },
+          {
+            "color": "#b6b1a4",
+            "share": 0.0643,
+            "lab": [
+              72.275,
+              -0.526,
+              7.28
+            ]
+          },
+          {
+            "color": "#bdbab3",
+            "share": 0.0612,
+            "lab": [
+              75.57,
+              -0.209,
+              3.915
+            ]
+          }
+        ],
+        "dominant": [
+          "#a39b8a"
+        ],
+        "secondary": [
+          "#a39b8a",
+          "#b0a99a",
+          "#aea696",
+          "#a8a291",
+          "#b2ad9f",
+          "#918979",
+          "#c5c3bf",
+          "#e0ddd4",
+          "#aca292",
+          "#d0cecb",
+          "#b6b1a4",
+          "#bdbab3"
+        ],
+        "accent": [],
+        "temperature": "warm",
+        "saturation": "low",
+        "saturation_value": 0.112,
+        "lightness": 70.4,
+        "dark_share": 0.0,
+        "light_share": 0.243,
+        "contrast": "moderate",
+        "contrast_value": 28.34
+      },
+      "art_movement": "reference-defined movement",
+      "medium": "watercolor",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MATCH_WARNING",
+        "lab_distance": 24.019,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.112,
+        "generated_saturation": 0.096,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "74062503fd10418b0e728519b4bfccd356cb2d6e78f18a46b7d94b4ad679f459",
+          "groups": [
+            {
+              "color": "#dac8b5",
+              "share": 0.1131,
+              "lab": [
+                81.594,
+                3.211,
+                11.783
+              ]
+            },
+            {
+              "color": "#eef1f0",
+              "share": 0.1072,
+              "lab": [
+                94.899,
+                -1.174,
+                0.132
+              ]
+            },
+            {
+              "color": "#a78d7a",
+              "share": 0.1034,
+              "lab": [
+                60.491,
+                6.807,
+                13.785
+              ]
+            },
+            {
+              "color": "#f5f4f0",
+              "share": 0.0969,
+              "lab": [
+                96.165,
+                -0.366,
+                2.039
+              ]
+            },
+            {
+              "color": "#eeddca",
+              "share": 0.096,
+              "lab": [
+                88.996,
+                2.752,
+                11.427
+              ]
+            },
+            {
+              "color": "#f6f2e8",
+              "share": 0.0952,
+              "lab": [
+                95.549,
+                -0.375,
+                5.291
+              ]
+            },
+            {
+              "color": "#f9f8f2",
+              "share": 0.0886,
+              "lab": [
+                97.505,
+                -0.709,
+                2.992
+              ]
+            },
+            {
+              "color": "#f3ead9",
+              "share": 0.0831,
+              "lab": [
+                92.975,
+                0.206,
+                9.334
+              ]
+            },
+            {
+              "color": "#f7f6f0",
+              "share": 0.072,
+              "lab": [
+                96.811,
+                -0.71,
+                2.997
+              ]
+            },
+            {
+              "color": "#f6f7f2",
+              "share": 0.0575,
+              "lab": [
+                97.035,
+                -1.206,
+                2.281
+              ]
+            },
+            {
+              "color": "#e5dbce",
+              "share": 0.052,
+              "lab": [
+                87.862,
+                1.224,
+                7.607
+              ]
+            },
+            {
+              "color": "#ece8df",
+              "share": 0.035,
+              "lab": [
+                92.076,
+                -0.207,
+                4.847
+              ]
+            }
+          ],
+          "dominant": [
+            "#dac8b5"
+          ],
+          "secondary": [
+            "#dac8b5",
+            "#eef1f0",
+            "#a78d7a",
+            "#f5f4f0",
+            "#eeddca",
+            "#f6f2e8",
+            "#f9f8f2",
+            "#f3ead9",
+            "#f7f6f0",
+            "#f6f7f2",
+            "#e5dbce"
+          ],
+          "accent": [
+            "#ece8df"
+          ],
+          "temperature": "warm",
+          "saturation": "low",
+          "saturation_value": 0.096,
+          "lightness": 88.69,
+          "dark_share": 0.003,
+          "light_share": 0.874,
+          "contrast": "moderate",
+          "contrast_value": 36.34
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "811a985585e7ea065741b54f58a1c8e1a789311f685f73f468f2770552eabe2a",
+        "wire_sha256": "514b6b366d43bf9297b1aee76b2cd0249a91ed4ae04824f77abb45bbb74e8634",
+        "decoded_pixels_sha256": "c3b534caa5206b2771bbe9e9eed038e3c32d3b4ec9cbf7dbd613d5b401444c50",
+        "width": 480,
+        "height": 261
+      },
+      "path": "assets/illustrations/2026-12-10/fc7920b74527b2c21e5992fdc0959a0efa2a58b104ec8d33a3657c336de0ed8e.webp"
+    },
+    {
+      "key": "a6153333b99ed23b91a52425d97f1f567c7f206d0d81b16c0c7a1bbeff70d899",
+      "article_id": "f6f234a7dd46e16ae98df12c90326df11651f01a03809a8112760cd49a5a8fac",
+      "description_hash": "2970c0e45899436d5ac70ce4a03daadef211e9b773097efb208223fa532ea25e",
+      "genre": "Импрессионизм",
+      "ratio": "1:1",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "0a5e228a3ac6273fba98cc00bc813d199018d5eb7d7eacc3b69e3978b78d36ea",
+      "protocol": 2,
+      "article_slug": "feature-03",
+      "sha256": "22fe401e8631d2902dcaf1206b6c36af3614f8c997ee29ccd14da1db54444d8d",
+      "width": 896,
+      "height": 896,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "c4f1c971c1ede94721b286933cfc7aa8c5106ff2df8f8a7517ef3e22edbf7360",
+      "reference_title": "Footpath in the Woods",
+      "reference_artist": "Paul Cezanne (French, 1839–1906)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/c4f1c971c1ede94721b286933cfc7aa8c5106ff2df8f8a7517ef3e22edbf7360",
+      "reference_artwork_ids": [
+        "e29e4358cfa9106fbd9b4ed19cfb6154fc9fe37fd9687de1af65ed94d248d733"
+      ],
+      "reference_sha256": [
+        "5a7a4ecd6309a2e865e0eaab46a5230381b63436c080fb04f9b75451118de273"
+      ],
+      "selected_reference_id": "e29e4358cfa9106fbd9b4ed19cfb6154fc9fe37fd9687de1af65ed94d248d733",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.48619,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.58736,
+        "palette_diversity": 0.25014,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "5a7a4ecd6309a2e865e0eaab46a5230381b63436c080fb04f9b75451118de273",
+        "groups": [
+          {
+            "color": "#d8cbbb",
+            "share": 0.1263,
+            "lab": [
+              82.325,
+              1.848,
+              9.601
+            ]
+          },
+          {
+            "color": "#c3b9aa",
+            "share": 0.118,
+            "lab": [
+              75.577,
+              0.965,
+              8.875
+            ]
+          },
+          {
+            "color": "#d5c8b7",
+            "share": 0.0994,
+            "lab": [
+              81.223,
+              1.698,
+              10.13
+            ]
+          },
+          {
+            "color": "#d6c9b9",
+            "share": 0.0938,
+            "lab": [
+              81.606,
+              1.854,
+              9.619
+            ]
+          },
+          {
+            "color": "#d1c4b3",
+            "share": 0.0895,
+            "lab": [
+              79.779,
+              1.711,
+              10.17
+            ]
+          },
+          {
+            "color": "#ccc0b0",
+            "share": 0.0889,
+            "lab": [
+              78.27,
+              1.518,
+              9.575
+            ]
+          },
+          {
+            "color": "#b4ac9f",
+            "share": 0.0859,
+            "lab": [
+              70.672,
+              0.584,
+              7.706
+            ]
+          },
+          {
+            "color": "#ddd1c2",
+            "share": 0.0692,
+            "lab": [
+              84.416,
+              1.632,
+              8.922
+            ]
+          },
+          {
+            "color": "#d4c6b5",
+            "share": 0.0644,
+            "lab": [
+              80.584,
+              2.069,
+              10.279
+            ]
+          },
+          {
+            "color": "#cfc1af",
+            "share": 0.0597,
+            "lab": [
+              78.753,
+              1.929,
+              10.835
+            ]
+          },
+          {
+            "color": "#d1c6b5",
+            "share": 0.0586,
+            "lab": [
+              80.337,
+              0.977,
+              9.893
+            ]
+          },
+          {
+            "color": "#c4c0af",
+            "share": 0.0462,
+            "lab": [
+              77.597,
+              -1.561,
+              9.066
+            ]
+          }
+        ],
+        "dominant": [
+          "#d8cbbb"
+        ],
+        "secondary": [
+          "#d8cbbb",
+          "#c3b9aa",
+          "#d5c8b7",
+          "#d6c9b9",
+          "#d1c4b3",
+          "#ccc0b0",
+          "#b4ac9f",
+          "#ddd1c2",
+          "#d4c6b5",
+          "#cfc1af",
+          "#d1c6b5"
+        ],
+        "accent": [
+          "#c4c0af"
+        ],
+        "temperature": "warm",
+        "saturation": "low",
+        "saturation_value": 0.133,
+        "lightness": 79.16,
+        "dark_share": 0.0,
+        "light_share": 0.867,
+        "contrast": "low",
+        "contrast_value": 12.64
+      },
+      "art_movement": "impressionism",
+      "medium": "oil painting",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MISMATCH",
+        "lab_distance": 49.419,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.133,
+        "generated_saturation": 0.486,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "22fe401e8631d2902dcaf1206b6c36af3614f8c997ee29ccd14da1db54444d8d",
+          "groups": [
+            {
+              "color": "#2a120e",
+              "share": 0.1049,
+              "lab": [
+                8.625,
+                11.894,
+                7.231
+              ]
+            },
+            {
+              "color": "#ad8b66",
+              "share": 0.1013,
+              "lab": [
+                60.168,
+                7.775,
+                24.671
+              ]
+            },
+            {
+              "color": "#673620",
+              "share": 0.0982,
+              "lab": [
+                28.451,
+                19.706,
+                23.222
+              ]
+            },
+            {
+              "color": "#855435",
+              "share": 0.0923,
+              "lab": [
+                40.549,
+                17.043,
+                26.392
+              ]
+            },
+            {
+              "color": "#bda07c",
+              "share": 0.0905,
+              "lab": [
+                67.589,
+                5.429,
+                22.758
+              ]
+            },
+            {
+              "color": "#3d1e14",
+              "share": 0.0892,
+              "lab": [
+                15.337,
+                13.927,
+                13.43
+              ]
+            },
+            {
+              "color": "#8b6d4e",
+              "share": 0.0851,
+              "lab": [
+                48.231,
+                7.545,
+                21.846
+              ]
+            },
+            {
+              "color": "#d4be99",
+              "share": 0.0844,
+              "lab": [
+                77.949,
+                2.183,
+                21.564
+              ]
+            },
+            {
+              "color": "#6e4f35",
+              "share": 0.0723,
+              "lab": [
+                36.299,
+                9.582,
+                20.431
+              ]
+            },
+            {
+              "color": "#a57854",
+              "share": 0.0661,
+              "lab": [
+                54.105,
+                13.124,
+                26.632
+              ]
+            },
+            {
+              "color": "#483021",
+              "share": 0.0604,
+              "lab": [
+                22.308,
+                8.855,
+                13.967
+              ]
+            },
+            {
+              "color": "#eae0c6",
+              "share": 0.0555,
+              "lab": [
+                89.338,
+                -0.838,
+                13.96
+              ]
+            }
+          ],
+          "dominant": [
+            "#2a120e"
+          ],
+          "secondary": [
+            "#2a120e",
+            "#ad8b66",
+            "#673620",
+            "#855435",
+            "#bda07c",
+            "#3d1e14",
+            "#8b6d4e",
+            "#d4be99",
+            "#6e4f35",
+            "#a57854",
+            "#483021",
+            "#eae0c6"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "moderate",
+          "saturation_value": 0.486,
+          "lightness": 44.29,
+          "dark_share": 0.319,
+          "light_share": 0.119,
+          "contrast": "high",
+          "contrast_value": 77.15
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "5a7a4ecd6309a2e865e0eaab46a5230381b63436c080fb04f9b75451118de273",
+        "wire_sha256": "238f9572ee768a49e53cdabc7e0ada2ded4cefdd8be8858e89f8b70c5bdf9d36",
+        "decoded_pixels_sha256": "cef8b4002e6eb53829f9e816f2e55301fd96c2b9df49309ced4baa2f9caa3546",
+        "width": 317,
+        "height": 480
+      },
+      "path": "assets/illustrations/2026-12-10/a6153333b99ed23b91a52425d97f1f567c7f206d0d81b16c0c7a1bbeff70d899.webp"
+    },
+    {
+      "key": "0bbab200b71585fbfef8b299be221b9fa5b1eb789a958b1fd97ce5d02dba20df",
+      "article_id": "2b5abb33d8af2671cd18e01523283c212df47ac5facf706a3e9666fdf8152014",
+      "description_hash": "3652470a92de86d01341cd9c582ab3f1526459ff7483544def73ed09fa324e4e",
+      "genre": "Символизм",
+      "ratio": "3:4",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "2aa2c75f3d019b6db77eac29948dfd907dc68483964d51a7921c23c3b71912bb",
+      "protocol": 2,
+      "article_slug": "feature-04",
+      "sha256": "99bdcda5ae2640a1fcab2dfe6eb05c03acb1f4edb24eea478643d4d5d4e036a4",
+      "width": 768,
+      "height": 1024,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "8b6452f17ec2918463e7cae295623811bc29ff4bfec7dc33023b809e07108e0d",
+      "reference_title": "Adam and Eve",
+      "reference_artist": "Albrecht Dürer (German, 1471–1528)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/8b6452f17ec2918463e7cae295623811bc29ff4bfec7dc33023b809e07108e0d",
+      "reference_artwork_ids": [
+        "bfb97340b75d66d8daf0843a58c9982c7dbdd849ea7cde2498b97cd26986d40f"
+      ],
+      "reference_sha256": [
+        "d8304a41a5246078838b127518a9cdc219edcad143e2a7d1ba208a2da3480bbb"
+      ],
+      "selected_reference_id": "bfb97340b75d66d8daf0843a58c9982c7dbdd849ea7cde2498b97cd26986d40f",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.53252,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.53914,
+        "palette_diversity": 0.51706,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "d8304a41a5246078838b127518a9cdc219edcad143e2a7d1ba208a2da3480bbb",
+        "groups": [
+          {
+            "color": "#3d3732",
+            "share": 0.0972,
+            "lab": [
+              23.522,
+              1.607,
+              4.088
+            ]
+          },
+          {
+            "color": "#59514a",
+            "share": 0.096,
+            "lab": [
+              35.01,
+              1.942,
+              5.308
+            ]
+          },
+          {
+            "color": "#d3c7b6",
+            "share": 0.0905,
+            "lab": [
+              80.78,
+              1.338,
+              10.011
+            ]
+          },
+          {
+            "color": "#82786d",
+            "share": 0.0903,
+            "lab": [
+              51.017,
+              1.85,
+              7.425
+            ]
+          },
+          {
+            "color": "#c0b3a3",
+            "share": 0.0878,
+            "lab": [
+              73.605,
+              1.93,
+              9.837
+            ]
+          },
+          {
+            "color": "#4e4740",
+            "share": 0.0832,
+            "lab": [
+              30.632,
+              1.57,
+              5.276
+            ]
+          },
+          {
+            "color": "#6f675e",
+            "share": 0.0829,
+            "lab": [
+              44.072,
+              1.466,
+              6.212
+            ]
+          },
+          {
+            "color": "#47413b",
+            "share": 0.0825,
+            "lab": [
+              27.943,
+              1.352,
+              4.585
+            ]
+          },
+          {
+            "color": "#968c7f",
+            "share": 0.0765,
+            "lab": [
+              58.764,
+              1.426,
+              8.285
+            ]
+          },
+          {
+            "color": "#a69b8d",
+            "share": 0.0763,
+            "lab": [
+              64.542,
+              1.59,
+              8.788
+            ]
+          },
+          {
+            "color": "#655d55",
+            "share": 0.072,
+            "lab": [
+              40.001,
+              1.693,
+              5.753
+            ]
+          },
+          {
+            "color": "#dcd3c8",
+            "share": 0.0646,
+            "lab": [
+              84.984,
+              1.215,
+              6.544
+            ]
+          }
+        ],
+        "dominant": [
+          "#3d3732"
+        ],
+        "secondary": [
+          "#3d3732",
+          "#59514a",
+          "#d3c7b6",
+          "#82786d",
+          "#c0b3a3",
+          "#4e4740",
+          "#6f675e",
+          "#47413b",
+          "#968c7f",
+          "#a69b8d",
+          "#655d55",
+          "#dcd3c8"
+        ],
+        "accent": [],
+        "temperature": "warm",
+        "saturation": "low",
+        "saturation_value": 0.156,
+        "lightness": 50.29,
+        "dark_share": 0.199,
+        "light_share": 0.18,
+        "contrast": "high",
+        "contrast_value": 60.86
+      },
+      "art_movement": "symbolism",
+      "medium": "painting",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MISMATCH",
+        "lab_distance": 41.689,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.156,
+        "generated_saturation": 0.507,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "99bdcda5ae2640a1fcab2dfe6eb05c03acb1f4edb24eea478643d4d5d4e036a4",
+          "groups": [
+            {
+              "color": "#5b3b1f",
+              "share": 0.1116,
+              "lab": [
+                27.984,
+                10.884,
+                22.84
+              ]
+            },
+            {
+              "color": "#2e2118",
+              "share": 0.1111,
+              "lab": [
+                14.028,
+                4.715,
+                8.509
+              ]
+            },
+            {
+              "color": "#382617",
+              "share": 0.1002,
+              "lab": [
+                16.936,
+                6.309,
+                13.268
+              ]
+            },
+            {
+              "color": "#43331d",
+              "share": 0.099,
+              "lab": [
+                22.478,
+                3.913,
+                16.644
+              ]
+            },
+            {
+              "color": "#1f1915",
+              "share": 0.0857,
+              "lab": [
+                9.326,
+                2.124,
+                3.85
+              ]
+            },
+            {
+              "color": "#161313",
+              "share": 0.0815,
+              "lab": [
+                6.173,
+                1.302,
+                0.459
+              ]
+            },
+            {
+              "color": "#634e2a",
+              "share": 0.0716,
+              "lab": [
+                34.537,
+                3.891,
+                24.466
+              ]
+            },
+            {
+              "color": "#231f17",
+              "share": 0.0711,
+              "lab": [
+                11.952,
+                0.238,
+                6.17
+              ]
+            },
+            {
+              "color": "#442819",
+              "share": 0.0699,
+              "lab": [
+                19.296,
+                11.281,
+                15.278
+              ]
+            },
+            {
+              "color": "#7d552b",
+              "share": 0.0697,
+              "lab": [
+                39.635,
+                12.018,
+                30.707
+              ]
+            },
+            {
+              "color": "#8b683a",
+              "share": 0.0655,
+              "lab": [
+                46.573,
+                8.433,
+                31.065
+              ]
+            },
+            {
+              "color": "#a88554",
+              "share": 0.0631,
+              "lab": [
+                57.791,
+                7.081,
+                31.396
+              ]
+            }
+          ],
+          "dominant": [
+            "#5b3b1f"
+          ],
+          "secondary": [
+            "#5b3b1f",
+            "#2e2118",
+            "#382617",
+            "#43331d",
+            "#1f1915",
+            "#161313",
+            "#634e2a",
+            "#231f17",
+            "#442819",
+            "#7d552b",
+            "#8b683a",
+            "#a88554"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "moderate",
+          "saturation_value": 0.507,
+          "lightness": 24.28,
+          "dark_share": 0.707,
+          "light_share": 0.0,
+          "contrast": "moderate",
+          "contrast_value": 48.04
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "d8304a41a5246078838b127518a9cdc219edcad143e2a7d1ba208a2da3480bbb",
+        "wire_sha256": "f58a63e65d77f974159f18ee5c1d6d8c1e21f83843bc58d797ac228fe2d85d67",
+        "decoded_pixels_sha256": "c83a33f2d589691f7f641ad94e9e3501366b1050f185f33fc50d9080e1ff3e18",
+        "width": 371,
+        "height": 480
+      },
+      "path": "assets/illustrations/2026-12-10/0bbab200b71585fbfef8b299be221b9fa5b1eb789a958b1fd97ce5d02dba20df.webp"
+    },
+    {
+      "key": "79c66fec44b0baeec6a31d3dfb9a9ba008970d8842aac515709c675424ca7bca",
+      "article_id": "f017ea5f75e2823befefe3a5422948b948debbde0d7fdf9f9fdae3825096cb22",
+      "description_hash": "b4368f9628098fd4c1588a9f0fb0bbeaa9a7609a6e146236c1eea049e6acbaa2",
+      "genre": "Акварель",
+      "ratio": "16:9",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "8bb0ff4d4f3b1ac10ce94f1fa109489ecfe59e08f6bc59e82a3137ca453b708a",
+      "protocol": 2,
+      "article_slug": "feature-05",
+      "sha256": "70b8a9195c8a281d549162c6b89ea94b0db90ada17901695d21d6e23b1068808",
+      "width": 1024,
+      "height": 576,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "43d5d8fb3db379d89a8cf63d8e012f8292a5647a1369e15f7bd801e6d3207aa5",
+      "reference_title": "Backyards in Winter (Castoff Christmas Tree)",
+      "reference_artist": "Charles Burchfield (American, 1893–1967)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/43d5d8fb3db379d89a8cf63d8e012f8292a5647a1369e15f7bd801e6d3207aa5",
+      "reference_artwork_ids": [
+        "b75d10e74283157953790c81729f025c704737ccfd8ed8e4b59877d5b7667cc2"
+      ],
+      "reference_sha256": [
+        "0a2b26775d084bc5bbfe50e8bb7b051c444298f309a542ded3e0fd2ad782d573"
+      ],
+      "selected_reference_id": "b75d10e74283157953790c81729f025c704737ccfd8ed8e4b59877d5b7667cc2",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.52601,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.54571,
+        "palette_diversity": 0.48004,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "0a2b26775d084bc5bbfe50e8bb7b051c444298f309a542ded3e0fd2ad782d573",
+        "groups": [
+          {
+            "color": "#e3c49f",
+            "share": 0.1165,
+            "lab": [
+              80.914,
+              5.577,
+              22.656
+            ]
+          },
+          {
+            "color": "#534437",
+            "share": 0.0984,
+            "lab": [
+              30.033,
+              4.19,
+              10.287
+            ]
+          },
+          {
+            "color": "#a59175",
+            "share": 0.0911,
+            "lab": [
+              61.251,
+              3.06,
+              17.625
+            ]
+          },
+          {
+            "color": "#e0bf99",
+            "share": 0.083,
+            "lab": [
+              79.277,
+              6.286,
+              23.556
+            ]
+          },
+          {
+            "color": "#e9c9a4",
+            "share": 0.082,
+            "lab": [
+              82.796,
+              5.896,
+              22.681
+            ]
+          },
+          {
+            "color": "#79684e",
+            "share": 0.0816,
+            "lab": [
+              44.964,
+              2.601,
+              17.16
+            ]
+          },
+          {
+            "color": "#ddb98e",
+            "share": 0.081,
+            "lab": [
+              77.296,
+              6.936,
+              26.667
+            ]
+          },
+          {
+            "color": "#8e7857",
+            "share": 0.0795,
+            "lab": [
+              51.693,
+              3.582,
+              21.308
+            ]
+          },
+          {
+            "color": "#d2b898",
+            "share": 0.0781,
+            "lab": [
+              76.223,
+              4.457,
+              19.695
+            ]
+          },
+          {
+            "color": "#cbae8a",
+            "share": 0.0765,
+            "lab": [
+              72.763,
+              5.22,
+              22.392
+            ]
+          },
+          {
+            "color": "#e5c7a3",
+            "share": 0.0666,
+            "lab": [
+              81.92,
+              5.289,
+              21.949
+            ]
+          },
+          {
+            "color": "#c0a17c",
+            "share": 0.0657,
+            "lab": [
+              68.133,
+              6.093,
+              23.542
+            ]
+          }
+        ],
+        "dominant": [
+          "#e3c49f"
+        ],
+        "secondary": [
+          "#e3c49f",
+          "#534437",
+          "#a59175",
+          "#e0bf99",
+          "#e9c9a4",
+          "#79684e",
+          "#ddb98e",
+          "#8e7857",
+          "#d2b898",
+          "#cbae8a",
+          "#e5c7a3",
+          "#c0a17c"
+        ],
+        "accent": [],
+        "temperature": "warm",
+        "saturation": "moderate",
+        "saturation_value": 0.316,
+        "lightness": 66.39,
+        "dark_share": 0.056,
+        "light_share": 0.482,
+        "contrast": "moderate",
+        "contrast_value": 54.29
+      },
+      "art_movement": "reference-defined movement",
+      "medium": "watercolor",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MATCH_WARNING",
+        "lab_distance": 24.499,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.316,
+        "generated_saturation": 0.128,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "70b8a9195c8a281d549162c6b89ea94b0db90ada17901695d21d6e23b1068808",
+          "groups": [
+            {
+              "color": "#e5dccb",
+              "share": 0.1329,
+              "lab": [
+                88.044,
+                0.222,
+                9.446
+              ]
+            },
+            {
+              "color": "#f0ebda",
+              "share": 0.1073,
+              "lab": [
+                93.016,
+                -1.187,
+                8.843
+              ]
+            },
+            {
+              "color": "#938f82",
+              "share": 0.0988,
+              "lab": [
+                59.398,
+                -0.899,
+                7.444
+              ]
+            },
+            {
+              "color": "#f6f5f0",
+              "share": 0.0988,
+              "lab": [
+                96.488,
+                -0.538,
+                2.518
+              ]
+            },
+            {
+              "color": "#d4d0c3",
+              "share": 0.0952,
+              "lab": [
+                83.468,
+                -0.885,
+                6.937
+              ]
+            },
+            {
+              "color": "#72675d",
+              "share": 0.0816,
+              "lab": [
+                44.331,
+                2.527,
+                7.222
+              ]
+            },
+            {
+              "color": "#cdc0ae",
+              "share": 0.0788,
+              "lab": [
+                78.307,
+                1.565,
+                10.716
+              ]
+            },
+            {
+              "color": "#b6b6ae",
+              "share": 0.065,
+              "lab": [
+                73.841,
+                -1.461,
+                4.067
+              ]
+            },
+            {
+              "color": "#ada497",
+              "share": 0.0637,
+              "lab": [
+                67.777,
+                0.973,
+                7.908
+              ]
+            },
+            {
+              "color": "#ad9481",
+              "share": 0.0626,
+              "lab": [
+                63.053,
+                6.315,
+                13.505
+              ]
+            },
+            {
+              "color": "#c8b09a",
+              "share": 0.0623,
+              "lab": [
+                73.327,
+                5.179,
+                14.447
+              ]
+            },
+            {
+              "color": "#f3f4ef",
+              "share": 0.053,
+              "lab": [
+                95.992,
+                -1.208,
+                2.287
+              ]
+            }
+          ],
+          "dominant": [
+            "#e5dccb"
+          ],
+          "secondary": [
+            "#e5dccb",
+            "#f0ebda",
+            "#938f82",
+            "#f6f5f0",
+            "#d4d0c3",
+            "#72675d",
+            "#cdc0ae",
+            "#b6b6ae",
+            "#ada497",
+            "#ad9481",
+            "#c8b09a",
+            "#f3f4ef"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "low",
+          "saturation_value": 0.128,
+          "lightness": 76.85,
+          "dark_share": 0.023,
+          "light_share": 0.602,
+          "contrast": "moderate",
+          "contrast_value": 49.07
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "0a2b26775d084bc5bbfe50e8bb7b051c444298f309a542ded3e0fd2ad782d573",
+        "wire_sha256": "d000107bb2e913c1393e520ef273a82e45b06ef35b03955e51c15c45ae888b5a",
+        "decoded_pixels_sha256": "afc5efe916b81bdfc5a3491f00951ce0fb8dc2bdc1d38265ac16430f09d751cf",
+        "width": 480,
+        "height": 382
+      },
+      "path": "assets/illustrations/2026-12-10/79c66fec44b0baeec6a31d3dfb9a9ba008970d8842aac515709c675424ca7bca.webp"
+    },
+    {
+      "key": "8df65aae2cdf2a63be3d0e1d993d4cb45a2cc300c0985b8fd278fa91ae8363cc",
+      "article_id": "b159e577aee1155ae213e2e2e20c9c888754e28ea135651c81a931ae5a4c46b3",
+      "description_hash": "16facbd78027a78861247e045158cfb1f083c7dc45bcf1eb9d587e4d464167cc",
+      "genre": "Коллаж",
+      "ratio": "3:2",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "19dc068d8be5f4e417f22c6ba868016635164e422e351184e52b5381e5fc55a2",
+      "protocol": 2,
+      "article_slug": "feature-06",
+      "sha256": "0bd55eb006472558603039358da4be6dbe69f6e8aee69b918d170a48b3c2361e",
+      "width": 768,
+      "height": 512,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "6b0aa9d1f295bfb18005b03e5549e68da2bc3376810f823a1b5972fe5a7baa5e",
+      "reference_title": "Construction I",
+      "reference_artist": "Mylona, Alex (1920-2016)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/6b0aa9d1f295bfb18005b03e5549e68da2bc3376810f823a1b5972fe5a7baa5e",
+      "reference_artwork_ids": [
+        "ce225532b7a9eed33a136d3d290b33f9666bae7015b388fbae87857b0e3b9da2"
+      ],
+      "reference_sha256": [
+        "5be1d50d9c7de05e7551b9e4441dc7f5b73ee27e1aa8cf4ae534a6bfc0fd7857"
+      ],
+      "selected_reference_id": "ce225532b7a9eed33a136d3d290b33f9666bae7015b388fbae87857b0e3b9da2",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.52803,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.51519,
+        "palette_diversity": 0.55798,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "5be1d50d9c7de05e7551b9e4441dc7f5b73ee27e1aa8cf4ae534a6bfc0fd7857",
+        "groups": [
+          {
+            "color": "#f8fdfc",
+            "share": 0.2543,
+            "lab": [
+              98.921,
+              -1.82,
+              -0.098
+            ]
+          },
+          {
+            "color": "#5b3638",
+            "share": 0.2086,
+            "lab": [
+              27.154,
+              16.852,
+              5.771
+            ]
+          },
+          {
+            "color": "#f9fefd",
+            "share": 0.1849,
+            "lab": [
+              99.266,
+              -1.818,
+              -0.098
+            ]
+          },
+          {
+            "color": "#f8faf5",
+            "share": 0.116,
+            "lab": [
+              98.002,
+              -1.535,
+              2.16
+            ]
+          },
+          {
+            "color": "#f6fffd",
+            "share": 0.0609,
+            "lab": [
+              99.301,
+              -3.301,
+              -0.072
+            ]
+          },
+          {
+            "color": "#fbfefb",
+            "share": 0.0581,
+            "lab": [
+              99.361,
+              -1.513,
+              1.084
+            ]
+          },
+          {
+            "color": "#f9fffb",
+            "share": 0.0463,
+            "lab": [
+              99.466,
+              -2.675,
+              1.219
+            ]
+          },
+          {
+            "color": "#f9fdfb",
+            "share": 0.0252,
+            "lab": [
+              98.968,
+              -1.668,
+              0.493
+            ]
+          },
+          {
+            "color": "#a8a8b1",
+            "share": 0.019,
+            "lab": [
+              69.115,
+              1.743,
+              -4.62
+            ]
+          },
+          {
+            "color": "#f8fefb",
+            "share": 0.0188,
+            "lab": [
+              99.145,
+              -2.5,
+              0.742
+            ]
+          },
+          {
+            "color": "#f8fdfb",
+            "share": 0.0067,
+            "lab": [
+              98.896,
+              -1.997,
+              0.379
+            ]
+          },
+          {
+            "color": "#f8fdfd",
+            "share": 0.0012,
+            "lab": [
+              98.946,
+              -1.642,
+              -0.575
+            ]
+          }
+        ],
+        "dominant": [
+          "#f8fdfc",
+          "#5b3638",
+          "#f9fefd"
+        ],
+        "secondary": [
+          "#f8faf5",
+          "#f6fffd",
+          "#fbfefb"
+        ],
+        "accent": [
+          "#f9fffb",
+          "#f9fdfb",
+          "#a8a8b1",
+          "#f8fefb",
+          "#f8fdfb",
+          "#f8fdfd"
+        ],
+        "temperature": "neutral",
+        "saturation": "low",
+        "saturation_value": 0.08,
+        "lightness": 83.7,
+        "dark_share": 0.109,
+        "light_share": 0.774,
+        "contrast": "high",
+        "contrast_value": 84.81
+      },
+      "art_movement": "collage",
+      "medium": "cut-paper collage",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MATCH_WARNING",
+        "lab_distance": 18.187,
+        "reference_temperature": "neutral",
+        "generated_temperature": "neutral",
+        "reference_saturation": 0.08,
+        "generated_saturation": 0.153,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "0bd55eb006472558603039358da4be6dbe69f6e8aee69b918d170a48b3c2361e",
+          "groups": [
+            {
+              "color": "#57675b",
+              "share": 0.1449,
+              "lab": [
+                41.972,
+                -8.689,
+                4.753
+              ]
+            },
+            {
+              "color": "#f6f6f4",
+              "share": 0.1233,
+              "lab": [
+                96.835,
+                -0.351,
+                0.959
+              ]
+            },
+            {
+              "color": "#f7f7f5",
+              "share": 0.1197,
+              "lab": [
+                97.182,
+                -0.351,
+                0.958
+              ]
+            },
+            {
+              "color": "#3f3734",
+              "share": 0.1163,
+              "lab": [
+                23.794,
+                2.911,
+                3.167
+              ]
+            },
+            {
+              "color": "#76997e",
+              "share": 0.1028,
+              "lab": [
+                60.015,
+                -17.764,
+                10.291
+              ]
+            },
+            {
+              "color": "#f6f5f3",
+              "share": 0.0938,
+              "lab": [
+                96.562,
+                -0.018,
+                1.077
+              ]
+            },
+            {
+              "color": "#90c3c9",
+              "share": 0.0789,
+              "lab": [
+                75.56,
+                -15.163,
+                -8.397
+              ]
+            },
+            {
+              "color": "#f4f2f0",
+              "share": 0.0777,
+              "lab": [
+                95.592,
+                0.316,
+                1.197
+              ]
+            },
+            {
+              "color": "#f8f8f6",
+              "share": 0.0625,
+              "lab": [
+                97.529,
+                -0.35,
+                0.958
+              ]
+            },
+            {
+              "color": "#d5ddba",
+              "share": 0.0333,
+              "lab": [
+                86.704,
+                -8.687,
+                16.296
+              ]
+            },
+            {
+              "color": "#f5f7f4",
+              "share": 0.0271,
+              "lab": [
+                97.01,
+                -1.19,
+                1.206
+              ]
+            },
+            {
+              "color": "#f5f6f2",
+              "share": 0.0199,
+              "lab": [
+                96.712,
+                -1.033,
+                1.803
+              ]
+            }
+          ],
+          "dominant": [
+            "#57675b"
+          ],
+          "secondary": [
+            "#57675b",
+            "#f6f6f4",
+            "#f7f7f5",
+            "#3f3734",
+            "#76997e",
+            "#f6f5f3",
+            "#90c3c9",
+            "#f4f2f0",
+            "#f8f8f6"
+          ],
+          "accent": [
+            "#d5ddba",
+            "#f5f7f4",
+            "#f5f6f2"
+          ],
+          "temperature": "neutral",
+          "saturation": "low",
+          "saturation_value": 0.153,
+          "lightness": 74.53,
+          "dark_share": 0.097,
+          "light_share": 0.602,
+          "contrast": "high",
+          "contrast_value": 76.28
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "artwork_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reference_attribution": "Mylona, Alex (1920-2016) — Construction I; MOMus / SearchCulture.gr; CC BY-SA 4.0",
+      "reference_source_url": "https://www.searchculture.gr/aggregator/edm/momus/000179-10954",
+      "reference_adaptation": "Original AI composition after a museum reference; resized WebP reference",
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "5be1d50d9c7de05e7551b9e4441dc7f5b73ee27e1aa8cf4ae534a6bfc0fd7857",
+        "wire_sha256": "79e02a1aabde9a587bb89f691b247ca2296fe0f6397801fa0d5cabd80ab86fcd",
+        "decoded_pixels_sha256": "300b16edf8565109d99e69ba0c53ceac99b8458de848c39bbc7dfcb912efcfa3",
+        "width": 380,
+        "height": 283
+      },
+      "path": "assets/illustrations/2026-12-10/8df65aae2cdf2a63be3d0e1d993d4cb45a2cc300c0985b8fd278fa91ae8363cc.webp"
+    },
+    {
+      "key": "e6777676a7ce3c571e52d83285be3e01f378bc96bf9e456eb293ded8dcc52b16",
+      "article_id": "034637fc942964de11ecdce344b698950aaab9759b1f2c3cc5c28296982ac58a",
+      "description_hash": "32936a1a72445e0bf47be7607cbd43a852a55cfe6b3facc9ac9fda5b54858bf9",
+      "genre": "Акварель",
+      "ratio": "4:5",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "109fd965c5553ca99597583c64b91d75012e82b6344a7fa2a3054665f5a1d680",
+      "protocol": 2,
+      "article_slug": "feature-07",
+      "sha256": "71d2aa7862ed73b88d777561f01a6f40f694a5ca50748073df99e44341e2d8b7",
+      "width": 768,
+      "height": 960,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "b843cf314ddacfb91aabdc12a7efbed748aefaf5007df25d322e155317f0906d",
+      "reference_title": "In Austrian Tyrol",
+      "reference_artist": "John Singer Sargent (American, born Italy, 1856–1925)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/b843cf314ddacfb91aabdc12a7efbed748aefaf5007df25d322e155317f0906d",
+      "reference_artwork_ids": [
+        "7d3895b942d78c30dae9b17ab3a2f054483c1e79a095e9b2b61c3819a31d5b53"
+      ],
+      "reference_sha256": [
+        "17a43a635bc344baeb8515eb13009da743bb5f82f18ca23177582cb4fbdd8173"
+      ],
+      "selected_reference_id": "7d3895b942d78c30dae9b17ab3a2f054483c1e79a095e9b2b61c3819a31d5b53",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.50764,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.54951,
+        "palette_diversity": 0.40994,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "17a43a635bc344baeb8515eb13009da743bb5f82f18ca23177582cb4fbdd8173",
+        "groups": [
+          {
+            "color": "#878666",
+            "share": 0.1092,
+            "lab": [
+              55.237,
+              -5.195,
+              17.423
+            ]
+          },
+          {
+            "color": "#9e9e80",
+            "share": 0.1074,
+            "lab": [
+              64.388,
+              -5.226,
+              15.726
+            ]
+          },
+          {
+            "color": "#87aeba",
+            "share": 0.0999,
+            "lab": [
+              68.727,
+              -10.309,
+              -10.425
+            ]
+          },
+          {
+            "color": "#708364",
+            "share": 0.0926,
+            "lab": [
+              52.506,
+              -13.029,
+              14.525
+            ]
+          },
+          {
+            "color": "#636e58",
+            "share": 0.0916,
+            "lab": [
+              44.954,
+              -8.582,
+              10.903
+            ]
+          },
+          {
+            "color": "#876f52",
+            "share": 0.0898,
+            "lab": [
+              48.423,
+              5.125,
+              19.706
+            ]
+          },
+          {
+            "color": "#615446",
+            "share": 0.089,
+            "lab": [
+              36.602,
+              2.888,
+              10.162
+            ]
+          },
+          {
+            "color": "#729fab",
+            "share": 0.0745,
+            "lab": [
+              62.771,
+              -12.124,
+              -11.103
+            ]
+          },
+          {
+            "color": "#e5e2d9",
+            "share": 0.0661,
+            "lab": [
+              89.888,
+              -0.551,
+              4.751
+            ]
+          },
+          {
+            "color": "#afb19c",
+            "share": 0.0634,
+            "lab": [
+              71.527,
+              -4.456,
+              10.516
+            ]
+          },
+          {
+            "color": "#bfc4b8",
+            "share": 0.0624,
+            "lab": [
+              78.472,
+              -3.911,
+              5.42
+            ]
+          },
+          {
+            "color": "#a08869",
+            "share": 0.0541,
+            "lab": [
+              58.135,
+              4.411,
+              20.043
+            ]
+          }
+        ],
+        "dominant": [
+          "#878666"
+        ],
+        "secondary": [
+          "#878666",
+          "#9e9e80",
+          "#87aeba",
+          "#708364",
+          "#636e58",
+          "#876f52",
+          "#615446",
+          "#729fab",
+          "#e5e2d9",
+          "#afb19c",
+          "#bfc4b8",
+          "#a08869"
+        ],
+        "accent": [],
+        "temperature": "warm",
+        "saturation": "moderate",
+        "saturation_value": 0.277,
+        "lightness": 59.66,
+        "dark_share": 0.013,
+        "light_share": 0.128,
+        "contrast": "moderate",
+        "contrast_value": 50.49
+      },
+      "art_movement": "reference-defined movement",
+      "medium": "watercolor",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MISMATCH",
+        "lab_distance": 31.392,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.277,
+        "generated_saturation": 0.152,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "71d2aa7862ed73b88d777561f01a6f40f694a5ca50748073df99e44341e2d8b7",
+          "groups": [
+            {
+              "color": "#d0ddde",
+              "share": 0.103,
+              "lab": [
+                87.191,
+                -4.157,
+                -1.993
+              ]
+            },
+            {
+              "color": "#ddd1b6",
+              "share": 0.1029,
+              "lab": [
+                84.148,
+                -0.24,
+                14.898
+              ]
+            },
+            {
+              "color": "#d1b49c",
+              "share": 0.0986,
+              "lab": [
+                75.202,
+                6.76,
+                16.105
+              ]
+            },
+            {
+              "color": "#9a8375",
+              "share": 0.0888,
+              "lab": [
+                56.474,
+                6.486,
+                10.823
+              ]
+            },
+            {
+              "color": "#e3ebed",
+              "share": 0.0863,
+              "lab": [
+                92.514,
+                -2.289,
+                -1.893
+              ]
+            },
+            {
+              "color": "#e8e0cb",
+              "share": 0.0833,
+              "lab": [
+                89.29,
+                -0.774,
+                11.255
+              ]
+            },
+            {
+              "color": "#f1ebde",
+              "share": 0.0775,
+              "lab": [
+                93.186,
+                -0.187,
+                7.018
+              ]
+            },
+            {
+              "color": "#dbc5ac",
+              "share": 0.0759,
+              "lab": [
+                80.724,
+                3.811,
+                15.37
+              ]
+            },
+            {
+              "color": "#f4f5f4",
+              "share": 0.0735,
+              "lab": [
+                96.439,
+                -0.508,
+                0.363
+              ]
+            },
+            {
+              "color": "#adb1a5",
+              "share": 0.0712,
+              "lab": [
+                71.586,
+                -3.624,
+                5.647
+              ]
+            },
+            {
+              "color": "#f0f0ec",
+              "share": 0.0702,
+              "lab": [
+                94.697,
+                -0.702,
+                1.928
+              ]
+            },
+            {
+              "color": "#bacac8",
+              "share": 0.0689,
+              "lab": [
+                80.095,
+                -5.806,
+                -0.867
+              ]
+            }
+          ],
+          "dominant": [
+            "#d0ddde"
+          ],
+          "secondary": [
+            "#d0ddde",
+            "#ddd1b6",
+            "#d1b49c",
+            "#9a8375",
+            "#e3ebed",
+            "#e8e0cb",
+            "#f1ebde",
+            "#dbc5ac",
+            "#f4f5f4",
+            "#adb1a5",
+            "#f0f0ec",
+            "#bacac8"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "low",
+          "saturation_value": 0.152,
+          "lightness": 82.42,
+          "dark_share": 0.008,
+          "light_share": 0.792,
+          "contrast": "moderate",
+          "contrast_value": 37.7
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "17a43a635bc344baeb8515eb13009da743bb5f82f18ca23177582cb4fbdd8173",
+        "wire_sha256": "1839a50272a3b7d23848aca0ba5e228010b5950c89ed4325497165ef5650b6d1",
+        "decoded_pixels_sha256": "e2975a0ffef5bf6200880414537aba614336fb84be2fc9e289427c2d51484bcc",
+        "width": 480,
+        "height": 323
+      },
+      "path": "assets/illustrations/2026-12-10/e6777676a7ce3c571e52d83285be3e01f378bc96bf9e456eb293ded8dcc52b16.webp"
+    },
+    {
+      "key": "0122b47e909ae19350bb906a676cf961ea1c02f773c9216417dfed7b44132311",
+      "article_id": "ad8b8cc1e75a2e0cc580e53ca59ba167531130e2047acc52ad044644a9753c1b",
+      "description_hash": "d3c3e3af7976ca53a3a67329dd1c960f4c68eee9b0b61c4249e8679534f4b32e",
+      "genre": "Акварель",
+      "ratio": "1:1",
+      "prompt_version": "387-art-klein-unique14-1",
+      "date": "2026-12-10",
+      "text_hash": "e4f7642ec7487c91c77ecea89279c961a5fbd4669757cd57225e7f6cd7292980",
+      "protocol": 2,
+      "article_slug": "feature-08",
+      "sha256": "78f650872e36ff4b5c80384c0b4fbdd866e86a3666a655f842518d8a9e01f1e2",
+      "width": 896,
+      "height": 896,
+      "provider": "cloudflare_workers_ai",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "reference_assignment_id": "79bf987f39070650e2d6855f5193830974b55e6dfb23a8dadde3d86f04f0a48e",
+      "reference_title": "Amaryllis",
+      "reference_artist": "Charles Demuth (American, 1883–1935)",
+      "reference_use_date": "2026-12-10",
+      "generation_mode": "REFERENCE",
+      "reference_status": "ONE_REFERENCE_READY",
+      "reference_set_id": "binding/79bf987f39070650e2d6855f5193830974b55e6dfb23a8dadde3d86f04f0a48e",
+      "reference_artwork_ids": [
+        "60e006594b77d9c3feae2b732c7c37012451d3bed5021a656d46157d31cb7669"
+      ],
+      "reference_sha256": [
+        "44d9592eea6c6ca1eb4035f23a356c9d0f0273c7161176b2432265debf4eebc8"
+      ],
+      "selected_reference_id": "60e006594b77d9c3feae2b732c7c37012451d3bed5021a656d46157d31cb7669",
+      "reference_images_sent": 1,
+      "reference_selection_version": "387-reference-selection-1",
+      "reference_selection_score": 0.49129,
+      "reference_selection_reason": {
+        "metadata_and_tonal_proxy": 0.56067,
+        "palette_diversity": 0.32942,
+        "weights": {
+          "meaning": 0.7,
+          "diversity": 0.3
+        },
+        "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+        "preserved_for_prompt_correction": false
+      },
+      "palette": {
+        "version": "387-color-lab-1",
+        "sha256": "44d9592eea6c6ca1eb4035f23a356c9d0f0273c7161176b2432265debf4eebc8",
+        "groups": [
+          {
+            "color": "#f0d4b6",
+            "share": 0.1202,
+            "lab": [
+              86.5,
+              5.212,
+              18.428
+            ]
+          },
+          {
+            "color": "#998c6e",
+            "share": 0.1023,
+            "lab": [
+              58.654,
+              -0.022,
+              17.822
+            ]
+          },
+          {
+            "color": "#c89178",
+            "share": 0.1006,
+            "lab": [
+              64.874,
+              17.591,
+              21.477
+            ]
+          },
+          {
+            "color": "#e5c5a4",
+            "share": 0.0998,
+            "lab": [
+              81.441,
+              6.47,
+              20.759
+            ]
+          },
+          {
+            "color": "#f1d7bc",
+            "share": 0.0842,
+            "lab": [
+              87.453,
+              4.868,
+              16.625
+            ]
+          },
+          {
+            "color": "#eed1b2",
+            "share": 0.0803,
+            "lab": [
+              85.501,
+              5.475,
+              19.113
+            ]
+          },
+          {
+            "color": "#caab8b",
+            "share": 0.0754,
+            "lab": [
+              71.925,
+              6.569,
+              20.69
+            ]
+          },
+          {
+            "color": "#f5e4d1",
+            "share": 0.0723,
+            "lab": [
+              91.462,
+              2.724,
+              11.357
+            ]
+          },
+          {
+            "color": "#ecccac",
+            "share": 0.0709,
+            "lab": [
+              83.965,
+              6.518,
+              20.115
+            ]
+          },
+          {
+            "color": "#a76c54",
+            "share": 0.0665,
+            "lab": [
+              51.362,
+              20.774,
+              23.108
+            ]
+          },
+          {
+            "color": "#e7cbad",
+            "share": 0.0647,
+            "lab": [
+              83.295,
+              5.297,
+              18.588
+            ]
+          },
+          {
+            "color": "#e4b899",
+            "share": 0.0628,
+            "lab": [
+              77.921,
+              11.539,
+              21.76
+            ]
+          }
+        ],
+        "dominant": [
+          "#f0d4b6"
+        ],
+        "secondary": [
+          "#f0d4b6",
+          "#998c6e",
+          "#c89178",
+          "#e5c5a4",
+          "#f1d7bc",
+          "#eed1b2",
+          "#caab8b",
+          "#f5e4d1",
+          "#ecccac",
+          "#a76c54",
+          "#e7cbad",
+          "#e4b899"
+        ],
+        "accent": [],
+        "temperature": "warm",
+        "saturation": "moderate",
+        "saturation_value": 0.291,
+        "lightness": 76.58,
+        "dark_share": 0.0,
+        "light_share": 0.652,
+        "contrast": "moderate",
+        "contrast_value": 39.33
+      },
+      "art_movement": "reference-defined movement",
+      "medium": "watercolor",
+      "color_match": {
+        "metric": "CIELAB_GREEDY_COLOR_MASS_TRANSPORT_V1",
+        "status": "COLOR_MATCH_WARNING",
+        "lab_distance": 16.731,
+        "reference_temperature": "warm",
+        "generated_temperature": "warm",
+        "reference_saturation": 0.291,
+        "generated_saturation": 0.174,
+        "generated_profile": {
+          "version": "387-color-lab-1",
+          "sha256": "78f650872e36ff4b5c80384c0b4fbdd866e86a3666a655f842518d8a9e01f1e2",
+          "groups": [
+            {
+              "color": "#cdb79d",
+              "share": 0.1039,
+              "lab": [
+                75.626,
+                3.773,
+                16.104
+              ]
+            },
+            {
+              "color": "#675246",
+              "share": 0.0987,
+              "lab": [
+                36.67,
+                6.765,
+                10.355
+              ]
+            },
+            {
+              "color": "#daceb7",
+              "share": 0.097,
+              "lab": [
+                83.162,
+                0.378,
+                12.94
+              ]
+            },
+            {
+              "color": "#f4f3ea",
+              "share": 0.0962,
+              "lab": [
+                95.695,
+                -1.224,
+                4.45
+              ]
+            },
+            {
+              "color": "#aca08b",
+              "share": 0.0854,
+              "lab": [
+                66.349,
+                0.83,
+                12.533
+              ]
+            },
+            {
+              "color": "#f6f6ee",
+              "share": 0.0824,
+              "lab": [
+                96.688,
+                -1.388,
+                3.842
+              ]
+            },
+            {
+              "color": "#867e70",
+              "share": 0.0806,
+              "lab": [
+                53.124,
+                0.516,
+                8.716
+              ]
+            },
+            {
+              "color": "#a7846b",
+              "share": 0.0793,
+              "lab": [
+                57.828,
+                9.816,
+                18.614
+              ]
+            },
+            {
+              "color": "#fafaf7",
+              "share": 0.0751,
+              "lab": [
+                98.198,
+                -0.524,
+                1.435
+              ]
+            },
+            {
+              "color": "#f0eee6",
+              "share": 0.0746,
+              "lab": [
+                94.05,
+                -0.718,
+                4.102
+              ]
+            },
+            {
+              "color": "#c6a585",
+              "share": 0.0667,
+              "lab": [
+                69.903,
+                7.454,
+                21.128
+              ]
+            },
+            {
+              "color": "#eae6d9",
+              "share": 0.0602,
+              "lab": [
+                91.278,
+                -0.878,
+                6.806
+              ]
+            }
+          ],
+          "dominant": [
+            "#cdb79d"
+          ],
+          "secondary": [
+            "#cdb79d",
+            "#675246",
+            "#daceb7",
+            "#f4f3ea",
+            "#aca08b",
+            "#f6f6ee",
+            "#867e70",
+            "#a7846b",
+            "#fafaf7",
+            "#f0eee6",
+            "#c6a585",
+            "#eae6d9"
+          ],
+          "accent": [],
+          "temperature": "warm",
+          "saturation": "low",
+          "saturation_value": 0.174,
+          "lightness": 75.31,
+          "dark_share": 0.028,
+          "light_share": 0.546,
+          "contrast": "high",
+          "contrast_value": 61.5
+        },
+        "quality_claim": "COLOR_ONLY_NOT_ARTISTIC_QUALITY"
+      },
+      "reference_transport": {
+        "format": "PNG",
+        "library_sha256": "44d9592eea6c6ca1eb4035f23a356c9d0f0273c7161176b2432265debf4eebc8",
+        "wire_sha256": "8788017abe788e67656920ba4e880cb88666d5b749a124e3fae44e19622bf433",
+        "decoded_pixels_sha256": "dec1bfa39068ceffb5d7417a8644899534c56142b7a1010add46ab713529227d",
+        "width": 326,
+        "height": 480
+      },
+      "path": "assets/illustrations/2026-12-10/0122b47e909ae19350bb906a676cf961ea1c02f773c9216417dfed7b44132311.webp"
+    }
+  ],
   "art44": {
-    "status": "ARTWORK_INCOMPLETE",
+    "status": "COMPLETE",
     "required": 8,
-    "ready": 0,
-    "missing": 8,
-    "emergency_text": true,
+    "ready": 8,
+    "missing": 0,
+    "emergency_text": false,
     "provider_status": "READY",
     "bindings": [
       {
@@ -158,7 +2927,7 @@
         "text_hash": "19dc068d8be5f4e417f22c6ba868016635164e422e351184e52b5381e5fc55a2",
         "prompt_version": "387-art-klein-unique14-1",
         "description_hash": "16facbd78027a78861247e045158cfb1f083c7dc45bcf1eb9d587e4d464167cc",
-        "genre": "Импрессионизм",
+        "genre": "Коллаж",
         "ratio": "3:2",
         "protocol": 2,
         "article_slug": "feature-06"
@@ -182,7 +2951,7 @@
         "text_hash": "e4f7642ec7487c91c77ecea89279c961a5fbd4669757cd57225e7f6cd7292980",
         "prompt_version": "387-art-klein-unique14-1",
         "description_hash": "d3c3e3af7976ca53a3a67329dd1c960f4c68eee9b0b61c4249e8679534f4b32e",
-        "genre": "Импрессионизм",
+        "genre": "Акварель",
         "ratio": "1:1",
         "protocol": 2,
         "article_slug": "feature-08"
@@ -288,7 +3057,7 @@
     }
   ],
   "light_count": 8,
-  "homepage_hash": "790ba6c6101408078cfaff6e2377cfc5a641b12c5e6cf1ecf0599efacb4eceaa",
-  "overview_hash": "56f41d2870e40df804f85d572391f1642e8bf6fc9dcc681761d63c539539ac76",
+  "homepage_hash": "72415cdb9c88a5d839e433f14f0865850e20f10be8236cbd23bfc3130bcc914a",
+  "overview_hash": "76d237bef83613a8b98c560202c5d2f7e44f54dc729ec49fd5761e5048abae70",
   "markdown_hash": "bf2199913a1e59ecef693f32fa253573103934c8a532da54970b033fccfe3542"
 }
