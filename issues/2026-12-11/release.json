@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-11",
+  "number": 48,
+  "policy_version": "4.4",
+  "article_count": 7,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": false,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "d2bee204147601abcc6ad4d041f85e0f7d1664e5fe55207f1e2fe448543dd5ee",
+      "markdown": "5b0782343716a71695b3411c0ebf13e4cfdd3b60c34a7b442e71571fab450520"
+    },
+    "feature-02": {
+      "html": "166c4bafdc550deddb4e96f1238f2eff6b7f5574e73cbde2f9e19e7299e701de",
+      "markdown": "c151b020fdfbb83d58c01abf512c4538398b15a6b312f2398729c61defed8bd1"
+    },
+    "feature-03": {
+      "html": "9eabc0e34b501f739996515600439e26b3d1c9d61b58d3156f995feea51fffe8",
+      "markdown": "ef17cb39c2e02851cbfaafcd7217aabde9fd4f98daf477c63fc7697e08e56444"
+    },
+    "feature-04": {
+      "html": "aa865f3c1f4364188a2da02d60370ff905bbb715f30aa54234bd939d238343cb",
+      "markdown": "b53000782a436b3517fdafe43d4fac410374248b651610ea5653c5b0ea99c778"
+    },
+    "feature-05": {
+      "html": "5cedfd4e33c2a23c75d44e6da922a836b03e5a8af1a9f2bfec19ecd8d97b9de4",
+      "markdown": "1c186725f3a6148bec68c7a1083b1773f2beacee955d097394561e70cb2773d2"
+    },
+    "feature-06": {
+      "html": "01870ba53b31cec02e71405132ebd2aa23535926577b6d6c96f6e28cd90a6b20",
+      "markdown": "a69174aaf4cb82d070e061f741197e5bd8fd15e6cfc4423f3189813e18d46391"
+    },
+    "feature-07": {
+      "html": "a67948eae008d1914591368a40a8fa8cd44bc9bbcb3818dbe81ef54ce5e803c2",
+      "markdown": "9a7212b1425ece5ba4f2269bcf45c7b8108de2b2c6ef064e03d05969e525693b"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-11T06:00:14.338203+03:00",
+  "release_not_before": "2026-12-11T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "REDUCED",
+    "articles": 7,
+    "light_notes": 0,
+    "released_at": "2026-12-11T06:00:00.000163+03:00",
+    "release_not_before": "2026-12-11T06:00:00+03:00"
+  },
+  "publication_mode": "REDUCED",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 7,
+    "topics": {
+      "family": 1,
+      "health": 0,
+      "sport": 1
+    },
+    "main_deficit": 1,
+    "topic_deficits": {
+      "family": 1,
+      "health": 2,
+      "sport": 1
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 0,
+    "light_deficit": 8,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "REDUCED"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 7,
+    "ready": 0,
+    "missing": 7,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "34a6c22f3abf94b61ec88b9d73e37b6d85c41cb78e20a8d1f8b7cc995d54a5a9",
+        "date": "2026-12-11",
+        "article_id": "70aaf4d17ecce6b73c8c34d265de6b7789ee42937c449b23dc276ce4dd6746ef",
+        "text_hash": "4b5944bb588961e2abe8e0b56a49aa62c136bbe53a06f350b25f4c9cc1268709",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "f35e60dcbbd1d6d5f6e09ffacd7a9c75cefc345df509a26adbd63ccf33e5b275",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "2fbd3f911e0a98e303d54cb3578ab9c8e36cc34884490ba76617182c6b4915ff",
+        "date": "2026-12-11",
+        "article_id": "ecedbd25f1845252b0e2f5bafc1d3f1f068b478d2f3213d579b541ed5f78c1c6",
+        "text_hash": "087ae25445ad4c2b0671feebdb26d87c7042462574fd942c2c9fdc882efaaf4b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "6bd2c86d0867b1787809cb3e6135be12e0cc6b90231126182b19e92de055dc88",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "b1f1f94662c4b15a00fa109db8b1f6ebdb169840adf57167f83f6a0bcd6b4d2d",
+        "date": "2026-12-11",
+        "article_id": "ee687d9444101a4baa45bd7603a7104ce0c505c24073199375ea31f1bc0924de",
+        "text_hash": "c5911686e467d67377a3ea417347291e3d6f34d324f7d2362b4e9f0369be3a5c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "f79ce49b92093c2551f1e1ca854b87cde813d5c6cf86eae20531312d7bad76a9",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "03872e6e59862d575b68083d938db606343fc587de318c1608f9ea9420ca61b9",
+        "date": "2026-12-11",
+        "article_id": "e5b1b124e292212edd44d5c1e0437b2a4f17909bbcf96d29bb90cfbd9fc00fb9",
+        "text_hash": "47a5b97474873ef23a3e3acc3f40dd84aa3641157c1a0216aa6a4e42a2ae75e7",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "e7b571a3e275dcfc8b7e62403a230f30360a85b0781bd3cf31f1643d49162fa3",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "ed4686a2aeef155d612ce770ec106f964fa5a40a097714d70d2562c36f384928",
+        "date": "2026-12-11",
+        "article_id": "10c206c7482d545c40ffe30932024385105c48588e7937ca01c4d42a864ab10a",
+        "text_hash": "0af157a6a075b851772f7cdab11d8d4f6c5cd4f3e075161abd4ad2b66827fd00",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "0223473144ea7647e4dff71aa0a473fdb3614241b192dc98d5cd6e4850f5f1c4",
+        "genre": "Символизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "1b51480321898f7a68ab354272be91d5bd5190510b1876db9abe4416766cdb34",
+        "date": "2026-12-11",
+        "article_id": "a81ea03548c0e49287040cb7c3fd3b3a0d47bfedd993be64c742c5d0ae824df0",
+        "text_hash": "154663069c1ef743b7bb6b85700a275a8674159f06c4c6692d10463d0591f636",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b76cc8edfe48844ce6d7875a706cbf2595b9637f6b82d59b83c6b91b74eb7a8e",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "2163681ead4ed666f35a27d9d2ac1ffc9024d52f62c82deb58d013da01718fb4",
+        "date": "2026-12-11",
+        "article_id": "b2af6d1ec3a7c1bc7d89fe5a7696a9177b2329401310f09e6407c2b0bee7680d",
+        "text_hash": "48859f32e2ff880df4f5c70f39ec684218415631a62e7a7397545f15e6369c73",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ea3e914b6e3c3a45756fd708295e3c7a64c4fbe32374932168c364e9929aa1f1",
+        "genre": "Символизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      }
+    ]
+  },
+  "light_news": [],
+  "light_count": 0,
+  "homepage_hash": "f89fea7c73b1a5ee9c9519bda7e51637e4fdf05183aab3742a03cff945ea5268",
+  "overview_hash": "aee790dc7826966d54b05ac8929d41089c825265e493a811d153994ea3a203c9",
+  "markdown_hash": "d686c8ccd3e792898450a77aa1fc7604eaa4bcaabb87e1baeb83473adca21b5f"
+}
