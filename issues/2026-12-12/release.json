@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-12",
+  "number": 49,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "b08533f28fd65e74b273593253a1616f9c45515744037073554f029adda476e4",
+      "markdown": "400acff5718e3d1fc3f6da620a182fd97dd8287407127c6b6b04701dd9e38bdb"
+    },
+    "feature-02": {
+      "html": "9e064a4e732e9e1c592ffacd7b07224b5a4be5200ddcdbf12596cb7518f38951",
+      "markdown": "8929c05281dd93668d2254792397453c16a0ea4af4c980dd5be2b7bf88713b26"
+    },
+    "feature-03": {
+      "html": "93c275ce050839a1b29c1e9cf2652958be2d68d57690d4079152b749ff6dcee1",
+      "markdown": "e851fa198a9a5f3ecf41727c15ab50d21df3bfe27cca3d1fac828e0c52a0bb70"
+    },
+    "feature-04": {
+      "html": "afad83c9943f81882baec9a82af771c7af7814fb87a3b577ca7b4e376d59cf5a",
+      "markdown": "218800f672e6d5a3a1ef449b8d9169707d40ceed257f04c49109e804b60ff95f"
+    },
+    "feature-05": {
+      "html": "dd2869e1f2ba0a9ac5cc0ef4418dedf2b47584fde68369485ae3032305085996",
+      "markdown": "4d62fe290ca1778c5a5ba5c24833d6b239028271b68b25ab96fae5d0982cb7e0"
+    },
+    "feature-06": {
+      "html": "de0b8cb678556f3fb2e2d5719cf8ea018c309a22a17d90b42118a0200952e3d6",
+      "markdown": "7238d0c5a4c427ade4b47dc4719fd3de7ae0e3bd567f07b7ccb185ec5b92a04c"
+    },
+    "feature-07": {
+      "html": "09df909e3cda26888e1c99976e122add0d91e04960979d708283bc2286e4c46b",
+      "markdown": "14165a3287dd2503e090ef02812c2b7a7c3b51b852aaa12a859efde34a6f40f7"
+    },
+    "feature-08": {
+      "html": "bd9b5cb91b3f1866ec35f6bc07f78db037f95f49b5eda60a4acf8163befb38bc",
+      "markdown": "e3fa66a3615291eb69fa96cb474eb746debca9fefd1b5e97d5066e3f814f8f06"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-12T06:00:17.803127+03:00",
+  "release_not_before": "2026-12-12T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 8,
+    "released_at": "2026-12-12T06:00:00.000273+03:00",
+    "release_not_before": "2026-12-12T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 1,
+      "health": 1,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 1,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "592aaa33e374c4d56532204661f1740529a44d9de303cf6c223d4d5f196c50b5",
+        "date": "2026-12-12",
+        "article_id": "3ae7fe67fd9cda1a146d2a0c6c3ee1ac381ef8293fa90059b5cfb0f9611a168c",
+        "text_hash": "f6f0641b9f1812d58a25f2a88498f4a8f5de9b79829c69bf537ea63ec54c0fa1",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "22b71d117b7121c8ac30204590f4f566ad02e39f25f613fa653664025eb7fcb7",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "8b911d70c997ad564962ef85a67c3c465ead69751140dc574a2d2576d948ba23",
+        "date": "2026-12-12",
+        "article_id": "8138452dc67293a9635509ebe3a52cd51a83c54d939be70841ac02491d5bc95f",
+        "text_hash": "dd6862c361ae2743070628c649f055516a21478ce17e3d034795ef7427abba93",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "5841fe28b245806493b5079edbb8f186c994f1a03d65a5674fdb153638bcc4c5",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "a94412b61f8ed41cb4ebc82fcbdf9032109d3504cbdc17979cc311c6762d78b8",
+        "date": "2026-12-12",
+        "article_id": "3f740b30f13f1da5c6acfc199a4c4b9eac4c701127f41356956699222ee03c09",
+        "text_hash": "9b097cca854a5d0007bb147bfbd379a5a5e649bfa3c039ae2acaf81a00fa8368",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b422fec6bc966f83a47a22b2535f1146346b975558211cd126024dce2a1724ae",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "1cc0b585e073b0d9b88d0767b253ea84fa66b5dae86766e777a7bd1b45f51332",
+        "date": "2026-12-12",
+        "article_id": "0d40f5244e87e43264477665dac148e9d31f711347da54cc7f5f824e75227639",
+        "text_hash": "b3acfd5e9b224575e2a8db3704b61831de1d9045fe88f2b1be3b6b12490fe8e5",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "351a238796f42d8bbdf479421d2488f092e784082b53f087f60e33b3d90297d8",
+        "genre": "Конструктивизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "d024dc6c79ea550194dfdae10d5e93b39a154cc5b5389ee9e80c77398622dc0f",
+        "date": "2026-12-12",
+        "article_id": "62efda56e28d76dddd23a4a2b007786bc4b131b6689b9ba1317f00af91cb0577",
+        "text_hash": "59503f1d820765c5fd5184c12fc65636834921f75dd65b1838e6138a326c3a5e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "1c46b86ec630d74a78ab077c274a50057f036f606fa77f3c3a4435824ebe5e42",
+        "genre": "Конструктивизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "5517e4a4d8089255b104d838097ce6b9e8b85c240a15cdea5029d9ae06ce624f",
+        "date": "2026-12-12",
+        "article_id": "b8ce92a9aa7b74a6b08030597b9fad577b582e09a91f11161799480210b9418e",
+        "text_hash": "cf42a60e7628356576442bd201ebb077fad687d60a8a18889120188486d2bab9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9c99be07d40d42173c5cfea5e02636659b0e63e7ed3991781685922f521df6b0",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "6fcf60a7c1fa526db65ae9b7c745f0c76770b527eaae27818e4098300c0b56e5",
+        "date": "2026-12-12",
+        "article_id": "baef0d0cfc6a2173fbc6be8fe7493c3c465c39a9460dc6046c4064bc74bf20b0",
+        "text_hash": "36902122d39b87df7ee5e2c1c74ede38cad7c733d095d4f8aa9f1c6b1ceb5403",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "213887551d5fc3ea7e0f61499142a556e68f9ad303ea42191d58f3ccb5df9d32",
+        "genre": "Символизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "225030d9efdc89e4306af76493b9c8b971f803791b4742117c5a6f6d3fb343c1",
+        "date": "2026-12-12",
+        "article_id": "05e8b952079f538e544036ed8ada6431793cbafb3eee0d29eab9c20e85046998",
+        "text_hash": "882496659051c86569c54199660b02f30bca6e5ac54a5e1055f09a141496207b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "248c999da1669684cbd032be3b8bf933243d9a4a5a0610a33d5676399e9ca869",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "История формирования пород собак",
+      "text": "Генетический анализ показал, что современные породы собак начали обособляться в эпоху высокого Средневековья, а не в античности. Ученые обнаружили останки собаки XVI века, которая генетически уже соответствовала современной таксе.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/europes-dog-breeds-can-be-traced-back-to-the-middle-ages/",
+        "title": "Ancient DNA shows no sign of modern dog breeds until the Middle Ages",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-09T19:11:57+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "История венского колеса обозрения",
+      "text": "Знаменитое колесо обозрения в венском парке Пратер было построено в 1897 году. Аттракцион достигает высоты 64,75 метра и в настоящее время оснащен 15 кабинками.",
+      "source": {
+        "url": "https://www.mentalfloss.com/geography/wanderlust/james-bond-movie-locations-europe-visit?utm_source=RSS",
+        "title": "10 James Bond Movie Locations in Europe You Can Actually Visit",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-10T17:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Генетический механизм бессмертных медуз",
+      "text": "Исследователи изучили геном медузы Turritopsis dohrnii, способной к «обратному развитию» при неблагоприятных условиях. Ученые выявили важную роль генов RAS, которые при ингибировании могут запускать процесс омоложения организма.",
+      "source": {
+        "url": "https://nautil.us/the-genetic-secrets-of-the-immortal-jellyfish-1287532/",
+        "title": "The Genetic Secrets of the Immortal Jellyfish",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-10T21:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Индийские филины и легенда о призраке",
+      "text": "В 1961 году в Раджастане, Индия, жители деревни верили в призрака утонувшей женщины из-за странных звуков, доносившихся от колодца по ночам. Исследователь дикой природы Раза Техсин выяснил, что источником шумов, имитирующих работу водоподъемного колеса, была пара индийских филинов.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/people/tales-from-the-bush/ghost-indian-eagle-owls-dholi-ghati",
+        "title": "“People were terrified.” How an innocent pair of owls was mistaken for a dead woman's ghost",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-10T11:15:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Программа обучения Woods Hole PEP",
+      "text": "Программа Partnership Education Program (PEP) для студентов в Вудс-Хоуле начала свою работу в 2009 году. Проект был направлен на поддержку студентов из групп, недостаточно представленных в STEM, и прекратил существование в 2025 году.",
+      "source": {
+        "url": "https://eos.org/features/braid-renews-the-promise-of-access-to-earth-sciences",
+        "title": "BRAID Renews the Promise of Access to Earth Sciences - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-10T14:14:48+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Происхождение термина «экосистема»",
+      "text": "Термин «экосистема» был впервые предложен ботаником Артуром Тенсли в 1935 году для описания базовых единиц природы. Тенсли ввел это понятие в своей публикации в журнале Ecology, чтобы описать взаимодействие организмов с окружающей их средой, включая почву, воду и климат.",
+      "source": {
+        "url": "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
+        "title": "Why do so few nations know which ecosystems they have?",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-10T11:00:00.000Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Плавники горбатых китов как радиаторы",
+      "text": "Биологи выяснили, что длинные грудные плавники горбатых китов помогают им регулировать температуру тела во время размножения в теплых водах Гавайев. Аппендиксы обеспечивают до 80 процентов процесса рассеивания тепла.",
+      "source": {
+        "url": "https://nautil.us/how-humpback-whale-fins-act-like-radiators-1287504/",
+        "title": "How Humpback Whale Fins Act Like Radiators",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-10T23:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Древнейшие светящиеся организмы",
+      "text": "Первыми животными на Земле, обладающими способностью к биолюминесценции, предположительно стали восьмилучевые кораллы. Они появились более 540 миллионов лет назад и начали самостоятельно эволюционировать в сторону производства собственного света.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/astounding-animals-that-glow",
+        "title": "From deep-sea spiders to colourful birds of paradise: 12 astounding organisms that glow",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-11T01:13:00+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "ddaa40946ba19fff27b7751e87252cc7040b5daa8817a475a7121c3ce0360440",
+  "overview_hash": "b52eab30ef59e9e5dfbd27ea53beed5dd6d7511066c6ff00ae158d19754fe25a",
+  "markdown_hash": "64b48d1a8afe2b0748094a3eb792c77a51f6458bb140f2d181c256b2e0884c2d"
+}
