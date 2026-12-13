@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-13",
+  "number": 50,
+  "policy_version": "4.4",
+  "article_count": 21,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "8f98932f37a9cef74bcb547d3e1624390b17fddad2848f2deac1ecce168ff2bf",
+      "markdown": "6d3a00910fd380389404502d98dcb769dd17630308ecf2781809b385058f058e"
+    },
+    "feature-02": {
+      "html": "44cfb1728a3c010415bf75be6ac2109f37900e13bd1cddbac3842d851b7e19ad",
+      "markdown": "aa00fc3e88c30149e0c014b23f43bbccbeccc624672b4875f2abe9f11cdf865f"
+    },
+    "feature-03": {
+      "html": "f02189252f3e0852c140aeb38f425b1acb5e65b27132b1153c3716d4b7eddf67",
+      "markdown": "7c4f0343207ea59e4df6b2ea4748cd9e8074874cb3f7c6e510da06f66081b45a"
+    },
+    "feature-04": {
+      "html": "d435aa5ef99b5bf0b0e408d10e42bdce54a41b33553b61fb96bc5e689143dfe9",
+      "markdown": "6429fd1d4290a4ef59db935735ad7c587c342f3d06178a4bc79080ab5e73181b"
+    },
+    "feature-05": {
+      "html": "843ec23298fd98ba0f43d30699eaf75959d87ff372afd48a7dc427dc75512524",
+      "markdown": "e5a13f21d8624c9f4aef059c2ff6e9e35e60d0403fb184e365f2a7b1983f8042"
+    },
+    "feature-06": {
+      "html": "091a215d22e9b17263ea33d4bc61182be6d255138fb60d8f16a6327e0585a310",
+      "markdown": "9be83ff79221adb5cdb9d4f0b0d099e7dc67fc032763ffd50fcc46a9c4fd24ea"
+    },
+    "feature-07": {
+      "html": "30c7b5e8bb15ca6b9f2277e9990f5bb1ed1be9e79f1f59ac16f9e3cebcd24172",
+      "markdown": "ed6eb545a4511dfce0f5161172a8e4fded695941b123bfe2479c264b4d0254bd"
+    },
+    "feature-08": {
+      "html": "a30897ed3053ad9abe39131760ecf7cdc70af19087fa2db8d9fae57842e7075e",
+      "markdown": "df79991d9569f4b334e07430fb2436b6de8e77a3b4ade6af3ab03ea4cb56a0eb"
+    },
+    "feature-09": {
+      "html": "edabc0eae04b572f20ff13ff31395a240973f58b849181e38f7cb698e6405e57",
+      "markdown": "6ddc68c4e28d38b3e470d16aa65f8b97cedd686247558d2c07d32c5dc700eed9"
+    },
+    "feature-10": {
+      "html": "ff16e5f2d0e96a8d46936b76248168a347ceb01324f2363c3dbf0cef57020e6b",
+      "markdown": "841b86fd7997c30fba168a8dc4e80103a6d99f063bf178c2da47d23454a16ce8"
+    },
+    "feature-11": {
+      "html": "38d730e025ebc045ab2fb2614240dcbc10d3feb35101ec482f6f36c3189dfb7a",
+      "markdown": "52612204597a4401a097388d7dc21b69dad846ce0fedcff03705ffcb7d1f45a0"
+    },
+    "feature-12": {
+      "html": "02d732a72dcc4097487055211e6804e54b73e17fbaa175610ca05cd536a73609",
+      "markdown": "a20ce068421752ab60023eda46abe358323d790450ac04be80baabaada37d18b"
+    },
+    "feature-13": {
+      "html": "2ed55db4e5f199d12b36f20d10d6fb5ecebbe6ab1507c3f0dc51a5bf2a29e79b",
+      "markdown": "0af3199daed5029d5b17cd821a9adc3f22d3915df6fcb767ac5c611651aaaa4b"
+    },
+    "feature-14": {
+      "html": "201254b664eb3d9fcd32412e7190a19e3ae33b4b17585ebe7df6a55c0e2bb387",
+      "markdown": "80abe121c33f4134c87fae41b24a5da2bfe24f115ab10d1c38fca7b3dd19464b"
+    },
+    "feature-15": {
+      "html": "c43b0b4737c5bf3b161cbc7901272d8f471672fc4d1cd28cf80d225e1f9e7fb0",
+      "markdown": "924d220ab9fda8de378edee169642c8c406d24ae76ef11ab6ac50b8deb632b5d"
+    },
+    "feature-16": {
+      "html": "50b11d177dfc48ad616f26764bb20ee11a5c0f5f49379c3a633ef4e89cc2dee1",
+      "markdown": "4226993e9e26ed12ecb3c7b31e871d28bb62340b388600339d984362bfc1d565"
+    },
+    "feature-17": {
+      "html": "a486bd080b1ba53c5d7218c12e1eee32ce23fcfc1dee51ddcf1599bd42a26adb",
+      "markdown": "92e98fb231481cd623e1f425efb014602a4a105c61d0d3ed9669c5a71b44d5c4"
+    },
+    "feature-18": {
+      "html": "266f4df46a804bf720c0e4442b13755a077f6aa3864a6e89fee4ca5638f76969",
+      "markdown": "9ae4dd10d39e3d730e2834e3dabc3b194a0c9955339838eeeb406e9d2e0963d9"
+    },
+    "feature-19": {
+      "html": "d64be55109b20174bab1db2e53f80c421f7ae9920aad1bb1acfc2f9acace85e2",
+      "markdown": "c33e55ff0361f022666563f6b46e772ef33a7c132bbb0028f09d711e3c6145c6"
+    },
+    "feature-20": {
+      "html": "bc0f4e36de8e2ef44f45dcd7548c7394c7f60a8910554da763e82b22403e8808",
+      "markdown": "80bfe79598d5357ee6aed7dbd2f0c6aeca6fc197d79a4d1177a842af453be183"
+    },
+    "feature-21": {
+      "html": "f5096b211aa8f0a6b1a27761c814d38b2b8ca5b02e4711aac660721c98da2e3a",
+      "markdown": "88b9bbdd7b4aca3f12e8fbcdcae2cac6287ffdd5edf7f6f8d044e0cb271b2659"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-13T06:00:17.178299+03:00",
+  "release_not_before": "2026-12-13T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 21,
+    "light_notes": 6,
+    "released_at": "2026-12-13T06:00:00.000185+03:00",
+    "release_not_before": "2026-12-13T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 21,
+    "topics": {
+      "family": 2,
+      "health": 1,
+      "sport": 1
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 1,
+      "sport": 1
+    },
+    "total_topic_deficit": 2,
+    "light_notes": 6,
+    "light_deficit": 2,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 21,
+    "ready": 0,
+    "missing": 21,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "780a044dfebc0d48615f7f4fbc6733e7cc72f8e3df97074803c1514704e1388a",
+        "date": "2026-12-13",
+        "article_id": "b3660365999d83f2e6dbc476d7008d1d212a44b15f99739ba07822b623a2b522",
+        "text_hash": "95a4d488518626947d701429629b62934c9981b7cbdc7153df45d981c5732a6b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c532ac3d519d132625c567adbc9f8e1090e0d5ec89f4050dde53a1bd40006964",
+        "genre": "Романтизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "ae75d843a6b43e5c2be39011ff263f93c9ccb624f76f9475905b921efeb5c58f",
+        "date": "2026-12-13",
+        "article_id": "c07fe251bf229a9f5d57346b16f7c493d96a62d2874c6358794d62c958ec536d",
+        "text_hash": "5c4801a7457528c8e004ba820c184cd27e9c4091326f80ac66e7d7e3b87db832",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "708577022deb7662eace6c8f010207f89e5ba7ebea78fcdb86e3c375b04d029f",
+        "genre": "Конструктивизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "cea940de4a0246cd49235f1bc64eb010522f280d307c364892620904d1dfce7a",
+        "date": "2026-12-13",
+        "article_id": "c2ab59315325df9f9a7485dcc272353f8060b9bab79b67976920b225201f90e9",
+        "text_hash": "a5af5a5b0ca7c8ef30e2fc4bd5f9a6038bb66a71975db69d294c07b84b2238a1",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "1554bb3f4f3b3234e2bc7a9b43a389fac46e5b59d4b25779ea3174516053ad90",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "d51e722a9a19ec29f7a3502ae95ad7991b3a897e0bdf9846774029dfbe3b5bc7",
+        "date": "2026-12-13",
+        "article_id": "06e19ad36770fd0c87288534e834251d87d279c2fef09b1c96f26b7606b173de",
+        "text_hash": "e64405d05bd73bd3ac93311d03bc730f468ab83781d315ec26adab3751786c10",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9e07aa45a74b03bbf0c6b1393a6d721d29495262b47e45332d5840c2b3545a11",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "b5c42340511b32c41e8ac7401c37593f7183ef7634e4e815d94b7d7ca89427b3",
+        "date": "2026-12-13",
+        "article_id": "04f9a28cc8bab9fd19dc6043607e0190e340eb5de10a9bbf5e2887214596886f",
+        "text_hash": "2af82d688a77a34d88ddd7fa7b65784b9046e6b94e7e4aaf4754e917602994ba",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4b25e2dfb82edeb7315ece03e47b157d2cedea4548916dccb8d9621269b353ac",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "7251fdabd54ab68c1288552102cfd234b3d578f21824dcf1cea54639f9ac254c",
+        "date": "2026-12-13",
+        "article_id": "f5fc25bbb97d5f0a5426a71f2b74323e6120ec7f24f6af0f3ca63a3b85315ffc",
+        "text_hash": "a7230b6c453ef27b15b545208c3518f35796409126f21fcc255bbfb22d662e4c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "6ecf0bd3f5b735d96aef878b56e49d5884739a255b861592f00cb0c827e1aae5",
+        "genre": "Символизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "a73b434ed477f40609d0cfda5baa71c18292cc0fd6653db5646b17f9eea407f7",
+        "date": "2026-12-13",
+        "article_id": "7d8e8fd5c267192346f10c4cb6a751055e29f1c1014c51e3fd2885b827812646",
+        "text_hash": "9548039430deed5f29ff882495a69f570b1331f02f6b81e13f80b5f60f0b5a79",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "a89db576689644c68d02ee4944135b8aec3ca4f6dfd99fd8740787e407206076",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "606c78e0a00cc42d3729bd0680c2ca8a058ab7d1930b5e0ccfac52e0569a52a4",
+        "date": "2026-12-13",
+        "article_id": "25c4f34ac54a89cde7d97cfc5ec2bf83c890b69188530e4863e5adfc34876d08",
+        "text_hash": "7292fd5af0c241164064d64ed324dd9f0038a4ee8a8d20f171e041389ef0dafa",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "fec2aa68579c2c54146eadc77ad2714a65f0023d843d728562edae388cb53966",
+        "genre": "Романтизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "93250a9417889442bbb574c95bdadc460b16a88b9308ddf98841647a06d6fef2",
+        "date": "2026-12-13",
+        "article_id": "c5b321c697ce63471387a6ea4ea1a3dcc07c1e8127c18d150072e2eb2783c346",
+        "text_hash": "c98ee930c8e16d3bada59431c94b6638075d207815c1ac1891d7ad0e07d8612e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "53c73da04aa30343bc273e3c1a71764db13f0c9d6f73b44c4ef389719eff7429",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      },
+      {
+        "key": "5fb8eeee92a30d75170e0d120405afdd1dd1617dbc8631549007546ff5cc0446",
+        "date": "2026-12-13",
+        "article_id": "573698122db50d7377fc817f54bd11c1aac4900a22eab01212da02b3e591fae7",
+        "text_hash": "39a62c1700c904eedbc567a7a4f09339c2acdaf4df716e045486759a61550df1",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c8b5c56e2d0c7d98919d7e39247c2a7e2fb296c88e57d48df219eef06c7da9e2",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-10"
+      },
+      {
+        "key": "a7f6e54dd2847bcac59538cc75f849855c7164fea193073ac5500ba5fc2ea789",
+        "date": "2026-12-13",
+        "article_id": "c9ea5483690cd892d9022201cfda7343287adaebd1d1d8a09442332a7af5d95f",
+        "text_hash": "ba6fa74bd235f9534accccf60f68f386a91c06673cf097a2708709b33d3afcb9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d52d08c24b6c1322d63e9e340a75c50b364e884612d7d43af8eccb008734079b",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-11"
+      },
+      {
+        "key": "050f3cfeb33fcd1bc62863f128aa2a1432d787cfd2d67e912ea97b450f24ae2b",
+        "date": "2026-12-13",
+        "article_id": "6b1aa2c638132c3231dc12e4150c880e3ed5ab07b868d84904eee7a8aa54e6c6",
+        "text_hash": "5db120ab5d20e8cdaf257ef2bb56e9e2d5fc89bcf213fa7b5739ac8dd4f1f980",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d623d1a993c6af4d41f89efd95464157a50764a67185c526f7a83ad7c3bbfc74",
+        "genre": "Футуризм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-12"
+      },
+      {
+        "key": "f53e9d40475e4bd4ab200ee58b179772094a2bd5316e4f18a54d97aaed8072f4",
+        "date": "2026-12-13",
+        "article_id": "730cdb2f62edfed1cd327210f702e7b0ebdcd995492af5aede16da80eb167544",
+        "text_hash": "da3ec81def62919216c3a08c12db171233bfc30a342aadf027c660b731e1f3e8",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b0fd579baf1226d788e754b88e31a18195c94f5cb46fa1dc15c727bcb10fdd87",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-13"
+      },
+      {
+        "key": "9fdf99832fd3e45bddc3668d8ef3e76113f417532af886723381454ec776c7ae",
+        "date": "2026-12-13",
+        "article_id": "9cf3898e2cac1de629460a3e26393ad543719be8b68182f66a71d6d3ab30a8bc",
+        "text_hash": "e573d50602f834c88c82dc3fec550b4c59788c0a918b8a41512d75c0e40bdf4c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "336e0af0f688e5d9d578f2b67caa91e07da27a46f4cf5bcf04f241fb065bd47f",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-14"
+      },
+      {
+        "key": "cc6c5b50d07e3086b675b6c3c3e364a5f6950c3fc96d55f62443714909379ca0",
+        "date": "2026-12-13",
+        "article_id": "11b85a128ede18da8e139ee6528383685a88908b72196d58fa390cb0d958aef3",
+        "text_hash": "936d76b8b1798cc94c680c37060c73cf296bfac653f9a8916fa7b2e50c116335",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "f5b7d1e02eaee0be92290de2921060ccb6bd429aae179d3815480d43217dafd1",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-15"
+      },
+      {
+        "key": "b52f92efb7e43af74710b8cd0fad2e5dfe772e028c9b1143dbddb3c7fd5d0fea",
+        "date": "2026-12-13",
+        "article_id": "00e70c4b19a42ccb367911ced41d4b3ffeae089fbb61cf79e033d6ee55b4d74c",
+        "text_hash": "b0bc9cd50e0e81059f5aed22adb8dcbd6c09c99f6a08831047122b7163a00aeb",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "17d1f2082a3963d79c0a9ca1df39fdf2df2264b69b6107399a167d307d619e8c",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-16"
+      },
+      {
+        "key": "855e1f98141d7f316ce5bc44a67a9abb9bf490fe0343d17c6b5940bd1438c548",
+        "date": "2026-12-13",
+        "article_id": "e103a15c74d7883b804808d9bfe8741864747daa5fa67a6a9af9a9bca2cef45a",
+        "text_hash": "122fbe36a9cffdbc8ece2c78db51f5c268d947ca182fe3e824f2fbbcc4f962d7",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8f2c44f7bde5b63476d19ee29d9ffeee8cdb5fbf00c08b2882d0bfa92a748fae",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-17"
+      },
+      {
+        "key": "dae6e2dcf59c4a12233749b63300c63457634126e2216e881f54e00b4a4beffd",
+        "date": "2026-12-13",
+        "article_id": "48641d8afecf79dfad55aecdefd144550e6e2c3cec508b8160150fdaaacebbbe",
+        "text_hash": "c1a31b019fa88a5f105715ef8d15603de750620d56dea0e35b72ea62eb4f5d40",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "92dd6855d5482194dfe60ba9a27c48b383e53bae55eb00d902a9387fdcb1dfb5",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-18"
+      },
+      {
+        "key": "b7584e4f7e7ad82e6827047b2636755ce8efa39230d2af642f12fdccb7bfba07",
+        "date": "2026-12-13",
+        "article_id": "a15b792524560c3611c484743600d604cc1c124e0433ba0d92ab21929cc3f7b6",
+        "text_hash": "a91791cb813bf9e3234533da60b58d848ac445bc37293b5de8ecd2048a8a6268",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9ba7ae6793c5d5fb2d171c6cd41003d263a0afc79c2e78f2c381b31656ccc319",
+        "genre": "Романтизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-19"
+      },
+      {
+        "key": "fdef266549492eb055a528ee97d715fd61795a8d93c1d5daaea16ba78b4e329a",
+        "date": "2026-12-13",
+        "article_id": "36a58dc44f8f630c912b9b07af8a1433db81a029fc6831e13c2647c8ac1311cc",
+        "text_hash": "467cdf48d6c335e66746c11cae9327a066c9ea97fe0124151bf61f8c90086069",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9097924f27b277f1fac5f728c6a40c9b15fe637ba2f1a7381409a10501dd5d77",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-20"
+      },
+      {
+        "key": "75d9fa6138fc3ff82c4350714d131f0ceb4e77b2f454967e69eea48ceab5533a",
+        "date": "2026-12-13",
+        "article_id": "ad8708b2daa302114db64420297075001ffa5cc2785995821b00073c410958b6",
+        "text_hash": "5bfec8937def4c34729ed89995c66e3f0ccfae86240c32cb8dda712420308605",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "decba5fa9db5377fc3f8afd0f97c3e49f63bbfca31957470a82f08044de5dc79",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-21"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "Экспериментальное доказательство нарушения теоремы Белла",
+      "text": "В 1972 году физики Джон Клаузер и Стюарт Фридман провели эксперимент, подтвердивший нарушение неравенств Белла. Это исследование продемонстрировало несостоятельность моделей с локальными скрытыми параметрами в квантовой механике.",
+      "source": {
+        "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+        "title": "Mach vs Planck: the feud over whether reality exists without us",
+        "publisher": "aeon.co",
+        "language": "en",
+        "published": "2026-12-11T11:00:00.000Z"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Превращение Бристоля в \"город водно-болотных угодий\"",
+      "text": "В Бристоле стартовала пятилетняя программа, направленная на создание городской сети водно-болотных угодий. Проект включает установку плавучих островов в гавани и обустройство дождевых садов для улучшения управления ливневыми стоками.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/why-bristol-is-turning-rooftops-streets-and-harbors-into-wetlands/",
+        "title": "Why Bristol is turning rooftops, streets and harbors into wetlands",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-10T00:00:17-08:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Отсутствие нулевого года в летоисчислении",
+      "text": "В общепринятой системе летоисчисления, введенной в шестом веке, не существует «нулевого года». После 1 года до нашей эры сразу наступил 1 год нашей эры, что обусловлено особенностями используемого календаря.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/review-zero-a-d/",
+        "title": "Review: ‘Zero A.D.’ - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-10T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Магнитные аномалии астероида Бенну",
+      "text": "Исследователи представили данные анализа образцов астероида Бенну, которые указывают на наличие сильного магнитного поля в ранней Солнечной системе. Уровень намагниченности некоторых образцов вдвое превышает силу магнитного поля Земли.",
+      "source": {
+        "url": "https://eos.org/articles/asteroid-dust-records-a-magnetic-map-of-the-early-solar-system",
+        "title": "Asteroid Dust Records a Magnetic Map of the Early Solar System - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-11T14:19:50+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Различия между попугаями и ара",
+      "text": "Ара являются биологическим подсемейством попугаев, поэтому все ара — это попугаи, но не все попугаи — ара. Эти птицы обладают уникальными особенностями, такими как голые участки кожи на щеках и необычайно длинные хвосты.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/parrot-vs-macaw-difference",
+        "title": "Confused about what makes a parrot a parrot and a macaw a macaw? Here's how they differ",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-12T01:18:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Принятие национального закона о благополучии животных в Мексике",
+      "text": "Палата депутатов Мексики единогласно проголосовала за принятие первого в истории страны национального закона о благополучии животных. Документ закрепляет статус животных как разумных существ и вводит требования к их содержанию, в том числе для сельскохозяйственных видов.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/470-votes-to-zero-mexico-passes-its-first-national-animal-welfare-law/",
+        "title": "470 votes to zero: Mexico passes its first national animal welfare law",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-11T00:00:39-08:00"
+      }
+    }
+  ],
+  "light_count": 6,
+  "homepage_hash": "951cb7d8954bcdf6725897f973fcfe0ef23718b49e0d26fc12f1b541a18bf935",
+  "overview_hash": "b858880ffbd409e4a6030b9f602fcbb5eac29745779b52363b38ef32911280d9",
+  "markdown_hash": "ffc1938b21bc78035932b777128725e8768cf41eb9c23a6956171c7d6267d46e"
+}
