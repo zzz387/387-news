@@ -60,12 +60,38 @@ with sync_playwright() as p:
  page.goto(base+'/studio/');page.wait_for_timeout(300)
  expect(page.locator('#catalog article')).to_have_count(15)
  page.locator('[name=name]').fill('BASE');expect(page.locator('#catalog article:visible')).to_have_count(1)
+ # Exercise licensed-image rendering with clearly synthetic test fixtures only.
+ import copy,tempfile
+ from scripts import studio_catalog
+ fixture=json.loads((Path(__file__).resolve().parents[1]/'studio/studios.json').read_text())
+ first=fixture['studios'][0]
+ first['images']=[dict(url=f'https://example.test/{n}.svg',hallName=first['halls'][0]['name'],alt=f'Synthetic test frame {n}',sourceUrl='https://example.test/license',rightsHolder='Synthetic test owner',usageBasis='Generated geometric test fixture',permissionStatus='approved') for n in (1,2)]
+ with tempfile.TemporaryDirectory() as tmp:
+  fixture_root=Path(tmp);(fixture_root/'studio').mkdir()
+  (fixture_root/'studio/studios.json').write_text(json.dumps(fixture))
+  studio_catalog.build(fixture_root)
+  fixture_html=(fixture_root/'studio/index.html').read_text()
+ page.unroute('**/assets/vendor/leaflet/leaflet.js')
+ page.route('https://example.test/*.svg',lambda route:route.fulfill(content_type='image/svg+xml',body='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#ddd"/></svg>'))
+ page.route('**/studio/',lambda route:route.fulfill(content_type='text/html',body=fixture_html))
+ page.goto(base+'/studio/')
+ page.locator('.photo-open').first.click()
+ expect(page.locator('#studio-lightbox')).to_be_visible()
+ expect(page.locator('#studio-lightbox img')).to_have_attribute('alt','Synthetic test frame 1')
+ page.locator('[data-next]').click()
+ expect(page.locator('#studio-lightbox img')).to_have_attribute('alt','Synthetic test frame 2')
+ page.keyboard.press('ArrowLeft')
+ expect(page.locator('#studio-lightbox img')).to_have_attribute('alt','Synthetic test frame 1')
+ page.evaluate("for(const [type,x] of [['touchstart',300],['touchend',100]]){const event=new Event(type);Object.defineProperty(event,'changedTouches',{value:[{clientX:x}]});document.getElementById('studio-lightbox').dispatchEvent(event);}")
+ expect(page.locator('#studio-lightbox img')).to_have_attribute('alt','Synthetic test frame 2')
+ page.keyboard.press('Escape')
+ expect(page.locator('#studio-lightbox')).not_to_be_visible()
  assert not errors,errors
  context=browser.new_context(java_script_enabled=False)
  offline=context.new_page();offline.goto(base+'/studio/')
  assert offline.locator('#catalog article').count()==15
  assert offline.locator('#comparison tbody tr').count()==15
  assert offline.locator('#catalog dd a[href*="rtt=mt"]').count()==15
- print('Browser checks passed: filters, sorting, table sync, responsive widths, map failure, archive navigation, no-JS; no JavaScript errors.')
+ print('Browser checks passed: filters, sorting, table sync, responsive widths, map failure, archive navigation, no-JS, licensed gallery, lightbox, arrows, swipe, Escape; no JavaScript errors.')
  browser.close()
 if server:server.shutdown()

@@ -126,7 +126,12 @@ def main():
     parser.add_argument('--output',required=True); args=parser.parse_args()
     # Only the explicitly synthetic fixture is available to CI. No real draft is loaded.
     with tempfile.TemporaryDirectory(prefix='387-synthetic-browser-') as temp:
-        root=Path(temp)/'site'; root.mkdir(); shutil.copytree(p.ROOT/'assets',root/'assets')
+        root=Path(temp)/'site'; root.mkdir(); (root/'assets').mkdir()
+        # Synthetic text-only pages use shared styles/scripts, not the growing
+        # production artwork library or unrelated third-party vendor files.
+        for asset in (p.ROOT/'assets').iterdir():
+            if asset.is_file() and asset.suffix in ('.css','.js','.svg'):
+                shutil.copyfile(asset,root/'assets'/asset.name)
         (root/'archive').mkdir(); (root/'issues').mkdir()
         state=issue()
         # Stress actual server-rendered HTML, not an injected DOM or a short card.
