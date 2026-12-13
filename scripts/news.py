@@ -520,6 +520,7 @@ def navigation(context='news',articles=(),date=None,root=None):
     if articles and date:
         overview='<details class="issue-menu"><summary>Обзор номера <span aria-hidden="true">▾</span></summary><ul>'+''.join('<li><a href="/issues/'+escape(date,quote=True)+'/articles/'+escape(a['slug'],quote=True)+'/">'+escape(a['title'])+'</a></li>' for a in articles)+'</ul></details>'
     links=('<a href="/archive/">Архив</a>'+('' if context=='art-index' or (not context.startswith('art') and not (Path(root or ROOT)/'art/index.html').is_file()) else '<a href="/art/">Искусство</a>'))
+    if (Path(root or ROOT)/'studio/index.html').is_file():links+='<a href="/studio/">Фотостудии</a>'
     return '<nav class="topics wrap" aria-label="Навигация">'+('' if context.startswith('art') else overview)+links+'</nav>'
 
 
@@ -650,6 +651,7 @@ def render_archive():
 
 def sitemap():
     urls = ['/','/archive/']
+    if (ROOT/'studio/index.html').is_file():urls.append('/studio')
     for issue in sorted((ROOT/'issues').glob('20??-??-??')):
         if not (issue/'index.html').exists():
             continue

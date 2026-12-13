@@ -4,6 +4,8 @@ import re
 
 def art_navigation(page):
     from scripts import news
+    if (news.ROOT/'studio/index.html').is_file() and 'href="/studio/"' not in page:
+        page=page.replace('href="/archive/">Архив</a>','href="/archive/">Архив</a><a href="/studio/">Фотостудии</a>',1)
     if not (news.ROOT/'art/index.html').is_file():return page
     if 'href="/art/"' not in page:page=page.replace('href="/archive/">Архив</a>','href="/archive/">Архив</a><a href="/art/">Искусство</a>',1)
     return page

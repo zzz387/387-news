@@ -203,7 +203,7 @@ def build(state,root,preview=False):
     # Work only in a private temporary tree; no output is committed until every page passes.
     with tempfile.TemporaryDirectory(prefix='387-v41-build-') as directory:
         working=Path(directory)
-        for name in ('assets','archive','issues','art'):
+        for name in ('assets','archive','issues','art','studio'):
             if (root/name).is_dir(): shutil.copytree(root/name,working/name)
         news.copy_icons(working,root)
         previous=news.ROOT; news.ROOT=working

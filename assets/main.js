@@ -1,3 +1,12 @@
+// Keep immutable historical issues connected to the permanent catalog.
+(() => {
+  document.querySelectorAll('nav.topics').forEach(nav => {
+    if (!nav.querySelector('a[href="/studio/"]')) {
+      const a = document.createElement('a');
+      a.href = '/studio/'; a.textContent = 'Фотостудии'; nav.append(a);
+    }
+  });
+})();
 /* Native disclosure keeps Enter/Space semantics; close the article menu predictably. */
 (() => {
   const menus = [...document.querySelectorAll('.issue-menu')];

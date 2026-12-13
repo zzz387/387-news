@@ -1,0 +1,270 @@
+{
+  "checkedAt": "2026-12-13",
+  "links": [
+    {
+      "url": "https://8bitstudio.ru/",
+      "status": 200,
+      "sha256": "6f398b630a76f649a617720852702465c09a83897a8f41f716286091611807fa"
+    },
+    {
+      "url": "https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A984d65ef1b36ef9cdd4b370bf3cbd0255e9b6da3b17147475cac0da836d2b836&width=600&height=400&lang=ru_RU&scroll=true",
+      "status": 200,
+      "sha256": "69513d9b9d9a7f23b9ee0b5d1b2356c0a2725597a2ff10a24e583b58ba154b2e"
+    },
+    {
+      "url": "https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad82c208bea8e097757e9ad379c5a6f9ebca682d5de6435bfdd9862fe72592792&width=600&height=400&lang=ru_RU&scroll=true",
+      "status": 200,
+      "sha256": "96906d6a030550ab08097e7e5fa3a6af708fbee32c03905a1365baf018bc4048"
+    },
+    {
+      "url": "https://art-vintage.moscow/",
+      "status": 200,
+      "sha256": "e458841b99cc7b1d8f42b44634eb8109a845bf58b10a4ee17e1280a55bbc122f"
+    },
+    {
+      "url": "https://basephotostudio.ru/",
+      "status": 200,
+      "sha256": "c72d256687fe98954e0b0e70656cb0148b4a581053bfa6f9ae37c7c49cea1b14"
+    },
+    {
+      "url": "https://basephotostudio.ru/basecontact",
+      "status": 200,
+      "sha256": "08f9cedd5c7ce05067049e60a6735de0f879b90341220bbc744de9e7b849395a"
+    },
+    {
+      "url": "https://bestmemories.ru/",
+      "status": 200,
+      "sha256": "bf4608baa236736dd23d230b3fca98acab03ac5815bcd0675fa35d72a77b5b90"
+    },
+    {
+      "url": "https://bestmemories.ru/contacts",
+      "status": 200,
+      "sha256": "0a5067aa477f588fc063182e06bd6759d8d076c07dc4d9c48d6876f27366e260"
+    },
+    {
+      "url": "https://bestmemories.ru/fotostudiya-s-novogodnim-dekorom",
+      "status": 200,
+      "sha256": "fa145ad4c1d0a6440b926a0fc0282d998ad9046b11e96f180da457e1a8be227a"
+    },
+    {
+      "url": "https://bestmemories.ru/honey",
+      "status": 200,
+      "sha256": "45fbb6fc708434a56c3fcb80d64d9d247bf2d7983818f1207848bb92bffe7e4a"
+    },
+    {
+      "url": "https://cross-studio.ru/",
+      "status": 200,
+      "sha256": "5525e951da549de38998276d4c9b607ebcd395f0b3128ac5b88570852696f704"
+    },
+    {
+      "url": "https://cross-studio.ru/contacts",
+      "status": 200,
+      "sha256": "4313e587f6aa70d052e6d82a5d8987726635dc53636b89d5c795d20759a8154c"
+    },
+    {
+      "url": "https://cross-studio.ru/studios/avangard",
+      "status": 200,
+      "sha256": "9ae0e796ceb0dcdfba766897b666120476c4393eff33c0f21f866cc8682f8796"
+    },
+    {
+      "url": "https://cross-studio.ru/studios/yantar",
+      "status": 200,
+      "sha256": "37bd2cf49ce202202d9fe0c6ee9272523bb91350f6779909a969380bb75dac3f"
+    },
+    {
+      "url": "https://forlorn-studio.ru/",
+      "status": 200,
+      "sha256": "7c0e04425218b6e2a507013b72793aa63da79efcb059f1630ee2590afffc8925"
+    },
+    {
+      "url": "https://forlorn-studio.ru/goth",
+      "status": 200,
+      "sha256": "25499367f61ca1b1ac09fbdc63fccb8fcd0c0947574108df7a5b82fc9dabbf37"
+    },
+    {
+      "url": "https://forlorn-studio.ru/rules",
+      "status": 200,
+      "sha256": "5d5ae871e15e44dd641d78b484d38da8fd4006732bf0f590f09bd11462de8eb7"
+    },
+    {
+      "url": "https://forlorn-studio.ru/stone",
+      "status": 200,
+      "sha256": "4aa0cae07e91d42942abbea641a583c9f6cc8fd16ea966c9aa753d5dc582559d"
+    },
+    {
+      "url": "https://fotofabrikastudio.ru/",
+      "status": 200,
+      "sha256": "7caf1078ee11038b7e164cfb131880474e61b147720466a309f2cad3f2bb4304"
+    },
+    {
+      "url": "https://inside-studios.ru/",
+      "status": 200,
+      "sha256": "553a69f002de8a3a1216dfb02ae8cd29cb4bccfb367d89f761455e6a3f3aba1f"
+    },
+    {
+      "url": "https://inside-studios.ru/contacts/",
+      "status": 200,
+      "sha256": "0dfd25f75c069f9464c4bb6e9688e9a42212427bb4864285aaed0235c7bac109"
+    },
+    {
+      "url": "https://inside-studios.ru/zaly/faktura/",
+      "status": 200,
+      "sha256": "7cb04510edcbcb584d7b8827e30964dfb29694ece7751a471119a0b62370e1fd"
+    },
+    {
+      "url": "https://koveshnikova.ru/new-year-studio",
+      "status": 200,
+      "sha256": "0c4c0b36a2474dec9bc5e0c6f28836acb819ec2848e1ea055d70a788bc05f497"
+    },
+    {
+      "url": "https://leonardo-studio.com/",
+      "status": 200,
+      "sha256": "993957efed5ef0d6d2deda3298391b627e90be881bb325c74ee9a13cbafe5ea2"
+    },
+    {
+      "url": "https://leonardo-studio.com/calendar/",
+      "status": 200,
+      "sha256": "a00790c865a410f5c47938c8a48ea8194862c7cfe26222c16fb7b3bb7628e502"
+    },
+    {
+      "url": "https://leonardo-studio.com/contacts/",
+      "status": 200,
+      "sha256": "79f84851239531ff2d6024db22d9d73a44b6d0f3e00ad1439b46de1f724007ac"
+    },
+    {
+      "url": "https://leonardo-studio.com/locations/",
+      "status": 200,
+      "sha256": "7147eba52a746878ece5641f35e442dac0e4fdaac77d2a9a87eef71a08d362cd"
+    },
+    {
+      "url": "https://lostpravda.ru/photostudio",
+      "status": 200,
+      "sha256": "b9cd1ec97b843f07a4ee1377814e8ec85b50c9a102196fbc53220a43368cd797"
+    },
+    {
+      "url": "https://mimika.moscow",
+      "status": 200,
+      "sha256": "42f6d8b5a2ee194e67fbdee6ff968e82c9e96b5118e78056496dcfb7636fd155"
+    },
+    {
+      "url": "https://prostranstvo.photo/",
+      "status": 200,
+      "sha256": "905cb468b18b120550008d3d71c492bd8f7b61e74ae6eeaf294bbbdb4b70365c"
+    },
+    {
+      "url": "https://prostranstvo.photo/contacts/",
+      "status": 200,
+      "sha256": "f583c7b5aa847fa675c1edc9a5f2ea353514439b5bab34bfffc54ccfc56e0a3b"
+    },
+    {
+      "url": "https://prostranstvo.photo/rooms/sand/",
+      "status": 200,
+      "sha256": "3a7ad99f5c75b734cbd846fa946fbdfd61fe3faf5f13ed724b98dd99842d3705"
+    },
+    {
+      "url": "https://studiogo.ru/studios/2536",
+      "status": 200,
+      "sha256": "d257d9ae2317db7edc02ee0463729bfb663e0dbd495a0ef4f3f37dc48a35d95f"
+    },
+    {
+      "url": "https://studiogo.ru/studios/4344/5835/",
+      "status": 200,
+      "sha256": "987e112788c6076162d88812cf3902a5d03388551201b68801ca7d174d7907c4"
+    },
+    {
+      "url": "https://transform-pro.ru/",
+      "status": 200,
+      "sha256": "f2627f5b6a7553b834b86a6cbaa7161506993ba7bdd9a9b11eeab26d299456c8"
+    },
+    {
+      "url": "https://ugoloc.ru/moscow/studios/hall/3358",
+      "status": 200,
+      "sha256": "fbc5f6d8fbbcab1cb85838c6ddec618c803b617aaf30ee5c18f81ef24b5f1dfd"
+    },
+    {
+      "url": "https://ugoloc.ru/moscow/studios/show/2497",
+      "status": 200,
+      "sha256": "2643fbec234a2d9fb930e9cd376db954a8b2a6fde2584817b7247e1d28d623be"
+    },
+    {
+      "url": "https://wood2.cue.business/booking/5250",
+      "status": 200,
+      "sha256": "06d1755807c428df688c1fba39f5b2a0af686566aa37f6d15119bda1ca19c827"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/102906/103248/",
+      "status": 200,
+      "sha256": "11e6f26bdf07f0aa395855a1a00498528f5e34230effb9c00e1ff52c4754fa85"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/119396/119406/",
+      "status": 200,
+      "sha256": "a05a8a365f351bb1534fd6ceaddda28ac19ebd414f5413677d3bdfde25f99c06"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/12741/12743/",
+      "status": 200,
+      "sha256": "67206506fd0f8303afa4f4daa7a63e2eb20590b4996949ed76650644cb1e7999"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/140160/140181/",
+      "status": 200,
+      "sha256": "15a62aa00d34ca2818ed5e3f3f3b0046442fd35b739fabe37fb6db33fb3bcedc"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/158022/163336/",
+      "status": 200,
+      "sha256": "6cbb83cbfe5e443fec66208712fa28bc4dc2a73744c653d321a64ec2bb6db7a1"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/179324/179340/",
+      "status": 200,
+      "sha256": "70d5be1cf4c8ee575bcf3fae852bf6410a5be7bed5337c6ee94c186b8cce7a9c"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/18820/19159/",
+      "status": 200,
+      "sha256": "56b0ac48baea0f236c730dcefac52c032b9f46d485da6cc84d5e51e76fc238bd"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/205704/200010/",
+      "status": 200,
+      "sha256": "d5f05864ffc8b2751cc6729c9e01ac3a87245fce5ab608e96dde7486ef5e475c"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/89710/155650/",
+      "status": 200,
+      "sha256": "c97a529e9c11039b1d6a5a104870e5e032b369fc42b2f0b0c3f9549b2300e2e8"
+    },
+    {
+      "url": "https://www.studiorent.ru/studios/89710/155652/",
+      "status": 200,
+      "sha256": "0337610dab4c84ddbdb7ca64634647904ccb3549a09cbfe8efe196e4a5053614"
+    },
+    {
+      "url": "https://www.wood-studios.ru/",
+      "status": 200,
+      "sha256": "dcda67d46e1898957a45cc564646428d73837f228afdedfa1e1b42590692daf6"
+    },
+    {
+      "url": "https://www.wood-studios.ru/dlya-semejnoj-i-detskoj-fotosessii",
+      "status": 200,
+      "sha256": "534b911038aa3541511b2a2eb614a05992e036fd44809aaa489aeb7fb938f3c3"
+    },
+    {
+      "url": "https://www.wood-studios.ru/studii/zalyi4-j-etazh/maneken/",
+      "status": 200,
+      "sha256": "fe2f0b89a1fc7051c6055cffcd1893718d184054cac3ddb36ba1e67164e7f32e"
+    },
+    {
+      "url": "https://yandex.com/maps/org/marymoon/33379523689/",
+      "status": 200,
+      "sha256": "4e72e4208d093d982f9d91a81337fd8efa9dff84d01a944544021d0763cedbf2"
+    },
+    {
+      "url": "https://yandex.ru/maps/-/CCUeb6dC3C",
+      "status": 200,
+      "sha256": "4cccfae342b34f9c57e3c8f1544ae57e0709dc2c1d820dfd4cddc9eb59cc19f3"
+    }
+  ]
+}

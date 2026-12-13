@@ -127,7 +127,7 @@ def build(state,root,reserve=(),preview=False):
         raise p.Blocked('BACKDATED_HOME_REPLACEMENT_FORBIDDEN')
     with tempfile.TemporaryDirectory(prefix='387-daily43-') as directory:
         working=Path(directory)
-        for name in ('assets','archive','issues','art'):
+        for name in ('assets','archive','issues','art','studio'):
             if (root/name).is_dir():shutil.copytree(root/name,working/name)
         (working/'archive').mkdir(exist_ok=True);(working/'issues').mkdir(exist_ok=True)
         news.copy_icons(working,root)
@@ -345,7 +345,7 @@ def backfill_issue_art(root,date,parent,persist=lambda:None,allow_request=True,r
     # Work in a private temporary tree. Commit only after the complete issue validates.
     with tempfile.TemporaryDirectory(prefix='387-art-backfill-') as temp:
         work=Path(temp)
-        for name in ('assets','issues','archive','art'):
+        for name in ('assets','issues','archive','art','studio'):
             if (root/name).is_dir():shutil.copytree(root/name,work/name)
         news.copy_icons(work,root)
         (work/'index.html').write_bytes((root/'index.html').read_bytes())
