@@ -63,6 +63,15 @@ class StudioCatalogTests(unittest.TestCase):
             for context in ['news','art-index','art-genre']:
                 self.assertIn('href="/studio/"',news.navigation(context))
             self.assertIn('<loc>https://387.su/studio</loc>',news.sitemap())
+    def test_public_verification_checks_exact_data_and_home_navigation(self):
+        studio=(ROOT/'studio/index.html').read_text()
+        pages={'/studio':studio,'/':'<a href="/studio/">Фотостудии</a>',
+               '/archive/':'<h1>Архив</h1>','/sitemap.xml':'https://387.su/studio</loc>'}
+        pages.update({'/assets/'+name:(ROOT/'assets'/name).read_text() for name in ['studio.css','studio.js']})
+        with patch.object(check_studios,'fetch',side_effect=lambda url:(200,url,pages[url.removeprefix('https://387.su')].encode())):
+            self.assertEqual(check_studios.verify_public()['coordinates'],15)
+            pages['/']='<h1>No menu</h1>'
+            with self.assertRaisesRegex(RuntimeError,'navigation'):check_studios.verify_public()
     def test_audit_never_modifies_catalog_and_marks_changes(self):
         before=copy.deepcopy(self.data)
         with patch.object(check_studios,'check',side_effect=lambda u:dict(url=u,status=200,sha256='new')):

@@ -92,17 +92,54 @@ def audit(data, geocode=False, previous=None):
     return report
 
 
+def verify_public(base='https://387.su'):
+    if not base.startswith('https://'):
+        raise ValueError('Public verification requires HTTPS')
+    data = json.loads((ROOT/'studio/studios.json').read_text())
+    active = [s for s in data['studios'] if s['status']=='active']
+    def page(path):
+        status, final, body = fetch(base.rstrip('/')+path)
+        if status != 200 or 'showcaptcha' in final:
+            raise RuntimeError('Public page unavailable: '+path)
+        return body.decode('utf-8')
+    catalog = page('/studio')
+    for studio in active:
+        if f'id="{studio["slug"]}"' not in catalog:
+            raise RuntimeError('Public studio card missing: '+studio['slug'])
+    if '<link rel="canonical" href="https://387.su/studio">' not in catalog:
+        raise RuntimeError('Public canonical missing')
+    embedded = re.search(r'<script type="application/json" id="studio-data">(.*?)</script>', catalog, re.S)
+    payload = json.loads(embedded[1]) if embedded else {}
+    if payload.get('studios') != active or payload.get('origin') != data['origin']:
+        raise RuntimeError('Public catalog differs from reviewed data')
+    if 'href="/studio/"' not in page('/'):
+        raise RuntimeError('Public homepage navigation missing')
+    if '<h1' not in page('/archive/') or 'https://387.su/studio</loc>' not in page('/sitemap.xml'):
+        raise RuntimeError('Public archive/sitemap unavailable')
+    for name in ['studio.css','studio.js']:
+        if page('/assets/'+name) != (ROOT/'assets'/name).read_text():
+            raise RuntimeError('Public catalog asset differs: '+name)
+    return {'https':'verified','studios':len(active),'halls':sum(len(s['halls']) for s in active),
+        'coordinates':sum(s['latitude'] is not None and bool(s['coordinateVerification']) for s in active),
+        'homepageNavigation':'verified','archive':'available','catalogAssets':'verified',
+        'url':base.rstrip('/')+'/studio'}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, default=Path('/tmp/studio-audit.json'))
     p.add_argument('--previous', type=Path)
     p.add_argument('--geocode', action='store_true')
+    p.add_argument('--verify-public', action='store_true')
     args = p.parse_args()
     data = json.loads((ROOT/'studio/studios.json').read_text())
     baseline = args.previous or ROOT/'docs/studio/audit-baseline.json'
-    report = audit(data, args.geocode, json.loads(baseline.read_text()) if baseline.is_file() else None)
+    report = verify_public() if args.verify_public else audit(data, args.geocode, json.loads(baseline.read_text()) if baseline.is_file() else None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
+    if args.verify_public:
+        print(json.dumps(report, ensure_ascii=False))
+        return
     print(f"Audited {len(report['links'])} URLs; {sum('error' in r for r in report['links'])} need review. Data unchanged.")
 
 

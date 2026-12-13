@@ -40,8 +40,13 @@ jobs:
           python-version: '3.12'
       - name: Check public links and produce evidence for human review
         run: python -m scripts.check_studios --output '${{ runner.temp }}/studio-audit.json'
+      - name: Verify published catalog and homepage navigation
+        if: github.ref == 'refs/heads/main'
+        run: python -m scripts.check_studios --verify-public --output '${{ runner.temp }}/studio-public.json'
       - uses: actions/upload-artifact@v4
         with:
           name: studio-audit
-          path: ${{ runner.temp }}/studio-audit.json
+          path: |
+            ${{ runner.temp }}/studio-audit.json
+            ${{ runner.temp }}/studio-public.json
           retention-days: 30
