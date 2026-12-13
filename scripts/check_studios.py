@@ -31,6 +31,8 @@ def check(url):
         text = re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', text)))
         return {'url': url, 'status': status, 'finalUrl': final,
                 'sha256': hashlib.sha256(body).hexdigest(),
+                'locationEvidence': re.findall(r'.{0,110}(?:55[.,]\d{3,}|37[.,]\d{3,}).{0,160}', body.decode('utf-8', errors='replace'))[:30],
+                'relatedLinks': sorted(set(unescape(v) for v in re.findall(r'''(?:href|src)=["'](https?://[^"'<> ]+)''', body.decode('utf-8', errors='replace')) if any(w in v.lower() for w in ['maps','booking','calendar','bron','cue.','contact','sundance','goth','mimika','marymoon'])))[:60],
                 'evidence': text[:45000]}
     except Exception as exc:
         return {'url': url, 'error': str(exc)}
@@ -40,7 +42,7 @@ def audit(data, geocode=False, previous=None):
     studios = data['studios']
     urls = sorted({url for s in studios for url in
         [s.get('officialUrl'), s.get('bookingUrl')] +
-        [h.get('url') for h in s['halls']] + [h.get('bookingUrl') for h in s['halls']] +
+        [h.get('url') for h in s['halls']] + [v['url'] for v in s['sources'] if 'yandex' not in v['url']] + [h.get('bookingUrl') for h in s['halls']] +
         [i['url'] for i in s['images'] if i.get('usageBasis') and i.get('permissionStatus') == 'approved'] if url})
     with ThreadPoolExecutor(max_workers=5) as pool:
         links = list(pool.map(check, urls))
@@ -61,14 +63,24 @@ def audit(data, geocode=False, previous=None):
         for s in [dict(id=0, address='метро Владыкино')] + studios:
             query = 'Москва, ' + s['address'].split(', ТЦ')[0].split(' (')[0].replace(', 2 этаж', '')
             query = query.replace(', строение без номера', '').replace('стр. 7–8', 'стр. 7')
+            for short,long in [('ул.', 'улица'),('ш.', 'шоссе'),('просп.', 'проспект'),('к.', 'корпус'),('стр.', 'строение')]:query=query.replace(short,long)
             url = 'https://nominatim.openstreetmap.org/search?' + urlencode(dict(q=query, format='jsonv2', limit=3, addressdetails=1))
             result = check(url)
             if 'error' not in result:
                 try:
-                    _, _, body = fetch(url) if False else (None, None, b'')
                     # JSON survives text extraction unchanged.
                     result['candidates'] = json.loads(result.pop('evidence'))
                 except Exception as exc: result['parseError'] = str(exc)
+            if not result.get('candidates') and 'error' not in result and s['id']:
+                time.sleep(1.1)
+                parts=query.split(', ')
+                simple=', '.join(parts[:3])
+                number=parts[2].split()[0] if len(parts)>2 else ''
+                if number:
+                    url='https://nominatim.openstreetmap.org/search?'+urlencode(dict(city='Москва',street=number+' '+parts[1],format='jsonv2',limit=3,addressdetails=1))
+                    try:
+                        _,_,body=fetch(url);result['candidates']=json.loads(body);result['fallbackUrl']=url
+                    except Exception as exc:result['fallbackError']=str(exc)
             report['geocoding'].append({'id': s['id'], 'query': query, **result})
             time.sleep(1.1)
     return report
