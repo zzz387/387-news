@@ -26,12 +26,14 @@ def fetch(url):
 def check(url):
     try:
         status, final, body = fetch(url)
-        text = body.decode('utf-8', errors='replace')
+        raw = body.decode('utf-8', errors='replace')
+        geo = re.sub(r'<(?:svg|style)\b[^>]*>.*?</(?:svg|style)>', '', raw, flags=re.S | re.I)
+        text = raw
         text = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', text, flags=re.S | re.I)
         text = re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', text)))
         return {'url': url, 'status': status, 'finalUrl': final,
                 'sha256': hashlib.sha256(body).hexdigest(),
-                'locationEvidence': re.findall(r'.{0,110}(?:55[.,]\d{3,}|37[.,]\d{3,}).{0,160}', body.decode('utf-8', errors='replace'))[:30],
+                'locationEvidence': re.findall(r'.{0,110}(?:55[.,]\d{3,}|37[.,]\d{3,}).{0,160}', geo)[:60],
                 'relatedLinks': sorted(set(unescape(v) for v in re.findall(r'''(?:href|src)=["'](https?://[^"'<> ]+)''', body.decode('utf-8', errors='replace')) if any(w in v.lower() for w in ['maps','booking','calendar','bron','cue.','contact','sundance','goth','mimika','marymoon'])))[:60],
                 'evidence': text[:45000]}
     except Exception as exc:
@@ -44,6 +46,7 @@ def audit(data, geocode=False, previous=None):
         [s.get('officialUrl'), s.get('bookingUrl')] +
         [h.get('url') for h in s['halls']] + [v['url'] for v in s['sources'] if 'yandex' not in v['url']] + [h.get('bookingUrl') for h in s['halls']] +
         [i['url'] for i in s['images'] if i.get('usageBasis') and i.get('permissionStatus') == 'approved'] if url})
+    urls = sorted(set(urls + data.get('verificationUrls', [])))
     with ThreadPoolExecutor(max_workers=5) as pool:
         links = list(pool.map(check, urls))
     old = {r['url']: r for r in (previous or {}).get('links', [])}

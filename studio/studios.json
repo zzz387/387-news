@@ -1421,5 +1421,17 @@
       "researchSimilarity": "Среднее+",
       "notes": "Проверить, какие залы украшены на выбранную дату. Стартовый тариф может не действовать для группы из 7 человек."
     }
+  ],
+  "verificationUrls": [
+    "https://cross-studio.ru/contacts",
+    "https://bestmemories.ru/contacts",
+    "https://yandex.ru/maps/-/CCUeb6dC3C",
+    "https://yandex.com/maps/org/marymoon/33379523689/",
+    "https://basephotostudio.ru/basecontact",
+    "https://mimika.moscow",
+    "https://forlorn-studio.ru/goth",
+    "https://wood2.cue.business/booking/5250",
+    "https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A984d65ef1b36ef9cdd4b370bf3cbd0255e9b6da3b17147475cac0da836d2b836&width=600&height=400&lang=ru_RU&scroll=true",
+    "https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad82c208bea8e097757e9ad379c5a6f9ebca682d5de6435bfdd9862fe72592792&width=600&height=400&lang=ru_RU&scroll=true"
   ]
 }
