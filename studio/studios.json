@@ -1,0 +1,1425 @@
+{
+  "schemaVersion": 1,
+  "title": "Фотостудии Москвы",
+  "researchDate": "2026-12-13",
+  "origin": {
+    "name": "Метро Владыкино",
+    "latitude": 55.8473,
+    "longitude": 37.59,
+    "coordinateVerification": null
+  },
+  "sourceFiles": [
+    "15_fotostudiy_Moskva_Vladykino.pdf",
+    "15_fotostudiy_online_gallery.html",
+    "15_fotostudiy_photo_links.pdf"
+  ],
+  "additionalResearchLinks": [
+    "https://8bitstudio.ru/",
+    "https://art-vintage.moscow/",
+    "https://basephotostudio.ru/",
+    "https://bestmemories.ru/fotostudiya-s-novogodnim-dekorom",
+    "https://bestmemories.ru/honey",
+    "https://cross-studio.ru/studios/avangard",
+    "https://cross-studio.ru/studios/yantar",
+    "https://forlorn-studio.ru/rules",
+    "https://forlorn-studio.ru/stone",
+    "https://fotofabrikastudio.ru/",
+    "https://i.pinimg.com/originals/01/b0/67/01b0670dc71487e4b3ae1690e05eacdc.jpg",
+    "https://i.wfolio.ru/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ZPE0CRMXlpEx0wUzatxu6u36mZ4Kmkaw/ETczxuWZIzgKrV85-TA1rxWWdL4Hz3PY/THbQYO3Cnhi_to6KD8h4EQ.jpg",
+    "https://inside-studios.ru/contacts/",
+    "https://inside-studios.ru/zaly/faktura/",
+    "https://koveshnikova.ru/new-year-studio",
+    "https://leonardo-studio.com/calendar/",
+    "https://leonardo-studio.com/contacts/",
+    "https://leonardo-studio.com/locations/",
+    "https://lostpravda.ru/photostudio",
+    "https://prostranstvo.photo/contacts/",
+    "https://prostranstvo.photo/rooms/sand/",
+    "https://static.photoplace.pro/cache/cd86d3d4db21709a794f6bba10cea696650ffaa2/9463ababe3aa9c6611405f3cd2b03a3c25fa5e98/0683414a8208cea54eeefc04c5c77e7ef75cd9d5.jpg",
+    "https://static.tildacdn.com/tild3235-3762-4932-b739-663638626232/2023-08-23_113427.jpg",
+    "https://studiogo.ru/studios/2536",
+    "https://studiogo.ru/studios/4344/5835/",
+    "https://transform-pro.ru/",
+    "https://ugoloc.ru/moscow/studios/hall/3358",
+    "https://ugoloc.ru/moscow/studios/show/2497",
+    "https://ugoloc.ru/uploads/images/studio/1200/g7O84eAzT3DoaiXCrqw8MhgqwQ5mfS5EIlTXRo8G.webp",
+    "https://www.studiorent.ru/studios/119396/119406/",
+    "https://www.studiorent.ru/studios/12741/12743/",
+    "https://www.studiorent.ru/studios/140160/140181/",
+    "https://www.studiorent.ru/studios/158022/163336/",
+    "https://www.studiorent.ru/studios/179324/179340/",
+    "https://www.studiorent.ru/studios/18820/19159/",
+    "https://www.studiorent.ru/studios/205704/200010/",
+    "https://www.studiorent.ru/studios/89710/155650/",
+    "https://www.studiorent.ru/studios/89710/155652/",
+    "https://www.studiorent.ru/upload_data/1137/upldM3bdDP.jpg",
+    "https://www.studiorent.ru/upload_data/1454/upldgdeSIN.png",
+    "https://www.studiorent.ru/upload_data/1578/upldTagXxt.png",
+    "https://www.studiorent.ru/upload_data/1835/upldNIwgTP.jpg",
+    "https://www.studiorent.ru/upload_data/275/upld05hkFO.JPG",
+    "https://www.studiorent.ru/upload_data/3812/upldllSGRK.jpg",
+    "https://www.studiorent.ru/upload_data/9052/upldo9ifsU.JPG",
+    "https://www.wood-studios.ru/",
+    "https://www.wood-studios.ru/assets/images/2025/maneken_25/DJI_20250603102045_0323_D%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+    "https://www.wood-studios.ru/dlya-semejnoj-i-detskoj-fotosessii",
+    "https://www.wood-studios.ru/studii/zalyi4-j-etazh/maneken/",
+    "https://yandex.com/maps/org/marymoon/33379523689/reviews/",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%B0%D1%88%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2022&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%207%D0%90%2C%20%D0%BA.%202&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88.%2C%2062%2C%20%D0%BA.%202&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2030&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B4%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%205%D0%90%2C%20%D1%81%D1%82%D1%80.%202&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%B5%D1%80%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%201%2C%20%D1%81%D1%82%D1%80.%207%E2%80%938&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%203%2C%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A4%D0%BB%D0%BE%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2062&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%203%D0%90%2C%20%D1%81%D1%82%D1%80.%201&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9C%D0%B8%D1%80%D0%B0%2C%20119%2C%20%D1%81%D1%82%D1%80.%20186%20%28%D0%92%D0%94%D0%9D%D0%A5%29&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%D0%B0%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%2C%202%2C%20%D0%BA.%206&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203%2C%202%20%D1%8D%D1%82%D0%B0%D0%B6&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203&rtt=mt",
+    "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%88.%20%D0%AD%D0%BD%D1%82%D1%83%D0%B7%D0%B8%D0%B0%D1%81%D1%82%D0%BE%D0%B2%2C%2054%2C%20%D0%A2%D0%A6%20%D0%9C%D0%B8%D1%80%20%D1%83%D1%8E%D1%82%D0%B0&rtt=mt"
+  ],
+  "studios": [
+    {
+      "id": 1,
+      "slug": "leonardo",
+      "name": "Леонардо",
+      "description": "Несколько домашних фотозон, разнообразные фактуры и реквизит. Можно менять композиции в рамках одной аренды.",
+      "address": "Гостиничная ул., 7А, к. 2",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Окружная"
+      ],
+      "officialUrl": "https://leonardo-studio.com/",
+      "bookingUrl": "https://leonardo-studio.com/calendar/",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Единый семейный зал",
+          "description": "Несколько домашних фотозон, разнообразные фактуры и реквизит. Можно менять композиции в рамках одной аренды.",
+          "url": "https://leonardo-studio.com/locations/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 72,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Гостиничная ул., 7А, к. 2"
+        }
+      ],
+      "interiorStyles": [
+        "Уютный домашний интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Третий этаж; уточнить лифт. До 10 человек вместе с фотографом. Два часа: 7 000–8 000 руб..",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "Есть.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 3500,
+      "priceDetails": "3 500–4 000 ₽/час; Третий этаж; уточнить лифт. До 10 человек вместе с фотографом. Два часа: 7 000–8 000 руб..",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Третий этаж; уточнить лифт. До 10 человек вместе с фотографом. Два часа: 7 000–8 000 руб..",
+      "routeFromVladykino": "МЦК Владыкино → Окружная; около 5 мин пешком. Можно также дойти пешком напрямую.",
+      "travelTimeMinutes": 10,
+      "travelTimeRange": "10–20 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 5,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%207%D0%90%2C%20%D0%BA.%202&rtt=mt",
+      "parking": null,
+      "images": [],
+      "sources": [
+        {
+          "label": "Интерьеры",
+          "url": "https://leonardo-studio.com/locations/"
+        },
+        {
+          "label": "Цены и бронь",
+          "url": "https://leonardo-studio.com/calendar/"
+        },
+        {
+          "label": "Контакты",
+          "url": "https://leonardo-studio.com/contacts/"
+        },
+        {
+          "label": "Новогодняя галерея 2026/27 (раздел Леонардо)",
+          "url": "https://koveshnikova.ru/new-year-studio"
+        },
+        {
+          "label": "Фото в каталоге",
+          "url": "https://www.studiorent.ru/studios/102906/103248/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%207%D0%90%2C%20%D0%BA.%202&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Единый семейный зал, 72 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "Третий этаж; уточнить лифт. До 10 человек вместе с фотографом. Два часа: 7 000–8 000 руб.."
+    },
+    {
+      "id": 2,
+      "slug": "forlorn",
+      "name": "Forlorn Studio",
+      "description": "Stone: фактурная штукатурка, винтажная спальня и столовая, колонна, скала. Goth — альтернатива с готической эстетикой.",
+      "address": "Дмитровское ш., 62, к. 2",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Верхние Лихоборы"
+      ],
+      "officialUrl": "https://forlorn-studio.ru/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Stone",
+          "description": "Stone: фактурная штукатурка, винтажная спальня и столовая, колонна, скала. Goth — альтернатива с готической эстетикой.",
+          "url": "https://forlorn-studio.ru/stone",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Дмитровское ш., 62, к. 2"
+        },
+        {
+          "name": "Goth",
+          "description": "Stone: фактурная штукатурка, винтажная спальня и столовая, колонна, скала. Goth — альтернатива с готической эстетикой.",
+          "url": "https://www.studiorent.ru/studios/158022/163336/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Дмитровское ш., 62, к. 2"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Готический интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "ВАЖНО: в Stone рассыпан полимерный снег; студия предупреждает о раздражении при вдыхании. С малышом лучше выбрать другой зал или согласовать удаление снега. Пропуск, 9-й этаж.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "Stone: есть.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2700,
+      "priceDetails": "2 700–3 200 ₽/час; ВАЖНО: в Stone рассыпан полимерный снег; студия предупреждает о раздражении при вдыхании. С малышом лучше выбрать другой зал или согласовать удаление снега. Пропуск, 9-й этаж.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "ВАЖНО: в Stone рассыпан полимерный снег; студия предупреждает о раздражении при вдыхании. С малышом лучше выбрать другой зал или согласовать удаление снега. Пропуск, 9-й этаж.",
+      "routeFromVladykino": "Метро до Петровско-Разумовской → линия 10 до Верхних Лихоборов; 7 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–30 мин",
+      "transfers": 1,
+      "walkingTimeMinutes": 7,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88.%2C%2062%2C%20%D0%BA.%202&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/1578/upldTagXxt.png",
+          "hallName": "Stone",
+          "alt": "Stone",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/1578/upldTagXxt.png",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Stone: фото и цены",
+          "url": "https://forlorn-studio.ru/stone"
+        },
+        {
+          "label": "Goth: фото",
+          "url": "https://www.studiorent.ru/studios/158022/163336/"
+        },
+        {
+          "label": "Правила",
+          "url": "https://forlorn-studio.ru/rules"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88.%2C%2062%2C%20%D0%BA.%202&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Stone / Goth",
+      "researchSimilarity": "Высокое",
+      "notes": "ВАЖНО: в Stone рассыпан полимерный снег; студия предупреждает о раздражении при вдыхании. С малышом лучше выбрать другой зал или согласовать удаление снега. Пропуск, 9-й этаж."
+    },
+    {
+      "id": 3,
+      "slug": "cross-studio",
+      "name": "Cross+Studio",
+      "description": "Янтарь (100 м²) — тёмный интерьер с камином. Авангард (80 м²) — художественная студийная среда; ёлку уточнить. У сети также есть Rooms 201 на Зорге, 19, доступный по МЦК.",
+      "address": "ул. Правды, 24, стр. 3",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Савёловская"
+      ],
+      "officialUrl": "https://cross-studio.ru/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Янтарь",
+          "description": "Янтарь (100 м²) — тёмный интерьер с камином. Авангард (80 м²) — художественная студийная среда; ёлку уточнить. У сети также есть Rooms 201 на Зорге, 19, доступный по МЦК.",
+          "url": "https://cross-studio.ru/studios/yantar",
+          "bookingUrl": null,
+          "priceFrom": 3200,
+          "areaSquareMeters": 100,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Правды, 24, стр. 3"
+        },
+        {
+          "name": "Авангард",
+          "description": "Янтарь (100 м²) — тёмный интерьер с камином. Авангард (80 м²) — художественная студийная среда; ёлку уточнить. У сети также есть Rooms 201 на Зорге, 19, доступный по МЦК.",
+          "url": "https://cross-studio.ru/studios/avangard",
+          "bookingUrl": null,
+          "priceFrom": 2100,
+          "areaSquareMeters": 80,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Правды, 24, стр. 3"
+        },
+        {
+          "name": "Rooms 201",
+          "description": "Янтарь (100 м²) — тёмный интерьер с камином. Авангард (80 м²) — художественная студийная среда; ёлку уточнить. У сети также есть Rooms 201 на Зорге, 19, доступный по МЦК.",
+          "url": "https://www.studiorent.ru/studios/205704/200010/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Зорге, 19"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Художественный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Янтарь — 2-й этаж, Авангард — 4-й; уточнить доступ с коляской. Тарифы от 3 200 и 2 100 руб. соответственно.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "Янтарь: есть.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2100,
+      "priceDetails": "2 100 / 3 200 ₽/час; Янтарь — 2-й этаж, Авангард — 4-й; уточнить доступ с коляской. Тарифы от 3 200 и 2 100 руб. соответственно.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Янтарь — 2-й этаж, Авангард — 4-й; уточнить доступ с коляской. Тарифы от 3 200 и 2 100 руб. соответственно.",
+      "routeFromVladykino": "Метро Владыкино → Савёловская (без пересадки); ориентир 8–12 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–30 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 12,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/1137/upldM3bdDP.jpg",
+          "hallName": "Янтарь — диван",
+          "alt": "Янтарь — диван",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/1137/upldM3bdDP.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        },
+        {
+          "url": "https://www.studiorent.ru/upload_data/8332/upldYW9KYu.jpg",
+          "hallName": "Янтарь — камин",
+          "alt": "Янтарь — камин",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/8332/upldYW9KYu.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        },
+        {
+          "url": "https://static.photoplace.pro/cache/cd86d3d4db21709a794f6bba10cea696650ffaa2/f8f41e8e74858349dbe632cf32b773e56c5ed6c5/a6a528c958bd2a5ff2e7fc3606f8dea51f2a9cf9.jpg",
+          "hallName": "Янтарь — окна",
+          "alt": "Янтарь — окна",
+          "sourceUrl": "https://static.photoplace.pro/cache/cd86d3d4db21709a794f6bba10cea696650ffaa2/f8f41e8e74858349dbe632cf32b773e56c5ed6c5/a6a528c958bd2a5ff2e7fc3606f8dea51f2a9cf9.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Янтарь",
+          "url": "https://cross-studio.ru/studios/yantar"
+        },
+        {
+          "label": "Авангард",
+          "url": "https://cross-studio.ru/studios/avangard"
+        },
+        {
+          "label": "Rooms 201",
+          "url": "https://www.studiorent.ru/studios/205704/200010/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Янтарь / Авангард / Rooms 201",
+      "researchSimilarity": "Высокое",
+      "notes": "Янтарь — 2-й этаж, Авангард — 4-й; уточнить доступ с коляской. Тарифы от 3 200 и 2 100 руб. соответственно."
+    },
+    {
+      "id": 4,
+      "slug": "fotofabrika",
+      "name": "Фотофабрика",
+      "description": "Тёмный зал, фактурные стены, кирпич, дерево и тканевые фоны. Хорошая основа для художественной съёмки с приглушённым светом.",
+      "address": "Новодмитровская ул., 5А, стр. 2",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Дмитровская"
+      ],
+      "officialUrl": "https://fotofabrikastudio.ru/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Сапфир",
+          "description": "Тёмный зал, фактурные стены, кирпич, дерево и тканевые фоны. Хорошая основа для художественной съёмки с приглушённым светом.",
+          "url": "https://www.studiorent.ru/studios/18820/19159/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 45,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Новодмитровская ул., 5А, стр. 2"
+        }
+      ],
+      "interiorStyles": [
+        "Лофт"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Цена за час при брони от 2 часов. Уточнить ёлку, диван и доплату за 7 участников.",
+      "naturalLight": null,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2090,
+      "priceDetails": "2 090–2 900 ₽/час; Цена за час при брони от 2 часов. Уточнить ёлку, диван и доплату за 7 участников.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": 2,
+      "participantRestrictions": "Цена за час при брони от 2 часов. Уточнить ёлку, диван и доплату за 7 участников.",
+      "routeFromVladykino": "Метро Владыкино → Дмитровская (без пересадки); 7 мин пешком.",
+      "travelTimeMinutes": 15,
+      "travelTimeRange": "15–25 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 7,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B4%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%205%D0%90%2C%20%D1%81%D1%82%D1%80.%202&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://static.photoplace.pro/cache/cd86d3d4db21709a794f6bba10cea696650ffaa2/9463ababe3aa9c6611405f3cd2b03a3c25fa5e98/0683414a8208cea54eeefc04c5c77e7ef75cd9d5.jpg",
+          "hallName": "Сапфир — подиум",
+          "alt": "Сапфир — подиум",
+          "sourceUrl": "https://static.photoplace.pro/cache/cd86d3d4db21709a794f6bba10cea696650ffaa2/9463ababe3aa9c6611405f3cd2b03a3c25fa5e98/0683414a8208cea54eeefc04c5c77e7ef75cd9d5.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Сапфир: фото и тарифы",
+          "url": "https://www.studiorent.ru/studios/18820/19159/"
+        },
+        {
+          "label": "Сайт студии",
+          "url": "https://fotofabrikastudio.ru/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B4%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%205%D0%90%2C%20%D1%81%D1%82%D1%80.%202&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Сапфир, 45 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "Цена за час при брони от 2 часов. Уточнить ёлку, диван и доплату за 7 участников."
+    },
+    {
+      "id": 5,
+      "slug": "base",
+      "name": "BASE",
+      "description": "Спокойный светлый интерьер: природные оттенки, фактурные стены, каменная лавка, спальня, большие окна. Ближе к wabi-sabi, чем к тёмному лофту.",
+      "address": "Башиловская ул., 22",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Дмитровская"
+      ],
+      "officialUrl": "https://basephotostudio.ru/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Дюна",
+          "description": "Спокойный светлый интерьер: природные оттенки, фактурные стены, каменная лавка, спальня, большие окна. Ближе к wabi-sabi, чем к тёмному лофту.",
+          "url": "https://www.studiorent.ru/studios/119396/119406/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 58,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Башиловская ул., 22"
+        }
+      ],
+      "interiorStyles": [
+        "Минимализм",
+        "Wabi-sabi"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Для нужной атмосферы попросить фотографа приглушить свет. Наличие ёлки в Дюне не подтверждено.",
+      "naturalLight": true,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2200,
+      "priceDetails": "2 200–2 500 ₽/час; Для нужной атмосферы попросить фотографа приглушить свет. Наличие ёлки в Дюне не подтверждено.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Для нужной атмосферы попросить фотографа приглушить свет. Наличие ёлки в Дюне не подтверждено.",
+      "routeFromVladykino": "Метро Владыкино → Дмитровская; 12 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–30 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 12,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%B0%D1%88%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2022&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/1454/upldgdeSIN.png",
+          "hallName": "Дюна",
+          "alt": "Дюна",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/1454/upldgdeSIN.png",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Дюна: фото и тарифы",
+          "url": "https://www.studiorent.ru/studios/119396/119406/"
+        },
+        {
+          "label": "Все залы BASE",
+          "url": "https://basephotostudio.ru/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%B0%D1%88%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2022&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Дюна, 58 м²",
+      "researchSimilarity": "Среднее+",
+      "notes": "Для нужной атмосферы попросить фотографа приглушить свет. Наличие ёлки в Дюне не подтверждено."
+    },
+    {
+      "id": 6,
+      "slug": "8bit",
+      "name": "8bit Studio",
+      "description": "Лофт с большими окнами, библиотекой, лестницей и кроватью на подиуме. Можно получить более винтажные, кинематографичные кадры.",
+      "address": "ул. Правды, 24, стр. 3",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Савёловская"
+      ],
+      "officialUrl": "https://8bitstudio.ru/",
+      "bookingUrl": "https://8bitstudio.ru/",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "85px",
+          "description": "Лофт с большими окнами, библиотекой, лестницей и кроватью на подиуме. Можно получить более винтажные, кинематографичные кадры.",
+          "url": "https://www.studiorent.ru/studios/12741/12743/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Правды, 24, стр. 3"
+        }
+      ],
+      "interiorStyles": [
+        "Лофт",
+        "Винтаж"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Цена на главной странице — стартовая. Уточнить сезонный тариф, размер группы и декорации именно 85px.",
+      "naturalLight": true,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Сезонный декор: уточнить зал.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 1800,
+      "priceDetails": "от 1 800 ₽/час; Цена на главной странице — стартовая. Уточнить сезонный тариф, размер группы и декорации именно 85px.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Цена на главной странице — стартовая. Уточнить сезонный тариф, размер группы и декорации именно 85px.",
+      "routeFromVladykino": "Метро Владыкино → Савёловская; 8 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–30 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 8,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/3812/upldllSGRK.jpg",
+          "hallName": "85px — библиотека",
+          "alt": "85px — библиотека",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/3812/upldllSGRK.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Сайт и бронь",
+          "url": "https://8bitstudio.ru/"
+        },
+        {
+          "label": "Зал 85px",
+          "url": "https://www.studiorent.ru/studios/12741/12743/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "85px",
+      "researchSimilarity": "Среднее+",
+      "notes": "Цена на главной странице — стартовая. Уточнить сезонный тариф, размер группы и декорации именно 85px."
+    },
+    {
+      "id": 7,
+      "slug": "lost-pravda",
+      "name": "LO/ST Pravda",
+      "description": "Большой интерьерный зал с циклорамой; у студии также есть домашние зоны с кухней. Подходит для свободной композиции и общего семейного портрета.",
+      "address": "ул. Правды, 24, стр. 3, 2 этаж",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Савёловская"
+      ],
+      "officialUrl": "https://lostpravda.ru/photostudio",
+      "bookingUrl": "https://lostpravda.ru/photostudio",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Линен",
+          "description": "Большой интерьерный зал с циклорамой; у студии также есть домашние зоны с кухней. Подходит для свободной композиции и общего семейного портрета.",
+          "url": "https://lostpravda.ru/photostudio",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 110,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Правды, 24, стр. 3, 2 этаж"
+        }
+      ],
+      "interiorStyles": [
+        "Современный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Попросить свежие фото декора и уточнить, можно ли перемещать мебель. Вход без документов по данным студии.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "В каталоге есть.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2600,
+      "priceDetails": "2 600 ₽/час; Попросить свежие фото декора и уточнить, можно ли перемещать мебель. Вход без документов по данным студии.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Попросить свежие фото декора и уточнить, можно ли перемещать мебель. Вход без документов по данным студии.",
+      "routeFromVladykino": "Метро Владыкино → Савёловская; примерно 8–12 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–30 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 12,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203%2C%202%20%D1%8D%D1%82%D0%B0%D0%B6&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/1835/upldNIwgTP.jpg",
+          "hallName": "Карри — другой зал той же студии",
+          "alt": "Карри — другой зал той же студии",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/1835/upldNIwgTP.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Интерьеры и бронь",
+          "url": "https://lostpravda.ru/photostudio"
+        },
+        {
+          "label": "Карточка и отзывы",
+          "url": "https://studiogo.ru/studios/2536"
+        },
+        {
+          "label": "Линен — официальный сайт",
+          "url": "https://lostpravda.ru/photostudio"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D1%8B%2C%2024%2C%20%D1%81%D1%82%D1%80.%203%2C%202%20%D1%8D%D1%82%D0%B0%D0%B6&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Линен, 110 м²",
+      "researchSimilarity": "Среднее+",
+      "notes": "Попросить свежие фото декора и уточнить, можно ли перемещать мебель. Вход без документов по данным студии."
+    },
+    {
+      "id": 8,
+      "slug": "best-memories",
+      "name": "Best Memories",
+      "description": "Тёмный камин, чёрная циклорама, спальня, винтажные акценты, восемь окон. Ёлка подтверждена на сезон.",
+      "address": "просп. Мира, 119, стр. 186 (ВДНХ)",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Ботанический сад (МЦК)"
+      ],
+      "officialUrl": "https://bestmemories.ru/",
+      "bookingUrl": "https://bestmemories.ru/honey",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Honey",
+          "description": "Тёмный камин, чёрная циклорама, спальня, винтажные акценты, восемь окон. Ёлка подтверждена на сезон.",
+          "url": "https://bestmemories.ru/honey",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 80,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "просп. Мира, 119, стр. 186 (ВДНХ)"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Современный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Тариф при брони от 2 часов: 5 200–5 600 руб.. Один час 3 400–3 700 руб.. Не использовать циклораму без согласования.",
+      "naturalLight": true,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "02.11.26–15.01.27.",
+      "seasonalDecorValidUntil": "2027-01-15",
+      "priceFrom": 2600,
+      "priceDetails": "2 600–2 800 ₽/час; Тариф при брони от 2 часов: 5 200–5 600 руб.. Один час 3 400–3 700 руб.. Не использовать циклораму без согласования.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": 2,
+      "participantRestrictions": "Тариф при брони от 2 часов: 5 200–5 600 руб.. Один час 3 400–3 700 руб.. Не использовать циклораму без согласования.",
+      "routeFromVladykino": "МЦК Владыкино → Ботанический сад; далее около 13–18 мин пешком.",
+      "travelTimeMinutes": 20,
+      "travelTimeRange": "20–35 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 18,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9C%D0%B8%D1%80%D0%B0%2C%20119%2C%20%D1%81%D1%82%D1%80.%20186%20%28%D0%92%D0%94%D0%9D%D0%A5%29&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://static.tildacdn.com/tild3235-3762-4932-b739-663638626232/2023-08-23_113427.jpg",
+          "hallName": "Honey — камин",
+          "alt": "Honey — камин",
+          "sourceUrl": "https://static.tildacdn.com/tild3235-3762-4932-b739-663638626232/2023-08-23_113427.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Honey: фото, цены, бронь",
+          "url": "https://bestmemories.ru/honey"
+        },
+        {
+          "label": "Все новогодние залы",
+          "url": "https://bestmemories.ru/fotostudiya-s-novogodnim-dekorom"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9C%D0%B8%D1%80%D0%B0%2C%20119%2C%20%D1%81%D1%82%D1%80.%20186%20%28%D0%92%D0%94%D0%9D%D0%A5%29&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Honey, 80 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "Тариф при брони от 2 часов: 5 200–5 600 руб.. Один час 3 400–3 700 руб.. Не использовать циклораму без согласования."
+    },
+    {
+      "id": 9,
+      "slug": "marymoon",
+      "name": "Marymoon",
+      "description": "Камерная студия с большим окном, двумя зонами, декоративным камином. В отзывах отмечены гирлянды, свечи и ёлка.",
+      "address": "ул. Маршала Рыбалко, 2, к. 6",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Панфиловская"
+      ],
+      "officialUrl": null,
+      "bookingUrl": "https://ugoloc.ru/moscow/studios/show/2497",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Зал с декором",
+          "description": "Камерная студия с большим окном, двумя зонами, декоративным камином. В отзывах отмечены гирлянды, свечи и ёлка.",
+          "url": "https://ugoloc.ru/moscow/studios/show/2497",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 35,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ул. Маршала Рыбалко, 2, к. 6"
+        }
+      ],
+      "interiorStyles": [
+        "Уютный домашний интерьер"
+      ],
+      "familySuitability": "limited",
+      "familyDetails": "Для шести членов семьи и фотографа может быть тесновато. Уточнить вместимость и текущее оформление.",
+      "naturalLight": true,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить на дату.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 1700,
+      "priceDetails": "от 1 700 ₽/час; Для шести членов семьи и фотографа может быть тесновато. Уточнить вместимость и текущее оформление.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Для шести членов семьи и фотографа может быть тесновато. Уточнить вместимость и текущее оформление.",
+      "routeFromVladykino": "МЦК Владыкино → Панфиловская без пересадок; 5 мин пешком.",
+      "travelTimeMinutes": 30,
+      "travelTimeRange": "30–40 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 5,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%D0%B0%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%2C%202%2C%20%D0%BA.%206&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://ugoloc.ru/uploads/images/studio/1200/g7O84eAzT3DoaiXCrqw8MhgqwQ5mfS5EIlTXRo8G.webp",
+          "hallName": "Marymoon — студийная зона",
+          "alt": "Marymoon — студийная зона",
+          "sourceUrl": "https://ugoloc.ru/uploads/images/studio/1200/g7O84eAzT3DoaiXCrqw8MhgqwQ5mfS5EIlTXRo8G.webp",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Фото и бронирование",
+          "url": "https://ugoloc.ru/moscow/studios/show/2497"
+        },
+        {
+          "label": "Отзывы",
+          "url": "https://yandex.com/maps/org/marymoon/33379523689/reviews/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%D0%B0%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%2C%202%2C%20%D0%BA.%206&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Зал с декором, 35 м²",
+      "researchSimilarity": "Среднее",
+      "notes": "Для шести членов семьи и фотографа может быть тесновато. Уточнить вместимость и текущее оформление."
+    },
+    {
+      "id": 10,
+      "slug": "transform",
+      "name": "Transform Studio",
+      "description": "Чёрный диван и камин, шторы блэкаут, фактурные стены, свечи, интерьерные зоны. Современнее исходной фотографии, но близко по тональности.",
+      "address": "Пермская ул., 1, стр. 7–8",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Бульвар Рокоссовского"
+      ],
+      "officialUrl": "https://transform-pro.ru/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Тёмный / DARK",
+          "description": "Чёрный диван и камин, шторы блэкаут, фактурные стены, свечи, интерьерные зоны. Современнее исходной фотографии, но близко по тональности.",
+          "url": "https://transform-pro.ru/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 60,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Пермская ул., 1, стр. 7–8"
+        }
+      ],
+      "interiorStyles": [
+        "Современный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "1 800 руб./ч при брони от 2 часов; 2 400 руб. за один час. Уточнить праздничный тариф и лимит группы.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "Есть.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 1800,
+      "priceDetails": "1 800–2 400 ₽/час; 1 800 руб./ч при брони от 2 часов; 2 400 руб. за один час. Уточнить праздничный тариф и лимит группы.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "1 800 руб./ч при брони от 2 часов; 2 400 руб. за один час. Уточнить праздничный тариф и лимит группы.",
+      "routeFromVladykino": "МЦК Владыкино → Бульвар Рокоссовского; пройти к метро, далее пешком или 2 остановки трамваем до Тагильской ул.",
+      "travelTimeMinutes": 30,
+      "travelTimeRange": "30–45 мин",
+      "transfers": null,
+      "walkingTimeMinutes": null,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%B5%D1%80%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%201%2C%20%D1%81%D1%82%D1%80.%207%E2%80%938&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/275/upld05hkFO.JPG",
+          "hallName": "DARK",
+          "alt": "DARK",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/275/upld05hkFO.JPG",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Сайт и сезонные фото",
+          "url": "https://transform-pro.ru/"
+        },
+        {
+          "label": "Тёмный: фото и маршрут",
+          "url": "https://www.studiorent.ru/studios/140160/140181/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%B5%D1%80%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%201%2C%20%D1%81%D1%82%D1%80.%207%E2%80%938&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Тёмный / DARK, 60 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "1 800 руб./ч при брони от 2 часов; 2 400 руб. за один час. Уточнить праздничный тариф и лимит группы."
+    },
+    {
+      "id": 11,
+      "slug": "prostranstvo",
+      "name": "PROSTRANSTVO",
+      "description": "Состаренная бетонная фактура, антикварная мебель, высокий потолок и песчаный подиум. Художественный интерьер с атмосферой старой усадьбы.",
+      "address": "Полковая ул., 3, строение без номера",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Марьина Роща"
+      ],
+      "officialUrl": "https://prostranstvo.photo/",
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Песок",
+          "description": "Состаренная бетонная фактура, антикварная мебель, высокий потолок и песчаный подиум. Художественный интерьер с атмосферой старой усадьбы.",
+          "url": "https://prostranstvo.photo/rooms/sand/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 55,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Полковая ул., 3, строение без номера"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Художественный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "При аренде на один час +20%; стандартно от 2 часов. С малышом избегать песчаного подиума. Ёлка в этом зале не подтверждена.",
+      "naturalLight": null,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 3150,
+      "priceDetails": "3 150–3 450 ₽/час; При аренде на один час +20%; стандартно от 2 часов. С малышом избегать песчаного подиума. Ёлка в этом зале не подтверждена.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": 2,
+      "participantRestrictions": "При аренде на один час +20%; стандартно от 2 часов. С малышом избегать песчаного подиума. Ёлка в этом зале не подтверждена.",
+      "routeFromVladykino": "Метро до Савёловской → БКЛ до Марьиной Рощи; далее пешком ориентировочно 10–15 мин.",
+      "travelTimeMinutes": 30,
+      "travelTimeRange": "30–40 мин",
+      "transfers": 1,
+      "walkingTimeMinutes": 15,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%203%2C%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://i.pinimg.com/originals/01/b0/67/01b0670dc71487e4b3ae1690e05eacdc.jpg",
+          "hallName": "Песок — архивный интерьер",
+          "alt": "Песок — архивный интерьер",
+          "sourceUrl": "https://i.pinimg.com/originals/01/b0/67/01b0670dc71487e4b3ae1690e05eacdc.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Песок: фото и цены",
+          "url": "https://prostranstvo.photo/rooms/sand/"
+        },
+        {
+          "label": "Контакты и вход",
+          "url": "https://prostranstvo.photo/contacts/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%203%2C%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Песок, 55 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "При аренде на один час +20%; стандартно от 2 часов. С малышом избегать песчаного подиума. Ёлка в этом зале не подтверждена."
+    },
+    {
+      "id": 12,
+      "slug": "mimika",
+      "name": "Мимика Москва",
+      "description": "Шале — уют загородного дома; Наоми — более элегантная интерьерная гостиная. Хороший метраж для групповых семейных кадров.",
+      "address": "Электролитный проезд, 3А, стр. 1",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Нагорная"
+      ],
+      "officialUrl": null,
+      "bookingUrl": null,
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Шале",
+          "description": "Шале — уют загородного дома; Наоми — более элегантная интерьерная гостиная. Хороший метраж для групповых семейных кадров.",
+          "url": "https://www.studiorent.ru/studios/89710/155650/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 80,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Электролитный проезд, 3А, стр. 1"
+        },
+        {
+          "name": "Наоми",
+          "description": "Шале — уют загородного дома; Наоми — более элегантная интерьерная гостиная. Хороший метраж для групповых семейных кадров.",
+          "url": "https://www.studiorent.ru/studios/89710/155652/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 100,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Электролитный проезд, 3А, стр. 1"
+        }
+      ],
+      "interiorStyles": [
+        "Уютный домашний интерьер",
+        "Современный интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Путь длинный, но прямой. Тарифы по каталогу могут отличаться от праздничных; проверить актуальные фотографии.",
+      "naturalLight": null,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить на дату.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2200,
+      "priceDetails": "2 200–2 700 / от 2 500 ₽/час; Путь длинный, но прямой. Тарифы по каталогу могут отличаться от праздничных; проверить актуальные фотографии.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Путь длинный, но прямой. Тарифы по каталогу могут отличаться от праздничных; проверить актуальные фотографии.",
+      "routeFromVladykino": "Метро Владыкино → Нагорная без пересадок; 15 мин пешком.",
+      "travelTimeMinutes": 45,
+      "travelTimeRange": "45–60 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": 15,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%203%D0%90%2C%20%D1%81%D1%82%D1%80.%201&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://i.wfolio.ru/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ZPE0CRMXlpEx0wUzatxu6u36mZ4Kmkaw/ETczxuWZIzgKrV85-TA1rxWWdL4Hz3PY/THbQYO3Cnhi_to6KD8h4EQ.jpg",
+          "hallName": "Шале",
+          "alt": "Шале",
+          "sourceUrl": "https://i.wfolio.ru/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ZPE0CRMXlpEx0wUzatxu6u36mZ4Kmkaw/ETczxuWZIzgKrV85-TA1rxWWdL4Hz3PY/THbQYO3Cnhi_to6KD8h4EQ.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Шале",
+          "url": "https://www.studiorent.ru/studios/89710/155650/"
+        },
+        {
+          "label": "Наоми",
+          "url": "https://www.studiorent.ru/studios/89710/155652/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%203%D0%90%2C%20%D1%81%D1%82%D1%80.%201&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Шале / Наоми, 80 / 100 м²",
+      "researchSimilarity": "Среднее+",
+      "notes": "Путь длинный, но прямой. Тарифы по каталогу могут отличаться от праздничных; проверить актуальные фотографии."
+    },
+    {
+      "id": 13,
+      "slug": "art-vintage",
+      "name": "Арт Винтаж",
+      "description": "Фактурные стены, тёмные и светлые интерьеры, винтажная мебель, сервированный стол, скандинавская и детская зоны.",
+      "address": "Флотская ул., 62",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Балтийская / Водный стадион"
+      ],
+      "officialUrl": "https://art-vintage.moscow/",
+      "bookingUrl": "https://www.studiorent.ru/studios/179324/179340/",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Основной",
+          "description": "Фактурные стены, тёмные и светлые интерьеры, винтажная мебель, сервированный стол, скандинавская и детская зоны.",
+          "url": "https://art-vintage.moscow/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 70,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Флотская ул., 62"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Уютный домашний интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Маршрут сложнее других; от Водного стадиона есть автобусы 594/698, также около 15 мин пешком. Третий этаж.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "3 фотозоны.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 3000,
+      "priceDetails": "3 000–3 200 ₽/час; Маршрут сложнее других; от Водного стадиона есть автобусы 594/698, также около 15 мин пешком. Третий этаж.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Маршрут сложнее других; от Водного стадиона есть автобусы 594/698, также около 15 мин пешком. Третий этаж.",
+      "routeFromVladykino": "МЦК до Балтийской, пеший переход к Войковской; автобус 90 в сторону Речного вокзала до района Флотской. Точный вариант проверить на карте.",
+      "travelTimeMinutes": 40,
+      "travelTimeRange": "40–60 мин",
+      "transfers": 1,
+      "walkingTimeMinutes": 15,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A4%D0%BB%D0%BE%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2062&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.studiorent.ru/upload_data/9052/upldo9ifsU.JPG",
+          "hallName": "Основной зал",
+          "alt": "Основной зал",
+          "sourceUrl": "https://www.studiorent.ru/upload_data/9052/upldo9ifsU.JPG",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Официальный сайт",
+          "url": "https://art-vintage.moscow/"
+        },
+        {
+          "label": "Фото, цены, бронь",
+          "url": "https://www.studiorent.ru/studios/179324/179340/"
+        },
+        {
+          "label": "Маршрут от метро",
+          "url": "https://ugoloc.ru/moscow/studios/hall/3358"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A4%D0%BB%D0%BE%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2062&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Основной, 70 м²",
+      "researchSimilarity": "Высокое",
+      "notes": "Маршрут сложнее других; от Водного стадиона есть автобусы 594/698, также около 15 мин пешком. Третий этаж."
+    },
+    {
+      "id": 14,
+      "slug": "inside",
+      "name": "INSIDE",
+      "description": "Гостиная с камином, диван, зелёный бархат, спальня, декоративная кухня. Американское Рождество с красными бантами и клетчатым текстилем.",
+      "address": "ш. Энтузиастов, 54, ТЦ Мир уюта",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Шоссе Энтузиастов"
+      ],
+      "officialUrl": "https://inside-studios.ru/",
+      "bookingUrl": "https://studiogo.ru/studios/4344/5835/",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Фактура",
+          "description": "Гостиная с камином, диван, зелёный бархат, спальня, декоративная кухня. Американское Рождество с красными бантами и клетчатым текстилем.",
+          "url": "https://inside-studios.ru/zaly/faktura/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": 50,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "ш. Энтузиастов, 54, ТЦ Мир уюта"
+        }
+      ],
+      "interiorStyles": [
+        "Уютный домашний интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "*Тариф до 6 человек; для 7 уточнить тариф 3 000 руб./ч и сезонную цену. Третий этаж без лифта. От метро 8–10 мин, от МЦК дольше.",
+      "naturalLight": null,
+      "seasonalDecor": true,
+      "seasonalDecorDetails": "15.10.26–01.02.27.",
+      "seasonalDecorValidUntil": "2027-02-01",
+      "priceFrom": 2500,
+      "priceDetails": "2 500–2 800* ₽/час; *Тариф до 6 человек; для 7 уточнить тариф 3 000 руб./ч и сезонную цену. Третий этаж без лифта. От метро 8–10 мин, от МЦК дольше.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "*Тариф до 6 человек; для 7 уточнить тариф 3 000 руб./ч и сезонную цену. Третий этаж без лифта. От метро 8–10 мин, от МЦК дольше.",
+      "routeFromVladykino": "МЦК Владыкино → Шоссе Энтузиастов; затем пешком через район метро или короткий наземный участок.",
+      "travelTimeMinutes": 40,
+      "travelTimeRange": "40–55 мин",
+      "transfers": 0,
+      "walkingTimeMinutes": null,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%88.%20%D0%AD%D0%BD%D1%82%D1%83%D0%B7%D0%B8%D0%B0%D1%81%D1%82%D0%BE%D0%B2%2C%2054%2C%20%D0%A2%D0%A6%20%D0%9C%D0%B8%D1%80%20%D1%83%D1%8E%D1%82%D0%B0&rtt=mt",
+      "parking": null,
+      "images": [],
+      "sources": [
+        {
+          "label": "Фактура: фото и цены",
+          "url": "https://inside-studios.ru/zaly/faktura/"
+        },
+        {
+          "label": "Контакты и вход",
+          "url": "https://inside-studios.ru/contacts/"
+        },
+        {
+          "label": "Календарь",
+          "url": "https://studiogo.ru/studios/4344/5835/"
+        },
+        {
+          "label": "Фотографии и видео Фактуры",
+          "url": "https://inside-studios.ru/zaly/faktura/"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%88.%20%D0%AD%D0%BD%D1%82%D1%83%D0%B7%D0%B8%D0%B0%D1%81%D1%82%D0%BE%D0%B2%2C%2054%2C%20%D0%A2%D0%A6%20%D0%9C%D0%B8%D1%80%20%D1%83%D1%8E%D1%82%D0%B0&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Фактура, 50 м²",
+      "researchSimilarity": "Среднее+",
+      "notes": "*Тариф до 6 человек; для 7 уточнить тариф 3 000 руб./ч и сезонную цену. Третий этаж без лифта. От метро 8–10 мин, от МЦК дольше."
+    },
+    {
+      "id": 15,
+      "slug": "woodstudios",
+      "name": "WoodStudios",
+      "description": "Sundance — интерьер квартиры с пианино и дневным светом; Maneken — библиотека и винтажное ателье. У сети есть также тёмные фактурные залы.",
+      "address": "Измайловская ул., 30",
+      "latitude": null,
+      "longitude": null,
+      "coordinateVerification": null,
+      "metro": [
+        "Семёновская"
+      ],
+      "officialUrl": "https://www.wood-studios.ru/",
+      "bookingUrl": "https://www.wood-studios.ru/",
+      "contacts": [],
+      "halls": [
+        {
+          "name": "Sundance",
+          "description": "Sundance — интерьер квартиры с пианино и дневным светом; Maneken — библиотека и винтажное ателье. У сети есть также тёмные фактурные залы.",
+          "url": "https://www.wood-studios.ru/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Измайловская ул., 30"
+        },
+        {
+          "name": "Maneken",
+          "description": "Sundance — интерьер квартиры с пианино и дневным светом; Maneken — библиотека и винтажное ателье. У сети есть также тёмные фактурные залы.",
+          "url": "https://www.wood-studios.ru/studii/zalyi4-j-etazh/maneken/",
+          "bookingUrl": null,
+          "priceFrom": null,
+          "areaSquareMeters": null,
+          "ceilingHeightMeters": null,
+          "images": [],
+          "address": "Измайловская ул., 30"
+        }
+      ],
+      "interiorStyles": [
+        "Винтаж",
+        "Уютный домашний интерьер"
+      ],
+      "familySuitability": "conditional",
+      "familyDetails": "Проверить, какие залы украшены на выбранную дату. Стартовый тариф может не действовать для группы из 7 человек.",
+      "naturalLight": true,
+      "seasonalDecor": null,
+      "seasonalDecorDetails": "Уточнить зал.",
+      "seasonalDecorValidUntil": null,
+      "priceFrom": 2490,
+      "priceDetails": "от 2 690 / 2 490 ₽/час; Проверить, какие залы украшены на выбранную дату. Стартовый тариф может не действовать для группы из 7 человек.",
+      "priceVerifiedAt": null,
+      "priceSourceDate": "2026-12-13",
+      "minimumBookingDuration": null,
+      "participantRestrictions": "Проверить, какие залы украшены на выбранную дату. Стартовый тариф может не действовать для группы из 7 человек.",
+      "routeFromVladykino": "МЦК Владыкино → Измайлово; переход на Партизанскую → Семёновская, 2 мин пешком.",
+      "travelTimeMinutes": 35,
+      "travelTimeRange": "35–50 мин",
+      "transfers": 2,
+      "walkingTimeMinutes": 2,
+      "routeUrl": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2030&rtt=mt",
+      "parking": null,
+      "images": [
+        {
+          "url": "https://www.wood-studios.ru/assets/images/2025/maneken_25/DJI_20250603102045_0323_D%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+          "hallName": "Maneken — библиотека",
+          "alt": "Maneken — библиотека",
+          "sourceUrl": "https://www.wood-studios.ru/assets/images/2025/maneken_25/DJI_20250603102045_0323_D%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        },
+        {
+          "url": "https://www.wood-studios.ru/assets/images/2026/maneken_26/DSCF6581.jpg",
+          "hallName": "Maneken — ателье",
+          "alt": "Maneken — ателье",
+          "sourceUrl": "https://www.wood-studios.ru/assets/images/2026/maneken_26/DSCF6581.jpg",
+          "rightsHolder": null,
+          "usageBasis": null,
+          "permissionStatus": "unconfirmed"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Все залы и бронь",
+          "url": "https://www.wood-studios.ru/"
+        },
+        {
+          "label": "Maneken",
+          "url": "https://www.wood-studios.ru/studii/zalyi4-j-etazh/maneken/"
+        },
+        {
+          "label": "Семейные залы",
+          "url": "https://www.wood-studios.ru/dlya-semejnoj-i-detskoj-fotosessii"
+        },
+        {
+          "label": "Маршрут от Владыкино",
+          "url": "https://yandex.ru/maps/213/moscow/?mode=routes&rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2030&rtt=mt"
+        }
+      ],
+      "lastVerifiedAt": null,
+      "status": "active",
+      "researchDate": "2026-12-13",
+      "originalHallSummary": "Sundance / Maneken",
+      "researchSimilarity": "Среднее+",
+      "notes": "Проверить, какие залы украшены на выбранную дату. Стартовый тариф может не действовать для группы из 7 человек."
+    }
+  ]
+}

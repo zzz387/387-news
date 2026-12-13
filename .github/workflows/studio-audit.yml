@@ -1,0 +1,28 @@
+name: Studio catalog — read-only weekly audit
+on:
+  schedule:
+    - cron: '25 7 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [codex/studio]
+    paths: ['studio/studios.json', 'scripts/check_studios.py', '.github/workflows/studio-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check public links and produce evidence for human review
+        run: python -m scripts.check_studios --geocode --output '${{ runner.temp }}/studio-audit.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-audit
+          path: ${{ runner.temp }}/studio-audit.json
+          retention-days: 30
