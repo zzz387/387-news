@@ -28,7 +28,7 @@ def check(url):
         status, final, body = fetch(url)
         raw = body.decode('utf-8', errors='replace')
         geo = re.sub(r'<(?:svg|style)\b[^>]*>.*?</(?:svg|style)>', '', raw, flags=re.S | re.I)
-        text = raw
+        text = re.sub(r'<!--.*?-->', '', raw, flags=re.S)
         text = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', text, flags=re.S | re.I)
         text = re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', text)))
         return {'url': url, 'status': status, 'finalUrl': final,
@@ -53,6 +53,9 @@ def audit(data, geocode=False, previous=None):
     for link in links:
         link['changedSincePrevious'] = bool(old.get(link['url'], {}).get('sha256') and
             old[link['url']]['sha256'] != link.get('sha256'))
+    for item in links:
+        if 'showcaptcha' in item.get('finalUrl', '').lower():
+            item['reviewReason'] = 'CAPTCHA: HTTP 200 does not verify destination content'
     today = datetime.now(timezone.utc).date().isoformat()
     report = {'checkedAt': today, 'links': links,
         'reviewRequired': ['Изменения страниц могут означать смену цены, адреса или закрытие; HTTP 200 не подтверждает факты.',
@@ -96,7 +99,8 @@ def main():
     p.add_argument('--geocode', action='store_true')
     args = p.parse_args()
     data = json.loads((ROOT/'studio/studios.json').read_text())
-    report = audit(data, args.geocode, json.loads(args.previous.read_text()) if args.previous else None)
+    baseline = args.previous or ROOT/'docs/studio/audit-baseline.json'
+    report = audit(data, args.geocode, json.loads(baseline.read_text()) if baseline.is_file() else None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
     print(f"Audited {len(report['links'])} URLs; {sum('error' in r for r in report['links'])} need review. Data unchanged.")

@@ -465,7 +465,7 @@ def render(state: dict, preview: bool):
         # Build and validate in a temporary private directory, never in Pages files.
         with tempfile.TemporaryDirectory(prefix='387news-preview-') as directory:
             root = Path(directory)
-            for name in ('assets', 'archive', 'issues'):
+            for name in ('assets', 'archive', 'issues', 'studio'):
                 if (ROOT / name).is_dir():
                     shutil.copytree(ROOT / name, root / name)
             _assemble(state, release, root)

@@ -6,10 +6,29 @@ on:
   push:
     branches: [codex/studio]
     paths: ['studio/studios.json', 'scripts/check_studios.py', '.github/workflows/studio-audit.yml']
+  pull_request:
+    paths: ['studio/**', 'assets/studio.*', 'scripts/*studio*', '.github/workflows/studio-audit.yml']
 permissions:
   contents: read
 jobs:
+  catalog-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography>=44,<49' playwright
+      - name: Catalog data and public packaging checks
+        run: python -m unittest scripts.test_studio_catalog -q
+      - name: Catalog map, filters, table and mobile checks
+        run: python -m scripts.studio_browser
   audit:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,7 +39,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check public links and produce evidence for human review
-        run: python -m scripts.check_studios --geocode --output '${{ runner.temp }}/studio-audit.json'
+        run: python -m scripts.check_studios --output '${{ runner.temp }}/studio-audit.json'
       - uses: actions/upload-artifact@v4
         with:
           name: studio-audit

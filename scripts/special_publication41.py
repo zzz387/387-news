@@ -79,6 +79,7 @@ def build(state,root):
         work=Path(temp)
         for name in ('issues','archive','assets'):shutil.copytree(root/name,work/name)
         if (root/'art').is_dir():shutil.copytree(root/'art',work/'art')
+        if (root/'studio').is_dir():shutil.copytree(root/'studio',work/'studio')
         news.copy_icons(work,root)
         shutil.copyfile(root/'index.html',work/'index.html')
         issue=work/'issues'/sc.SLUG
