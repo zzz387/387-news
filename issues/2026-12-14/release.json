@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-14",
+  "number": 51,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "0d03ea6e734468824d8db4d16067200aefb9f293c2c7db8a715d60d524cdb181",
+      "markdown": "e1883f6ec1d335c127687318cb56f1d03cb0c3afabd3e786f5894890b893f2d8"
+    },
+    "feature-02": {
+      "html": "3fcb1f65a189817fa4632078211345c2829fe7a153c69bb22d1d141dc0bd1b89",
+      "markdown": "c9cb5ef0ec186fe2d2dad8b33726be8ffeec553edeecd4543b8a91b8516b2cdc"
+    },
+    "feature-03": {
+      "html": "45d833c425fb476220d1f8ad13f6f086b3cd1eeebc54ac3430bb578bf3396768",
+      "markdown": "be3c7f8c139215d8e7f1eaa0014218e5798661b34705c427dc1a795811dd4c5c"
+    },
+    "feature-04": {
+      "html": "a039288c84b4d4b6ab84755d529165cb076b99e7c57ecdcd1bc7b20e98d2dccc",
+      "markdown": "48bfa507d3268ebabfc2640b8e22d7f0640a2c0f404ab81422a265ef3b61f509"
+    },
+    "feature-05": {
+      "html": "7cae590ff2a90aac8d11db1660cd6d7da915952fdd224979b7009f893031e6dc",
+      "markdown": "9c265f0ec028a5c37a51c7d03d005eb465f993215c6c5f7a7f689b5e48cba078"
+    },
+    "feature-06": {
+      "html": "72bbe108a4ee1dd2cf71ba2b37cc6be06d8c78d0bc9f9b5c502588309bb9e58c",
+      "markdown": "7f7d18194d071b9e3af91ea2d6b033355f2174dfd5950510e628626e71c32e87"
+    },
+    "feature-07": {
+      "html": "16f856d2b6d048eab4600b1464d15ee1afeb39b806f5792a8a5d4a12d23f85f4",
+      "markdown": "a66cadd4bc7458e1309cd75ac08fd119592aca325f2525d6b3a42f4819a12567"
+    },
+    "feature-08": {
+      "html": "86886a2f63192737ef73414ff4cca332455afb272de5bffa0b395c3b64741f67",
+      "markdown": "c60f2e6e7eac51b0b6d8e0c10120665f846a778fd06f618915cd81ae41aa7554"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-14T06:00:11.550021+03:00",
+  "release_not_before": "2026-12-14T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 4,
+    "released_at": "2026-12-14T06:00:00.000164+03:00",
+    "release_not_before": "2026-12-14T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 0,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 2,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 6,
+    "light_notes": 4,
+    "light_deficit": 4,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "613c2b1aee252dc11c4b255ccc1602a4acd175fbb3618a4e25da810bcbc8687c",
+        "date": "2026-12-14",
+        "article_id": "f6375a246472806ed0c83a025b9a9f0981d0d89a973e0960458653dd865bf75d",
+        "text_hash": "df36ea630d914b666b7e3c944011cfeda410f2e943391bc60fcc7b6f79067a9f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d33440c661cd5e9bb15adafbe27988823c20740abc3c3f467d52f73d47b018cf",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "8a54512afdd11d936292304e5d68b66304ae75344a082c22ad961da1afc7e4b7",
+        "date": "2026-12-14",
+        "article_id": "4b200a6bdae01799c5c2d7dcd3a2af11de68480b4b97b85b4f581f42ce5c35d9",
+        "text_hash": "973617d94919987050674ee22cc2a674b4b5f8bb459e7970262e8d323cdfa533",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "df85782b4ef63154d582fed7fd604c662229e5f7563b970192907ffbb5891774",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "412450cccb0c19819b910b2551de4d4987e0d1aaad243e6aa56ca194882cc3ff",
+        "date": "2026-12-14",
+        "article_id": "9910b5319dd8ce06e6f6c49940d185df8e5e48433533bb0b5687747a5d50941e",
+        "text_hash": "d6ce3a275a9c5a77929eeef5ce00e74208cc86ad2e254c95a3bd90e0e8b6ff6c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "5715bb2e245e3e59c4d90be08fa349f5789ae3a85712b8669cd02f473304b2db",
+        "genre": "Конструктивизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "d5c629511bfa49ce93b7dbdcb901b33f366301acad23fea5e53cc902d618a034",
+        "date": "2026-12-14",
+        "article_id": "287a04ea2f8f9962ea92b9f02176a686068ef94cc55080d87fd235c13db5d2b7",
+        "text_hash": "f1c6faf7dbfb15672b97f30ae66862df0cdc328bcaf92ac8b403e28a450006b2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "ce19f3fd1181b5bce179570b18a2feff460f5079b32ff88486da3bd590bbf7d2",
+        "genre": "Конструктивизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "26029931cbc053c90ee272ad3339717b91b9b1e776fce72ab2a9b48a724f3196",
+        "date": "2026-12-14",
+        "article_id": "14755f373eac1f7394d175e98374deb6f3fa1a7d80b49871b41f7cc1fb96cb59",
+        "text_hash": "1011ae9eb500e586ef10a0710273e677948e09291877a9f74c04366598608d99",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "327fffde2d9e546cee67196e41d09f8ef3ff490fed751ce0b558c27dfeabc614",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "45b5b2af959011ec49945459f1894c22e616584d8c98b61cc965e0c9e9f8cf88",
+        "date": "2026-12-14",
+        "article_id": "b7992eba06d2c67dd39ce71c1613704064f6ff4fff7a4cf02ca2f75c213cf64f",
+        "text_hash": "c26fc1ce33f67ff5014d8891530739c62aeab5721e13999098a3a4b39481f242",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "de2c5075f734102fb05d41971ce2d611e0d9248aa3124581f5d2dadd0c6d31bc",
+        "genre": "Символизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "9902d685822d12ee9e1af490c44117334d9101afc28ff26375ac49c9b7af14a0",
+        "date": "2026-12-14",
+        "article_id": "81349447e02e2c3514475aca0d85baab067b5094ceea3bef1c9ad72010e3e486",
+        "text_hash": "043386418a0d2a319bdbe33b73f2b9d1b75981b0fa28d454e99c0ac1f97de439",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8d7ed1a885225b6d2ce74accaff0501b8550d522b3b7d39241e093e73db28ea7",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "1d2c2658f2810d1539d9aab8ffc8835d4547043c28a0d19e627ae3f097c28879",
+        "date": "2026-12-14",
+        "article_id": "33b42cb78e64e9d5707bbb03855af40fbf3c6b4e4f7c87c069038bc292bf0389",
+        "text_hash": "685ff75f601a02a7a4745f6409c717497085abee56902126da273ea6e200be0a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "60b25f10b42a5796e7e71f636c2e3d58be6138796cf312d9c52889dc33150d0e",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "Обнаружение нового вида змеи в Эфиопии",
+      "text": "В 2019 году ученые впервые встретили в лесу Харенна в эфиопских горах Бале популяцию яичных змей, которые оказались новым для науки видом. Змея Dasypeltis albigularis питается исключительно птичьими яйцами и отличается черным окрасом с белым горлом.",
+      "source": {
+        "url": "https://news.mongabay.com/short-article/2026/10/ethiopian-highlands-yield-a-new-species-of-egg-eating-snake/",
+        "title": "Ethiopian highlands yield a new species of egg-eating snake",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-10-09T07:54:09+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Зимние скопления птиц в Великобритании",
+      "text": "В зимний период в Великобритании наблюдаются массовые скопления птиц. Крупнейшие стаи скворцов численностью до 6 миллионов особей были зафиксированы в 1999 году над болотами Сомерсета.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/uk-spectacular-winter-bird-flocks",
+        "title": "6 most spectacular winter bird flocks in UK",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-12T12:47:41+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Влияние уровня моря на inland-территории",
+      "text": "Исследователи обнаружили, что повышение уровня моря влияет на уровень воды в реках на значительном удалении от побережья. В некоторых случаях этот эффект маскируется изменениями русел рек, проведенными для нужд судоходства.",
+      "source": {
+        "url": "https://eos.org/articles/the-effects-of-sea-level-rise-can-travel-far-inland-study-finds",
+        "title": "The Effects of Sea Level Rise Can Travel Far Inland, Study Finds - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-11T14:23:52+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Влияние пыли на беременность в районе Солтон-Си",
+      "text": "Исследование показало, что повышенное воздействие минеральной пыли от высыхающего озера Солтон-Си связано с увеличением риска преждевременных родов. Наибольший рост риска наблюдался при воздействии пыли в первом триместре беременности.",
+      "source": {
+        "url": "https://eos.org/articles/salton-sea-dust-raises-preterm-birth-risks",
+        "title": "Salton Sea Dust Raises Preterm Birth Risks - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-10T14:24:40+00:00"
+      }
+    }
+  ],
+  "light_count": 4,
+  "homepage_hash": "797153dcfd49afd62898959d956833382e28f7e8a417c123e9560ea9dba6af63",
+  "overview_hash": "2a25636c23fef59b37751a2e1b57503bc37d9821be34a5ffbc40133ab5cbc75c",
+  "markdown_hash": "434e1c34597bf85dca8bd48c70f08ac5de9d7592c7b5e2e2ba6392b238b0069c"
+}
