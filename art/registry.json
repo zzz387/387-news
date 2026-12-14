@@ -16546,6 +16546,54 @@
       "width": 314,
       "height": 480,
       "added_at": "2026-12-13T19:19:31.231558+00:00"
+    },
+    "c7821aefd5dad98d4a889b97096d464ee36ddeb8cfded30fd7cb552907c41c5e": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:135649",
+      "title": "Brier Bush Rose or Dog Rose (Rosa Sepium Rosea)",
+      "artist": "Pierre-Joseph Redouté (French, 1759–1840)",
+      "year": "1817–24",
+      "source_url": "https://clevelandart.org/art/1959.18",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Brier Bush Rose or Dog Rose (Rosa Sepium Rosea) watercolor <em>Les Roses</em> was commissioned by the empress Josephine who, after marrying Napoleon Bonaparte in 1795, rebuilt the royal country estate Malmaison and its opulent gardens. An immense hothouse was constructed to shelter her magnificent collection of rare and exotic plants, which included 250 varieties of roses. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-14/watercolor",
+      "id": "c7821aefd5dad98d4a889b97096d464ee36ddeb8cfded30fd7cb552907c41c5e",
+      "path": "assets/art/watercolor/c7821aefd5dad98d4a889b97096d464ee36ddeb8cfded30fd7cb552907c41c5e.webp",
+      "sha256": "c54e1e2b28dfbf48abfa47922a2a5fb7a5627e27085bb4b979122034b3b29395",
+      "original_sha256": "b624e393217250265bd41a588978233b596ef89f70ab2b5f150f3aa6a56b97bd",
+      "visual_hash": "14161723645202737828",
+      "perceptual_neighbours": [],
+      "width": 330,
+      "height": 480,
+      "added_at": "2026-12-14T18:16:29.549821+00:00"
+    },
+    "2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:141638",
+      "title": "The Palace Gardens at Nancy",
+      "artist": "Jacques Callot (French, 1592–1635)",
+      "year": "1625",
+      "source_url": "https://clevelandart.org/art/1965.232",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 2,
+      "genre_evidence": "The Palace Gardens at Nancy etching Callot's etching shows the appearance of the garden at the ducal palace at Nancy in 1625. Female figures carrying baskets on their heads are pictured so that Bellange's etchings of gardeners balancing ornate, fanciful containers must have been based on reality. ['France'] Print ",
+      "genre_id": "etching",
+      "verified": true,
+      "topup_task_id": "2026-12-14/etching",
+      "id": "2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274",
+      "path": "assets/art/etching/2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274.webp",
+      "sha256": "fe274d0ab62aef262a0b53848c0ead05292a1f4635ae53363378e3b2d6d83f29",
+      "original_sha256": "1ea385655118d229f12c41808993f8febf372de4b3042b51b56bce8c3d73e4f7",
+      "visual_hash": "16246890620606081226",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 328,
+      "added_at": "2026-12-14T18:16:43.912557+00:00"
     }
   },
   "sets": {
@@ -52997,6 +53045,384 @@
           "www.artic.edu"
         ]
       }
+    },
+    "2197ba40d8e168bb7c922e6aa91c4798bbbacdc09094ecd3d97f5ac6001dbd2b": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-14T18:15:52.825765+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 23,
+        "smk/abstract": 15,
+        "aic": 17
+      },
+      "checked_ids": [
+        "aic:102611",
+        "aic:104031",
+        "aic:10520",
+        "aic:105203",
+        "aic:108",
+        "aic:10927",
+        "aic:109275",
+        "aic:10933",
+        "aic:109780",
+        "aic:109819",
+        "aic:117188",
+        "aic:118718",
+        "aic:129884",
+        "aic:134",
+        "aic:138",
+        "aic:143",
+        "aic:144361",
+        "aic:145241",
+        "aic:14572",
+        "aic:14586",
+        "aic:14598",
+        "aic:14624",
+        "aic:14690",
+        "aic:146906",
+        "aic:14698",
+        "aic:146989",
+        "aic:151363",
+        "aic:15156",
+        "aic:15370",
+        "aic:154235",
+        "aic:155",
+        "aic:156538",
+        "aic:1584",
+        "aic:1587",
+        "aic:162",
+        "aic:16487",
+        "aic:16564",
+        "aic:172",
+        "aic:182",
+        "aic:183",
+        "aic:1841",
+        "aic:185184",
+        "aic:18576",
+        "aic:18654",
+        "aic:186545",
+        "aic:1875",
+        "aic:1895",
+        "aic:19336",
+        "aic:20194",
+        "aic:2057",
+        "aic:20579",
+        "aic:2102",
+        "aic:21023",
+        "aic:21727",
+        "aic:22935",
+        "aic:239",
+        "aic:245",
+        "aic:24548",
+        "aic:24687",
+        "aic:2582",
+        "aic:25825",
+        "aic:25865",
+        "aic:281",
+        "aic:2886",
+        "aic:28862",
+        "aic:32",
+        "aic:33",
+        "aic:36",
+        "aic:38",
+        "aic:42",
+        "aic:4368",
+        "aic:43683",
+        "aic:43711",
+        "aic:43714",
+        "aic:4373",
+        "aic:4376",
+        "aic:45342",
+        "aic:45363",
+        "aic:45401",
+        "aic:45413",
+        "aic:45418",
+        "aic:4796",
+        "aic:497",
+        "aic:521",
+        "aic:5357",
+        "aic:56905",
+        "aic:5848",
+        "aic:59847",
+        "aic:61600",
+        "aic:61603",
+        "aic:6581",
+        "aic:67958",
+        "aic:69780",
+        "aic:7012",
+        "aic:74",
+        "aic:77",
+        "aic:79307",
+        "aic:7934",
+        "aic:79349",
+        "aic:795",
+        "aic:80084",
+        "aic:805",
+        "aic:81537",
+        "aic:81558",
+        "aic:8390",
+        "aic:83905",
+        "aic:869",
+        "aic:87088",
+        "aic:886",
+        "aic:898",
+        "aic:8980",
+        "aic:8991",
+        "aic:91194",
+        "aic:9381",
+        "aic:93811",
+        "aic:94840",
+        "aic:9503",
+        "aic:9599",
+        "aic:95998",
+        "aic:9978",
+        "smk:KAS111/4",
+        "smk:KAS153",
+        "smk:KAS2909",
+        "smk:KAS428",
+        "smk:KAS690",
+        "smk:KKS10741",
+        "smk:KKS11892a",
+        "smk:KKS11894",
+        "smk:KKS11940 verso",
+        "smk:KKS13429 (V)",
+        "smk:KKS18927",
+        "smk:KKS1959-24",
+        "smk:KKS1979-130",
+        "smk:KKS1982-601",
+        "smk:KKS1996-13",
+        "smk:KKS1999-169 verso",
+        "smk:KKS20110",
+        "smk:KKS2155/3",
+        "smk:KKS6618",
+        "smk:KKS7691",
+        "smk:KKS9572a",
+        "smk:KKSgb10309",
+        "smk:KKSgb12356",
+        "smk:KKSgb16375",
+        "smk:KKSgb19204",
+        "smk:KKSgb2947/63",
+        "smk:KKSgb2957",
+        "smk:KKSgb352 verso",
+        "smk:KKSgb376 verso",
+        "smk:KKSgb3942",
+        "smk:KKSgb3953",
+        "smk:KKSgb4118",
+        "smk:KKSgb4431",
+        "smk:KKSgb4694",
+        "smk:KKSgb4701",
+        "smk:KKSgb4705 verso",
+        "smk:KKSgb4711",
+        "smk:KKSgb4717",
+        "smk:KKSgb4726",
+        "smk:KKSgb4730",
+        "smk:KKSgb4786",
+        "smk:KKSgb4790",
+        "smk:KKSgb493 verso",
+        "smk:KKSgb5135",
+        "smk:KKSgb5161",
+        "smk:KKSgb5169",
+        "smk:KKSgb5171",
+        "smk:KKSgb5172",
+        "smk:KKSgb5288 verso",
+        "smk:KKSgb5368",
+        "smk:KKSgb5614 verso",
+        "smk:KKSgb5618 verso",
+        "smk:KKSgb5779",
+        "smk:KKSgb6247",
+        "smk:KKSgb6720",
+        "smk:KKSgb7192",
+        "smk:KKSgb7911 verso",
+        "smk:KKSgb8132",
+        "smk:KKSgb8165",
+        "smk:KKSgb8353/8 verso",
+        "smk:KKSgb8864",
+        "smk:KKSgb9598 verso",
+        "smk:KKShm1976-336 verso",
+        "smk:KKShm1976-390",
+        "smk:KKShm1976-455",
+        "smk:KKShm1976-696",
+        "smk:KKShm1976-698",
+        "smk:KKSnls468/183",
+        "smk:KKSnls489/22",
+        "smk:KKSr4583",
+        "smk:KMS1598",
+        "smk:KMS1805",
+        "smk:KMS4319",
+        "smk:KMS4386",
+        "smk:KMS4409",
+        "smk:KMS6003",
+        "smk:KMS6705",
+        "smk:KMS6715",
+        "smk:KMS7127",
+        "smk:KMSr15"
+      ],
+      "added": [],
+      "code": "NO_ADMISSIBLE_MATCHES",
+      "retry_after": "2026-12-15T00:15:43.144662+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 23,
+          "smk/abstract": 15,
+          "aic": 17
+        },
+        "retry_after": "2026-12-15T00:15:43.144662+00:00",
+        "blocked_hosts": []
+      }
+    },
+    "2fa09d1ac6c643e36dc5ed5b67f14177f79ac8727299d072d8c2deac17b0f600": {
+      "genre": "Линогравюра",
+      "at": "2026-12-14T18:16:08.877197+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 21,
+        "smk/linocut": 15
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-15T00:15:43.144662+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 21,
+          "smk/linocut": 15
+        },
+        "retry_after": "2026-12-15T00:15:43.144662+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "9277a15105f8b01ffc95ac5ac852d34584ffb7e93aaf7fb18d7d4e3e748d7feb": {
+      "genre": "Натурализм",
+      "at": "2026-12-14T18:16:15.578313+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 17,
+        "aic": 17,
+        "cleveland": 21
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-15T00:15:43.144662+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 17,
+          "aic": 17,
+          "cleveland": 21
+        },
+        "retry_after": "2026-12-15T00:15:43.144662+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "b2413f3fdd59088ac078692912ec3d111e1731a73cf267912c70346c0785f6e2": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-14T18:16:22.293076+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 11,
+        "cleveland": 15
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-15T00:15:43.144662+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 11,
+          "cleveland": 15
+        },
+        "retry_after": "2026-12-15T00:15:43.144662+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "3fbfb19d1e4b448ef102bb717ffff4940e51f7777df1ca07c70b687cbbc1e815": {
+      "genre": "Акварель",
+      "at": "2026-12-14T18:16:37.711905+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:121266",
+        "cma:135649",
+        "cma:149868",
+        "cma:164650"
+      ],
+      "added": [
+        "c7821aefd5dad98d4a889b97096d464ee36ddeb8cfded30fd7cb552907c41c5e"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-14T18:45:43.144662+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-14T18:45:43.144662+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c7b6b146e7c944f7f10667c0f299e6f57faa27cab65b09b2d4606d4b8d11cc14": {
+      "genre": "Офорт",
+      "at": "2026-12-14T18:16:52.025904+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 2
+      },
+      "checked_ids": [
+        "cma:141638"
+      ],
+      "added": [
+        "2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-14T18:45:43.144662+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Etching",
+        "pages": {
+          "aic": 4,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-14T18:45:43.144662+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -54170,6 +54596,14 @@
     "2026-12-07/etching": {
       "artwork_id": "9f05245c91ec6c948bf88b747cb4e1ea648fec8f5bb0140dacf016ff4eee1416",
       "completed_at": "2026-12-13T19:19:31.231558+00:00"
+    },
+    "2026-12-14/watercolor": {
+      "artwork_id": "c7821aefd5dad98d4a889b97096d464ee36ddeb8cfded30fd7cb552907c41c5e",
+      "completed_at": "2026-12-14T18:16:29.549821+00:00"
+    },
+    "2026-12-14/etching": {
+      "artwork_id": "2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274",
+      "completed_at": "2026-12-14T18:16:43.912557+00:00"
     }
   }
 }
