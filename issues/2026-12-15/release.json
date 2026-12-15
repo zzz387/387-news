@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-15",
+  "number": 52,
+  "policy_version": "4.4",
+  "article_count": 9,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "42d23836c64a7849805d07644376134a32cacb76685700bf5d54dc0d92a95cab",
+      "markdown": "5f480714785a12b6d59021c7eda96ff1e5f33920c6e441b028d38e33409b36c9"
+    },
+    "feature-02": {
+      "html": "46de326a8b230edc66f2c7355607b00d8b5aa8e852fb3eb5ce201a562dabd65f",
+      "markdown": "60624c444cb4a7623f8e51dea5da06de1a3f24930f8392bd61fed65ffcc77546"
+    },
+    "feature-03": {
+      "html": "ff3fc0b9d6aeb784a5f2e4db7a83dd8b80b9593e2731554b187c416f28e11e6e",
+      "markdown": "84f8a875d4644a7ec81a1f573deee19bd67f5291e6eb264dab5afeaf0bdd456c"
+    },
+    "feature-04": {
+      "html": "0f4751586addf3951071a661266b09f780a0f676256ba4b460e1cff0806f09bc",
+      "markdown": "2ce45db3eb6b39f1836fe0bda5bde5280e72c587ea3b22adcf72b104f8a69f6a"
+    },
+    "feature-05": {
+      "html": "1911c45ce58904c057f32f5cc85aeb1bf8b7eed756132fe6a8cd6579f267a712",
+      "markdown": "fc2748ae0194f97ba5a4399a5a9f39d6feb0982a39c2f0408d824b9181536bc0"
+    },
+    "feature-06": {
+      "html": "b51385fe794ee797adaa165270af9486c44c1fb70be73fc46bc39297e39c4203",
+      "markdown": "672b37b59b6b5fd7986cd177604f1e20314a996d9c88eb86ab68a83af4e27a79"
+    },
+    "feature-07": {
+      "html": "eff5e089e3cecd76e4a0f2bd03fdb411cbc68dc325907eb664ee420ea7580db9",
+      "markdown": "386cdc3dcc8e05feb05f39d3e86775c590915db0fcb477cd1eb5c4f3dd406dd0"
+    },
+    "feature-08": {
+      "html": "d7cb5350880f2b575ab8455ecdac0924e275a760bba4d3cd66f164e4ebdc1581",
+      "markdown": "9e8b10aa641249a76decd9d3722ca9428b2af85348cc09b4d36575f098d120c7"
+    },
+    "feature-09": {
+      "html": "dfa20223cc08c014ee11a4275a75553d6e3a9f5803865274ac0fa7e722a509b3",
+      "markdown": "c699fa4b9e7f60ec62d88d1745ec7ea25a5fe66947366131307c677055ffe5fa"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-15T06:00:18.425102+03:00",
+  "release_not_before": "2026-12-15T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 9,
+    "light_notes": 8,
+    "released_at": "2026-12-15T06:00:00.000148+03:00",
+    "release_not_before": "2026-12-15T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 9,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 9,
+    "ready": 0,
+    "missing": 9,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "a8cf1537f6a600cdaa172b661c83d40aebdd57c92229d1b55a8c79dc1c186ebe",
+        "date": "2026-12-15",
+        "article_id": "5ee8b29c6d00730be23a49fab6770ad9324ecb753edd8b24418d51832a96b65e",
+        "text_hash": "fa586e72496c697c479572f9e94612fee5bbda26a67235a6ce861ee6094b34ac",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8d796390c658512e1bd88d34bc39c1ff0d231c6ea75863cb035bde6d20c6cc03",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "8a0a78966d0151b6d482af0669f5240ca014e4883075b91dce455f29235e2e6a",
+        "date": "2026-12-15",
+        "article_id": "60b85a58c717f8e873a46934765e618c68fc481b44e40ea3c0b1c5b34d8c8f1b",
+        "text_hash": "a29215d18a914c68d8a39fb4a5f881ee44d50ab2afa62b088808e695178e2f47",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c5f39718ce641f90f85b256213d1f6ff540c536453befc424ef3693898c0365b",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "65dae2a6c701b931a78fde040a0a847ffb59ad2769e82af873829deb472876b3",
+        "date": "2026-12-15",
+        "article_id": "c5aa43d0f224d86fc5cbaa1f71075236cd95e05c6786098dc9c65daca7df1e4d",
+        "text_hash": "68d1b61293f955ef461b0d80f5ab41df5341004df6af280ca231d64cc4a28cd7",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c712d7e47faf53f91987cf8ddc395afb7647211f0c17de7449ce78f3def1d3a4",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "308d42fe94895e66774603c72a30312145c5710747480799deafbc420c469b37",
+        "date": "2026-12-15",
+        "article_id": "f1af4aa54a293e5ca6d1be14a0b9cb413a91c86f5f75b73625be602edb34549f",
+        "text_hash": "c322e9dbc56dbd829309e795963ce60b09deea2c04702bd7e12052de6ddbf129",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "015a6f63a5d04a0f89d50eca956034f2d54389d685d951d195aa42daff167ea4",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "ec26e603b1e6a54f87c023dd080b15289151553bd4413f242ac38c413cfe8f1b",
+        "date": "2026-12-15",
+        "article_id": "12eafde23a2b6a1e291a7d90ef0fd5177342d75aeb2693427efb33b6d89abe15",
+        "text_hash": "4c0756aa14885d9e5ada6e1ed9cf4bf73891a4ab6d607347bd05b6ab4d419ce1",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8771df163080ae34c21c1c3f115f8300bc06bc9d9268d919224647a3c89d7ba3",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "870f572853cf3b2c255a4e0782155755d4f6dd71c2c3cde93d629b7efc196b30",
+        "date": "2026-12-15",
+        "article_id": "a494955f9699d39a9a8cc78a2f94ce812d24eea1f3dd14dda1a2ec7e26ab17fc",
+        "text_hash": "1763ee022e6e0f9e8ad87af88d4f4a38f008c6a10fe636cdef7125346654a9cf",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "14941c12a7a66635ff58037a462b5ecd047dc30fa6c75c7e39257cf6ddc0776c",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "293bd4c1d135d7bad698d7b69e1ba271b9210b9c28106b062313d7a4eb742b8c",
+        "date": "2026-12-15",
+        "article_id": "d150ab012fee072ac5a271a00ce7b8a4455cfc436c839e029c1ab895e2fb44bc",
+        "text_hash": "2ab0962d8a9f6c0497afb792c8ff7ae808d7fa7219856d3862588311011effb8",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "856c52b35c57a737ca91f9163aeedf7bb43042c3111766969679a192934d255c",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "e8c56189cace762f75013f8a31362c4aba9518e2cf29d518faaf6f4e240af225",
+        "date": "2026-12-15",
+        "article_id": "d3d14299c2188fd413a64783b3db80d4ced627630e9ebc86d9a0ee60351128a1",
+        "text_hash": "74c1d3fa8a879453d2d290674949530d16694d637e5c97f0df41f885af05cbd6",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "cd8a6f5c500e4d1e1437425c4bd5a63cb47ea75f6157ef78d730940a1ad404e1",
+        "genre": "Символизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "25e50169245daf915e8e86f1aebd12d1000809d0252f60c66031b0ace0cc2817",
+        "date": "2026-12-15",
+        "article_id": "4658b7c88d695308ce04ff2190d69b9f1abbe3fc7eedf7907b436f55a941ef87",
+        "text_hash": "eb7144fca22bc3fce62ed4d3d4fce329f050e5c5d9b3905c040c92d1361ff645",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4d7c00858d63b5df0e2d710d992fa049806345d7e4369e27197a2bc462226823",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Международная полевая школа по инженерной геологии в Гималаях",
+      "text": "С 14 по 27 апреля 2027 года Международная ассоциация инженерной геологии впервые проведет полевую школу в Гималаях. Программа включает маршрут от Науданды до Джомсома. Заявки на участие принимаются до 15 января 2027 года.",
+      "source": {
+        "url": "https://eos.org/thelandslideblog/iaeg-feild-school",
+        "title": "The IAEG Field School in the Himalaya, 14 to 27 April 2027",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-11T08:00:51+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Встречные циклоны «Бертран» и «Каани» в Индийском океане",
+      "text": "Циклоны «Бертран» и «Каани» сформировались по разные стороны от экватора, приблизившись на расстояние 750 миль. 10 декабря скорость ветра в циклоне «Бертран» составляла 90 миль в час. Циклон «Каани» приблизился на расстояние 90 миль к экватору и обрушился на Мальдивы, став первым выходом циклона на сушу в этом районе с 1878 года.",
+      "source": {
+        "url": "https://www.smithsonianmag.com:443/smart-news/these-strange-twin-cyclones-were-spinning-in-opposite-directions-next-to-each-other-on-either-side-of-the-equator-180990027/",
+        "title": "These Strange Twin Cyclones Were Spinning in Opposite Directions Next to Each Other on Either Side of the Equator",
+        "publisher": "Smithsonian Magazine",
+        "language": "en",
+        "published": "2026-12-11T16:00:37-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Люминесценция хвостов белохвостых оленей",
+      "text": "Биологи из Университета Джорджии обнаружили, что хвосты белохвостых оленей обладают способностью светиться в ультрафиолетовом свете. Вероятно, это явление помогает животным общаться и ориентироваться в сумерках.",
+      "source": {
+        "url": "https://nautil.us/some-deer-tails-glow-in-the-dark-1287582/",
+        "title": "Some Deer Tails Glow in the Dark",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-11T23:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Новый федеральный налоговый вычет на школьное образование в США",
+      "text": "С 1 января 2027 года в США вступает в силу программа федерального налогового вычета на школьное образование. Размер снижения налогов составит до 1700 долларов на человека или 3400 долларов для супругов. К программе официально присоединился 31 штат и округ Колумбия.",
+      "source": {
+        "url": "https://theconversation.com/new-federal-school-choice-tax-credit-takes-effect-in-2027-what-parents-should-know-298568",
+        "title": "New federal school choice tax credit takes effect in 2027 – what parents should know",
+        "publisher": "The Conversation",
+        "language": "en",
+        "published": "2026-12-14T13:45:13Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Китайское рейтинговое агентство подтвердило оценку НОВИКОМа",
+      "text": "Агентство CSCI Pengyuan подтвердило кредитный рейтинг банка НОВИКОМ на уровне AA+ со стабильным прогнозом. Эксперты отметили высокий уровень финансовой устойчивости и управление рисками. В 2024 году агентство заключило соглашение о сотрудничестве с АКРА, а в июне 2025 года присвоило рейтинг РФ.",
+      "source": {
+        "url": "https://expert.ru/novosti-partnerov/novikom-podtverdil-reyting-na-urovne-aa-po-natsionalnoy-shkale-kitaya",
+        "title": "НОВИКОМ подтвердил рейтинг на уровне «AA+» по национальной шкале Китая",
+        "publisher": "expert.ru",
+        "language": "ru",
+        "published": "2026-12-14T16:05:00+03:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Первые монахини РПЦ прибыли в столицу Мадагаскара",
+      "text": "В Антананариву прибыли первые насельницы формируемой женской общины Русской Православной Церкви. Вместе с ними приехали опекаемые дети-сироты. Для их обустройства дипломатическое представительство России передало учебную мебель.",
+      "source": {
+        "url": "https://foma.ru/v-stolicze-madagaskara-sozdaetsya-pravoslavnaya-zhenskaya-monasheskaya-obshhina-s-detskim-priyutom.html",
+        "title": "В столице Мадагаскара создается православная женская монашеская община с детским приютом - Православный",
+        "publisher": "Православный журнал «Фома»",
+        "language": "ru",
+        "published": "2026-12-14T11:24:29+03:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Минобороны США согласовало 110 проектов ветроэнергетики",
+      "text": "Министерство обороны США подало документ в суд, подтвердив одобрение 110 проектов в сфере ветроэнергетики. Среди них оказались 33 объекта, о согласовании которых ранее официально не сообщалось.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/us-government-loosens-block-on-wind-power-approvals/",
+        "title": "US government loosens block on wind power approvals",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-08T20:14:43+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Платформа Artex и масштабы кибератак с использованием ИИ",
+      "text": "В период с 11 сентября по 10 декабря 2026 года было зафиксировано более 3 миллионов кибератак, предполагаемо связанных с ИИ. Одной из используемых платформ стал инструмент Artex, выложенный в открытый доступ в июле и удаленный разработчиком с GitHub в октябре.",
+      "source": {
+        "url": "https://nautil.us/inside-the-new-normal-of-ai-cyberattacks-1287570/",
+        "title": "Inside the New Normal of AI Cyberattacks",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-12T15:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "9d28507f4c5ebd892ff457aa7df4a539828a0d5caced08bbc5d0134d537cb827",
+  "overview_hash": "58549d10a15053a2b1b214eba929048a8487511ca3c1b484d2481ebf23ba6268",
+  "markdown_hash": "6df7cb8276095e8d1ab3910dfd2dae35170d147c638ca71b066a09c39be22c57"
+}
