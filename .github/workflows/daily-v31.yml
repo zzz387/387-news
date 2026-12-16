@@ -745,16 +745,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Project the latest LENR snapshot into Pages
-        continue-on-error: true
         run: |
           set -euo pipefail
-          ref=$(git ls-remote --heads origin refs/heads/lenr-data)
-          if [[ -n "$ref" ]]; then
-            git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
-            python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json" --root "$RUNNER_TEMP/lenr-public"
-            cp -a "$RUNNER_TEMP/lenr-public/lenr/." lenr/
-            cp -a "$RUNNER_TEMP/lenr-public/adm/." adm/
+          if ! ref=$(git ls-remote --heads origin refs/heads/lenr-data); then
+            echo '::warning::LENR_STATE_LOOKUP_UNAVAILABLE'
+          elif [[ -n "$ref" ]]; then
+            if git fetch --no-tags --depth=1 origin refs/heads/lenr-data &&
+               git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json" &&
+               python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json" --root "$RUNNER_TEMP/lenr-public"; then
+              cp -a "$RUNNER_TEMP/lenr-public/lenr/." lenr/
+              cp -a "$RUNNER_TEMP/lenr-public/adm/." adm/
+            else
+              echo '::warning::LENR_SNAPSHOT_UNAVAILABLE'
+            fi
           fi
       - name: Package only final public site files
         run: python -m scripts.site_checks --package '${{ runner.temp }}/public-site'
