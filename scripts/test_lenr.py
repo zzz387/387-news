@@ -83,3 +83,29 @@ class LenrTests(unittest.TestCase):
                 self.assertIn('noindex, nofollow',(output/path).read_text())
             self.assertNotIn('/lenr/',(output/'index.html').read_text())
             self.assertFalse((output/'config').exists())
+
+    def test_retrospective_keeps_publication_date_and_resumes_cursor(self):
+        from datetime import date
+        from scripts.lenr import backfill
+        body = b'<rss><channel><item><title>Cold fusion replication report</title><link>https://example.org/study</link><pubDate>Mon, 14 Dec 2025 10:00:00 GMT</pubDate><description>Summary from the source.</description></item></channel></rss>'
+        calls = []
+
+        class ArchiveClient:
+            requests = 0
+
+            def get(self, loc):
+                calls.append(loc)
+                self.requests += 1
+                return loc,200,{'content-type':'application/rss+xml'},body
+
+        source = {'source_id':'fixture','endpoint':'https://example.org/feed'}
+        with tempfile.TemporaryDirectory() as temp,patch.object(backfill,'initial_sources',return_value=[source]):
+            path=Path(temp)/'state.json'
+            left,right=date(2025,1,1),date(2025,12,31)
+            backfill.backfill(path,left,right,client=ArchiveClient(),group='fixture')
+            state=json.loads(path.read_text())
+            self.assertEqual(next(iter(state['items'].values()))['date'][:10],'2025-12-14')
+            self.assertEqual(state['backfill']['coverage']['2025']['fixture']['status'],'partial')
+            backfill.backfill(path,left,right,client=ArchiveClient(),group='fixture')
+            self.assertEqual(len(calls),1)
+            self.assertEqual(len(json.loads(path.read_text())['items']),1)

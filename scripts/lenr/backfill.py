@@ -1,0 +1,289 @@
+"""Resumable archive traversal. Collection and deduplication never call models."""
+import argparse
+from datetime import date, datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+
+from . import monitor as mon, network, parse
+
+START = date(2025, 1, 1)
+
+
+def query(loc, **updates):
+    p = urlsplit(loc)
+    params = dict(parse_qsl(p.query))
+    params.update(updates)
+    return urlunsplit(p._replace(query=urlencode(params)))
+
+
+def initial_sources(registry):
+    return mon.source_rows(registry) + [
+        dict(source_id='RESERVE:'+r['host_group'], name=r['host_group'], url=r.get('url'),
+             endpoint=r.get('example_url'), stage='REFERENCE_ONLY')
+        for r in registry['reference_hosts']
+    ]
+
+
+def historical_endpoints(source, start, end):
+    sid = source['source_id']
+    if sid == 'CROSS':
+        return [query('https://api.crossref.org/works', rows=50, cursor='*',
+                      **{'query.title':term}, filter=f'from-pub-date:{start},until-pub-date:{end}')
+                for term in ('cold fusion','low energy nuclear reactions','lattice confinement fusion','condensed matter nuclear science')]
+    endpoints = []
+    for field in ('api_url','archive_url','funding_endpoint','sitemap_url','endpoint','monitor_url','fallback_url','news_url','rss_url','url'):
+        original = source.get(field)
+        if not original:
+            continue
+        try:
+            loc = mon.channel_url(original, str(start))
+            if urlsplit(loc).hostname == 'api.crossref.org':
+                loc = query(loc,rows=50,cursor='*',filter=f'from-pub-date:{start},until-pub-date:{end}')
+            elif '/wp-json/wp/v2/posts' in loc or 'rest_route=' in loc:
+                loc = query(loc,before=str(end)+'T23:59:59',per_page=50,page=1)
+        except network.FetchError:
+            continue
+        if loc not in endpoints:
+            endpoints.append(loc)
+    return endpoints
+
+
+def next_pages(loc,end,headers,body,method,count):
+    host = urlsplit(end).hostname
+    nxt = re.search(r'<([^>]+)>\s*;\s*rel="?next"?',headers.get('link',''))
+    if nxt:
+        candidate = urljoin(end,nxt[1])
+        if urlsplit(candidate).hostname == host:
+            return [candidate], False
+    if host=='api.crossref.org' and method=='API':
+        message = json.loads(body).get('message',{})
+        cursor = message.get('next-cursor')
+        vals = dict(parse_qsl(urlsplit(loc).query))
+        full = count==int(vals.get('rows',50))
+        if full and cursor and cursor!=vals.get('cursor'):
+            return [query(loc,cursor=cursor)], False
+        return [],not full
+    if method=='API' and headers.get('x-wp-totalpages','').isdigit():
+        total = int(headers['x-wp-totalpages'])
+        current = int(dict(parse_qsl(urlsplit(loc).query)).get('page',1))
+        return ([query(loc,page=current+1)],False) if current<total else ([],True)
+    if method=='HTML':
+        doc=parse.Document()
+        doc.feed(body.decode('utf-8','replace'))
+        if doc.next:
+            candidate=urljoin(end,doc.next)
+            if urlsplit(candidate).hostname==host:
+                return [candidate],False
+    return [],False
+
+
+def process(item, source, data, state, aliases, report, today):
+    try:
+        item['url'] = network.url(item['url'])
+    except network.FetchError:
+        return
+    doi = str(item.get('doi') or '').strip().casefold().removeprefix('https://doi.org/')
+    if mon.DOI.fullmatch(doi):
+        try:
+            item['url'] = network.url('https://doi.org/'+doi)
+        except network.FetchError:
+            return
+    if not item.get('title'):
+        return
+    level = mon.relevance(item,data)
+    grant = bool(source.get('funding_channel') and mon.GRANT.search(item['title']+' '+item['description'])
+                 and mon.SCIENCE.search(item['title']+' '+item['description']))
+    investment=bool(item.get('funding_kind'))
+    if not level and not grant and not investment:
+        report['excluded'] += 1
+        return
+    report['relevant'] += 1
+    tags = [label for label,pat in mon.TAGS.items() if re.search(pat,item['title']+' '+item['description'],re.I)]
+    if grant or investment:
+        tags = sorted(set(tags+['Финансирование']))
+    keys=mon.keys(item)
+    existing=next((aliases[k] for k in keys if k in aliases),None)
+    if existing:
+        report['duplicates'] += 1
+        saved=state['items'][existing]
+        if saved['url']!=item['url']:
+            saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
+        for key in keys:
+            aliases[key]=existing
+        return
+    # Feed excerpts and abstracts are evidence. The title alone never becomes an annotation.
+    identifier=hashlib.sha256(keys[0].encode()).hexdigest()[:24]
+    kind = (item['funding_kind'] if investment else 'Грантовый конкурс' if grant else 'Патент' if 'Патенты' in tags else
+            'Конференционный материал' if 'Конференции и семинары' in tags else
+            'Научная публикация' if doi else 'Публикация источника')
+    state['items'][identifier]=dict(item,id=identifier,source=source['source_id'],
+        country=source.get('country_code'),language=source.get('languages'),detected=today,checked=today,
+        relevance=level or 'C',tags=tags,type=kind,grant=grant,
+        annotation=item.get('annotation','SOURCE_METADATA'),historical=True,origin='RETROSPECTIVE')
+    aliases.update({k:identifier for k in keys})
+    report['saved'] += 1
+
+
+def financing_record(item, url, data, body):
+    """Match an issuer release against the separately curated funding register."""
+    for entry in data['funding']:
+        if entry.get('evidence_url')!=url or entry.get('type')!='Частный раунд':
+            continue
+        actor=entry['actor']
+        if item['date'][:10]!=entry['date'] or actor.casefold() not in body.decode('utf-8','replace').casefold():
+            continue
+        amount=entry.get('amount')
+        currency=entry.get('currency')
+        names={'JPY':'японских иен','USD':'долларов США'}
+        if currency not in names or not isinstance(amount,int):
+            continue
+        # The registry is evidence for the stated amount; preserve attribution.
+        label=format(amount,',').replace(',',' ')
+        item.update(title=f"{actor} объявила о частном раунде финансирования",
+                    description=f"По сообщению {actor}, компания объявила о частном раунде финансирования на {label} {names[currency]}.",
+                    funding_kind='Частный раунд',amount=amount,currency=currency,
+                    annotation='RUSSIAN_ATTRIBUTED',ano='не применимо')
+        return True
+    return False
+
+
+def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
+    if not start<=end or end>datetime.now(timezone.utc).date():
+        raise ValueError('INVALID_ARCHIVE_PERIOD')
+    data=mon.registry()
+    state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
+    sources=initial_sources(data)
+    if group:
+        sources=[r for r in sources if r.get('country_code')==group or r.get('stage')==group or r['source_id']==group]
+    ids={s['source_id']:s for s in sources}
+    rank=lambda s: (s['source_id'] not in ('CROSS','JCMNS'),not s.get('funding_channel'),
+                    s.get('priority')!='P1',s['source_id'].startswith('RESERVE:'))
+    sources.sort(key=rank)
+    batch=state.setdefault('backfill',{'jobs':{},'coverage':{}})
+    batch.setdefault('default_end',str(end))
+    # The per-year cursor extends the current year explicitly when a new range is requested.
+    years=range(start.year,end.year+1)
+    jobs=batch['jobs']
+    today=datetime.now(timezone.utc).date().isoformat()
+    aliases={k:i for i,row in state['items'].items() for k in mon.keys(row)}
+    client=client or network.Client()
+    deadline=time.monotonic()+budget_seconds
+    leads=json.loads((mon.REGISTRY.parent/'archive-leads.json').read_text())
+    for year in years:
+        left=max(start,date(year,1,1))
+        right=min(end,date(year,12,31))
+        for source in sources:
+            key=f"{left}/{right}/{source['source_id']}"
+            if key not in jobs:
+                jobs[key]={'source':source['source_id'],'year':str(year),'queue':historical_endpoints(source,left,right),
+                           'left':str(left),'right':str(right),'seen_urls':[]}
+        if not group:
+            key=f'{left}/{right}/XLSX'
+            ids['XLSX']={'source_id':'XLSX'}
+            jobs.setdefault(key,{'source':'XLSX','year':str(year),'left':str(left),'right':str(right),
+                                 'queue':[x['url'] for x in leads if x['archive_year']==str(year)] + [r['evidence_url'] for r in data['funding'] if str(r.get('date','')).startswith(str(year)) and r.get('type')=='Частный раунд'],'seen_urls':[]})
+    memo={}
+    touched=0
+    by_host={urlsplit(s.get('url') or '').hostname:s for s in sources if not s['source_id'].startswith('RESERVE:')}
+    while time.monotonic()<deadline:
+        ready=[j for j in jobs.values() if j['source'] in ids and j['queue'] and j.get('retry','')<=today and not j.get('finished')
+               and start.year<=int(j['year'])<=end.year and j['left']==str(max(start,date(int(j['year']),1,1)))
+               and j['right']==str(min(end,date(int(j['year']),12,31)))]
+        if not ready:
+            break
+        # Rotate already visited channels, preserving their cursor across runs.
+        def priority(j):
+            sid=j['source']
+            return (sid not in ('CROSS','JCMNS','XLSX') and not ids[sid].get('funding_channel'),len(j['seen_urls']),j.get('year'), sid.startswith('RESERVE:'))
+        job=min(ready,key=priority)
+        sid=job['source']
+        report=batch['coverage'].setdefault(job['year'],{}).setdefault(sid,
+            dict(seen=0,relevant=0,excluded=0,duplicates=0,saved=0,pages=0,errors=0,status='partial'))
+        loc=job['queue'][0]
+        if loc in job['seen_urls']:
+            job['queue'].pop(0)
+            mon.atomic(path,state)
+            continue
+        try:
+            loc=network.url(loc)
+            if loc not in memo:
+                final,_,headers,body=client.get(loc)
+                rows,children,method=parse.parse(body,final,headers.get('content-type',''))
+                memo[loc]=(final,headers,body,rows,children,method)
+            final,headers,body,rows,children,method=memo[loc]
+            following,complete=next_pages(loc,final,headers,body,method,len(rows))
+            if method in ('SITEMAP','HTML') and sid!='XLSX':
+                same=[u for u in children if urlsplit(u).hostname==urlsplit(final).hostname]
+                # Prioritize explicit archive pages in the requested year, RSS remains a partial view.
+                remaining=[u for u in same if '/'+job['year']+'/' in u or method=='SITEMAP']
+                following.extend(remaining)
+            report['pages']+=1
+            report['method']=method
+            if rows:
+                report['valid_pages']=report.get('valid_pages',0)+1
+            for item in rows:
+                published=(item.get('date') or '')[:10]
+                if not job['left']<=published<=job['right']:
+                    continue
+                report['seen']+=1
+                source=ids[sid]
+                if sid=='XLSX':
+                    host=urlsplit(item.get('url') or '').hostname
+                    source=by_host.get(host,{'source_id':host or sid})
+                    financing_record(item,loc,data,body)
+                process(item,source,data,state,aliases,report,today)
+            job['queue'].pop(0)
+            job['seen_urls'].append(loc)
+            job['queue']=list(dict.fromkeys([u for u in following+job['queue'] if u not in job['seen_urls']]))
+            if complete:
+                job['proved_end']=True
+            job.pop('retry',None)
+            if not job['queue']:
+                job['finished']=True
+                report['status']='complete' if job.get('proved_end') else 'partial' if report.get('valid_pages') else 'unconfirmed'
+        except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as exc:
+            code=str(exc) if isinstance(exc,network.FetchError) else 'FETCH_OR_PARSE_FAILED'
+            report['errors']+=1
+            report['last_error']=code
+            transient=code in ('HTTP_429','HTTP_503','FETCH_OR_PARSE_FAILED')
+            attempts=job.setdefault('attempts',{})
+            attempts[loc]=attempts.get(loc,0)+1
+            if transient and attempts[loc]<3:
+                from datetime import timedelta
+                job['retry']=(date.fromisoformat(today)+timedelta(days=attempts[loc])).isoformat()
+            else:
+                job['queue'].pop(0)
+                job['seen_urls'].append(loc)
+                if not job['queue']:
+                    job['finished']=True
+                    report['status']='partial' if report.get('valid_pages') else 'unavailable'
+        touched+=1
+        mon.atomic(path,state)
+    if touched or not path.exists():
+        mon.atomic(path,state)
+    print(json.dumps({'archive_requests':client.requests,'pages_attempted':touched,
+                      'archive_items':sum(r.get('origin')=='RETROSPECTIVE' for r in state['items'].values()),
+                      'pending':sum(bool(j['queue']) and not j.get('finished') for j in jobs.values()),
+                      'ai_requests':0}))
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('state',type=Path)
+    parser.add_argument('--start',type=date.fromisoformat,default=START)
+    parser.add_argument('--end',type=date.fromisoformat)
+    parser.add_argument('--group')
+    parser.add_argument('--seconds',type=int,default=180)
+    args=parser.parse_args()
+    if args.end is None:
+        previous=json.loads(args.state.read_text()).get('backfill',{}) if args.state.exists() else {}
+        args.end=date.fromisoformat(previous['default_end']) if previous.get('default_end') else datetime.now(timezone.utc).date()
+    backfill(args.state,args.start,args.end,group=args.group,budget_seconds=min(300,max(1,args.seconds)))
+
+
+if __name__=='__main__':
+    main()

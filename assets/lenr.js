@@ -45,7 +45,7 @@
       }
       const viewTags={research:['Научные публикации','Экспериментальные исследования','Теоретические исследования'],development:['Технологические разработки','Коммерциализация'],patent:['Патенты'],event:['Конференции и семинары']};
       const query=(current.get('q')||'').trim().toLocaleLowerCase();
-      matches=rows.filter(r=>(!grants||r.grant) && (!from||r.date.slice(0,10)>=from) && (!to||r.date.slice(0,10)<=to)
+      matches=rows.filter(r=>(!grants||r.grant||r.funding_kind) && (!from||r.date.slice(0,10)>=from) && (!to||r.date.slice(0,10)<=to)
         && (!query||[r.title,r.description,r.source,...values(r,'entities')].join(' ').toLocaleLowerCase().includes(query))
         && (!viewTags[current.get('view')] || values(r,'tags').some(t=>viewTags[current.get('view')].includes(t)))
         && Object.keys(facets).every(k=>!current.getAll(k).length||values(r,k).some(v=>current.getAll(k).includes(v))));
@@ -59,23 +59,24 @@
       let region;
       for(const row of matches.slice(0,limit)){
         if(grants && region!==(row.country==='RU')){
-          region=row.country==='RU';output.append(node('h2',region?'Россия':'Международные конкурсы'));
+          region=row.country==='RU';output.append(node('h2',region?'Россия':'Международные возможности и события'));
         }
         const card=node('article','');
-        card.append(node('p',row.date.slice(0,10)+' · '+row.source+' · '+(row.country||'Страна не установлена')));
-        const title=node('a',row.title);
+        card.append(node('p',row.date.slice(0,10)));
+        card.append(node('p',[row.source,row.country,row.type,...values(row,'tags')].filter(Boolean).join(' · ')));
         const original=new URL(row.url);
         if(original.protocol!=='https:')continue;
-        title.href=original.href;title.rel='noopener noreferrer';
-        const h=node('h2','');h.append(title);card.append(h);
-        card.append(node('p',row.description||'Аннотация не установлена.'));
-        card.append(node('p',[row.type,'Релевантность '+row.relevance,...values(row,'tags'),row.historical?'Архивная находка':'','По открытым метаданным'].filter(Boolean).join(' · ')));
+        card.append(node('h2',row.title));
         if(grants){
           const days=row.deadline?Math.ceil((Date.parse(row.deadline)-Date.now())/86400000):null;
-          const stamp=node('p',row.deadline?'Срок по источнику: '+row.deadline+(days<0?' · архив':''):'Дедлайн и статус не установлены.');
+          const stamp=node('p',row.funding_kind?row.funding_kind:row.deadline?'Срок подачи: '+row.deadline+(days<0?' · завершён':''):'Дедлайн не установлен.');
           if(days!==null&&days>=0&&days<=30)stamp.className=days<=7?'deadline-soon':days<=14?'deadline-near':'deadline-watch';
-          card.append(stamp,node('p','Право участия АНО, заявители, сумма и условия требуют проверки документации.'));
+          card.append(stamp,node('p','Размер финансирования: '+(row.amount??'не установлен')+(row.currency?' '+row.currency:'')+'. Участие АНО: '+(row.ano||'не установлено')+'.'));
         }
+        card.append(node('p',row.description||'Аннотация пока не подготовлена.'));
+        const link=node('a','Первоисточник →');
+        link.href=original.href;link.rel='noopener noreferrer';
+        card.append(link);
         output.append(card);
       }
       more.hidden=limit>=matches.length;

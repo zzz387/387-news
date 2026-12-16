@@ -4,7 +4,18 @@ on:
   schedule:
     - cron: '47 5 * * *'
     - cron: '43 14 * * *'
+    - cron: '13 6,8,10,12,16,18,20 * * *'
   workflow_dispatch:
+    inputs:
+      start:
+        description: 'Optional archive start date (YYYY-MM-DD)'
+        type: string
+      end:
+        description: 'Optional archive end date (YYYY-MM-DD)'
+        type: string
+      group:
+        description: 'Optional source ID, country code or qualification group'
+        type: string
   push:
     branches: [main]
     paths: ['.github/workflows/lenr-monitor.yml', 'scripts/lenr/**', 'config/lenr/**']
@@ -41,8 +52,22 @@ jobs:
           else
             git -C "$state" init
           fi
-      - name: Collect public metadata
+      - name: Collect daily public metadata
+        if: github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == ''
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json"
+      - name: Continue the bounded archive pass
+        if: github.event_name != 'schedule' || github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
+        env:
+          FROM_DATE: ${{ inputs.start }}
+          TO_DATE: ${{ inputs.end }}
+          SOURCE_GROUP: ${{ inputs.group }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ -z "$FROM_DATE" ]] || args+=(--start "$FROM_DATE")
+          [[ -z "$TO_DATE" ]] || args+=(--end "$TO_DATE")
+          [[ -z "$SOURCE_GROUP" ]] || args+=(--group "$SOURCE_GROUP")
+          python -m scripts.lenr.backfill "$RUNNER_TEMP/lenr-state/state.json" --seconds 270 "${args[@]}"
       - name: Save accumulated results
         if: always() && steps.restore.outcome == 'success'
         run: |
