@@ -1,5 +1,6 @@
 """Offline regression for public collection, accumulation and Pages projection."""
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import tempfile
 import unittest
