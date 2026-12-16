@@ -1,0 +1,282 @@
+"""Resumable LENR collection and qualification, independent of model quotas."""
+import argparse
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+import unicodedata
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from . import network, parse
+
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = ROOT/'config/lenr/registry.json'
+DUE = {'READY_TO_TEST','QUALIFY','SHARED'}
+PUBLISHERS = {
+    'RSF': ('Российский научный фонд','https://rscf.ru/contests/'),
+    'MINOBR': ('Минобрнауки России','https://minobrnauki.gov.ru/'),
+    'FASIE': ('Фонд содействия инновациям','https://fasie.ru/competitions/'),
+    'SK': ('Сколково','https://sk.ru/'),
+    'FPI': ('Фонд перспективных исследований','https://fpi.gov.ru/'),
+    'FPG': ('Фонд президентских грантов','https://президентскиегранты.рф/'),
+    'NTI': ('Фонд НТИ','https://nti.fund/'),
+    'ASI': ('Агентство стратегических инициатив','https://asi.ru/'),
+    'ROSATOM': ('Росатом','https://www.rosatom.ru/'),
+    'MOS': ('Инновационная инфраструктура Москвы','https://i.moscow/'),
+}
+TAGS = {
+    'Экспериментальные исследования':r'experiment|эксперимент',
+    'Теоретические исследования':r'theor|теори',
+    'Воспроизводимость':r'replicat|reproduc|null result|воспроизвод|нулевой результат',
+    'Материалы и диагностика':r'calorimetr|hydride|калориметр|гидрид|diagnos',
+    'Технологические разработки':r'prototype|technology|прототип|разработ',
+    'Коммерциализация':r'commercial|pilot|коммерциализац|пилот',
+    'Финансирование':r'funding|grant|investment|грант|финансирован',
+    'Патенты':r'patent|патент',
+    'Конференции и семинары':r'conference|symposium|workshop|конференц|семинар',
+    'Научные публикации':r'publication|preprint|journal|препринт|журнал',
+    'Холодная трансмутация':r'transmut|трансмутац',
+    'Смежная физика':r'lattice|screening|экранирован',
+    'Аналитика и дискуссии':r'review|critique|discussion|дискусс|обзор',
+    'Организации и исследователи':r'laboratory|university|лаборатор|университет',
+}
+GRANT = re.compile(r'call for (?:proposals|applications)|funding opportunit|грантовый конкурс|конкурс.{0,30}(?:грант|проект|исследован)|при[её]м заявок',re.I)
+SCIENCE = re.compile(r'energy|research|scien|material|prototype|physic|науч|энерг|исследован|материал|прототип|физик',re.I)
+DOI = re.compile(r'^10\.\d{4,9}/[^\s]+$',re.I)
+
+
+def atomic(path, value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n')
+    temp.replace(path)
+
+
+def registry():
+    data = json.loads(REGISTRY.read_text())
+    ids = {s['source_id'] for s in data['sources']}
+    if len(ids)!=len(data['sources']) or len(ids)!=660 or len(data['reference_hosts'])!=372:
+        raise ValueError('IMPORT_SCOPE_INVALID')
+    return data
+
+
+def source_rows(data):
+    base = list(data['sources'])
+    funding_hosts = {urlsplit(s.get('url') or '').hostname for s in base if 'финанс' in str(s.get('category','')).lower()}
+    for key,(name,loc) in PUBLISHERS.items():
+        host = urlsplit(loc).hostname
+        existing = next((s for s in base if urlsplit(s.get('url') or '').hostname==host),None)
+        if existing:
+            existing.update(funding_channel=True,funding_endpoint=loc)
+        else:
+            base.append(dict(source_id='FUND-'+key,name=name,country='Россия',country_code='RU',languages='ru',
+                             url=loc,endpoint=loc,stage='QUALIFY',priority='P1',funding_channel=True))
+    for row in base:
+        row.setdefault('funding_channel',urlsplit(row.get('url') or '').hostname in funding_hosts)
+    return base
+
+
+def normal(text):
+    return unicodedata.normalize('NFKC',text).casefold().replace('‑','-').replace('–','-')
+
+
+def relevance(item, data):
+    text = normal(item['title']+' '+item['description'])
+    if re.search(r'adobe|\bcfml\b|coldfusion server',text):
+        return None
+    for level, indexes in (('A',(0,9)),('B',(1,))):
+        for index in indexes:
+            for term in data['topic_dictionary'][index]['terms'].split('; '):
+                if term in ('классифицировать отдельно от классического LENR','экранирование','過剰熱'):
+                    continue
+                if re.search(r'(?<!\w)'+re.escape(normal(term))+r'(?!\w)',text):
+                    if term in ('CANR','LANR','CMNS','ХЯС','ХТЯ','ТНЛТ') and not re.search(r'nuclear|fusion|research|ядер|синтез|трансмутац',text):
+                        continue
+                    return level
+    return None
+
+
+def channel_url(value, since):
+    loc = network.url(value)
+    p = urlsplit(loc)
+    query = dict(parse_qsl(p.query))
+    if p.hostname=='api.crossref.org':
+        query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
+        if p.path=='/works':
+            query['query.bibliographic']='low energy nuclear reactions cold fusion'
+    if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
+        query.update(after=since+'T00:00:00',per_page='100',orderby='date',order='desc')
+    return urlunsplit(p._replace(query=urlencode(query)))
+
+
+def keys(item):
+    result = ['url:'+item['url']]
+    doi = str(item.get('doi') or '').casefold().removeprefix('https://doi.org/')
+    if DOI.fullmatch(doi):
+        result.append('doi:'+doi)
+    arxiv = re.search(r'arxiv\.org/(?:abs|pdf)/([\w./-]+)',item['url'])
+    if arxiv:
+        result.append('arxiv:'+re.sub(r'v\d+(?:\.pdf)?$','',arxiv[1]).removesuffix('.pdf'))
+    if len(item['title'])>=24 and item.get('date'):
+        result.append('title:'+normal(item['title'])+'|'+item['date'][:10])
+    return result
+
+
+def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
+    data = registry()
+    now = now or datetime.now(timezone.utc)
+    today = now.date().isoformat()
+    state = json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
+    client = client or network.Client()
+    clock = time.monotonic()
+    memo = {}
+    aliases = {k:i for i,row in state['items'].items() for k in keys(row)}
+    counters = Counter()
+    sources = source_rows(data)+state.setdefault('discovered',[])
+    entities = json.loads((REGISTRY.parent/'entities.json').read_text())
+    registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
+    reference_hosts = {r['host_group'] for r in data['reference_hosts']}
+    added = 0
+    active = [s for s in sources if state['sources'].get(s['source_id'],{}).get('active')]
+    candidates = [s for s in sources if s['stage'] in DUE and s not in active
+                  and state['sources'].get(s['source_id'],{}).get('retry','')<=today]
+    first = [s for s in candidates if s['stage']=='READY_TO_TEST' and not state['sources'].get(s['source_id'])]
+    other = sorted([s for s in candidates if s not in first],key=lambda s:(
+        not s.get('funding_channel'), s.get('priority')!='P1',s.get('country_code')!='RU',
+        not bool(re.search(r'науч|журнал',str(s.get('category','')),re.I)),
+        -(s.get('historic_lenr') or 0),state['sources'].get(s['source_id'],{}).get('checked','')))
+    for source in active+first+other[:25]:
+        if time.monotonic()-clock>maximum_seconds:
+            break
+        sid = source['source_id']
+        status = state['sources'].setdefault(sid,{})
+        if status.get('retry','')>today or (status.get('success')==today and not initial):
+            continue
+        days = 30 if now.weekday()==6 else 14 if not status.get('success') else 7
+        floor = min((now-timedelta(days=days)).date().isoformat(),status.get('success') or today)
+        endpoints = [source.get(k) for k in ('rss_url','api_url','sitemap_url','funding_endpoint','endpoint','monitor_url','fallback_url','news_url','url')]
+        queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
+        seen = set()
+        found = []
+        method = None
+        error = 'NO_PUBLICATION_METADATA'
+        while queue and len(seen)<6 and time.monotonic()-clock<maximum_seconds:
+            candidate,depth = queue.pop(0)
+            try:
+                loc = channel_url(candidate,floor)
+                if loc in seen:
+                    continue
+                seen.add(loc)
+                old = state['channels'].get(loc,{})
+                if loc not in memo:
+                    hdr = {h:old[k] for h,k in (('If-None-Match','etag'),('If-Modified-Since','last_modified')) if old.get(k)}
+                    end,http,meta,body = client.get(loc,hdr)
+                    parsed = parse.parse(body,end,meta.get('content-type','')) if http==200 else ([],[],old.get('method'))
+                    memo[loc] = (end,http,meta,body,parsed)
+                end,http,meta,body,(rows,children,kind) = memo[loc]
+                valid = []
+                for item in rows:
+                    try:
+                        item['url'] = network.url(item['url'])
+                    except network.FetchError:
+                        continue
+                    if item['title'] and item.get('date') and item['date'][:10]<=today:
+                        valid.append(item)
+                if valid and (any(relevance(i,data) for i in valid) or
+                              source.get('funding_channel') and any(GRANT.search(i['title']) for i in valid)
+                              or status.get('active')):
+                    state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
+                                              'last_modified':meta.get('last-modified'),
+                                              'sha256':hashlib.sha256(body).hexdigest(),'checked':today}
+                    found.extend(valid)
+                    method = kind
+                    # Follow only explicit same-origin next links, within the channel budget.
+                    next_link = re.search(r'<([^>]+)>\s*;\s*rel="?next"?',meta.get('link',''))
+                    if next_link and depth<2:
+                        from urllib.parse import urljoin
+                        next_url=urljoin(end,next_link[1])
+                        if urlsplit(next_url).hostname==urlsplit(end).hostname:
+                            queue.insert(0,(next_url,depth+1))
+                            continue
+                    break
+                if http==304 and old.get('method') and status.get('method')==old['method']:
+                    method = old['method']
+                    break
+                if depth==0:
+                    same = [c for c in children if urlsplit(c).hostname==urlsplit(end).hostname]
+                    queue = [(c,1) for c in same[:4]]+queue
+            except network.FetchError as exc:
+                error = str(exc)
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError):
+                error = 'FETCH_OR_PARSE_FAILED'
+        status['checked'] = today
+        if not method:
+            failures = status.get('failures',0)+1
+            status.update(code=error, failures=failures, retry=(now+timedelta(days=min(14,2**min(4,failures-1)))).date().isoformat())
+            counters['errors']+=1
+        else:
+            status.update(active=True,success=today,method=method,failures=0,retry='',code='NO_NEW_ITEMS')
+            counters['checked']+=1
+            for item in found:
+                if item['date'][:10]<floor:
+                    continue
+                counters['detected']+=1
+                level = relevance(item,data)
+                grant = source.get('funding_channel') and bool(GRANT.search(item['title']+' '+item['description'])) and bool(SCIENCE.search(item['title']+' '+item['description']))
+                if not level and not grant:
+                    continue
+                tags = [label for label,pattern in TAGS.items() if re.search(pattern,item['title']+' '+item['description'],re.I)]
+                item.update(source=sid, country=source.get('country_code'), language=source.get('languages'),
+                            detected=today, relevance=level or 'C',tags=tags,
+                            type='Грантовый конкурс' if grant else 'Научная публикация' if item.get('doi') else 'Публикация источника',
+                            entities=[e['name'] for e in entities if any(
+                                re.search(r'(?<!\w)'+re.escape(normal(name))+r'(?!\w)',normal(item['title']+' '+item['description']))
+                                for name in [e['name'],*e.get('aliases',[])])],
+                            grant=bool(grant), annotation='SOURCE_METADATA', historical=item['date'][:10]<(now-timedelta(days=14)).date().isoformat())
+                choices = keys(item)
+                existing = next((aliases[k] for k in choices if k in aliases),None)
+                if existing:
+                    counters['duplicates']+=1
+                    saved=state['items'][existing]
+                    if item['url']!=saved['url']:
+                        saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
+                    if grant and saved.get('source')==sid and any(saved.get(k)!=item.get(k) for k in ('deadline','description')):
+                        saved.setdefault('changes',[]).append({'date':today,'previous_deadline':saved.get('deadline')})
+                        saved.update(deadline=item.get('deadline'),description=item['description'])
+                    continue
+                identifier=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
+                state['items'][identifier]=dict(item,id=identifier)
+                aliases.update({k:identifier for k in choices})
+                counters['new']+=1
+                host=urlsplit(item['url']).hostname
+                if (level and added<5 and len(state['discovered'])<500 and host in reference_hosts and host not in registered_hosts
+                        and host not in {'github.com','youtube.com','t.me','doi.org','x.com','facebook.com'}):
+                    state['discovered'].append(dict(source_id='DISC-'+hashlib.sha256(host.encode()).hexdigest()[:16],
+                        name=host,url='https://'+host+'/',endpoint=item['url'],stage='QUALIFY',priority='P2',
+                        discovered=today,origin=item['url']))
+                    registered_hosts.add(host)
+                    added+=1
+                status['code']='NEW_ITEMS'
+            if found:
+                status['last_publication']=max(r['date'] for r in found)
+        atomic(path,state)
+    state['cycles'].append(dict(counters,date=today,seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0))
+    state['cycles']=state['cycles'][-365:]
+    atomic(path,state)
+    print(json.dumps(state['cycles'][-1],ensure_ascii=False))
+    return state
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('state',type=Path)
+    parser.add_argument('--initial',action='store_true')
+    args=parser.parse_args()
+    collect(args.state,initial=args.initial)
+
+
+if __name__=='__main__':
+    main()

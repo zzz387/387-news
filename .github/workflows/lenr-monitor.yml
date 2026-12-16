@@ -1,0 +1,57 @@
+name: 387 News — LENR collection
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+    - cron: '43 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lenr-monitor.yml', 'scripts/lenr/**', 'config/lenr/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 387-news-lenr-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore monitoring state
+        id: restore
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/lenr-state"
+          mkdir "$state"
+          ref=$(git ls-remote --heads origin refs/heads/lenr-data)
+          if [[ -n "$ref" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+            git worktree add --detach "$state" FETCH_HEAD
+          else
+            git -C "$state" init
+          fi
+      - name: Collect public metadata
+        run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json"
+      - name: Save accumulated results
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/lenr-state"
+          test -f "$state/state.json" || exit 0
+          python -m scripts.lenr.publish "$state/state.json" --root "$RUNNER_TEMP/lenr-render"
+          git -C "$state" add state.json
+          if git -C "$state" diff --cached --quiet; then exit 0; fi
+          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public LENR monitoring state'
+          git fetch "$state" HEAD
+          git push origin FETCH_HEAD:refs/heads/lenr-data
