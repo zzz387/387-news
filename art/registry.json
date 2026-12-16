@@ -16594,6 +16594,54 @@
       "width": 480,
       "height": 328,
       "added_at": "2026-12-14T18:16:43.912557+00:00"
+    },
+    "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:662030",
+      "title": "A Young Black Woman Fetching Water",
+      "artist": "Eugène Delacroix (French, 1798–1863)",
+      "year": "1832",
+      "source_url": "https://clevelandart.org/art/2023.123",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "A Young Black Woman Fetching Water Watercolor and graphite, heightened with gouache on paper In 1832, the French Romantic artist Eugène Delacroix was invited to accompany the Count de Mornay, ambassador to the Sultan of Morocco, on a journey to Spain, Morocco, and Algeria. While there, he created this watercolor depicting a young woman—likely an enslaved African—as she engaged in domestic work. The drawing was one of 18 that Delacroix included in an album given to the count as a souvenir of their travels. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-15/watercolor",
+      "id": "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7",
+      "path": "assets/art/watercolor/17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7.webp",
+      "sha256": "18f4e8896242101a1117782e619f5f1310979d51bf5b6da33c2b7f4eb2370d22",
+      "original_sha256": "b8ef16d2ebba52ee6861f742570f7af00e9547060461de1ada09c8a3818517f1",
+      "visual_hash": "7307487848177616486",
+      "perceptual_neighbours": [],
+      "width": 343,
+      "height": 480,
+      "added_at": "2026-12-16T14:16:03.872237+00:00"
+    },
+    "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:102068",
+      "title": "Landscape",
+      "artist": "François-Auguste Ravier (French, 1814–1895)",
+      "year": "1870–84",
+      "source_url": "https://clevelandart.org/art/1920.725",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Landscape watercolor and gouache with graphite and traces of black chalk François-Auguste Ravier was initially influenced by the Barbizon tradition, but as he matured, his work became increasingly subjective and expressive. This highly worked drawing depicts the landscape around Morestel, near the artist’s native Lyon. Rather than focusing on cultivated fields of the region, Ravier preferred isolated ponds, woods, and plains that convey a poignant sense of his solitude and detachment from the Parisian art world. Ravier’s watercolors were carefully considered studio works, distillations of remembered experiences in nature. In his writing, Ravier spoke of how the most beautiful landscapes of all were those in his dreams. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-16/watercolor",
+      "id": "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e",
+      "path": "assets/art/watercolor/1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e.webp",
+      "sha256": "1732bc47ec1d915fe798a3d39a5f7527a920edb230a377271bc7c1ac73c10b8c",
+      "original_sha256": "e1fb2ed732537aaa633c7044230852161e4216ec6cca3a2fc724a34c1fac6ac6",
+      "visual_hash": "865015997220811860",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 371,
+      "added_at": "2026-12-16T14:16:11.514172+00:00"
     }
   },
   "sets": {
@@ -55287,6 +55335,764 @@
           "api.artic.edu"
         ]
       }
+    },
+    "d2efa64f4b651218c255eb048f890625a0de184fbc3292e98160867cf821e614": {
+      "genre": "Символизм",
+      "at": "2026-12-16T14:00:47.770469+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 12,
+        "cleveland": 35,
+        "smk/symbolism": 21
+      },
+      "checked_ids": [
+        "aic:10018",
+        "aic:10022",
+        "aic:100250",
+        "aic:10062",
+        "aic:102963",
+        "aic:105466",
+        "aic:105800",
+        "aic:10637",
+        "aic:10983",
+        "aic:109832",
+        "aic:10992",
+        "aic:110242",
+        "aic:110673",
+        "aic:11096",
+        "aic:110970",
+        "aic:111317",
+        "aic:111318",
+        "aic:111642",
+        "aic:111654",
+        "aic:117319",
+        "aic:11861",
+        "aic:11873",
+        "aic:12021",
+        "aic:120215",
+        "aic:125660",
+        "aic:127859",
+        "aic:12874",
+        "aic:13506",
+        "aic:13543",
+        "aic:135430",
+        "aic:14482",
+        "aic:14561",
+        "aic:145681",
+        "aic:14591",
+        "aic:14650",
+        "aic:14691",
+        "aic:153799",
+        "aic:154121",
+        "aic:157160",
+        "aic:158749",
+        "aic:158751",
+        "aic:1601",
+        "aic:16327",
+        "aic:18438",
+        "aic:186128",
+        "aic:18668",
+        "aic:186682",
+        "aic:18757",
+        "aic:1890",
+        "aic:18951",
+        "aic:189595",
+        "aic:19118",
+        "aic:1990",
+        "aic:20535",
+        "aic:21934",
+        "aic:223",
+        "aic:22938",
+        "aic:23968",
+        "aic:23972",
+        "aic:24836",
+        "aic:26650",
+        "aic:28096",
+        "aic:28826",
+        "aic:2923",
+        "aic:3070",
+        "aic:3866",
+        "aic:38666",
+        "aic:39560",
+        "aic:43718",
+        "aic:45316",
+        "aic:45352",
+        "aic:45358",
+        "aic:45366",
+        "aic:462",
+        "aic:49714",
+        "aic:5349",
+        "aic:55476",
+        "aic:5616",
+        "aic:56166",
+        "aic:57048",
+        "aic:57051",
+        "aic:57996",
+        "aic:5813",
+        "aic:58135",
+        "aic:6065",
+        "aic:6081",
+        "aic:618",
+        "aic:62371",
+        "aic:64920",
+        "aic:65509",
+        "aic:66039",
+        "aic:68792",
+        "aic:70065",
+        "aic:71978",
+        "aic:73669",
+        "aic:7625",
+        "aic:76258",
+        "aic:76395",
+        "aic:796",
+        "aic:80499",
+        "aic:81505",
+        "aic:819",
+        "aic:84551",
+        "aic:86998",
+        "aic:8746",
+        "aic:87467",
+        "aic:8862",
+        "aic:88624",
+        "aic:887",
+        "aic:896",
+        "aic:8983",
+        "aic:8987",
+        "aic:9021",
+        "aic:9058",
+        "aic:9090",
+        "aic:9148",
+        "aic:9334",
+        "aic:9378",
+        "aic:99539",
+        "aic:99782"
+      ],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Symbolism",
+        "pages": {
+          "aic": 12,
+          "cleveland": 35,
+          "smk/symbolism": 21
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": []
+      }
+    },
+    "c8b51e56543b17e28778745418bbfa767f8a36cb3febd8b4252c7193ac766b13": {
+      "genre": "Индустриальная графика",
+      "at": "2026-12-16T14:01:07.885738+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 35,
+        "smk/industrial": 21
+      },
+      "checked_ids": [
+        "aic:10019",
+        "aic:100191",
+        "aic:100829",
+        "aic:10083",
+        "aic:106184",
+        "aic:106377",
+        "aic:10876",
+        "aic:108765",
+        "aic:109278",
+        "aic:11054",
+        "aic:110541",
+        "aic:11137",
+        "aic:111559",
+        "aic:111617",
+        "aic:111636",
+        "aic:111649",
+        "aic:115",
+        "aic:116363",
+        "aic:118282",
+        "aic:118614",
+        "aic:119117",
+        "aic:119264",
+        "aic:12015",
+        "aic:120154",
+        "aic:12016",
+        "aic:12017",
+        "aic:12086",
+        "aic:127644",
+        "aic:134050",
+        "aic:13916",
+        "aic:14483",
+        "aic:14574",
+        "aic:14630",
+        "aic:14634",
+        "aic:14647",
+        "aic:14687",
+        "aic:14692",
+        "aic:150044",
+        "aic:15708",
+        "aic:157156",
+        "aic:1580",
+        "aic:158461",
+        "aic:1588",
+        "aic:15913",
+        "aic:159136",
+        "aic:16156",
+        "aic:16159",
+        "aic:16169",
+        "aic:16241",
+        "aic:16488",
+        "aic:16496",
+        "aic:16600",
+        "aic:16622",
+        "aic:181091",
+        "aic:184209",
+        "aic:184371",
+        "aic:18590",
+        "aic:1905",
+        "aic:191183",
+        "aic:19268",
+        "aic:1943",
+        "aic:20326",
+        "aic:20992",
+        "aic:209926",
+        "aic:21907",
+        "aic:229379",
+        "aic:23368",
+        "aic:2363",
+        "aic:242",
+        "aic:2583",
+        "aic:27138",
+        "aic:27307",
+        "aic:286",
+        "aic:2895",
+        "aic:29230",
+        "aic:43721",
+        "aic:43724",
+        "aic:43729",
+        "aic:43764",
+        "aic:45240",
+        "aic:45259",
+        "aic:487",
+        "aic:51498",
+        "aic:5273",
+        "aic:53495",
+        "aic:5519",
+        "aic:576",
+        "aic:59798",
+        "aic:59820",
+        "aic:59927",
+        "aic:60656",
+        "aic:61608",
+        "aic:631",
+        "aic:635",
+        "aic:6687",
+        "aic:66878",
+        "aic:72801",
+        "aic:776",
+        "aic:79008",
+        "aic:8152",
+        "aic:81546",
+        "aic:81551",
+        "aic:840",
+        "aic:84241",
+        "aic:84246",
+        "aic:86380",
+        "aic:88793",
+        "aic:893",
+        "aic:894",
+        "aic:8969",
+        "aic:897",
+        "aic:9024",
+        "aic:90583",
+        "aic:90903",
+        "aic:91620",
+        "aic:93813",
+        "aic:9452",
+        "aic:95183",
+        "aic:9655",
+        "aic:96559"
+      ],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Industrial",
+        "pages": {
+          "aic": 17,
+          "cleveland": 35,
+          "smk/industrial": 21
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": []
+      }
+    },
+    "cbe54c7720d5044b2f97091e70108e10f3e9c48a0e6f29b7ac60235c22d81907": {
+      "genre": "Кубизм",
+      "at": "2026-12-16T14:02:05.151997+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 35,
+        "smk/cubism": 21,
+        "smk/juangris": 21,
+        "smk/kubisme": 21,
+        "aic": 9
+      },
+      "checked_ids": [
+        "aic:100",
+        "aic:100858",
+        "aic:102293",
+        "aic:104307",
+        "aic:10943",
+        "aic:109439",
+        "aic:11",
+        "aic:110",
+        "aic:111",
+        "aic:111436",
+        "aic:11144",
+        "aic:111442",
+        "aic:111628",
+        "aic:113735",
+        "aic:113739",
+        "aic:113741",
+        "aic:117266",
+        "aic:122450",
+        "aic:128325",
+        "aic:128334",
+        "aic:128338",
+        "aic:128343",
+        "aic:128355",
+        "aic:129",
+        "aic:145",
+        "aic:14655",
+        "aic:150824",
+        "aic:152961",
+        "aic:158",
+        "aic:159038",
+        "aic:159046",
+        "aic:159058",
+        "aic:16",
+        "aic:164",
+        "aic:16568",
+        "aic:16571",
+        "aic:185",
+        "aic:186339",
+        "aic:186895",
+        "aic:186934",
+        "aic:186957",
+        "aic:186958",
+        "aic:19",
+        "aic:198968",
+        "aic:20",
+        "aic:200488",
+        "aic:201",
+        "aic:205",
+        "aic:2068",
+        "aic:20684",
+        "aic:22",
+        "aic:228898",
+        "aic:23",
+        "aic:24",
+        "aic:241615",
+        "aic:244527",
+        "aic:245459",
+        "aic:245460",
+        "aic:245461",
+        "aic:246",
+        "aic:24645",
+        "aic:25",
+        "aic:260489",
+        "aic:265982",
+        "aic:27",
+        "aic:271718",
+        "aic:27992",
+        "aic:28",
+        "aic:28067",
+        "aic:28560",
+        "aic:34",
+        "aic:34181",
+        "aic:4",
+        "aic:44",
+        "aic:4536",
+        "aic:454",
+        "aic:46",
+        "aic:4714",
+        "aic:47149",
+        "aic:48",
+        "aic:4884",
+        "aic:50",
+        "aic:56",
+        "aic:58",
+        "aic:594",
+        "aic:59426",
+        "aic:60",
+        "aic:61128",
+        "aic:614",
+        "aic:61428",
+        "aic:616",
+        "aic:61770",
+        "aic:62",
+        "aic:65",
+        "aic:656",
+        "aic:6565",
+        "aic:66",
+        "aic:67",
+        "aic:68848",
+        "aic:70",
+        "aic:71",
+        "aic:72386",
+        "aic:7624",
+        "aic:76244",
+        "aic:793",
+        "aic:80607",
+        "aic:81",
+        "aic:83848",
+        "aic:86",
+        "aic:87",
+        "aic:874",
+        "aic:89",
+        "aic:9",
+        "aic:93",
+        "aic:93798",
+        "aic:9484",
+        "aic:94841",
+        "aic:95",
+        "aic:96295",
+        "aic:99"
+      ],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "TimeoutError",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Cubism",
+        "pages": {
+          "cleveland": 35,
+          "smk/cubism": 21,
+          "smk/juangris": 21,
+          "smk/kubisme": 21,
+          "aic": 9
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": []
+      }
+    },
+    "0002a1e289c81a750fca28d0798ad1cd661dcb40b06420befdff85d46248b1bc": {
+      "genre": "Плакатная графика",
+      "at": "2026-12-16T14:02:25.359048+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 29,
+        "smk/poster": 15
+      },
+      "checked_ids": [
+        "aic:110529",
+        "aic:11498",
+        "aic:13926",
+        "aic:146408",
+        "aic:158524",
+        "aic:159595",
+        "aic:16876",
+        "aic:182918",
+        "aic:182956",
+        "aic:182959",
+        "aic:191475",
+        "aic:191476",
+        "aic:192404",
+        "aic:192415",
+        "aic:192511",
+        "aic:192531",
+        "aic:192574",
+        "aic:192576",
+        "aic:192599",
+        "aic:192636",
+        "aic:240932",
+        "aic:55099",
+        "aic:55118",
+        "aic:55121",
+        "aic:55124",
+        "aic:67177",
+        "aic:67203",
+        "aic:72717",
+        "aic:76935",
+        "aic:8066",
+        "aic:88591",
+        "aic:8881"
+      ],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Poster",
+        "pages": {
+          "aic": 4,
+          "cleveland": 29,
+          "smk/poster": 15
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "0a58b8f83028e4b9d35836cf4a353aa9bb1280ab3fb970f5134bf2cf5a121dfd": {
+      "genre": "Ар-деко",
+      "at": "2026-12-16T14:02:45.862534+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 11,
+        "cleveland": 33,
+        "smk/artdeco": 19
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Art Deco",
+        "pages": {
+          "aic": 11,
+          "cleveland": 33,
+          "smk/artdeco": 19
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "99afcfbb7a216733735a0b27a8fdcff3893a8ca4d2718b1c37f7c729c2328fb5": {
+      "genre": "Историческая живопись",
+      "at": "2026-12-16T14:03:04.088746+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 15,
+        "cleveland": 35,
+        "smk/historypainting": 19
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "URLError"
+      ],
+      "next_search": {
+        "query": "History painting",
+        "pages": {
+          "aic": 15,
+          "cleveland": 35,
+          "smk/historypainting": 19
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "142d22ce71b9b1b12c842cb0ab3f22336b64afae49d4fe1ae129880b6d12d42e": {
+      "genre": "Импрессионизм",
+      "at": "2026-12-16T14:03:29.545468+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "smk/impressionism": 7,
+        "cleveland": 29
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_DISCOVERY_BUDGET",
+      "retry_after": "2026-12-16T20:00:29.509400+00:00",
+      "source_failures": [
+        "TimeoutError",
+        "ART_DISCOVERY_BUDGET"
+      ],
+      "next_search": {
+        "query": "Impressionism",
+        "pages": {
+          "aic": 5,
+          "smk/impressionism": 7,
+          "cleveland": 29
+        },
+        "retry_after": "2026-12-16T20:00:29.509400+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "b793efa66b7790bfe646f74f91db5d323e1807b31171d5a24496a7d0c1b9df97": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-16T14:15:04.238426+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 25,
+        "smk/abstract": 15,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:14:47.193444+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 25,
+          "smk/abstract": 15,
+          "aic": 17
+        },
+        "retry_after": "2026-12-16T20:14:47.193444+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "1e3966167aca6b9f0d1d57f00a29325cc56180b5db48beca9c41fecb6ff589c3": {
+      "genre": "Линогравюра",
+      "at": "2026-12-16T14:15:21.906596+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 23,
+        "smk/linocut": 15
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:14:47.193444+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 23,
+          "smk/linocut": 15
+        },
+        "retry_after": "2026-12-16T20:14:47.193444+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "cd5edf5507154a3c055637753ac07a9dd05688ecb1a0b48a1e9f3d308c7692ad": {
+      "genre": "Натурализм",
+      "at": "2026-12-16T14:15:39.586333+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 17,
+        "aic": 17,
+        "cleveland": 23
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:14:47.193444+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 17,
+          "aic": 17,
+          "cleveland": 23
+        },
+        "retry_after": "2026-12-16T20:14:47.193444+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "6a0cd452d51d0a412e186eb530948818d55393380ebb553bb986dea922566e31": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-16T14:15:57.229877+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 11,
+        "cleveland": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-16T20:14:47.193444+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 11,
+          "cleveland": 17
+        },
+        "retry_after": "2026-12-16T20:14:47.193444+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "6aa71f008d6ef01f278e9e7c806ee08d975652afe442e2c3743cf411034a3b49": {
+      "genre": "Акварель",
+      "at": "2026-12-16T14:16:18.830573+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:102068",
+        "cma:121281",
+        "cma:121283",
+        "cma:123970",
+        "cma:127229",
+        "cma:135807",
+        "cma:152331",
+        "cma:662030"
+      ],
+      "added": [
+        "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7",
+        "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-16T14:44:47.193444+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-16T14:44:47.193444+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -56498,6 +57304,14 @@
     "2026-12-14/etching": {
       "artwork_id": "2f3d00a6f014718c2342bb57bae48e9573318bc814b9ab38eb1edf574a10a274",
       "completed_at": "2026-12-14T18:16:43.912557+00:00"
+    },
+    "2026-12-15/watercolor": {
+      "artwork_id": "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7",
+      "completed_at": "2026-12-16T14:16:03.872237+00:00"
+    },
+    "2026-12-16/watercolor": {
+      "artwork_id": "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e",
+      "completed_at": "2026-12-16T14:16:11.514172+00:00"
     }
   }
 }
