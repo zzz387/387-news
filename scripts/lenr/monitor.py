@@ -145,7 +145,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                   and state['sources'].get(s['source_id'],{}).get('retry','')<=today]
     first = [s for s in candidates if s['stage']=='READY_TO_TEST' and not state['sources'].get(s['source_id'])]
     other = sorted([s for s in candidates if s not in first],key=lambda s:(
-        not s.get('funding_channel'), s.get('priority')!='P1',s.get('country_code')!='RU',
+        not s.get('funding_channel'),not state['sources'].get(s['source_id'],{}).get('archive_candidate'), s.get('priority')!='P1',s.get('country_code')!='RU',
         not bool(re.search(r'науч|журнал',str(s.get('category','')),re.I)),
         -(s.get('historic_lenr') or 0),state['sources'].get(s['source_id'],{}).get('checked','')))
     for source in active+first+other[:25]:

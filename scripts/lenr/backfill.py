@@ -157,6 +157,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     data=mon.registry()
     state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
     sources=initial_sources(data)
+    eligible_ids={s['source_id'] for s in sources if s['stage'] in mon.DUE}
     if group:
         sources=[r for r in sources if r.get('country_code')==group or r.get('stage')==group or r['source_id']==group]
     ids={s['source_id']:s for s in sources}
@@ -235,7 +236,13 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                     host=urlsplit(item.get('url') or '').hostname
                     source=by_host.get(host,{'source_id':host or sid})
                     financing_record(item,loc,data,body)
+                before=report['relevant']
                 process(item,source,data,state,aliases,report,today)
+                if (report['relevant']>before and method in ('API','RSS')
+                        and sid in eligible_ids
+                        and not state['sources'].get(sid,{}).get('active')):
+                    # Daily collection revalidates the channel without the archive cursor.
+                    state['sources'].setdefault(sid,{})['archive_candidate']=True
             job['queue'].pop(0)
             job['seen_urls'].append(loc)
             job['queue']=list(dict.fromkeys([u for u in following+job['queue'] if u not in job['seen_urls']]))
@@ -244,7 +251,9 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
             job.pop('retry',None)
             if not job['queue']:
                 job['finished']=True
-                report['status']='complete' if job.get('proved_end') else 'partial' if report.get('valid_pages') else 'unconfirmed'
+                # An exhausted date-bounded query is only proof for that endpoint.
+                report['endpoint_exhausted']=bool(job.get('proved_end'))
+                report['status']='partial' if report.get('valid_pages') else 'unconfirmed'
         except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as exc:
             code=str(exc) if isinstance(exc,network.FetchError) else 'FETCH_OR_PARSE_FAILED'
             report['errors']+=1
