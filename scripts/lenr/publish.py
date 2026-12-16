@@ -56,7 +56,7 @@ def render(root, state):
             loc = url(raw['url'])
         except FetchError:
             continue
-        item = {key:raw.get(key) for key in ('id','title','date','description','detected','country','language','relevance','tags','type','deadline','grant','historical','entities','annotation','changes')}
+        item = {key:raw.get(key) for key in ('id','title','date','description','detected','country','language','relevance','tags','type','deadline','grant','historical','entities','annotation','changes','funding_kind','amount','currency','ano')}
         item.update(url=loc, source=source_names.get(raw['source'],raw['source']))
         month = item['date'][:7]
         if len(month)!=7 or not month.replace('-','').isdigit():
@@ -70,7 +70,6 @@ def render(root, state):
     archive = ''.join(f'<li><a href="/lenr/data/{m}.json">{m}</a> · {counts[m]}</li>' for m in sorted(months,reverse=True))
     page(target/'index.html','Мониторинг LENR',
          '<p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p>'
-         '<p>Заголовки и краткие сведения приведены по открытым метаданным. Тип публикации не устанавливает достоверность заявлений авторов.</p>'
          +FILTERS+'<details><summary>Архив по месяцам</summary><ul>'+archive+'</ul></details>')
     page(target/'grants/index.html','Возможности финансирования',
          '<p>Россия показана первой. Условия участия АНО, суммы, сроки и статус следует сверять с официальной документацией. При отсутствии данных поле отмечено как неустановленное.</p>'
@@ -82,8 +81,15 @@ def render(root, state):
     series = ''.join(f'<li>{m} <meter min="0" max="{max(counts.values(),default=1)}" value="{n}"></meter> {n}</li>' for m,n in sorted(counts.items()))
     dimensions = ''.join(f'<h2>{label}</h2>'+table([label,'Записи'],Counter(str(i.get(key) or 'Не установлено') for i in items).most_common())
                          for label,key in [('Страна','country'),('Язык','language'),('Источник','source'),('Тип','type'),('Релевантность','relevance')])
+    year_rows = []
+    for year in sorted({i['date'][:4] for i in items}):
+        rows = [i for i in items if i['date'].startswith(year)]
+        year_rows.append((year,len(rows),sum(i.get('grant') is True for i in rows),
+                          sum(bool(i.get('funding_kind')) for i in rows),
+                          sum(i.get('grant') is True and i.get('country')=='RU' for i in rows)))
+    yearly = '<h2>Публикации по годам</h2>'+table(['Год','Материалы','Конкурсы','Инвестиции','Конкурсы в России'],year_rows)
     page(target/'stats/index.html','Статистика LENR',
-         '<h2>Публикации по месяцам</h2><ul>'+series+'</ul>'+dimensions+
+         yearly+'<h2>Публикации по месяцам</h2><ul>'+series+'</ul>'+dimensions+
          '<h2>Импортированная историческая статистика</h2><p>Библиографические выборки пересекаются. Числа отражают объём соответствующей выборки.</p>'+
          table(['Показатель','Значение'],list(data['stats'].items()))+
          table(['Код полноты','Значение'],[(x.get('code'),x.get('meaning') or x.get('definition')) for x in data['quality_codes']] if isinstance(data['quality_codes'],list) else list(data['quality_codes'].items())))
@@ -106,6 +112,13 @@ def render(root, state):
         ('Внутренний лимит газеты', '220/сутки, 24/запуск, интервал 6 с'),
         ('Подтверждённый остаток бесплатной квоты',None),('Состояние черновиков и квота газеты',None),
     ])
+    coverage = state.get('backfill',{}).get('coverage',{})
+    atomic(root/'adm/lenr-coverage.json',coverage)
+    if coverage:
+        body += '<h2>Первичное наполнение LENR: 2025–2026</h2><p><a href="/adm/lenr-coverage.json">Отчёт по источникам и годам (JSON)</a></p>'
+        body += table(['Год','Источники с попыткой','Просмотрено','Профильных','Дублей','Сохранено'],
+            [(year,len(rows),*(sum(row.get(k,0) for row in rows.values()) for k in ('seen','relevant','duplicates','saved')))
+             for year,rows in sorted(coverage.items())])
     body += '<h2>Циклы мониторинга</h2>'+table(['Дата','Новые','Дубли','Ошибки','Секунды'],
         [(x['date'],x.get('new',0),x.get('duplicates',0),x.get('errors',0),x.get('seconds')) for x in reversed(cycles[-30:])])
     body += '<h2>Последние ошибки обхода</h2>'+table(['Источник','Код','Проверка','Следующая попытка'],

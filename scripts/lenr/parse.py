@@ -13,6 +13,7 @@ class Document(HTMLParser):
         super().__init__()
         self.meta, self.scripts, self.feeds, self.links = {}, [], [], []
         self.script = False
+        self.next = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -21,6 +22,8 @@ class Document(HTMLParser):
         if tag == 'meta' and a.get('content'):
             self.meta[a.get('property', a.get('name',''))] = a['content']
         if tag == 'link' and a.get('href'):
+            if a.get('rel') == 'next':
+                self.next = a['href']
             if a.get('rel') == 'canonical':
                 self.meta['canonical'] = a['href']
             if a.get('type') in ('application/rss+xml','application/atom+xml'):
@@ -140,9 +143,10 @@ def parse(body, base, content_type):
                 loc = n.get('url') or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
-    if not out and doc.meta.get('article:published_time'):
-        out.append(record(doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
-                          doc.meta['article:published_time'],doc.meta.get('description')))
+    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','pubdate','publish-date') if k in doc.meta),None)
+    if not out and stamp:
+        out.append(record(doc.meta.get('citation_title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
+                          stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))
     children = [urljoin(base,v) for v in doc.feeds]
     children += [urljoin(base,v) for v in doc.links if re.search(r'(?i)news|press|grant|funding|konkurs|competition|/20\d\d/',v)][:16]
     return out,children,'HTML'
