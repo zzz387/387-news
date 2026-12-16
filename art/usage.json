@@ -178,7 +178,7 @@
   },
   "dfa234b6d7b4c88ed4d7c29b98aade697336ee5954ba8b9c65c224dfc6174749": {
     "artwork_id": "dfa234b6d7b4c88ed4d7c29b98aade697336ee5954ba8b9c65c224dfc6174749",
-    "last_used": "2026-11-28",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "dfa234b6d7b4c88ed4d7c29b98aade697336ee5954ba8b9c65c224dfc6174749",
@@ -186,18 +186,32 @@
         "issue_id": "2026-11-28",
         "article_id": "5e89d79a414801661cbdb2a1cffa0898594218a868fb2d1978d291fc57b297f5",
         "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "dfa234b6d7b4c88ed4d7c29b98aade697336ee5954ba8b9c65c224dfc6174749",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "93c38da2e58559a546dc26c5ca9215e11fdae755874d272b838b741be83ca3ac",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
   "bd06ff98dd88ee6173f91726f093f5cbcbb5194d8a78de4bd6efaad6ab6f2fe1": {
     "artwork_id": "bd06ff98dd88ee6173f91726f093f5cbcbb5194d8a78de4bd6efaad6ab6f2fe1",
-    "last_used": "2026-11-28",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "bd06ff98dd88ee6173f91726f093f5cbcbb5194d8a78de4bd6efaad6ab6f2fe1",
         "date": "2026-11-28",
         "issue_id": "2026-11-29",
         "article_id": "b4d82a8ccd6d2bbc3c8214138a3c37c878c3c03cbdc8902f91143f550bd8f7fa",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "bd06ff98dd88ee6173f91726f093f5cbcbb5194d8a78de4bd6efaad6ab6f2fe1",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "e132e32d8b2be597c980ad781b6196bb3fbf7421c6a4ad3d432c29749bb6b172",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -709,13 +723,20 @@
   },
   "311ffa24a3c50ec72e75fc5149725a606adfe22b2b2a2a324920bd3b36218fde": {
     "artwork_id": "311ffa24a3c50ec72e75fc5149725a606adfe22b2b2a2a324920bd3b36218fde",
-    "last_used": "2026-12-02",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "311ffa24a3c50ec72e75fc5149725a606adfe22b2b2a2a324920bd3b36218fde",
         "date": "2026-12-02",
         "issue_id": "2026-12-02",
         "article_id": "0151bf73615cbac056a1e9cc41195a3c0cd502f3d1586b5160c49f46a13a1f93",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "311ffa24a3c50ec72e75fc5149725a606adfe22b2b2a2a324920bd3b36218fde",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "1d603800945c1119fb8c92580b46cc3b1f1b6abb3b876a637a6fa8434cf1372f",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -727,7 +748,7 @@
   },
   "3d6567f65c8ac8b09dc163da0773f89cb938b3b8803494208ac8e21458ca9ad9": {
     "artwork_id": "3d6567f65c8ac8b09dc163da0773f89cb938b3b8803494208ac8e21458ca9ad9",
-    "last_used": "2026-11-23",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "3d6567f65c8ac8b09dc163da0773f89cb938b3b8803494208ac8e21458ca9ad9",
@@ -735,6 +756,13 @@
         "issue_id": "2026-11-23",
         "article_id": "82a154fe158bb1993db33be11d728093a236438c8b2258e9dc5a0efc12d85045",
         "provenance": "SELECTED_REFERENCE_METADATA"
+      },
+      {
+        "artwork_id": "3d6567f65c8ac8b09dc163da0773f89cb938b3b8803494208ac8e21458ca9ad9",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "a39a22ee5d9816e4993c1f12a5188fd60fb3995e23704bc58962242254c5dec7",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
@@ -1045,7 +1073,7 @@
   },
   "0fb61515e30b19ad94706c85cec40f46d20876077b3e86813bd5b5e368a849cb": {
     "artwork_id": "0fb61515e30b19ad94706c85cec40f46d20876077b3e86813bd5b5e368a849cb",
-    "last_used": "2026-11-25",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "0fb61515e30b19ad94706c85cec40f46d20876077b3e86813bd5b5e368a849cb",
@@ -1053,6 +1081,13 @@
         "issue_id": "2026-11-25",
         "article_id": "0b8514f073b543ca5c03d6c8537a71eafecc75b8b1aba03beae018ebbe76d9a8",
         "provenance": "SELECTED_REFERENCE_METADATA"
+      },
+      {
+        "artwork_id": "0fb61515e30b19ad94706c85cec40f46d20876077b3e86813bd5b5e368a849cb",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "94fe3a5087aba13ad9a58c1fe9bb64143654f824ba82debd5faec68a1325da7a",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
@@ -1154,7 +1189,7 @@
   },
   "50649e3b790841a2b16b4c8c2b56eddcc31554f5681a333a6ad44908ecdd327b": {
     "artwork_id": "50649e3b790841a2b16b4c8c2b56eddcc31554f5681a333a6ad44908ecdd327b",
-    "last_used": "2026-11-24",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "50649e3b790841a2b16b4c8c2b56eddcc31554f5681a333a6ad44908ecdd327b",
@@ -1162,6 +1197,13 @@
         "issue_id": "2026-11-24",
         "article_id": "521582743e61a1aad1adb1ad584135978abc509ae050f1aa91e404eb3f7a482c",
         "provenance": "SELECTED_REFERENCE_METADATA"
+      },
+      {
+        "artwork_id": "50649e3b790841a2b16b4c8c2b56eddcc31554f5681a333a6ad44908ecdd327b",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "644d7f60413873f84a13931afed0e3bbb77db5cb8c597a1b20ed4c95749c5ef1",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
@@ -1252,7 +1294,7 @@
   },
   "c016edf02ee144aa8b25ae819a3f673b868bdf3957f54bc320a30ded3f7bdf3a": {
     "artwork_id": "c016edf02ee144aa8b25ae819a3f673b868bdf3957f54bc320a30ded3f7bdf3a",
-    "last_used": "2026-11-26",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "c016edf02ee144aa8b25ae819a3f673b868bdf3957f54bc320a30ded3f7bdf3a",
@@ -1260,6 +1302,13 @@
         "issue_id": "2026-11-26",
         "article_id": "86ba97c7fb676b78cc2d19e58b0be9727e48e022c5e89cfe6ce717f3de819d5b",
         "provenance": "SELECTED_REFERENCE_METADATA"
+      },
+      {
+        "artwork_id": "c016edf02ee144aa8b25ae819a3f673b868bdf3957f54bc320a30ded3f7bdf3a",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "d2e5eadac4214246df87a24ebb5c19048ee2f7071808001752a667e5858d708f",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
@@ -1373,7 +1422,7 @@
   },
   "e437dfeaa2379b30b10e2650f053a01df28dfd7de52f9deae1bd3724c9fed380": {
     "artwork_id": "e437dfeaa2379b30b10e2650f053a01df28dfd7de52f9deae1bd3724c9fed380",
-    "last_used": "2026-11-27",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "e437dfeaa2379b30b10e2650f053a01df28dfd7de52f9deae1bd3724c9fed380",
@@ -1388,6 +1437,13 @@
         "issue_id": "2026-11-27",
         "article_id": "f0d31ef90c8bc0eda113b0516bc9a2b01661356aa6f769f9dddc830bc8bff7bf",
         "provenance": "SELECTED_REFERENCE_METADATA"
+      },
+      {
+        "artwork_id": "e437dfeaa2379b30b10e2650f053a01df28dfd7de52f9deae1bd3724c9fed380",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "e8c671cf35840a63f57b9db00e59847324d9d4497d1ea20427b66330695b607b",
+        "provenance": "GENERATED_IMAGE"
       }
     ]
   },
@@ -1777,13 +1833,29 @@
   },
   "d04dc5c5df4017ed274919631f483bb8aa4827addcee06d7d221a6b7a4412f03": {
     "artwork_id": "d04dc5c5df4017ed274919631f483bb8aa4827addcee06d7d221a6b7a4412f03",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-12-16",
+    "history": [
+      {
+        "artwork_id": "d04dc5c5df4017ed274919631f483bb8aa4827addcee06d7d221a6b7a4412f03",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "e1dcdb7e50fb461e738eba3718fef12b35e7efd0a34bafe55c0a42ee0fc8e1b6",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "6e317409cd58523dfa87b47407ff9d2c9a3cc8d24d855d7c6e1375490432e30a": {
     "artwork_id": "6e317409cd58523dfa87b47407ff9d2c9a3cc8d24d855d7c6e1375490432e30a",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-12-16",
+    "history": [
+      {
+        "artwork_id": "6e317409cd58523dfa87b47407ff9d2c9a3cc8d24d855d7c6e1375490432e30a",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "fc3e2127da259b1579bfd32beb3e6b33679e7aaef1e6440e731f6230b9bbcf84",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "64e8dad51984f058d588041b779fb1fbcca5ad2bd620ed8b7ba44c4aeeff101e": {
     "artwork_id": "64e8dad51984f058d588041b779fb1fbcca5ad2bd620ed8b7ba44c4aeeff101e",
@@ -2180,13 +2252,20 @@
   },
   "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a": {
     "artwork_id": "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a",
-    "last_used": "2026-11-29",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a",
         "date": "2026-11-29",
         "issue_id": "2026-11-29",
         "article_id": "0c9786160417374b1c5847769ec0dba8e3d7ee427f5af273abb91f2a564d5551",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "f299b422d6329e3756e0caaa23132a3aa5e93fe0feeebd0d6b1d2df053339f9a",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "a2843edd253d0086f18d97516bd4b0942ccc4fb9d8bbe4bc6a7867446ca2b3e5",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -2275,13 +2354,20 @@
   },
   "14a34b0e28ccd6ba1e775aae0aaec9f2de5fd774714a69f4b84ff222475a7266": {
     "artwork_id": "14a34b0e28ccd6ba1e775aae0aaec9f2de5fd774714a69f4b84ff222475a7266",
-    "last_used": "2026-12-02",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "14a34b0e28ccd6ba1e775aae0aaec9f2de5fd774714a69f4b84ff222475a7266",
         "date": "2026-12-02",
         "issue_id": "2026-12-02",
         "article_id": "58d32bf5567b76de657be31082f8d69a854ccbbf932488b7d99b7438f796aef7",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "14a34b0e28ccd6ba1e775aae0aaec9f2de5fd774714a69f4b84ff222475a7266",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "80c8ab1093ee3a1e87705d9839d78a92ec99a1519e0a1328e088741a0a344026",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -2914,13 +3000,20 @@
   },
   "207ca902c7547e6f8f91902af63b29c52604ebda65fdc778da39e30d9a5adced": {
     "artwork_id": "207ca902c7547e6f8f91902af63b29c52604ebda65fdc778da39e30d9a5adced",
-    "last_used": "2026-12-02",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "207ca902c7547e6f8f91902af63b29c52604ebda65fdc778da39e30d9a5adced",
         "date": "2026-12-02",
         "issue_id": "2026-12-02",
         "article_id": "03bc66dc30e8d75b1f0a551474dccb80d0d7c81aa984d3e7c5a334a01383730b",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "207ca902c7547e6f8f91902af63b29c52604ebda65fdc778da39e30d9a5adced",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "7185dd54c5951314a9d13e9342b9c3248f33e0d48c39a8031a99105cd9c83388",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -2940,13 +3033,20 @@
   },
   "f8d9d45e5f440358646df153ae5f86af65731799c2726d9340748a94ebf071ac": {
     "artwork_id": "f8d9d45e5f440358646df153ae5f86af65731799c2726d9340748a94ebf071ac",
-    "last_used": "2026-12-01",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "f8d9d45e5f440358646df153ae5f86af65731799c2726d9340748a94ebf071ac",
         "date": "2026-12-01",
         "issue_id": "2026-12-01",
         "article_id": "b4931518159d8387aa56ea227c87c934d2f2d59dee7c8d96c22181987dc82f86",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "f8d9d45e5f440358646df153ae5f86af65731799c2726d9340748a94ebf071ac",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "3067bc7ae045a4852e8fdc2dd6f1517ec845fa5cb30dec8e52502f82547295f2",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -3075,13 +3175,20 @@
   },
   "02f6f7cd1400026e86d6ea69c088b3db7640ba51fe62699189b4d904b28ea4c8": {
     "artwork_id": "02f6f7cd1400026e86d6ea69c088b3db7640ba51fe62699189b4d904b28ea4c8",
-    "last_used": "2026-12-01",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "02f6f7cd1400026e86d6ea69c088b3db7640ba51fe62699189b4d904b28ea4c8",
         "date": "2026-12-01",
         "issue_id": "2026-12-01",
         "article_id": "c5b593a8cb3797b19f9e038c3eaeca127ba21fa1fa9b5b5fcf7ede62fb3908a4",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "02f6f7cd1400026e86d6ea69c088b3db7640ba51fe62699189b4d904b28ea4c8",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "dfcd2f5b239d72845c1d3a0942c1e1d7431e5f551630c48629e749b2f1af512c",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -3093,13 +3200,20 @@
   },
   "55cb453ae1f10fd2f1d82c4f7bfa8c42c55a2e6030a7aac527ba64bed3b816c2": {
     "artwork_id": "55cb453ae1f10fd2f1d82c4f7bfa8c42c55a2e6030a7aac527ba64bed3b816c2",
-    "last_used": "2026-12-02",
+    "last_used": "2026-12-16",
     "history": [
       {
         "artwork_id": "55cb453ae1f10fd2f1d82c4f7bfa8c42c55a2e6030a7aac527ba64bed3b816c2",
         "date": "2026-12-02",
         "issue_id": "2026-12-02",
         "article_id": "819ce5c70788fad8b25d2d7f6e126de063027dd8eca55f1fc7d306884688ab1d",
+        "provenance": "GENERATED_IMAGE"
+      },
+      {
+        "artwork_id": "55cb453ae1f10fd2f1d82c4f7bfa8c42c55a2e6030a7aac527ba64bed3b816c2",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "40192eceb88621c2051bcac0b6cc55780ff96bc7fb5f9377df45f94a1fa0aba2",
         "provenance": "GENERATED_IMAGE"
       }
     ]
@@ -3889,8 +4003,16 @@
   },
   "c5eaf9defbf0350fc9107d738da3d4f896c2e550d9143ffe0bb9dddbe07cf5bd": {
     "artwork_id": "c5eaf9defbf0350fc9107d738da3d4f896c2e550d9143ffe0bb9dddbe07cf5bd",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-12-16",
+    "history": [
+      {
+        "artwork_id": "c5eaf9defbf0350fc9107d738da3d4f896c2e550d9143ffe0bb9dddbe07cf5bd",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "584ae817fbaaec6b55454147c96b62faceee455dc8aae185d87ff8a5392c103e",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "ab6cb9524d5ace8ab1b1d5bdbadd9bef9d01cc313c2578dc3d1d61dd9a9cd915": {
     "artwork_id": "ab6cb9524d5ace8ab1b1d5bdbadd9bef9d01cc313c2578dc3d1d61dd9a9cd915",
@@ -5324,8 +5446,16 @@
   },
   "c24559b7b172de16b952da3dd67db73e5cbaf1e3dd0b05eec9a851d496a301a7": {
     "artwork_id": "c24559b7b172de16b952da3dd67db73e5cbaf1e3dd0b05eec9a851d496a301a7",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-12-16",
+    "history": [
+      {
+        "artwork_id": "c24559b7b172de16b952da3dd67db73e5cbaf1e3dd0b05eec9a851d496a301a7",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "b28800aba43bf52704580aacc68b00f0641b10b2823c7d07ef0eac12c7e971b6",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "51de7da5ce00f50470ea83ac4a4ab479d37b6935c5083db3f0c5a501f7e163bd": {
     "artwork_id": "51de7da5ce00f50470ea83ac4a4ab479d37b6935c5083db3f0c5a501f7e163bd",
@@ -5403,8 +5533,16 @@
   },
   "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7": {
     "artwork_id": "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7",
-    "last_used": null,
-    "history": []
+    "last_used": "2026-12-16",
+    "history": [
+      {
+        "artwork_id": "17f15f6d2799b2f38afe0e6927957d8d211f23fcc86dcc1aebcda17ee79379f7",
+        "date": "2026-12-16",
+        "issue_id": "2026-12-17",
+        "article_id": "d77409414e53146c9d1b47fcf8e56d40f0ce1bfe6f02300fcc12422bc474391c",
+        "provenance": "GENERATED_IMAGE"
+      }
+    ]
   },
   "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e": {
     "artwork_id": "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e",
