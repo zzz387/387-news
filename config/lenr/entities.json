@@ -1,0 +1,12 @@
+[
+  {"id":"iscmns","name":"ISCMNS","aliases":["International Society for Condensed Matter Nuclear Science"],"kind":"научное общество","source_id":"ISCMNS"},
+  {"id":"clean-planet","name":"Clean Planet","aliases":["Clean Planet Inc."],"kind":"компания","source_id":"CP"},
+  {"id":"eng8","name":"ENG8","aliases":["EnergiCell"],"kind":"компания","source_id":"ENG8"},
+  {"id":"hylenr","name":"HYLENR","aliases":["HYLENR Technologies"],"kind":"компания","source_id":"HYL"},
+  {"id":"cleanhme","name":"CleanHME","aliases":[],"kind":"проект","source_id":"CHME"},
+  {"id":"hermes","name":"HERMES","aliases":["Hydrogen-metal systems for clean energy"],"kind":"проект","source_id":"HERM"},
+  {"id":"iccf","name":"ICCF","aliases":["International Conference on Condensed Matter Nuclear Science"],"kind":"конференция","source_id":"ICCF"},
+  {"id":"brillouin","name":"Brillouin Energy","aliases":["Hydrogen Hot Tube"],"kind":"компания","source_id":"BE"},
+  {"id":"ecat","name":"E-Cat","aliases":["Energy Catalyzer"],"kind":"технология"},
+  {"id":"marrs","name":"MARRS","aliases":[],"kind":"программа"}
+]

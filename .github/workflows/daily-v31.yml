@@ -744,6 +744,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Project the latest LENR snapshot into Pages
+        run: |
+          set -euo pipefail
+          if ! ref=$(git ls-remote --heads origin refs/heads/lenr-data); then
+            echo '::warning::LENR_STATE_LOOKUP_UNAVAILABLE'
+          elif [[ -n "$ref" ]]; then
+            if git fetch --no-tags --depth=1 origin refs/heads/lenr-data &&
+               git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json" &&
+               python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json" --root "$RUNNER_TEMP/lenr-public"; then
+              cp -a "$RUNNER_TEMP/lenr-public/lenr/." lenr/
+              cp -a "$RUNNER_TEMP/lenr-public/adm/." adm/
+            else
+              echo '::warning::LENR_SNAPSHOT_UNAVAILABLE'
+            fi
+          fi
       - name: Package only final public site files
         run: python -m scripts.site_checks --package '${{ runner.temp }}/public-site'
       - name: Configure GitHub Pages
@@ -780,6 +795,9 @@ jobs:
       - name: Verify presentation and favicons through public HTTPS
         if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[layout-only]') }}
         run: python -m scripts.layout43 --verify-public
+      - name: Verify the public LENR and diagnostics pages
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lenr]') }}
+        run: python -m scripts.lenr.publish --verify-public
 
   monitor:
     needs: [prepare, deploy]
