@@ -157,7 +157,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     data=mon.registry()
     state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
     sources=initial_sources(data)
-    eligible_ids={s['source_id'] for s in sources if s['stage'] in mon.DUE}
+    eligible_ids={s['source_id'] for s in sources if s.get('stage') in mon.DUE}
     if group:
         sources=[r for r in sources if r.get('country_code')==group or r.get('stage')==group or r['source_id']==group]
     ids={s['source_id']:s for s in sources}
