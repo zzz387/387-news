@@ -76,6 +76,14 @@ def source_rows(data):
                              url=loc,endpoint=loc,stage='QUALIFY',priority='P1',funding_channel=True))
     for row in base:
         row.setdefault('funding_channel',urlsplit(row.get('url') or '').hostname in funding_hosts)
+    # Prefer the dated publisher feeds verified during the archive survey.
+    for row in base:
+        sid=row['source_id']
+        if sid in ('ENG8','ISCMNS','NEWS','JCF'):
+            host=urlsplit(row['url']).netloc
+            row['api_url']='https://'+host+'/wp-json/wp/v2/posts?_fields=date,link,title,excerpt'
+        if sid=='RSF':
+            row.update(funding_channel=True,funding_endpoint='https://rscf.ru/news/found/')
     return base
 
 
@@ -83,10 +91,13 @@ def normal(text):
     return unicodedata.normalize('NFKC',text).casefold().replace('‑','-').replace('–','-')
 
 
-def relevance(item, data):
+def relevance(item, data, sid=None):
     text = normal(item['title']+' '+item['description'])
     if re.search(r'adobe|\bcfml\b|coldfusion server',text):
         return None
+    if sid in ('JCMNS','JCF','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
+        if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
+            return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'
     for level, indexes in (('A',(0,9)),('B',(1,))):
         for index in indexes:
             for term in data['topic_dictionary'][index]['terms'].split('; '):
@@ -107,28 +118,36 @@ def channel_url(value, since):
         query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
         if p.path=='/works':
             query['query.bibliographic']='low energy nuclear reactions cold fusion'
+    if p.hostname=='api.crossref.org' and p.path.startswith('/journals/'):
+        query.update(rows='50',select='title,DOI,author,published,abstract')
     if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
         query.update(after=since+'T00:00:00',per_page='100',orderby='date',order='desc')
     return urlunsplit(p._replace(query=urlencode(query)))
 
 
 def keys(item):
-    result = ['url:'+item['url']]
+    result = ['url:'+item['url']]+['url:'+u for u in item.get('alternatives',[])]
+    if item.get('guid') and str(item['guid']).startswith(('https://','urn:')):
+        result.append('guid:'+str(item['guid']))
+    if item.get('patent_family') and item.get('legal_event'):
+        result.append('family:'+str(item['patent_family'])+'|'+str(item['legal_event']))
     doi = str(item.get('doi') or '').casefold().removeprefix('https://doi.org/')
     if DOI.fullmatch(doi):
         result.append('doi:'+doi)
     arxiv = re.search(r'arxiv\.org/(?:abs|pdf)/([\w./-]+)',item['url'])
     if arxiv:
         result.append('arxiv:'+re.sub(r'v\d+(?:\.pdf)?$','',arxiv[1]).removesuffix('.pdf'))
-    if len(item['title'])>=24 and item.get('date'):
-        result.append('title:'+normal(item['title'])+'|'+item['date'][:10])
+    for title in {item['title'],item.get('original_title','')}:
+        if len(title)>=24 and item.get('date'):
+            result.append('title:'+normal(title)+'|'+item['date'][:10])
     return result
 
 
 def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
     data = registry()
     now = now or datetime.now(timezone.utc)
-    today = now.date().isoformat()
+    from zoneinfo import ZoneInfo
+    today = now.astimezone(ZoneInfo('Europe/Moscow')).date().isoformat()
     state = json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
     client = client or network.Client()
     clock = time.monotonic()
@@ -153,11 +172,15 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
             break
         sid = source['source_id']
         status = state['sources'].setdefault(sid,{})
-        if status.get('retry','')>today or (status.get('success')==today and not initial):
+        if (not status.get('active') and status.get('retry','')>today) or (status.get('success')==today and not initial):
             continue
         days = 30 if now.weekday()==6 else 14 if not status.get('success') else 7
         floor = min((now-timedelta(days=days)).date().isoformat(),status.get('success') or today)
         endpoints = [source.get(k) for k in ('rss_url','api_url','sitemap_url','funding_endpoint','endpoint','monitor_url','fallback_url','news_url','url')]
+        if sid in ('JCF','NEWS','ENG8','ISCMNS','JCMNS') and source.get('api_url'):
+            endpoints.insert(0,source['api_url'])
+        if sid=='RSF':
+            endpoints.insert(0,source['funding_endpoint'])
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
         seen = set()
         found = []
@@ -185,7 +208,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                         continue
                     if item['title'] and item.get('date') and item['date'][:10]<=today:
                         valid.append(item)
-                if valid and (any(relevance(i,data) for i in valid) or
+                if not rows and kind in ('RSS','API'):
+                    error='EMPTY_'+kind
+                elif rows and not valid:
+                    error='INVALID_DATE_OR_LINK'
+                if valid and (any(relevance(i,data,sid) for i in valid) or
                               source.get('funding_channel') and any(GRANT.search(i['title']) for i in valid)
                               or status.get('active')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
@@ -207,10 +234,14 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                     break
                 if depth==0:
                     same = [c for c in children if urlsplit(c).hostname==urlsplit(end).hostname]
-                    queue = [(c,1) for c in same[:4]]+queue
+                    if sid=='RSF':
+                        same=[c for c in same if '/news/found/' in c and c.rstrip('/').split('/')[-1]!='found']
+                    queue = [(c,1) for c in dict.fromkeys(same[:4])]+queue
             except network.FetchError as exc:
                 error = str(exc)
-            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError):
+            except (TimeoutError,network.socket.gaierror,parse.XML.ParseError) as exc:
+                error={TimeoutError:'TIMEOUT',network.socket.gaierror:'DNS_ERROR',parse.XML.ParseError:'INVALID_XML'}[type(exc)]
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError,network.http.client.HTTPException):
                 error = 'FETCH_OR_PARSE_FAILED'
         status['checked'] = today
         if not method:
@@ -224,7 +255,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                 if item['date'][:10]<floor:
                     continue
                 counters['detected']+=1
-                level = relevance(item,data)
+                level = relevance(item,data,sid)
                 grant = source.get('funding_channel') and bool(GRANT.search(item['title']+' '+item['description'])) and bool(SCIENCE.search(item['title']+' '+item['description']))
                 if not level and not grant:
                     continue
@@ -237,17 +268,28 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                                 for name in [e['name'],*e.get('aliases',[])])],
                             grant=bool(grant), annotation='SOURCE_METADATA', historical=item['date'][:10]<(now-timedelta(days=14)).date().isoformat())
                 choices = keys(item)
+                if not item.get('description') and not any(k in aliases for k in choices):
+                    uid=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
+                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title']))
+                    continue
                 existing = next((aliases[k] for k in choices if k in aliases),None)
                 if existing:
                     counters['duplicates']+=1
                     saved=state['items'][existing]
                     if item['url']!=saved['url']:
                         saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
-                    if grant and saved.get('source')==sid and any(saved.get(k)!=item.get(k) for k in ('deadline','description')):
+                    if grant and saved.get('source')==sid and (
+                        item.get('deadline') and saved.get('deadline')!=item['deadline'] or
+                        saved.get('annotation')=='SOURCE_METADATA' and saved.get('description')!=item.get('description')
+                    ):
                         saved.setdefault('changes',[]).append({'date':today,'previous_deadline':saved.get('deadline')})
-                        saved.update(deadline=item.get('deadline'),description=item['description'])
+                        if item.get('deadline'):
+                            saved['deadline']=item['deadline']
+                        if saved.get('annotation')=='SOURCE_METADATA':
+                            saved['description']=item['description']
                     continue
                 identifier=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
+                state.get('metadata_queue',{}).pop(identifier,None)
                 state['items'][identifier]=dict(item,id=identifier)
                 aliases.update({k:identifier for k in choices})
                 counters['new']+=1
@@ -263,7 +305,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
             if found:
                 status['last_publication']=max(r['date'] for r in found)
         atomic(path,state)
-    state['cycles'].append(dict(counters,date=today,seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0))
+    state['updated_at']=datetime.now(timezone.utc).isoformat()
+    state['cycles'].append(dict(counters,completed_at=state['updated_at'],date=today,seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0))
     state['cycles']=state['cycles'][-365:]
     atomic(path,state)
     print(json.dumps(state['cycles'][-1],ensure_ascii=False))
