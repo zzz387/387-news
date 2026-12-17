@@ -66,6 +66,11 @@ def merge(state, entries):
         state['items'][identifier]=result
         aliases.update({k:identifier for k in monitor.keys(result)})
         changes+=1
+    # A primary DOI and the imported URL can differ from a pending catalogue URL.
+    for uid,record in list(state.get('metadata_queue',{}).items()):
+        if any(key in aliases for key in monitor.keys(record)):
+            del state['metadata_queue'][uid]
+            changes+=1
     return changes
 
 

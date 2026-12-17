@@ -45,6 +45,33 @@ RESULTS = '''<p id="result-count" aria-live="polite"></p><p id="missing" role="s
 <noscript>Для поиска и фильтров нужен JavaScript.</noscript>'''
 
 
+def research_summary(rows):
+    counts=Counter()
+    for entry in rows.values():
+        status=entry.get('research_status',entry.get('status'))
+        if entry.get('status')=='complete':
+            status='complete'
+        elif (entry.get('published') or entry.get('reviewed_metadata') or entry.get('seen')
+              or entry.get('survey_sample',{}).get('seen')):
+            status='partial'
+        elif entry.get('status')=='unavailable' and not entry.get('pages'):
+            status='unavailable'
+        counts[status]+=1
+        if entry.get('survey_status') or entry.get('pages') or entry.get('errors') or entry.get('reviewed_metadata'):
+            counts['attempted']+=1
+    return counts
+
+
+def research_table(coverage):
+    rows=[]
+    for year,entries in sorted(coverage.items()):
+        c=research_summary(entries)
+        rows.append((year,len(entries),c['attempted'],c['complete'],c['partial'],c['unavailable'],
+                     c['unconfirmed'],c['individual_review'],c['out_of_scope']))
+    return table(['Год','В реестре','Была попытка доступа','Полностью','Частично','Недоступно',
+                  'Охват не подтверждён','Индивидуальная проверка','Вне тематики'],rows)
+
+
 def render(root, state):
     data = registry()
     sources = source_rows(data)+state.get('discovered',[])
@@ -90,8 +117,10 @@ def render(root, state):
                           sum(bool(i.get('funding_kind')) and not i.get('grant') for i in rows),
                           sum(i.get('grant') is True and i.get('country')=='RU' for i in rows)))
     yearly = '<h2>Публикации по годам</h2>'+table(['Год','Материалы','Конкурсы','Прочие события финансирования','Конкурсы в России'],year_rows)
+    coverage = state.get('backfill',{}).get('coverage',{})
     page(target/'stats/index.html','Статистика LENR',
          yearly+'<h2>Публикации по месяцам</h2><ul>'+series+'</ul>'+dimensions+
+         ('<h2>Охват исследования</h2>'+research_table(coverage) if coverage else '')+
          '<h2>Импортированная историческая статистика</h2><p>Библиографические выборки пересекаются. Числа отражают объём соответствующей выборки.</p>'+
          table(['Показатель','Значение'],list(data['stats'].items()))+
          table(['Код полноты','Значение'],[(x.get('code'),x.get('meaning') or x.get('definition')) for x in data['quality_codes']] if isinstance(data['quality_codes'],list) else list(data['quality_codes'].items())))
@@ -114,7 +143,6 @@ def render(root, state):
         ('Внутренний лимит газеты', '220/сутки, 24/запуск, интервал 6 с'),
         ('Подтверждённый остаток бесплатной квоты',None),('Состояние черновиков и квота газеты',None),
     ])
-    coverage = state.get('backfill',{}).get('coverage',{})
     atomic(root/'adm/lenr-coverage.json',coverage)
     jobs=state.get('backfill',{}).get('jobs',{})
     phases=Counter(j.get('status','pending') for j in jobs.values())
@@ -128,7 +156,7 @@ def render(root, state):
             and not any(c.get('checked') and c['date']==str(datetime.fromisoformat(today).date()-timedelta(days=n)) for c in cycles)) or 'Нет'),
 ('Данные собраны',state.get('updated_at') or (cycles[-1]['date'] if cycles else None)),
         ('Данные сохранены',len(items)),('Данные обработаны · русские аннотации',ann),('Ожидают аннотации',len(items)-ann),
-        ('Ожидают содержания первоисточника',len(state.get('metadata_queue',{}))),
+        ('Требуют проверки первоисточника или аннотации',len(state.get('metadata_queue',{}))),
         ('Файлы проверены при сборке',len(counts)),('Российские конкурсы',sum(i.get('grant') and i.get('country')=='RU' or False for i in grants)),
         ('Последний успешный обход',next((c.get('completed_at') or c['date'] for c in reversed(cycles) if c.get('checked')),None)),
         ('Активные каналы без успешной проверки сегодня',sum(bool(v.get('active')) and v.get('success')!=today for v in activity))])
@@ -140,8 +168,12 @@ def render(root, state):
         body+=table(['Состояние задания по источнику и периоду','Количество'],phases.most_common())
     if coverage:
         body += '<h2>Первичное наполнение LENR: 2025–2026</h2><p><a href="/adm/lenr-coverage.json">Отчёт по источникам и годам (JSON)</a></p>'
-        body += table(['Год','Источники с попыткой','Просмотрено','Профильных','Дублей','Сохранено'],
-            [(year,len(rows),*(sum(row.get(k,0) for row in rows.values()) for k in ('seen','relevant','duplicates','saved')))
+        body += research_table(coverage)
+        body += table(['Год','Архивный парсер · просмотрено','Профильных','Дублей','Сохранено парсером',
+                       'Опубликовано всего','Из них с аннотациями на русском'],
+            [(year,*(sum(row.get(k,0) for row in rows.values()) for k in ('seen','relevant','duplicates','saved')),
+              sum(i['date'].startswith(year) for i in items),
+              sum(i['date'].startswith(year) and i.get('annotation')=='RUSSIAN_ATTRIBUTED' for i in items))
              for year,rows in sorted(coverage.items())])
     body += '<h2>Циклы мониторинга</h2>'+table(['Дата','Новые','Дубли','Ошибки','Секунды'],
         [(x['date'],x.get('new',0),x.get('duplicates',0),x.get('errors',0),x.get('seconds')) for x in reversed(cycles[-30:])])

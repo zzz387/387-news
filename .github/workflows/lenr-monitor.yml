@@ -22,7 +22,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['.github/workflows/lenr-monitor.yml', 'scripts/lenr/**', 'config/lenr/**']
+    paths: ['.github/workflows/lenr-monitor.yml', 'assets/lenr.*', 'scripts/lenr/**', 'config/lenr/**']
 
 permissions:
   contents: read
@@ -86,7 +86,7 @@ jobs:
           python -m scripts.lenr.publish "$state/state.json" --root "$RUNNER_TEMP/lenr-render"
           git -C "$state" add state.json
           if git -C "$state" diff --cached --quiet; then
-            if ! python -m scripts.lenr.publish --is-live "$(git -C "$state" rev-parse HEAD)"; then
+            if [[ "$GITHUB_EVENT_NAME" == push ]] || ! python -m scripts.lenr.publish --is-live "$(git -C "$state" rev-parse HEAD)"; then
               echo "deploy=true" >> "$GITHUB_OUTPUT"
             fi
             exit 0
