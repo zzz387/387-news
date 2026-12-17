@@ -1,66 +1,44 @@
-"""Verify bibliographic dates, identifiers and public research authors."""
-import concurrent.futures, json,re,time
+"""Verify direct publisher links and official programme notices with the project client."""
 from pathlib import Path
+import concurrent.futures,json,re
 from bs4 import BeautifulSoup
+from urllib.parse import urlsplit,urljoin
 from . import network
 b=json.load(open('bibliography.json'))
-def safe(s,n=190):
+groups={}
+def schedule(u):
+    if u and u.startswith('https://'):groups.setdefault(urlsplit(u).hostname,set()).add(u)
+for i,k in enumerate(b['literature:OA']['publications']):
+    if i not in (13,21,22,24,26,27,32,36,42,44,47,53,54,56,58,63,64,65,82,108,109,110,113,115):continue
+    url=b['oa_identified'][k][0]
+    schedule(b['identifier:'+url[16:]].get('primary'))
+for u in ('https://www.iccf-27.org/','https://iccf26.org/','https://fpi.gov.ru/page154552536.html','https://www.rvc.ru/press-service/news/','https://www.technopark.ru/','https://www.rscf.ru/contests/','https://www.misis.ru/university/news/','https://www.rscf.ru/contests/velikhov/','https://sfedu.ru/','https://www.basis-foundation.ru/competition/','https://basis-foundation.ru/competition/','https://basis-foundation.ru/news/','https://www.rusnano.com/press-centre/news/','https://grant.nsu.ru/','https://nauka.gov.ru/','https://rosatom.ru/journalist/news/','https://www.nti2035.ru/','https://www.nauka2030.ru/'):
+    schedule(u)
+for u in b['extra:https://brillouinenergy.com/news']['links']:
+    if '/2026/' in u:schedule(u)
+def safe(s,n=140):
     return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}','', ' '.join(s.split()))[:n]
-def survey(task):
-    client=network.Client()
-    if task=='rscf':
-        rs=[(u,r) for u,r in b.items() if isinstance(r,dict) and 'title' in r]
-        for i in [0,2,4,5,6,7,9,45,48,52,54,57,60,78,87,92,96,101,110,111,113,115,117,121,125,133,135,138,139,142]:
-            u,r=rs[i]
-            try:
-                end,_,_,body=client.get(u)
-                soup=BeautifulSoup(body,'html.parser')
-                paragraphs=[safe(a.get_text(' ',strip=True),370) for a in soup.select('p,li') if re.search(r'до \d|заявк|заявок|проектов|софинанс|научных организаций|некоммерческ|представля|коллектив|финансировани|победител',a.get_text(),re.I)]
-                r['facts']=list(dict.fromkeys([s for s in paragraphs if len(s)>68]))[:8]
-            except Exception:continue
-    elif task=='russian':
-        u='https://www.rscf.ru/contests/'
-        end,_,_,body=client.get(u)
-        soup=BeautifulSoup(body,'html.parser')
-        for x in soup.select('nav,script,style,footer,header,noscript,form'):x.decompose()
-        b['rscf_active']={'titles':[safe(a.get_text(' ',strip=True),180) for a in soup.select('div,li') if 45<len(a.get_text(strip=True))<190 and re.search(r'2027|заявки принимаются|подача заявок',a.get_text(),re.I)][:12]}
-    elif task=='arxiv':
-        end,_,_,body=client.get('https://arxiv.org/abs/2504.20057')
-        soup=BeautifulSoup(body,'html.parser')
-        b['arxivCheck']={'title':safe(soup.select_one('h1').get_text()),'date':safe(soup.select_one('.dateline').get_text()),'authors':safe(soup.select_one('.authors').get_text())}
-    else:
-        for i,k in enumerate(b['literature:OA']['publications']):
-            loc,kind,venue=b['oa_identified'][k]
-            if not loc.startswith('https://doi.org/'):continue
-            doi=loc[16:]
-            dc=doi.startswith(('10.5281','10.17605','10.7910','10.48550','10.13140','10.31224'))
-            if dc!=(task=='dc'):continue
-            u=('https://api.datacite.org/dois/' if dc else 'https://api.crossref.org/works/')+doi
-            try:
-                _,_,_,body=client.get(u)
-                obj=json.loads(body)
-                if dc:
-                    r=obj['data']['attributes']
-                    d=[e['date'] for e in r.get('dates') or [] if e.get('dateType')=='Issued']
-                    authors=[safe(a.get('name') or '') for a in (r['creators'] or [])[:12]]
-                    title=r['titles'][0]['title']
-                    orig=r['url']
-                else:
-                    r=obj['message']
-                    d=[r[t]['date-parts'][0] for t in ('published-online','published','issued') if r.get(t)]
-                    authors=[safe(a.get('given','')+' '+a.get('family','')) for a in (r.get('author') or [])[:12]]
-                    title=r['title'][0]
-                    orig=(r.get('resource',{}).get('primary',{}) or {}).get('URL')
-                info={'title':safe(BeautifulSoup(title,'html.parser').get_text(),280),'authors':authors,'dates':d}
-                if orig and '?' not in orig and orig.startswith('https://'):
-                    info['primary']=network.url(orig)
-                b['identifier:'+doi]=info
-            except Exception as e:
-                b['identifier:'+doi]={'error':str(e) if isinstance(e,network.FetchError) else type(e).__name__}
-with concurrent.futures.ThreadPoolExecutor(4) as pool:
-    jobs=[pool.submit(survey,task) for task in ('crossref','dc','rscf','arxiv')]
-    for j in jobs:
-        if j.exception():print(type(j.exception()).__name__)
-try:survey('russian')
-except Exception:pass
+network.MIME+=('application/pdf',)
+def check(urls):
+    c=network.Client()
+    for u in sorted(urls):
+        try:
+            end,code,head,body=c.get(u)
+            info={'status':code}
+            if 'html' in head.get('content-type',''):
+                doc=BeautifulSoup(body,'html.parser')
+                info['title']=safe(doc.title.get_text()) if doc.title else ''
+                if urlsplit(u).hostname.endswith('.ru'):
+                    urls={}
+                    for a in doc.select('a[href]'):
+                        if not re.search('конкурс|грант|заявок|финансировани|прототип|итоги|победители|202[56]',a.get_text(),re.I):continue
+                        try:loc=network.url(urljoin(end,a['href']))
+                        except network.FetchError:continue
+                        if '?' in loc or urlsplit(loc).hostname!=urlsplit(end).hostname:continue
+                        urls[loc]=safe(a.get_text(' ',strip=True))
+                    info['links']=urls
+            b['direct:'+u]=info
+        except Exception as e:
+            b['direct:'+u]={'status':str(e) if isinstance(e,network.FetchError) else type(e).__name__}
+with concurrent.futures.ThreadPoolExecutor(4) as pool:list(pool.map(check,groups.values()))
 Path('bibliography.json').write_text(json.dumps(b,ensure_ascii=False))
