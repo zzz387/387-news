@@ -1,105 +1,220 @@
 'use strict';
 (async () => {
   const form = document.querySelector('#filters');
-  if (!form) return;
-  const output = document.querySelector('#results');
-  const count = document.querySelector('#result-count');
-  const more = document.querySelector('#more');
-  const grants = Boolean(document.querySelector('[data-grants]'));
-  const load = async path => {
-    const response = await fetch('/lenr/data/' + path);
-    if (!response.ok) throw Error('DATA_UNAVAILABLE');
-    return response.json();
+  const health = document.querySelector('#publication');
+  if (!form && !health) return;
+  const node = (tag, text = '') => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
   };
-  const facets = {source:'Источник',country:'Страна',tags:'Темы',type:'Тип',entities:'Организации и исследователи',relevance:'Релевантность'};
-  const values = (row,key) => Array.isArray(row[key]) ? row[key] : row[key] ? [row[key]] : [];
-  const node = (tag,text) => {const e=document.createElement(tag);e.textContent=text;return e;};
-  let params = new URLSearchParams(location.search);
-  let rows = [], matches = [], limit = 30;
+  const count = health || document.querySelector('#result-count');
+  const grants = Boolean(document.querySelector('[data-grants]'));
+  const output = document.querySelector('#results');
+  const more = document.querySelector('#more');
   const cache = new Map();
-  try {
-    const months = await load('index.json');
-    for (const [k,v] of params) if (form.elements[k] && !facets[k]) form.elements[k].value=v;
-    async function apply() {
-      const current = new URLSearchParams(new FormData(form));
-      if (params.get('view')) current.set('view',params.get('view'));
-      history.replaceState(null,'',location.pathname+(current.size?'?'+current:''));
-      const from = current.get('from'), to = current.get('to');
-      const selected = months.filter(m => (!from || m>=from.slice(0,7)) && (!to || m<=to.slice(0,7)));
-      const loaded = from || to || current.get('q') || grants ? selected : selected.slice(0,2);
-      rows = [];
-      for (const month of loaded) {
-        if (!cache.has(month)) cache.set(month,await load(month+'.json'));
-        rows.push(...cache.get(month));
-      }
-      for (const [key,label] of Object.entries(facets)) {
-        const previous = current.getAll(key);
-        const box = form.elements[key] || document.createElement('select');
-        if (!box.name) {
-          box.name=key;box.multiple=true;box.size=3;
-          const holder=node('label',label);holder.append(box);document.querySelector('#facets').append(holder);
+  const failed = new Set();
+  const response = await fetch('/lenr/data/manifest.json', {cache:'no-cache'}).catch(() => null);
+  const manifest = response?.ok && await response.json().catch(() => null);
+  if (!Array.isArray(manifest?.entries)) {
+    count.textContent = 'Индекс архива временно недоступен.';
+    return;
+  }
+  async function load(period) {
+    if (!cache.has(period)) {
+      cache.set(period, (async () => {
+        const res = await fetch('/lenr/data/' + period + '.json?v=' + manifest.version);
+        if (!res.ok) throw Error();
+        const raw = await res.arrayBuffer();
+        const meta = manifest.files[period];
+        if (crypto.subtle) {
+          const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
+          if (Array.from(hash, n => n.toString(16).padStart(2, '0')).join('') !== meta.sha256) throw Error();
         }
-        box.replaceChildren(...[...new Set([...previous,...rows.flatMap(r=>values(r,key))])].sort().map(v=>{
-          const option=node('option',v);option.value=v;option.selected=previous.includes(v);return option;
-        }));
+        const data = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(raw));
+        if (data.length !== meta.count) throw Error();
+        failed.delete(period);
+        return new Map(data.map(row => [row.id, row]));
+      })().catch(() => {
+        failed.add(period);
+        cache.delete(period);
+        return new Map();
+      }));
+    }
+    return cache.get(period);
+  }
+  async function expand(rows) {
+    const periods = [...new Set(rows.map(r => r.date.slice(0,7)))];
+    const loaded = new Map();
+    for (let i=0; i<periods.length; i+=4) {
+      await Promise.all(periods.slice(i,i+4).map(async p => loaded.set(p, await load(p))));
+    }
+    return rows.map(r => loaded.get(r.date.slice(0,7)).get(r.id)).filter(Boolean);
+  }
+  if (health) {
+    const material = await expand(manifest.entries);
+    const diff = Number(health.dataset.total) - material.length;
+    const verified = !failed.size && !diff && manifest.version === health.dataset.version;
+    health.textContent = 'Данные опубликованы · ' + material.length + ' · Разница с базой в сборке ' + diff +
+      ' · ' + (verified ? 'Публикация проверена' : 'Есть расхождения') +
+      ' · Файлы сайта обновлены ' + (response.headers.get('last-modified') || '—');
+    return;
+  }
+  const facets = {year:'Год',month:'Месяц',source:'Источники',country:'Страны',tags:'Темы',type:'Типы материалов',
+                  entities:'Организации',researchers:'Исследователи',relevance:'Релевантность'};
+  const values = (row, key) => {
+    if (key==='year') return [row.date.slice(0,4)];
+    if (key==='month') return row.date.length>=7 ? [row.date.slice(5,7)] : [];
+    return Array.isArray(row[key]) ? row[key] : row[key] ? [row[key]] : [];
+  };
+  let params = new URLSearchParams(location.search);
+  const base = manifest.entries.filter(r => !grants || r.grant || r.funding_kind);
+  for (const [key,label] of Object.entries(facets)) {
+    const group = node('div');
+    const box = node('select');
+    box.name=key;
+    box.multiple=true;
+    box.size=4;
+    box.setAttribute('aria-label',label);
+    group.append(node('span',label));
+    const options = [...new Set(base.flatMap(r => values(r,key)))].sort();
+    for (const value of options) {
+      const option = node('option',value);
+      option.selected=params.getAll(key).includes(value);
+      box.append(option);
+    }
+    if (options.length>8) {
+      const search = node('input');
+      search.type='search';
+      search.placeholder='Найти в списке';
+      search.setAttribute('aria-label','Поиск · '+label);
+      search.oninput=() => {
+        for (const o of box.options) o.hidden=!o.text.toLocaleLowerCase().includes(search.value.toLocaleLowerCase());
+      };
+      group.append(search);
+    }
+    group.append(box);
+    document.querySelector('#facets').append(group);
+  }
+  for (const key of ['q','from','to']) form.elements[key].value=params.get(key)||'';
+  const toggle=document.querySelector('#toggle');
+  const panel=document.querySelector('#advanced');
+  function open(show) {
+    panel.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    toggle.textContent=show?'Фильтры ▴':'Фильтры ▾';
+  }
+  toggle.onclick=()=>open(panel.hidden);
+  document.querySelector('#close').onclick=()=>open(false);
+  const viewTags={research:['Научные публикации','Экспериментальные исследования','Теоретические исследования'],
+    development:['Технологические разработки','Коммерциализация'],patent:['Патенты'],event:['Конференции и семинары']};
+  const groups=['Россия · ближайшие дедлайны','Россия · действующие конкурсы','Россия · участие АНО',
+    'Россия · новые объявления и результаты','Международные возможности и события','Архив завершённых конкурсов'];
+  function days(row) {
+    if (!/^\d{4}-\d{2}-\d{2}/.test(row.deadline || '')) return null;
+    const cutoff = row.deadline.length===10 ? row.deadline+'T23:59:59' : row.deadline;
+    return Math.floor((Date.parse(cutoff)-Date.now())/86400000);
+  }
+  function section(row) {
+    const remaining=days(row);
+    if (row.status==='завершён' || (remaining!==null && remaining<0)) return 5;
+    if (row.country!=='RU') return 4;
+    if (row.status==='открыт') return remaining!==null && remaining<=30 ? 0 : 1;
+    return ['допускается','возможно'].includes(row.ano) ? 2 : 3;
+  }
+  function card(row) {
+    const item=node('article');
+    const date=node('time',row.date.slice(0,10));
+    date.dateTime=row.date;
+    item.append(date,node('p',[row.source,row.country,row.type,...values(row,'tags')].filter(Boolean).join(' · ')));
+    item.append(node('h2',row.title));
+    if (grants) {
+      const remaining=days(row);
+      const status=remaining!==null && remaining<0 ? 'завершён' : row.status;
+      const deadline = row.deadline?.replace('T',' ').replace(':00+03:00',' МСК');
+      const label=node('p',[row.funding_kind,status,deadline && 'До '+deadline].filter(Boolean).join(' · '));
+      if (remaining!==null && remaining>=0 && remaining<=30) label.className=remaining<=7?'deadline-soon':remaining<=14?'deadline-near':'deadline-watch';
+      item.append(label);
+      if (row.amount) item.append(node('p',[row.amount,row.currency==='RUB' && String(row.amount).includes('руб') ? '' : row.currency].filter(Boolean).join(' ')));
+      if (row.grant) item.append(node('p',[row.applicants,row.cofunding,'Участие АНО — '+(row.ano || 'не установлено')].filter(Boolean).join(' · ')));
+    }
+    if (row.description) item.append(node('p',row.description));
+    const link=node('a','Первоисточник →');
+    const original=new URL(row.url);
+    if (!['https:','http:'].includes(original.protocol)) throw Error('URL');
+    link.href=original.href;
+    link.rel='noopener noreferrer';
+    item.append(link);
+    return item;
+  }
+  let matches=[],cursor=0,generation=0,region=-1;
+  function showFailures() {
+    document.querySelector('#missing').textContent=failed.size ? 'Недоступные периоды · '+[...failed].join(', ') : '';
+  }
+  async function paint() {
+    more.hidden=true;
+    const token=generation;
+    const ready=await expand(matches.slice(cursor,cursor+24));
+    if (token!==generation) return;
+    cursor+=24;
+    for (const row of ready) {
+      if (grants && region!==section(row)) {
+        region=section(row);
+        output.append(node('h2',groups[region]));
       }
-      const viewTags={research:['Научные публикации','Экспериментальные исследования','Теоретические исследования'],development:['Технологические разработки','Коммерциализация'],patent:['Патенты'],event:['Конференции и семинары']};
-      const query=(current.get('q')||'').trim().toLocaleLowerCase();
-      matches=rows.filter(r=>(!grants||r.grant||r.funding_kind) && (!from||r.date.slice(0,10)>=from) && (!to||r.date.slice(0,10)<=to)
-        && (!query||[r.title,r.description,r.source,...values(r,'entities')].join(' ').toLocaleLowerCase().includes(query))
-        && (!viewTags[current.get('view')] || values(r,'tags').some(t=>viewTags[current.get('view')].includes(t)))
-        && Object.keys(facets).every(k=>!current.getAll(k).length||values(r,k).some(v=>current.getAll(k).includes(v))));
-      const sort=current.get('sort')||'date';
-      matches.sort((a,b)=>(grants?Number(b.country==='RU')-Number(a.country==='RU'):0)||String(b[sort]).localeCompare(String(a[sort])));
-      count.textContent='Найдено: '+matches.length+(loaded.length<selected.length?' · два последних месяца. Для архива задайте даты или запрос.':'');
-      limit=30;paint();
+      output.append(card(row));
     }
-    function paint(){
-      output.replaceChildren();
-      let region;
-      for(const row of matches.slice(0,limit)){
-        if(grants && region!==(row.country==='RU')){
-          region=row.country==='RU';output.append(node('h2',region?'Россия':'Международные возможности и события'));
-        }
-        const card=node('article','');
-        card.append(node('p',row.date.slice(0,10)));
-        card.append(node('p',[row.source,row.country,row.type,...values(row,'tags')].filter(Boolean).join(' · ')));
-        const original=new URL(row.url);
-        if(original.protocol!=='https:')continue;
-        card.append(node('h2',row.title));
-        if(grants){
-          const days=row.deadline?Math.ceil((Date.parse(row.deadline)-Date.now())/86400000):null;
-          const stamp=node('p',row.funding_kind?row.funding_kind:row.deadline?'Срок подачи: '+row.deadline+(days<0?' · завершён':''):'Дедлайн не установлен.');
-          if(days!==null&&days>=0&&days<=30)stamp.className=days<=7?'deadline-soon':days<=14?'deadline-near':'deadline-watch';
-          card.append(stamp,node('p','Размер финансирования: '+(row.amount??'не установлен')+(row.currency?' '+row.currency:'')+'. Участие АНО: '+(row.ano||'не установлено')+'.'));
-        }
-        card.append(node('p',row.description||'Аннотация пока не подготовлена.'));
-        const link=node('a','Первоисточник →');
-        link.href=original.href;link.rel='noopener noreferrer';
-        card.append(link);
-        output.append(card);
-      }
-      more.hidden=limit>=matches.length;
+    more.hidden=cursor>=matches.length;
+    showFailures();
+  }
+  async function apply() {
+    const token=++generation;
+    const current=new URLSearchParams();
+    for (const [k,v] of new FormData(form)) if (v) current.append(k,v);
+    if (params.get('view')) current.set('view',params.get('view'));
+    history.replaceState(null,'',location.pathname+(current.size?'?'+current:''));
+    const from=current.get('from'), to=current.get('to');
+    const query=(current.get('q')||'').trim().toLocaleLowerCase();
+    const view=viewTags[current.get('view')];
+    let rows=base.filter(r=>(!from||r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||r.date.slice(0,10)<=to)
+      && (!view||values(r,'tags').some(t=>view.includes(t)))
+      && Object.keys(facets).every(k=>!current.has(k)||values(r,k).some(v=>current.getAll(k).includes(v))));
+    if (query) {
+      count.textContent='Поиск по архиву…';
+      rows=(await expand(rows)).filter(r=>[r.title,r.description,r.source,r.country,r.type,...values(r,'entities'),
+        ...values(r,'researchers'),...values(r,'tags')].join(' ').toLocaleLowerCase().includes(query));
     }
-    more.onclick=()=>{limit+=30;paint();};
-    function download(format){
-      const quote=v=>'"'+String(v??'').replace(/^[=+@\-\s]/,"'$&").replaceAll('"','""')+'"';
-      const fields=['date','detected','title','description','source','country','type','relevance','url','deadline'];
-      const data=format==='json'?JSON.stringify(matches,null,2):[fields.join(','),...matches.map(r=>fields.map(k=>quote(r[k])).join(','))].join('\r\n');
-      const link=node('a','');link.href=URL.createObjectURL(new Blob([data],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));
-      link.download='lenr.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-    }
-    document.querySelector('#csv').onclick=()=>download('csv');
-    document.querySelector('#json').onclick=()=>download('json');
-    const run=()=>apply().catch(()=>{count.textContent='Не удалось загрузить данные.';});
-    form.onsubmit=e=>{e.preventDefault();run();};
-    form.onreset=()=>{params=new URLSearchParams();setTimeout(run,0);};
-    for (const key of Object.keys(facets)) {
-      if (!params.has(key)) continue;
-      const box=node('select','');box.name=key;box.multiple=true;box.size=3;
-      for(const value of params.getAll(key)){const o=node('option',value);o.selected=true;box.append(o);}
-      const label=node('label',facets[key]);label.append(box);document.querySelector('#facets').append(label);
-    }
-    await apply();
-  } catch {count.textContent='Данные мониторинга пока недоступны.';}
+    if (token!==generation) return;
+    matches=rows.sort((a,b)=>(grants?section(a)-section(b):0)||b.timestamp-a.timestamp||a.id.localeCompare(b.id));
+    count.textContent='Найдено публикаций · '+matches.length;
+    cursor=0;
+    region=-1;
+    output.replaceChildren();
+    await paint();
+  }
+  more.onclick=paint;
+  form.onsubmit=e=>{e.preventDefault();open(false);apply();};
+  form.elements.q.onsearch=apply;
+  form.elements.q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply();}};
+  form.onreset=()=>{
+    params=new URLSearchParams();
+    for (const o of form.querySelectorAll('option')) o.hidden=false;
+    setTimeout(apply,0);
+  };
+  async function download(format) {
+    const records=await expand(matches);
+    showFailures();
+    if (records.length!==matches.length) return;
+    const quote=v=>'"'+String(v??'').replace(/^[=+@\-\s]/,"'$&").replaceAll('"','""')+'"';
+    const fields=['date','title','description','source','country','type','relevance','url','deadline'];
+    const data=format==='json'?JSON.stringify(records,null,2):[fields.join(','),...records.map(r=>fields.map(k=>quote(r[k])).join(','))].join('\r\n');
+    const link=node('a');
+    link.href=URL.createObjectURL(new Blob([data],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));
+    link.download='lenr.'+format;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
+  document.querySelector('#csv').onclick=()=>download('csv');
+  document.querySelector('#json').onclick=()=>download('json');
+  await apply();
 })();

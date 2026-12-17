@@ -110,3 +110,48 @@ class LenrTests(unittest.TestCase):
             backfill.backfill(path,left,right,client=ArchiveClient(),group='fixture')
             self.assertEqual(len(calls),1)
             self.assertEqual(len(json.loads(path.read_text())['items']),1)
+
+    def test_long_archives_and_api_continuations(self):
+        from scripts.lenr.backfill import next_pages
+        site='https://example.org/'
+        for kind,body in [('text/xml','<sitemapindex>'+''.join(f'<sitemap><loc>{site}{i}</loc></sitemap>' for i in range(90))+'</sitemapindex>'),
+                          ('text/html',''.join(f'<a href="/news/{i}">Report</a>' for i in range(90)))]:
+            self.assertEqual(len(parse.parse(body.encode(),site,kind,historical=True)[1]),90)
+        for loc,body,fragment in [
+            ('https://api.openalex.org/works',{'meta':{'next_cursor':'next123'}},'cursor=next123'),
+            ('https://api.datacite.org/dois',{'links':{'next':'https://api.datacite.org/dois?page=2'}},'page=2'),
+            ('https://ntrs.nasa.gov/api/citations/search',{'stats':{'total':52}},'page.from=50'),
+            ('https://api.crossref.org/works',{'message':{'next-cursor':'abc'}},'cursor=abc')]:
+            nxt,complete=next_pages(loc,loc,{},json.dumps(body).encode(),'API',50)
+            self.assertFalse(complete)
+            self.assertIn(fragment,nxt[0])
+
+    def test_snapshot_integrity_and_import(self):
+        from scripts.lenr import archive,import_records
+        state={'items':{}}
+        article=dict(date='2025-03-01',title='Исследование',description='Описание опыта',
+                     original_title='New study',source='JCMNS',type='Статья',tags=['Научные публикации'],
+                     url='https://example.org/1',annotation_origin='CODEX_GPT',relevance='A')
+        self.assertEqual(import_records.merge(state,[article,article]),1)
+        self.assertEqual(import_records.merge(state,[article]),0)
+        self.assertRaises(ValueError,import_records.merge,state,[dict(article,date='2025-02-31')])
+        self.assertGreater(archive.stamp('2025-02-28T23:59:00Z'),archive.stamp('2025-03-01T00:01:00+03:00'))
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            publish.render(root,state)
+            self.assertIn('?from=2025-03-01&amp;to=2025-03-31',(root/'lenr/index.html').read_text())
+            data=root/'lenr/data'
+            m=json.loads((data/'manifest.json').read_text())
+            (data/'2025-03.json').write_text('[]')
+            with self.assertRaises(ValueError):
+                archive.validate(lambda p:(data/p).read_text(),m)
+
+    def test_empty_jobs_and_http_permission(self):
+        from scripts.lenr.backfill import reconcile
+        bucket={'coverage':{},'jobs':{'x':dict(source='x',year='2025',queue=[],seen_urls=[],
+                                             left='2025-01-01',right='2025-12-31')}}
+        reconcile(bucket,{'x':{'source_id':'x','stage':'MANUAL'}})
+        self.assertEqual(bucket['jobs']['x']['status'],'individual_review')
+        self.assertTrue(bucket['jobs']['x']['finished'])
+        self.assertRaises(network.FetchError,network.url,'http://127.0.0.1/',allow_http=True)
+        self.assertEqual(network.url('http://example.org/p',allow_http=True),'http://example.org/p')

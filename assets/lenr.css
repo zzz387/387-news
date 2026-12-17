@@ -1,1 +1,21 @@
 .lenr{max-width:1080px;padding-block:2rem 4rem}.lenr-nav{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;border-bottom:1px solid var(--rule);padding-bottom:1rem}.lenr-callout{padding:1rem;border:1px solid var(--rule);font-weight:bold}.lenr form,.lenr #facets{display:flex;flex-wrap:wrap;gap:.8rem;margin-block:1rem}.lenr #facets{flex-basis:100%}.lenr label{display:grid;gap:.3rem;min-width:0}.lenr input,.lenr select,.lenr button{font:inherit;max-width:100%;padding:.4rem}.lenr article{border-top:1px solid var(--rule);padding-block:1rem;overflow-wrap:anywhere}.lenr article h2{margin:.35rem 0}.lenr-scroll{overflow:auto}.lenr th,.lenr td{padding:.45rem;text-align:left;border-bottom:1px solid var(--rule)}.lenr .deadline-soon{color:#9e2922;font-weight:bold}.lenr .deadline-near{color:#9b4c00;font-weight:bold}.lenr .deadline-watch{font-weight:bold}.lenr button[hidden]{display:none}
+.lenr [hidden]{display:none!important}
+.lenr .lenr-query{display:flex;width:100%;gap:.6rem}
+.lenr-query input{flex:1;min-width:0}
+.lenr button{cursor:pointer;background:var(--ink,#222);color:var(--paper,#fff);border:1px solid var(--ink,#222);padding:.55rem .85rem}
+.lenr #advanced{width:100%;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+.lenr #facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:start}
+.lenr #facets>div{display:grid;min-width:0;gap:.3rem}
+.lenr #facets select,.lenr #facets input{width:100%;min-width:0}
+.lenr #advanced button{margin-bottom:.4rem}
+.lenr article{max-width:76ch;padding:1.55rem 0}
+.lenr article time,.lenr article p:first-of-type,#result-count{font:500 .9rem/1.5 system-ui,sans-serif}
+.lenr article p:first-of-type{margin:.25rem 0 .6rem;color:var(--muted,#555)}
+.lenr article h2{line-height:1.18}
+.lenr-callout{padding-inline:0;border:0;border-bottom:1px solid var(--rule)}
+.lenr summary{cursor:pointer;padding:.6rem 0}
+.lenr-archive ul{columns:2;list-style:none;padding:0}
+.lenr-archive li{margin:.5rem 0}
+.lenr [data-grants]~#results>h2{border-top:3px solid currentColor;padding:.8rem 0}
+.lenr #missing{color:#a32d12}
+@media(max-width:540px){.lenr h1{font-size:2rem}.lenr article h2{font-size:1.45rem}.lenr-archive ul{columns:1}}
