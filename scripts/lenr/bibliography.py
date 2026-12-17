@@ -1,47 +1,38 @@
-"""Validate migrated RSS/API and legacy public source endpoints without publishing."""
-from collections import defaultdict
-import concurrent.futures
-import json
+"""Read dated abstracts of scientific records, following explicit API pagination."""
 from pathlib import Path
+import concurrent.futures
+import json,re,time
+from . import monitor,backfill,network,parse
 from urllib.parse import urlsplit
-from . import network,parse,monitor,backfill
-
+b=json.load(open('bibliography.json'))
 data=monitor.registry()
-inputs=defaultdict(list)
-coverage={}
-prior=json.load(open('bibliography.json'))
-active={'ISCMNS','NEWS','JCF','ENG8','FP','CANR','OA','CHME','ANT','NET','RB6X3','IWA','JCMNS','CP','RSF','SEPLM','LSU','IKAR','LF','SFS','HYL','BE','ECW','NTRS','DC'}
-for row in backfill.initial_sources(data):
-    sid=row['source_id']
-    if row['stage'] not in monitor.DUE:continue
-    original=row.get('endpoint') or row.get('url')
-    if sid in active:
-        candidates=backfill.historical_endpoints(row,backfill.START,backfill.date.today())
-        if sid=='RSF':candidates=['https://rscf.ru/news/found/']
-        elif sid not in ('SEPLM','LSU','IKAR','LF','BE','HYL','ECW'):candidates=candidates[:1]
-    elif original.startswith('http://'):
-        candidates=['https://'+original[7:],original]
-    elif original not in prior:
-        candidates=[original]
-    else:continue
-    inputs[urlsplit(original).hostname].append((sid,candidates))
-def check(group):
+def lookup(source):
+    sid=source['source_id']
     client=network.Client()
-    for sid,addresses in group:
-        result={'errors':[]}
-        coverage[sid]=result
-        for address in addresses:
+    seen=set()
+    entries={}
+    errors=[]
+    stop=time.monotonic()+500
+    for year in (2025,2026):
+        queries=backfill.historical_endpoints(source,backfill.date(year,1,1),min(backfill.date(year,12,31),backfill.date.today()))
+        while queries and time.monotonic()<stop:
+            loc=queries.pop(0)
+            if loc in seen:continue
+            seen.add(loc)
             try:
-                end,_,headers,body=client.get(address,allow_http=address.startswith('http://'))
-                rows,children,method=parse.parse(body,end,headers.get('content-type',''),historical=True)
-                result.update(method=method,status='READ',years={})
-                for year in ['2025','2026']:
-                    dated=[x for x in rows if x.get('date','') and x['date'].startswith(year) and x.get('url') and x.get('title')]
-                    matching=[x for x in dated if monitor.relevance(x,data,sid)]
-                    result['years'][year]={'seen':len(dated),'relevant':len(matching)}
-                if rows or address.startswith('https://') and sid not in active:break
+                end,_,head,body=client.get(loc)
+                rows,_,kind=parse.parse(body,end,head.get('content-type',''),historical=True)
+                links,complete=backfill.next_pages(loc,end,head,body,kind,len(rows))
+                queries.extend(links)
+                for r in rows:
+                    if not r.get('date') or r['date'][:4]!=str(year) or not r.get('title') or not r['description']:continue
+                    if not monitor.relevance(r,data,sid):continue
+                    def safe(v):return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}','',v)
+                    url=network.url(r['url'])
+                    entries[url]=[r['date'],safe(r['title'])[:200],safe(r['description'])[:410]]
             except Exception as exc:
-                result['errors'].append(str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
-with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(check,inputs.values()))
-prior['survey']=coverage
-Path('bibliography.json').write_text(json.dumps(prior,ensure_ascii=False))
+                errors.append(str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
+    b['literature:'+sid]={'publications':entries,'pages':len(seen),'errors':errors}
+with concurrent.futures.ThreadPoolExecutor(3) as pool:
+    list(pool.map(lookup,[s for s in data['sources'] if s['source_id'] in ('OA','DC','NTRS')]))
+Path('bibliography.json').write_text(json.dumps(b,ensure_ascii=False))
