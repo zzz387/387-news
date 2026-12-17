@@ -165,9 +165,10 @@ def process(item, source, data, state, aliases, report, today):
         return
     # Feed excerpts and abstracts are evidence. The title alone never becomes an annotation.
     identifier=hashlib.sha256(keys[0].encode()).hexdigest()[:24]
-    if not item.get('description') or (grant and source['source_id'] in ('RSF','FUND-RSF')):
+    if (not item.get('description') or (grant and source['source_id'] in ('RSF','FUND-RSF'))
+            or source['source_id'] in ('OA','CROSS','DC') and not item.get('annotation')):
         state.setdefault('metadata_queue',{}).setdefault(identifier,dict(id=identifier,source=source['source_id'],
-            date=item['date'],url=item['url'],title=item['title']))
+            date=item['date'],url=item['url'],title=item['title'],doi=doi or None))
         return
     state.get('metadata_queue',{}).pop(identifier,None)
     kind = (item['funding_kind'] if investment else 'Грантовый конкурс' if grant else 'Патент' if 'Патенты' in tags else
@@ -345,7 +346,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                 if final.startswith('http://') and item.get('url')==final:
                     item['verified_http']=True
                 published=(item.get('date') or '')[:10]
-                if not job['left']<=published<=job['right']:
+                if not published or not job['left'][:len(published)]<=published<=job['right'][:len(published)]:
                     continue
                 report['seen']+=1
                 source=ids[sid]

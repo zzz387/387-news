@@ -155,3 +155,30 @@ class LenrTests(unittest.TestCase):
         self.assertTrue(bucket['jobs']['x']['finished'])
         self.assertRaises(network.FetchError,network.url,'http://127.0.0.1/',allow_http=True)
         self.assertEqual(network.url('http://example.org/p',allow_http=True),'http://example.org/p')
+
+    def test_survey_counts_exclude_unvisited_jobs(self):
+        rows={'a':dict(status='pending'),'b':dict(status='individual_review'),
+              'c':dict(survey_status='READ',reviewed_metadata=2),'d':dict(errors=1,status='unavailable')}
+        report=publish.research_summary(rows)
+        self.assertEqual((report['attempted'],report['partial'],report['unavailable']),(2,1,1))
+
+    def test_reviewed_doi_replaces_pending_catalogue_metadata(self):
+        from scripts.lenr import backfill, import_records
+        source={'source_id':'OA'}
+        raw={'title':'Cold fusion replication report','publication_date':'2025-03-01',
+             'doi':'https://doi.org/10.1000/foo','abstract':'Analysis of calorimetry',
+             'id':'https://openalex.org/W123'}
+        body=json.dumps({'results':[raw,dict(raw,doi=None)]}).encode()
+        entries,_,_=parse.parse(body,'https://api.openalex.org/works','application/json')
+        self.assertEqual([r['url'] for r in entries],['https://doi.org/10.1000/foo'])
+        state={'items':{}}
+        backfill.process(entries[0],source,monitor.registry(),state,{},dict(relevant=0),'2026-12-17')
+        self.assertEqual(len(state['metadata_queue']),1)
+        self.assertFalse(state['items'])
+        article=dict(date='2025-03-01',title='Исследование',description='Описание опыта',
+                     original_title=raw['title'],source='JCMNS',type='Статья',tags=['Научные публикации'],
+                     url='https://example.org/1',annotation_origin='CODEX_GPT',relevance='A',doi='10.1000/foo')
+        import_records.merge(state,[article])
+        self.assertFalse(state['metadata_queue'])
+        self.assertEqual(import_records.merge(state,[article]),0)
+        self.assertIsNone(monitor.relevance(dict(title='Liquid epoxidized natural rubber (LENR)',description=''),monitor.registry()))
