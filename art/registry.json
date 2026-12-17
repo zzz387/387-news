@@ -16642,6 +16642,30 @@
       "width": 480,
       "height": 371,
       "added_at": "2026-12-16T14:16:11.514172+00:00"
+    },
+    "2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:109583",
+      "title": "Gulls Feeding",
+      "artist": "Henry Keller (American, born Germany, 1869–1949)",
+      "year": "1927–1928",
+      "source_url": "https://clevelandart.org/art/1928.214",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Gulls Feeding watercolor  ['America, Ohio, Cleveland'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-17/watercolor",
+      "id": "2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057",
+      "path": "assets/art/watercolor/2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057.webp",
+      "sha256": "9b2d41ba30a96711387af4385d1f4392dc22711c3539b3c0ca07349ac7d9f71b",
+      "original_sha256": "8f65baf832500c0e249dad9a977e7cecd490ecdd1ae5998d5397eca6609e4762",
+      "visual_hash": "1918400527308479958",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 355,
+      "added_at": "2026-12-17T10:02:10.462939+00:00"
     }
   },
   "sets": {
@@ -57626,6 +57650,159 @@
           "api.artic.edu"
         ]
       }
+    },
+    "da85b1914151626a72bfea062d9211711fd0c093be205931720a7c015a7b2615": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-17T10:01:10.613821+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 27,
+        "smk/abstract": 15,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-17T16:00:53.548843+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 27,
+          "smk/abstract": 15,
+          "aic": 17
+        },
+        "retry_after": "2026-12-17T16:00:53.548843+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "0f3d08b3b1ea75539478eef97923180a0b739260dd0bc78525dca4acd8f1a9a3": {
+      "genre": "Линогравюра",
+      "at": "2026-12-17T10:01:28.427829+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 25,
+        "smk/linocut": 15
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-17T16:00:53.548843+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 25,
+          "smk/linocut": 15
+        },
+        "retry_after": "2026-12-17T16:00:53.548843+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "1138c16e830f981b68b7a726ea65ead8a1b1f693c303f4d99932594212c85933": {
+      "genre": "Натурализм",
+      "at": "2026-12-17T10:01:46.239837+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 17,
+        "aic": 17,
+        "cleveland": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-17T16:00:53.548843+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 17,
+          "aic": 17,
+          "cleveland": 25
+        },
+        "retry_after": "2026-12-17T16:00:53.548843+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "7cfe0168275f8559ff73c2f50cf937a1173a3fa4005186f26d751a5f9c6779df": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-17T10:02:04.049608+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 11,
+        "cleveland": 19
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-17T16:00:53.548843+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 11,
+          "cleveland": 19
+        },
+        "retry_after": "2026-12-17T16:00:53.548843+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "b36685883842f8636691434ee6d970d58d3d6802d4cedb86636c5da2724b8f06": {
+      "genre": "Акварель",
+      "at": "2026-12-17T10:02:18.037281+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:109583",
+        "cma:119030",
+        "cma:123421"
+      ],
+      "added": [
+        "2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-17T10:30:53.548843+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-17T10:30:53.548843+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -58875,6 +59052,10 @@
     "2026-12-16/watercolor": {
       "artwork_id": "1985a1fac704ddab939bdd850b90160d6dda021e75bb3c5b7fe6f243a114f96e",
       "completed_at": "2026-12-16T14:16:11.514172+00:00"
+    },
+    "2026-12-17/watercolor": {
+      "artwork_id": "2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057",
+      "completed_at": "2026-12-17T10:02:10.462939+00:00"
     }
   }
 }
