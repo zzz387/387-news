@@ -3,10 +3,12 @@
 <title>Мониторинг LENR · 387 News</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/lenr.css"><script defer src="/assets/lenr.js"></script></head>
 <body><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header>
-<main class="wrap lenr"><nav class="lenr-nav" aria-label="Разделы LENR"><a href="/lenr/">Все публикации</a><a href="/lenr/grants/">Финансирование</a><a href="/lenr/?view=research">Исследования</a><a href="/lenr/?view=development">Разработки</a><a href="/lenr/?view=patent">Патенты</a><a href="/lenr/?view=event">Конференции</a><a href="/lenr/stats/">Статистика</a><a href="/lenr/sources/">Источники</a></nav><h1>Мониторинг LENR</h1><p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p><form id="filters"><label>Поиск <input name="q" type="search"></label>
+<main class="wrap lenr"><nav class="lenr-nav" aria-label="Разделы LENR"><a href="/lenr/">Все публикации</a><a href="/lenr/grants/">Финансирование</a><a href="/lenr/?view=research">Исследования</a><a href="/lenr/?view=development">Разработки</a><a href="/lenr/?view=patent">Патенты</a><a href="/lenr/?view=event">Конференции</a><a href="/lenr/stats/">Статистика</a><a href="/lenr/sources/">Источники</a></nav><h1>Мониторинг LENR</h1><form id="filters">
+<div class="lenr-query"><input name="q" type="search" aria-label="Поиск по публикациям" placeholder="Поиск по публикациям">
+<button type="button" aria-controls="advanced" aria-expanded="false" id="toggle">Фильтры ▾</button></div>
+<div id="advanced" hidden><div id="facets">
 <label>С даты <input name="from" type="date"></label><label>По дату <input name="to" type="date"></label>
-<label>Сортировка <select name="sort"><option value="date">По публикации</option><option value="detected">По обнаружению</option></select></label>
-<div id="facets"></div><button type="submit">Применить</button> <button type="reset">Сбросить</button></form>
-<p id="result-count" aria-live="polite"></p><div id="results"></div>
-<button id="more" hidden>Ещё</button> <button id="csv">CSV</button> <button id="json">JSON</button>
-<noscript>Для поиска и фильтров нужен JavaScript. Данные доступны по месяцам.</noscript><details><summary>Архив по месяцам</summary><ul></ul></details></main></body></html>
+</div><button type="submit">Применить</button> <button type="reset">Сбросить</button>
+<button type="button" id="close">Закрыть</button></div></form><p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p><p id="result-count" aria-live="polite"></p><p id="missing" role="status"></p><div id="results"></div>
+<button id="more" hidden>Показать ещё</button> <button id="csv">CSV</button> <button id="json">JSON</button>
+<noscript>Для поиска и фильтров нужен JavaScript.</noscript></main></body></html>

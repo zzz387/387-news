@@ -1,0 +1,87 @@
+"""Merge reviewed public bibliographic records into an existing LENR snapshot."""
+import argparse
+from datetime import date, datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+from . import archive, monitor, network
+
+
+def validate(record):
+    required = ('original_title','title','description','date','source','url','type','relevance','annotation_origin')
+    if any(not isinstance(record.get(k),str) or not record[k].strip() for k in required):
+        raise ValueError('INCOMPLETE_PUBLICATION')
+    if record['annotation_origin']!='CODEX_GPT' or not all(re.search('[а-яА-Я]',record[k]) for k in ('title','description')):
+        raise ValueError('INVALID_ANNOTATION')
+    if not record.get('tags') or record['relevance'] not in ('A','B','C'):
+        raise ValueError('MISSING_CLASSIFICATION')
+    for key in ('entities','researchers','tags','alternatives'):
+        values=record.get(key,[])
+        if not isinstance(values,list) or not all(isinstance(v,str) and v for v in values):
+            raise ValueError('INVALID_LIST')
+    if set(record['tags'])-monitor.TAGS.keys():
+        raise ValueError('INVALID_TAG')
+    when=record['date']
+    if not re.fullmatch(r'\d{4}(?:-\d\d(?:-\d\d(?:T.+)?)?)?',when):
+        raise ValueError('INVALID_DATE')
+    archive.stamp(when)
+    if when[:10]>str(date.today()):
+        raise ValueError('FUTURE_PUBLICATION')
+    if record.get('deadline'):
+        archive.stamp(record['deadline'])
+    record['publication_date_precision']={4:'year',7:'month',10:'day'}.get(len(when),'time')
+    record['url']=network.url(record['url'],allow_http=record.get('verified_http') is True)
+    record['alternatives']=[network.url(x) for x in record.get('alternatives',[])]
+    if record.get('doi') and not monitor.DOI.fullmatch(record['doi']):
+        raise ValueError('INVALID_DOI')
+
+
+def merge(state, entries):
+    aliases={key:i for i,row in state['items'].items() for key in monitor.keys(row)}
+    changes=0
+    for incoming in entries:
+        row=dict(incoming)
+        validate(row)
+        keys=monitor.keys(row)
+        existing={aliases[k] for k in keys if k in aliases}
+        if len(existing)>1:
+            raise ValueError('CONFLICTING_IDENTIFIERS')
+        identifier=next(iter(existing),hashlib.sha256(keys[0].encode()).hexdigest()[:24])
+        previous=state['items'].get(identifier,{})
+        urls=set(previous.get('alternatives',[])+row['alternatives'])
+        if previous:
+            urls.add(previous['url'])
+        urls.discard(row['url'])
+        result={**previous,**row,'id':identifier,'annotation':'RUSSIAN_ATTRIBUTED',
+                'title_language':'ru','alternatives':sorted(urls),
+                'detected':previous.get('detected',str(date.today())),
+                'origin':previous.get('origin','RETROSPECTIVE'),
+                'historical':True}
+        if previous and previous.get('description') and previous['description']!=row['description']:
+            result.setdefault('original_description',previous['description'])
+        if result==previous:
+            continue
+        result['modified']=datetime.now(timezone.utc).isoformat()
+        state['items'][identifier]=result
+        aliases.update({k:identifier for k in monitor.keys(result)})
+        changes+=1
+    return changes
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('state',type=Path)
+    parser.add_argument('records',type=Path)
+    args=parser.parse_args()
+    state=json.loads(args.state.read_text())
+    entries=json.loads(args.records.read_text())
+    changes=merge(state,entries)
+    if changes:
+        state['updated_at']=datetime.now(timezone.utc).isoformat()
+        monitor.atomic(args.state,state)
+    print(json.dumps(dict(processed=len(entries),changed=changes,total=len(state['items']))))
+
+
+if __name__=='__main__':
+    main()

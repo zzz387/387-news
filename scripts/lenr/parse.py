@@ -14,6 +14,9 @@ class Document(HTMLParser):
         self.meta, self.scripts, self.feeds, self.links = {}, [], [], []
         self.script = False
         self.next = None
+        self.anchor = None
+        self.labels = []
+        self.text = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -29,15 +32,26 @@ class Document(HTMLParser):
             if a.get('type') in ('application/rss+xml','application/atom+xml'):
                 self.feeds.append(a['href'])
         if tag == 'a' and a.get('href'):
+            if 'next' in (a.get('rel') or '').split() or 'next' in (a.get('class') or '').split():
+                self.next = a['href']
             self.links.append(a['href'])
+            self.anchor = (a['href'],[])
 
     def handle_endtag(self, tag):
+        if tag=='a' and self.anchor:
+            href,pieces=self.anchor
+            self.labels.append((href,' '.join(' '.join(pieces).split())))
+            self.anchor=None
         if tag == 'script':
             self.script = False
 
     def handle_data(self, data):
         if self.script:
             self.scripts.append(data)
+        elif self.anchor:
+            self.anchor[1].append(data)
+        else:
+            self.text.append(data)
 
 
 def plain(value):
@@ -58,6 +72,14 @@ class HTMLParserText(HTMLParser):
 def date(value):
     if not isinstance(value,str):
         return None
+    value=value.strip()
+    if re.fullmatch(r'\d{4}(-(?:0[1-9]|1[0-2]))?',value):
+        return value
+    for fmt in ('%Y/%m/%d','%d.%m.%Y','%B %d, %Y','%Y-%m-%d'):
+        try:
+            return datetime.strptime(value,fmt).date().isoformat()
+        except ValueError:
+            pass
     try:
         try:
             d = datetime.fromisoformat(value.replace('Z','+00:00'))
@@ -76,10 +98,16 @@ def record(title, link, published, description='', **extra):
     if isinstance(description, dict):
         description = description.get('rendered','')
     return dict(title=plain(title)[:500], url=link, date=date(published),
-                description=plain(description)[:460], **extra)
+                description=plain(description)[:1200], **extra)
 
 
-def parse(body, base, content_type):
+def decode(body, content_type):
+    match=re.search(r'charset=[\"\x27]?([\w-]+)',content_type+' '+body[:1024].decode('ascii','ignore'),re.I)
+    encoding=match[1].lower() if match else 'utf-8'
+    return body.decode(encoding if encoding in ('windows-1251','cp1251','koi8-r','shift_jis','iso-8859-1') else 'utf-8','replace')
+
+
+def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):
         obj = json.loads(body)
@@ -87,36 +115,51 @@ def parse(body, base, content_type):
             obj.get('message',{}).get('items',[]) if isinstance(obj.get('message'),dict) else
             obj.get('resultList',{}).get('result',[]) or obj.get('results',[]) or obj.get('data',[]))
         out = []
-        for raw in rows[:250] if isinstance(rows,list) else []:
+        for raw in rows if isinstance(rows,list) else []:
             if not isinstance(raw,dict):
                 continue
             r = raw.get('attributes',raw)
-            stamp = r.get('date_gmt') or r.get('date') or r.get('firstPublicationDate') or r.get('publication_date')
+            if not isinstance(r,dict):
+                continue
+            stamp = r.get('date_gmt') or r.get('date') or r.get('firstPublicationDate') or r.get('publication_date') or r.get('publicationDate') or r.get('publicationYear')
             published = r.get('published-online') or r.get('published') or r.get('issued')
             if not stamp and isinstance(published,dict):
-                parts = published.get('date-parts',[[]])[0]
-                if len(parts)==3 and all(isinstance(n,int) for n in parts):
-                    stamp = f'{parts[0]:04}-{parts[1]:02}-{parts[2]:02}'
+                parts = published.get('date-parts')
+                if isinstance(parts,list) and parts and isinstance(parts[0],list) and 1<=len(parts[0])<=3 and all(isinstance(n,int) for n in parts[0]):
+                    stamp = '-'.join(f'{n:02}' for n in parts[0])
             elif not stamp and isinstance(published,str):
                 stamp = published
             loc = r.get('URL') or r.get('link') or r.get('url') or r.get('id')
             doi = r.get('DOI') or r.get('doi')
+            if 'ntrs.nasa.gov/' in base and str(r.get('id','')).isdigit():
+                loc='https://ntrs.nasa.gov/citations/'+str(r['id'])
             if doi and not (isinstance(loc,str) and loc.startswith('https://')):
                 loc = 'https://doi.org/'+str(doi)
             title = r.get('title') or r.get('display_name')
-            if not title and r.get('titles'):
+            if not title and isinstance(r.get('titles'),list) and r['titles'] and isinstance(r['titles'][0],dict):
                 title = r['titles'][0].get('title')
-            out.append(record(title,loc,stamp,r.get('excerpt') or r.get('abstract'),doi=doi))
+            description=r.get('excerpt') or r.get('abstract') or r.get('abstractText')
+            if not description and isinstance(r.get('descriptions'),list):
+                description=next((x.get('description') for x in r['descriptions'] if isinstance(x,dict) and x.get('descriptionType')=='Abstract'),'')
+            if not description and isinstance(r.get('abstract_inverted_index'),dict):
+                words=[(position,word) for word,positions in r['abstract_inverted_index'].items()
+                       if isinstance(positions,list) for position in positions if isinstance(position,int)]
+                description=' '.join(word for _,word in sorted(words))
+            if isinstance(stamp,int):
+                stamp=str(stamp)
+            if isinstance(loc,str):
+                out.append(record(title,loc,stamp,description,doi=doi))
         return out, [], 'API'
-    if 'xml' in content_type:
+    if ('xml' in content_type and 'xhtml' not in content_type) or body.lstrip().startswith((b'<?xml',b'<rss',b'<urlset',b'<sitemapindex')):
         if re.search(br'<!\s*(DOCTYPE|ENTITY)', body,re.I):
             raise ValueError('XML_DECLARATION_FORBIDDEN')
         root = XML.fromstring(body)
         local = lambda node: node.tag.rsplit('}',1)[-1]
         if local(root) in ('urlset','sitemapindex'):
-            return [],[n.text for n in root.iter() if local(n)=='loc' and n.text][:25],'SITEMAP'
+            links=[n.text.strip() for n in root.iter() if local(n)=='loc' and n.text]
+            return [],links if historical else links[:25],'SITEMAP'
         out = []
-        for item in list(n for n in root.iter() if local(n) in ('item','entry'))[:250]:
+        for item in (n for n in root.iter() if local(n) in ('item','entry')):
             fields = {}
             for n in item:
                 key = local(n)
@@ -128,9 +171,9 @@ def parse(body, base, content_type):
                          fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id')))
         return out,[],'RSS'
     doc = Document()
-    doc.feed(body.decode('utf-8','replace'))
+    doc.feed(decode(body,content_type))
     out = []
-    for script in doc.scripts[:25]:
+    for script in doc.scripts:
         try:
             obj = json.loads(script)
         except ValueError:
@@ -147,6 +190,21 @@ def parse(body, base, content_type):
     if not out and stamp:
         out.append(record(doc.meta.get('citation_title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
                           stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))
+    if base.startswith('https://www.cleanplanet.co.jp/en/news/'):
+        for href,label in doc.labels:
+            match=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d{2})$',label)
+            target=urljoin(base,href)
+            if match and target.startswith('https://www.cleanplanet.co.jp/') and target.lower().endswith('.pdf'):
+                out.append(record(label[:match.start()].strip(),target,match[1]))
+    if re.match(r'https://(?:www\.)?rscf\.ru/news/found/[^/?]+/',base):
+        text=' '.join(' '.join(doc.text).split())
+        months='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+        match=re.search(r'(\d{1,2}) ('+'|'.join(months)+r'), (20\d{2}) (\d\d:\d\d)',text)
+        if not out and match and doc.meta.get('og:title'):
+            stamp=f'{match[3]}-{months.index(match[2])+1:02}-{int(match[1]):02}T{match[4]}:00+03:00'
+            out.append(record(doc.meta['og:title'],base,stamp,doc.meta.get('og:description','')))
     children = [urljoin(base,v) for v in doc.feeds]
-    children += [urljoin(base,v) for v in doc.links if re.search(r'(?i)news|press|grant|funding|konkurs|competition|/20\d\d/',v)][:16]
+    pattern=r'(?i)news|press|grant|funding|konkurs|competition|/20\d\d/|/issues?/|/article/|proceedings|/page/|PAGEN_\d+|mis-rt|/thread/'
+    links=[urljoin(base,v) for v in doc.links if re.search(pattern,v)]
+    children += links if historical else links[:16]
     return out,children,'HTML'

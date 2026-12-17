@@ -133,6 +133,9 @@ jobs:
           fi
           echo 'ready=true' >> "$GITHUB_OUTPUT"
   deploy:
+    concurrency:
+      group: 387-news-pages
+      cancel-in-progress: false
     needs: prepare
     if: ${{ needs.prepare.outputs.ready == 'true' }}
     runs-on: ubuntu-latest
@@ -147,12 +150,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/site_checks.py --package '${{ runner.temp }}/public-site'
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ${{ runner.temp }}/public-site
-      - uses: actions/deploy-pages@v4
+      - uses: ./.github/actions/publish-site
         id: delivery
       - run: python -m pip install 'cryptography>=44,<49'
       - name: Verify all eight special articles and the unchanged daily front page over HTTPS

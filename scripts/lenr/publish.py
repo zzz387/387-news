@@ -4,10 +4,11 @@ from html import escape
 import argparse
 import json
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
-from .network import url,FetchError
+from . import archive
+import time
 
 NAV = [('Все публикации','/lenr/'),('Финансирование','/lenr/grants/'),
        ('Исследования','/lenr/?view=research'),('Разработки','/lenr/?view=development'),
@@ -32,13 +33,16 @@ def page(path,title,body,section=True):
 <main class="wrap lenr">{nav}<h1>{escape(title)}</h1>{body}</main></body></html>''',encoding='utf-8')
 
 
-FILTERS = '''<form id="filters"><label>Поиск <input name="q" type="search"></label>
+FILTERS = '''<form id="filters">
+<div class="lenr-query"><input name="q" type="search" aria-label="Поиск по публикациям" placeholder="Поиск по публикациям">
+<button type="button" aria-controls="advanced" aria-expanded="false" id="toggle">Фильтры ▾</button></div>
+<div id="advanced" hidden><div id="facets">
 <label>С даты <input name="from" type="date"></label><label>По дату <input name="to" type="date"></label>
-<label>Сортировка <select name="sort"><option value="date">По публикации</option><option value="detected">По обнаружению</option></select></label>
-<div id="facets"></div><button type="submit">Применить</button> <button type="reset">Сбросить</button></form>
-<p id="result-count" aria-live="polite"></p><div id="results"></div>
-<button id="more" hidden>Ещё</button> <button id="csv">CSV</button> <button id="json">JSON</button>
-<noscript>Для поиска и фильтров нужен JavaScript. Данные доступны по месяцам.</noscript>'''
+</div><button type="submit">Применить</button> <button type="reset">Сбросить</button>
+<button type="button" id="close">Закрыть</button></div></form>'''
+RESULTS = '''<p id="result-count" aria-live="polite"></p><p id="missing" role="status"></p><div id="results"></div>
+<button id="more" hidden>Показать ещё</button> <button id="csv">CSV</button> <button id="json">JSON</button>
+<noscript>Для поиска и фильтров нужен JavaScript.</noscript>'''
 
 
 def render(root, state):
@@ -48,32 +52,17 @@ def render(root, state):
     items = list(state.get('items',{}).values())
     cycles = state.get('cycles',[])
     source_names = {s['source_id']:s['name'] for s in sources}
-    months = {}
-    counts = Counter()
     today = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
-    for raw in items:
-        try:
-            loc = url(raw['url'])
-        except FetchError:
-            continue
-        item = {key:raw.get(key) for key in ('id','title','date','description','detected','country','language','relevance','tags','type','deadline','grant','historical','entities','annotation','changes','funding_kind','amount','currency','ano')}
-        item.update(url=loc, source=source_names.get(raw['source'],raw['source']))
-        month = item['date'][:7]
-        if len(month)!=7 or not month.replace('-','').isdigit():
-            continue
-        months.setdefault(month,[]).append(item)
-        counts[month]+=1
     target=root/'lenr'
-    for month, rows in months.items():
-        atomic(target/'data'/f'{month}.json',rows)
-    atomic(target/'data/index.json',sorted(months,reverse=True))
-    archive = ''.join(f'<li><a href="/lenr/data/{m}.json">{m}</a> · {counts[m]}</li>' for m in sorted(months,reverse=True))
-    page(target/'index.html','Мониторинг LENR',
-         '<p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p>'
-         +FILTERS+'<details><summary>Архив по месяцам</summary><ul>'+archive+'</ul></details>')
+    manifest=archive.build(target/'data',items,source_names)
+    counts=Counter(i['date'][:7] for i in items)
+    grants=[i for i in items if i.get('grant') or i.get('funding_kind')]
+    page(target/'index.html','Мониторинг LENR',FILTERS+
+         '<p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p>'+
+         RESULTS+archive.links(counts,'/lenr/'))
     page(target/'grants/index.html','Возможности финансирования',
-         '<p>Россия показана первой. Условия участия АНО, суммы, сроки и статус следует сверять с официальной документацией. При отсутствии данных поле отмечено как неустановленное.</p>'
-         '<div data-grants></div>'+FILTERS)
+         '<div data-grants></div>'+FILTERS+RESULTS+
+         archive.links(Counter(i['date'][:7] for i in grants),'/lenr/grants/'))
     page(target/'sources/index.html','Источники LENR',table(
         ['Источник','Страна','Очередь','Метод','Результат','Последняя проверка'],
         [(s['name'],s.get('country'),s['stage'],statuses.get(s['source_id'],{}).get('method'),
@@ -82,22 +71,35 @@ def render(root, state):
     dimensions = ''.join(f'<h2>{label}</h2>'+table([label,'Записи'],Counter(str(i.get(key) or 'Не установлено') for i in items).most_common())
                          for label,key in [('Страна','country'),('Язык','language'),('Источник','source'),('Тип','type'),('Релевантность','relevance')])
     year_rows = []
+    for year in sorted({i['date'][:4] for i in items},reverse=True):
+        rows=[i for i in items if i['date'].startswith(year)]
+        for label,key in [('Рубрики','tags'),('Организации и компании','entities'),('Исследователи','researchers'),
+                          ('Страны','country'),('Языки','language'),('Источники','source'),('Виды материалов','type'),
+                          ('Участие АНО','ano'),('Валюта финансирования','currency')]:
+            values=Counter()
+            for item in rows:
+                value=item.get(key)
+                if key=='source': value=source_names.get(value,value)
+                if value: values.update(value if isinstance(value,list) else [value])
+            if values:
+                dimensions+=f'<details><summary>{year} · {label}</summary>'+table([label,'Материалы'],values.most_common())+'</details>'
+
     for year in sorted({i['date'][:4] for i in items}):
         rows = [i for i in items if i['date'].startswith(year)]
         year_rows.append((year,len(rows),sum(i.get('grant') is True for i in rows),
-                          sum(bool(i.get('funding_kind')) for i in rows),
+                          sum(bool(i.get('funding_kind')) and not i.get('grant') for i in rows),
                           sum(i.get('grant') is True and i.get('country')=='RU' for i in rows)))
-    yearly = '<h2>Публикации по годам</h2>'+table(['Год','Материалы','Конкурсы','Инвестиции','Конкурсы в России'],year_rows)
+    yearly = '<h2>Публикации по годам</h2>'+table(['Год','Материалы','Конкурсы','Прочие события финансирования','Конкурсы в России'],year_rows)
     page(target/'stats/index.html','Статистика LENR',
          yearly+'<h2>Публикации по месяцам</h2><ul>'+series+'</ul>'+dimensions+
          '<h2>Импортированная историческая статистика</h2><p>Библиографические выборки пересекаются. Числа отражают объём соответствующей выборки.</p>'+
          table(['Показатель','Значение'],list(data['stats'].items()))+
          table(['Код полноты','Значение'],[(x.get('code'),x.get('meaning') or x.get('definition')) for x in data['quality_codes']] if isinstance(data['quality_codes'],list) else list(data['quality_codes'].items())))
-    releases = sorted((root/'issues').glob('*/release.json'))
+    releases = sorted((root/'issues').glob('????-??-??/release.json'))
     latest = json.loads(releases[-1].read_text()) if releases else {}
     art = root/'art/registry.json'
     collection = json.loads(art.read_text()).get('artworks',{}) if art.exists() else {}
-    grants = [i for i in items if i.get('grant')]
+
     activity = list(statuses.values())
     methods = Counter(v.get('method') for v in activity if v.get('active'))
     body = table(['Показатель','Значение'],[
@@ -114,6 +116,28 @@ def render(root, state):
     ])
     coverage = state.get('backfill',{}).get('coverage',{})
     atomic(root/'adm/lenr-coverage.json',coverage)
+    jobs=state.get('backfill',{}).get('jobs',{})
+    phases=Counter(j.get('status','pending') for j in jobs.values())
+    ann=sum(i.get('annotation')=='RUSSIAN_ATTRIBUTED' for i in items)
+    body+='<h2>Снимок LENR</h2>'+table(['Этап','Результат'],[
+        ('Версия базы', manifest['version'][:12]),
+        ('Очередь аннотаций · квота Gemini', 'До 6 запросов в сутки, подтверждённый свободный бюджет не установлен'),
+        ('Даты без успешного обхода за последние 7 дней', ', '.join(
+            str(datetime.fromisoformat(today).date()-timedelta(days=n)) for n in range(1,8)
+            if cycles and str(datetime.fromisoformat(today).date()-timedelta(days=n))>=cycles[0]['date']
+            and not any(c.get('checked') and c['date']==str(datetime.fromisoformat(today).date()-timedelta(days=n)) for c in cycles)) or 'Нет'),
+('Данные собраны',state.get('updated_at') or (cycles[-1]['date'] if cycles else None)),
+        ('Данные сохранены',len(items)),('Данные обработаны · русские аннотации',ann),('Ожидают аннотации',len(items)-ann),
+        ('Ожидают содержания первоисточника',len(state.get('metadata_queue',{}))),
+        ('Файлы проверены при сборке',len(counts)),('Российские конкурсы',sum(i.get('grant') and i.get('country')=='RU' or False for i in grants)),
+        ('Последний успешный обход',next((c.get('completed_at') or c['date'] for c in reversed(cycles) if c.get('checked')),None)),
+        ('Активные каналы без успешной проверки сегодня',sum(bool(v.get('active')) and v.get('success')!=today for v in activity))])
+    body+=f'<p id="publication" data-version="{manifest["version"]}" data-total="{len(items)}">Ожидается проверка опубликованных файлов</p>'
+    if phases:
+        labels={'partial':'Частично','complete':'Полностью','pending':'Ожидает','retry':'Повтор',
+                'running':'В работе','individual_review':'Индивидуальная проверка','unavailable':'Недоступно','out_of_scope':'Вне тематики'}
+        phases=Counter({labels.get(k,k):v for k,v in phases.items()})
+        body+=table(['Состояние задания по источнику и периоду','Количество'],phases.most_common())
     if coverage:
         body += '<h2>Первичное наполнение LENR: 2025–2026</h2><p><a href="/adm/lenr-coverage.json">Отчёт по источникам и годам (JSON)</a></p>'
         body += table(['Год','Источники с попыткой','Просмотрено','Профильных','Дублей','Сохранено'],
@@ -135,17 +159,27 @@ def verify_public():
         body = site_checks.fetch(base+route)
         if 'content="noindex, nofollow"' not in body or route in home or route in sitemap:
             raise RuntimeError('LENR_PUBLIC_ROUTE_INVALID')
-    months = json.loads(site_checks.fetch(base+'/lenr/data/index.json'))
-    recent = json.loads(site_checks.fetch(base+'/lenr/data/'+months[0]+'.json')) if months else []
-    print(json.dumps({'https':'verified','routes':5,'months':len(months),'latest_month_items':len(recent)}))
-
+    manifest=json.loads((ROOT/'lenr/data/manifest.json').read_text())
+    for attempt in range(5):
+        try:
+            count=archive.validate(lambda path:site_checks.fetch(base+'/lenr/data/'+path+'?v='+manifest['version']),manifest)
+            break
+        except (ValueError,OSError,RuntimeError):
+            if attempt==4: raise
+            time.sleep(6)
+    print(json.dumps(dict(https='verified',routes=5,months=len(manifest['files']),items=count,version=manifest['version'])))
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('state',type=Path,nargs='?')
     parser.add_argument('--verify-public',action='store_true')
     parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--is-live')
     args = parser.parse_args()
+    if args.is_live:
+        from scripts import site_checks
+        live=json.loads(site_checks.fetch('https://387.su/lenr/data/manifest.json'))
+        raise SystemExit(0 if live['version']==args.is_live else 1)
     if args.verify_public:
         verify_public()
     else:

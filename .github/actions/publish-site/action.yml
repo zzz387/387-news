@@ -1,0 +1,58 @@
+name: Publish 387 News with the latest LENR snapshot
+description: Validate the complete site and deploy one immutable Pages artifact
+outputs:
+  page_url:
+    description: Published site
+    value: ${{ steps.deployment.outputs.page_url }}
+runs:
+  using: composite
+  steps:
+    - name: Load and validate the current database
+      shell: bash
+      run: |
+        set -euo pipefail
+        git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+        export LENR_SHA="$(git rev-parse FETCH_HEAD)"
+        echo "LENR_SHA=$LENR_SHA" >> "$GITHUB_ENV"
+        git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
+        python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json"
+    - name: Package only final public site files
+      shell: bash
+      run: python -m scripts.site_checks --package '${{ runner.temp }}/public-site'
+    - name: Configure GitHub Pages
+      uses: actions/configure-pages@v5
+    - name: Package published site
+      uses: actions/upload-pages-artifact@v4
+      with:
+        name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/public-site
+    - name: Wait for Pages artifact metadata to become visible
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      shell: bash
+      run: |
+        for attempt in {1..10}; do
+          if found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id"); then
+            if [[ -n "$found" ]]; then exit 0; fi
+          fi
+          sleep 2
+        done
+        echo '::error::PAGES_ARTIFACT_METADATA_NOT_VISIBLE'
+        exit 1
+    - name: Check both branches before uploading to production
+      shell: bash
+      run: |
+        set -euo pipefail
+        git ls-remote origin refs/heads/main refs/heads/lenr-data > "$RUNNER_TEMP/heads"
+        test "$(git rev-parse HEAD)" = "$(awk '/refs\/heads\/main$/ {print $1}' "$RUNNER_TEMP/heads")"
+        test "$LENR_SHA" = "$(awk '/refs\/heads\/lenr-data$/ {print $1}' "$RUNNER_TEMP/heads")"
+    - name: Deploy published edition
+      id: deployment
+      uses: actions/deploy-pages@v4
+      with:
+        token: ${{ github.token }}
+        artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+    - name: Verify all published monthly files
+      shell: bash
+      run: python -m scripts.lenr.publish --verify-public
