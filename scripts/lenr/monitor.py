@@ -289,7 +289,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     remember_channel(status,candidate,today,result='UNCHANGED',method=method,endpoint=end)
                     break
                 if depth < 2:
-                    same = [c for c in children if urlsplit(c).hostname==urlsplit(end).hostname]
+                    same = [c for c in children if directory.host(c)==directory.host(end)]
                     if sid=='RSF':
                         same=[c for c in same if '/news/found/' in c and c.rstrip('/').split('/')[-1]!='found']
                     queue = [(c,depth+1) for c in dict.fromkeys(same[:4])]+queue

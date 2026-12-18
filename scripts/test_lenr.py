@@ -217,3 +217,10 @@ class LenrTests(unittest.TestCase):
         for address in ('http://127.0.0.1/', 'http://user:pass@example.org/', 'http://example.org/?token=value'):
             with self.assertRaises(network.FetchError):
                 monitor.channel_url(address,'2025-01-01')
+
+    def test_rsf_prioritizes_calls_past_navigation_and_press_releases(self):
+        base='https://rscf.ru/news/found/'
+        links=[f'<a href="/news/found/press-{i}/">Пресс-релиз</a>' for i in range(20)]
+        links.append('<a href="/news/found/konkurs-novye-materialy/">Конкурс</a>')
+        rows, children, method=parse.parse(''.join(links).encode(),base,'text/html')
+        self.assertEqual(children[0],base+'konkurs-novye-materialy/')
