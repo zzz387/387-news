@@ -2,43 +2,49 @@ from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 from pathlib import Path
 import json,re
-from . import network
-p=Path('grants-dec18.json')
-data=json.loads(p.read_text())
-registry=json.load(open('config/lenr/registry.json'))
-def clean(s,n=500):return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}', '', ' '.join(s.split()))[:n]
-network.MIME+=('application/pdf',)
-def checker(group):
+from urllib.parse import urljoin,urlsplit
+from . import network,parse,monitor
+file=Path('grants-dec18.json')
+data=json.loads(file.read_text())
+registry=monitor.registry()
+groups=[
+ ['https://iccf26.org/','https://iccf26.org/program/'],
+ ['https://blogde-jeanpaulbiberian.blogspot.com/feeds/posts/default?alt=rss','https://blogde-jeanpaulbiberian.blogspot.com/'],
+ ['https://www.lenr.net/feed/','https://www.lenr.net/'],
+ ['https://eth21.ru/','https://eth21.ru/feed/'],
+ ['https://hepcm.tilda.ws/'],
+ ['https://www.wec24.org/'],
+ ['https://www.coldfusion-power.com/'],
+ ['https://iccf20.net/'],
+ ['https://ais2014.ru/'],
+ ['https://www.vixri.ru/'],
+ ['https://indico.cern.ch/'],
+ ['https://mospace.umsystem.edu/'],
+]
+def clean(s,n=450):
+    return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}', '', ' '.join(s.split()))[:n]
+def survey(urls):
     c=network.Client()
     out={}
-    for candidate in group:
-        n=candidate['publication_number']
-        u=candidate['url']
+    for u in urls:
         try:
-            loc,_,_,body=c.get(u)
-            doc=BeautifulSoup(body,'html.parser')
-            abstract=doc.select_one('section[itemprop=abstract]') or doc.select_one('div.abstract')
-            known={q.get('scheme'):q.get('content') for q in doc.select('meta[scheme][content]')}
-            a=doc.select_one('time[itemprop=publicationDate]')
-            exact_date=(a.get('datetime') or a.get_text(strip=True)) if a else known.get('publicationDate')
-            pub=doc.select_one('span[itemprop=publicationNumber]')
-            if (pub and n!=pub.get_text(strip=True).replace(' ','')) or not doc.title or n not in doc.title.get_text():
-                out[n]={'status':'PATENT_NUMBER_NOT_FOUND'}
-                continue
-            link=next((x.get('href') for x in doc.select('a[href]') if 'patentimages.storage.googleapis.com/' in x['href'] and x['href'].endswith('.pdf')),None)
-            ok=False
-            if link:
-                try:
-                    final,code,head,pdf=c.get(link)
-                    ok=code==200 and pdf.startswith(b'%PDF')
-                except Exception:pass
-            out[n]=dict(status='READ', publication_date=exact_date, url=loc, pdf=link if ok else None,
-                        title=clean(doc.title.get_text()),abstract=clean(abstract.get_text(' ',strip=True),840) if abstract else '')
-        except Exception as exc:
-            out[n]={'status':str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__}
+            end,_,head,body=c.get(u)
+            rows,children,kind=parse.parse(body,end,head.get('content-type',''),historical=True)
+            selected=[]
+            for row in rows:
+                if not row.get('date') or not (row['date'].startswith(('2025','2026'))):continue
+                try:loc=network.url(row['url'])
+                except network.FetchError:continue
+                selected.append(dict(url=loc,date=row['date'],title=clean(row['title']),rel=monitor.relevance(row,registry),
+                               description=clean(row['description'])))
+            doc=BeautifulSoup(body,'html.parser') if kind=='HTML' else None
+            out[u]={'status':'READ','url':end,'method':kind,'dated':len(selected),
+                    'sample':selected[:18],'title':clean(doc.title.get_text()) if doc and doc.title else '',
+                    'archive_links':[loc for loc in children if urlsplit(loc).hostname==urlsplit(end).hostname][:12]}
+        except Exception as e:
+            out[u]={'status':str(e) if isinstance(e,network.FetchError) else type(e).__name__}
     return out
-candidates=[r for r in registry['patents'] if r['publication_date'][:4] in ('2025','2026')]
-# One client limits access to the shared patent origin.
-data['patent_abstracts']=checker(candidates)
-p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+with ThreadPoolExecutor(4) as pool:
+    data['reserve_verification']={u:v for report in pool.map(survey, groups) for u,v in report.items()}
+file.write_text(json.dumps(data,ensure_ascii=False,indent=2))
 
