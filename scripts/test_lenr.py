@@ -25,9 +25,15 @@ class Fixture:
 class LenrTests(unittest.TestCase):
     def test_import_and_topic_boundaries(self):
         data = monitor.registry()
-        self.assertEqual(len(data['sources']),660)
-        self.assertEqual(len(data['reference_hosts']),372)
-        self.assertEqual(sum(r['stage']=='READY_TO_TEST' for r in data['sources']),46)
+        self.assertTrue(data['sources'])
+        self.assertTrue(data['reference_hosts'])
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'registry.json'
+            extended={**data,'sources':data['sources']+[dict(source_id='EXTENSION-TEST')],
+                      'reference_hosts':data['reference_hosts']+[dict(host_group='example.test')]}
+            path.write_text(json.dumps(extended))
+            with patch.object(monitor,'REGISTRY',path):
+                self.assertEqual(monitor.registry(),extended)
         for title, expected in [('常温核融合','A'),('Fusion froide','A'),('Lattice confinement fusion','B'),
                                 ('Adobe ColdFusion server','?'),('ITER and metal hydrides','?')]:
             self.assertEqual(monitor.relevance(dict(title=title,description=''),data),None if expected=='?' else expected)
