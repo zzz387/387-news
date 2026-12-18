@@ -16666,6 +16666,30 @@
       "width": 480,
       "height": 355,
       "added_at": "2026-12-17T10:02:10.462939+00:00"
+    },
+    "d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:132089",
+      "title": "And Now They Never Meet in Grove or Green",
+      "artist": "Arthur Rackham (British, 1867–1939)",
+      "year": "1908",
+      "source_url": "https://clevelandart.org/art/1954.651",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "And Now They Never Meet in Grove or Green pen and black ink and watercolor with scraping and minute touches of white gouache on artist's illustration board This drawing is one of 40 made by Arthur Rackham to illustrate William Shakespeare's comedy <em>A Midsummer Night's Dream</em>. It depicts the confrontation between Oberon and Titania, king and queen of the fairies, that takes place in the woods outside of Athens in act 2, scene 1. The artist painted a stormy sky looming over the magical couple to echo the story's mood. Rackham worked during a golden age of book illustration in England, around the turn of the 20th century, and the images he produced for literary works influenced future productions of Shakespeare's work. ['England, 20th century'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-18/watercolor",
+      "id": "d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e",
+      "path": "assets/art/watercolor/d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e.webp",
+      "sha256": "79e9aadb9e41c820c751f7ad4132dfc273d3931c5ec498a68a00962ec4525987",
+      "original_sha256": "35e7f9fb51f240a93f1fe0791b2d54f8b6bd0551df6bf910357d5f0de1c52d3f",
+      "visual_hash": "1808495524656383449",
+      "perceptual_neighbours": [],
+      "width": 339,
+      "height": 480,
+      "added_at": "2026-12-18T09:29:42.686691+00:00"
     }
   },
   "sets": {
@@ -59289,6 +59313,186 @@
           "api.artic.edu"
         ]
       }
+    },
+    "fec3d4e81b1bb329df6e1a8628db9c5673e377c5b061442bfedf6f586d87000b": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-18T09:29:12.055925+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 31,
+        "smk/abstract": 17,
+        "aic": 17
+      },
+      "checked_ids": [
+        "smk:KAS1739",
+        "smk:KKS10271",
+        "smk:KKS10289/7",
+        "smk:KKS10397",
+        "smk:KKS11885",
+        "smk:KKS1965-156",
+        "smk:KKS2017-39",
+        "smk:KKS9650a",
+        "smk:KKSgb29099",
+        "smk:KKSgb2974",
+        "smk:KKSgb3607",
+        "smk:KKSgb4223",
+        "smk:KKSgb4690",
+        "smk:KKSgb4703",
+        "smk:KKSgb4714",
+        "smk:KKSgb4731",
+        "smk:KKSgb4738",
+        "smk:KKSgb4773 verso",
+        "smk:KKSgb4776",
+        "smk:KKSgb4791",
+        "smk:KKSgb5170",
+        "smk:KKSgb5176",
+        "smk:KKSgb5338",
+        "smk:KKSgb7073 verso",
+        "smk:KKShm1976-355",
+        "smk:KKShm1976-362",
+        "smk:KMS1989",
+        "smk:KMS3222",
+        "smk:KMS7629"
+      ],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-18T15:29:04.646788+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 31,
+          "smk/abstract": 17,
+          "aic": 17
+        },
+        "retry_after": "2026-12-18T15:29:04.646788+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "8735ec57109d725f39e2a5b23a6a31b09255ab80ea88d64193d819ddac3395fa": {
+      "genre": "Линогравюра",
+      "at": "2026-12-18T09:29:19.361268+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 29,
+        "smk/linocut": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:29:04.646788+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 29,
+          "smk/linocut": 17
+        },
+        "retry_after": "2026-12-18T15:29:04.646788+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "80fbf284c14902115cb061a5e41c35c356a0e1ab2da9999bfe16dff3f147a6c8": {
+      "genre": "Натурализм",
+      "at": "2026-12-18T09:29:27.063593+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 19,
+        "aic": 17,
+        "cleveland": 29
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:29:04.646788+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 19,
+          "aic": 17,
+          "cleveland": 29
+        },
+        "retry_after": "2026-12-18T15:29:04.646788+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "d2da7eac4c78ea486e3442935ebb9eb40ee3c1a1824af076215d7aa016125537": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-18T09:29:34.371541+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 13,
+        "cleveland": 23
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:29:04.646788+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 13,
+          "cleveland": 23
+        },
+        "retry_after": "2026-12-18T15:29:04.646788+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "ce93468626387101b2c2b585bc4a8cf628b2651be05d37c9603e81ea1db468a2": {
+      "genre": "Акварель",
+      "at": "2026-12-18T09:29:51.907044+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:123413",
+        "cma:132089",
+        "cma:160104",
+        "cma:160113"
+      ],
+      "added": [
+        "d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-18T09:59:04.646788+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-18T09:59:04.646788+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -60562,6 +60766,10 @@
     "2026-12-17/watercolor": {
       "artwork_id": "2923dc22d0d01a0b9493fb6ece28a425a06ae0109dec3651ddce8af38556b057",
       "completed_at": "2026-12-17T10:02:10.462939+00:00"
+    },
+    "2026-12-18/watercolor": {
+      "artwork_id": "d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e",
+      "completed_at": "2026-12-18T09:29:42.686691+00:00"
     }
   }
 }
