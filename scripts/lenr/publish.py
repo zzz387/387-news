@@ -4,10 +4,11 @@ from html import escape
 import argparse
 import json
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
-from . import archive
+from . import archive, sources as directory
+from copy import deepcopy
 import time
 
 NAV = [('Все публикации','/lenr/'),('Финансирование','/lenr/grants/'),
@@ -28,7 +29,7 @@ def page(path,title,body,section=True):
     path.write_text(f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>{escape(title)} · 387 News</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/lenr.css"><script defer src="/assets/lenr.js"></script></head>
+<link rel="stylesheet" href="/assets/lenr.css"><script defer src="/assets/lenr.js"></script><script defer src="/assets/lenr-sources.js"></script></head>
 <body><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header>
 <main class="wrap lenr">{nav}<h1>{escape(title)}</h1>{body}</main></body></html>''',encoding='utf-8')
 
@@ -72,8 +73,57 @@ def research_table(coverage):
                   'Охват не подтверждён','Индивидуальная проверка','Вне тематики'],rows)
 
 
+def source_panel(hidden=False):
+    return '<section id="source-panel"'+(' hidden' if hidden else '')+''' aria-label="Каталог источников">
+<form class="source-filters">
+<label>Поиск <input type="search" name="query"></label>
+<label>Категория <select name="category"><option value="">Все категории</option></select></label>
+<label>Страна <select name="country"><option value="">Все страны</option></select></label>
+<label>Статус <select name="status"><option value="">Все статусы</option>
+<option value="Мониторинг работает">Рабочий мониторинг</option><option>Требует подключения</option>
+<option>Ручная проверка</option><option>Справочный ресурс</option><option>Недоступен</option></select></label>
+</form><p role="status">Загрузка каталога</p><div class="source-list"></div>
+<details class="source-reserve" hidden><summary></summary><div></div></details></section>'''
+
+
+def diagnostics(sources, statuses, items, state, coverage, today):
+    queue = Counter(item['source'] for item in state.get('metadata_queue', {}).values())
+    published = Counter(item['source'] for item in items)
+    dates = {}
+    for item in items:
+        sid = item['source']
+        dates[sid] = max(dates.get(sid, ''), item['date'])
+    rows = []
+    waiting = 0
+    for source in sources:
+        sid = source['source_id']
+        status = statuses.get(sid, {})
+        totals = status.get('totals', {})
+        checked = status.get('checked')
+        stale = False
+        if source.get('stage') in ('QUALIFY','SHARED','READY_TO_TEST'):
+            days = (date.fromisoformat(today)-date.fromisoformat(checked[:10])).days if checked else None
+            stale = days is None or days >= (2 if status.get('active') else 14)
+        waiting += bool(stale)
+        channels = ', '.join(f"{directory.host(url)} · {entry['result']} · {entry['date']}"
+                             for url, entry in status.get('channel_checks', {}).items())
+        history = [next((key for key in research_summary({sid: coverage[year][sid]}) if key!='attempted'),None)
+                   if sid in coverage.get(year,{}) else None for year in ('2025','2026')]
+        rows.append((source['name'], status.get('last_success_at') or status.get('success'), status.get('last_publication'),
+                     totals.get('parsed'), totals.get('detected'), totals.get('relevant'), totals.get('invalid_date_or_link'),
+                     totals.get('out_of_scope'), totals.get('duplicates'), totals.get('saved'), queue[sid], published[sid],
+                     dates.get(sid), *history, status.get('retry') or today if source.get('stage') in ('QUALIFY','SHARED','READY_TO_TEST') else None,
+                     status.get('code'), channels, 'Требуется проверка' if stale else ''))
+    return '<h2>Путь материала от источника до сайта</h2>'+f'<p>Источники, ожидающие первой или просрочившие очередную проверку · {waiting}</p>'+table(
+        ['Источник','Последний успех','Последняя обнаруженная дата','Извлечено','Обнаружено в окне','Профильных',
+         'Отклонено · дата или ссылка','Отклонено · тематика','Дубли','Сохранено в циклах','В очереди','В ленте',
+         'Последняя дата в ленте','Архив 2025','Архив 2026','Следующая проверка','Последний результат','Проверки каналов','Ожидание'], rows)
+
+
 def render(root, state):
+    state = deepcopy(state)
     data = registry()
+    directory.canonicalize(state,directory.publisher_registry()[1])
     sources = source_rows(data)+state.get('discovered',[])
     statuses = state.get('sources',{})
     items = list(state.get('items',{}).values())
@@ -82,18 +132,22 @@ def render(root, state):
     today = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
     target=root/'lenr'
     manifest=archive.build(target/'data',items,source_names)
+    catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
+    atomic(target/'data/sources.json',catalog)
+    directory.export(target/'data',catalog)
     counts=Counter(i['date'][:7] for i in items)
     grants=[i for i in items if i.get('grant') or i.get('funding_kind')]
-    page(target/'index.html','Мониторинг LENR',FILTERS+
+    source_button = f'<button type="button" id="source-toggle" data-count="{len(sources)}" aria-controls="source-panel" aria-expanded="false">Источники ({len(sources)}) ▾</button>'
+    filters = FILTERS.replace('Фильтры ▾</button></div>', 'Фильтры ▾</button>'+source_button+'</div>')
+    page(target/'index.html','Мониторинг LENR',filters+source_panel(hidden=True)+
          '<p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p>'+
          RESULTS+archive.links(counts,'/lenr/'))
     page(target/'grants/index.html','Возможности финансирования',
          '<div data-grants></div>'+FILTERS+RESULTS+
          archive.links(Counter(i['date'][:7] for i in grants),'/lenr/grants/'))
-    page(target/'sources/index.html','Источники LENR',table(
-        ['Источник','Страна','Очередь','Метод','Результат','Последняя проверка'],
-        [(s['name'],s.get('country'),s['stage'],statuses.get(s['source_id'],{}).get('method'),
-          statuses.get(s['source_id'],{}).get('code','Ожидает проверки'),statuses.get(s['source_id'],{}).get('checked')) for s in sources]))
+    page(target/'sources/index.html','Источники LENR',
+         '<p><a download href="/lenr/data/sources.xlsx">Скачать XLSX</a> · '
+         '<a download href="/lenr/data/sources.csv">Скачать CSV</a></p>'+source_panel())
     series = ''.join(f'<li>{m} <meter min="0" max="{max(counts.values(),default=1)}" value="{n}"></meter> {n}</li>' for m,n in sorted(counts.items()))
     dimensions = ''.join(f'<h2>{label}</h2>'+table([label,'Записи'],Counter(str(i.get(key) or 'Не установлено') for i in items).most_common())
                          for label,key in [('Страна','country'),('Язык','language'),('Источник','source'),('Тип','type'),('Релевантность','relevance')])
@@ -179,6 +233,7 @@ def render(root, state):
         [(x['date'],x.get('new',0),x.get('duplicates',0),x.get('errors',0),x.get('seconds')) for x in reversed(cycles[-30:])])
     body += '<h2>Последние ошибки обхода</h2>'+table(['Источник','Код','Проверка','Следующая попытка'],
         [(source_names.get(k,k),v.get('code'),v.get('checked'),v.get('retry')) for k,v in statuses.items() if v.get('failures')])
+    body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
 
@@ -192,8 +247,12 @@ def verify_public():
         if 'content="noindex, nofollow"' not in body or route in home or route in sitemap:
             raise RuntimeError('LENR_PUBLIC_ROUTE_INVALID')
     manifest=json.loads((ROOT/'lenr/data/manifest.json').read_text())
+    local_catalog=json.loads((ROOT/'lenr/data/sources.json').read_text())
     for attempt in range(5):
         try:
+            public_catalog=json.loads(site_checks.fetch(base+'/lenr/data/sources.json?v='+manifest['version']))
+            if public_catalog!=local_catalog:
+                raise ValueError('LENR_SOURCE_CATALOG_MISMATCH')
             count=archive.validate(lambda path:site_checks.fetch(base+'/lenr/data/'+path+'?v='+manifest['version']),manifest)
             break
         except (ValueError,OSError,RuntimeError):

@@ -19,3 +19,15 @@
 .lenr [data-grants]~#results>h2{border-top:3px solid currentColor;padding:.8rem 0}
 .lenr #missing{color:#a32d12}
 @media(max-width:540px){.lenr h1{font-size:2rem}.lenr article h2{font-size:1.45rem}.lenr-archive ul{columns:1}}
+
+.lenr-query { flex-wrap: wrap; }
+#source-panel { margin-block: 1rem; }
+#source-toggle + #advanced { min-width: 0; }
+.source-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .75rem; }
+.source-filters label { min-width: 0; }
+.source-filters input, .source-filters select { display: block; max-width: 100%; width: 100%; }
+#source-toggle { white-space: nowrap; }
+.source-list, .source-reserve > div { max-height: 60vh; overflow: auto; overflow-wrap: anywhere; }
+.source-list summary, .source-reserve summary { cursor: pointer; padding: .5rem; }
+.source-entry { padding: .65rem .5rem; border-bottom: 1px solid currentColor; }
+.source-entry p { margin-block: .35rem; }

@@ -132,7 +132,7 @@
       const remaining=days(row);
       const status=remaining!==null && remaining<0 ? 'завершён' : row.status;
       const deadline = row.deadline?.replace('T',' ').replace(':00+03:00',' МСК');
-      const label=node('p',[row.funding_kind,status,deadline && 'До '+deadline].filter(Boolean).join(' · '));
+      const label=node('p',[row.funding_kind,row.funding_scope==='LENR' ? 'Прямая связь с LENR' : row.funding_scope==='RELATED' ? 'Смежная программа' : '',status,deadline && 'До '+deadline].filter(Boolean).join(' · '));
       if (remaining!==null && remaining>=0 && remaining<=30) label.className=remaining<=7?'deadline-soon':remaining<=14?'deadline-near':'deadline-watch';
       item.append(label);
       if (row.amount) item.append(node('p',[row.amount,row.currency==='RUB' && String(row.amount).includes('руб') ? '' : row.currency].filter(Boolean).join(' ')));
@@ -171,12 +171,14 @@
     const token=++generation;
     const current=new URLSearchParams();
     for (const [k,v] of new FormData(form)) if (v) current.append(k,v);
+    if (params.get('source_id')) current.set('source_id',params.get('source_id'));
     if (params.get('view')) current.set('view',params.get('view'));
     history.replaceState(null,'',location.pathname+(current.size?'?'+current:''));
     const from=current.get('from'), to=current.get('to');
     const query=(current.get('q')||'').trim().toLocaleLowerCase();
     const view=viewTags[current.get('view')];
     let rows=base.filter(r=>(!from||r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||r.date.slice(0,10)<=to)
+      && (!current.has('source_id') || r.source_id===current.get('source_id'))
       && (!view||values(r,'tags').some(t=>view.includes(t)))
       && Object.keys(facets).every(k=>!current.has(k)||values(r,k).some(v=>current.getAll(k).includes(v))));
     if (query) {
@@ -187,6 +189,7 @@
     if (token!==generation) return;
     matches=rows.sort((a,b)=>(grants?section(a)-section(b):0)||b.timestamp-a.timestamp||a.id.localeCompare(b.id));
     count.textContent='Найдено публикаций · '+matches.length;
+
     cursor=0;
     region=-1;
     output.replaceChildren();

@@ -10,7 +10,7 @@ import time
 import unicodedata
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from . import network, parse
+from . import network, parse, sources as directory
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT/'config/lenr/registry.json'
@@ -57,18 +57,19 @@ def atomic(path, value):
 
 def registry():
     data = json.loads(REGISTRY.read_text())
-    ids = {s['source_id'] for s in data['sources']}
-    if len(ids)!=len(data['sources']) or len(ids)!=660 or len(data['reference_hosts'])!=372:
+    ids = [row['source_id'] for row in data['sources']]
+    hosts = [row['host_group'] for row in data['reference_hosts']]
+    if not ids or not all(isinstance(sid, str) and sid for sid in ids) or len(set(ids))!=len(ids) or len(set(hosts))!=len(hosts):
         raise ValueError('IMPORT_SCOPE_INVALID')
     return data
 
 
 def source_rows(data):
-    base = list(data['sources'])
+    base = [dict(row) for row in data['sources']]
     funding_hosts = {urlsplit(s.get('url') or '').hostname for s in base if 'финанс' in str(s.get('category','')).lower()}
     for key,(name,loc) in PUBLISHERS.items():
-        host = urlsplit(loc).hostname
-        existing = next((s for s in base if urlsplit(s.get('url') or '').hostname==host),None)
+        host = directory.host(loc)
+        existing = next((s for s in base if directory.host(s.get('url'))==host),None)
         if existing:
             existing.update(funding_channel=True,funding_endpoint=loc)
         else:
@@ -83,8 +84,13 @@ def source_rows(data):
             host=urlsplit(row['url']).netloc
             row['api_url']='https://'+host+'/wp-json/wp/v2/posts?_fields=date,link,title,excerpt'
         if sid=='RSF':
-            row.update(funding_channel=True,funding_endpoint='https://rscf.ru/news/found/')
-    return base
+            row.update(funding_channel=True,funding_endpoint='https://rscf.ru/news/found/',
+                       historic_site_aliases=['https://rscf.ru/', 'https://www.rscf.ru/'])
+    publishers, aliases = directory.publisher_registry()
+    for row in base:
+        row['alternative_names'] = sorted(set(row.get('alternative_names', [])) | {
+            name for name, sid in aliases.items() if sid == row['source_id']})
+    return base + publishers
 
 
 def normal(text):
@@ -146,12 +152,47 @@ def keys(item):
     return result
 
 
-def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
+def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False):
+    active, first, retries = [], [], []
+    for source in sources:
+        status = statuses.get(source['source_id'], {})
+        checked = status.get('checked') or ''
+        if source.get('stage') not in DUE or status.get('success') == today and not initial:
+            continue
+        if status.get('active'):
+            active.append(source)
+        elif not checked:
+            first.append(source)
+        elif checked < today and (status.get('retry') or '') <= today:
+            retries.append(source)
+    priority = lambda row: (row.get('priority') not in ('P1', 'P2'), row.get('priority') != 'P1',
+                            not row.get('funding_channel'), row['source_id'])
+    first.sort(key=priority)
+    active.sort(key=lambda row: (statuses[row['source_id']].get('checked') or '', *priority(row)))
+    retries.sort(key=lambda row: (statuses[row['source_id']].get('checked') or '', *priority(row)))
+    # Reserve slots for rechecks without displacing all waiting new candidates.
+    mixed = []
+    for index in range(max(min(len(first),candidate_limit),min(len(retries),retry_limit))):
+        if index < min(len(first),candidate_limit):
+            mixed.append(first[index])
+        if index < min(len(retries),retry_limit):
+            mixed.append(retries[index])
+    return active + mixed
+
+
+def remember_channel(status, candidate, today, **details):
+    safe = directory.safe_url(candidate)
+    if safe:
+        status.setdefault('channel_checks', {})[safe] = dict(date=today, **details)
+
+
+def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, candidate_limit=36, retry_limit=12):
     data = registry()
     now = now or datetime.now(timezone.utc)
     from zoneinfo import ZoneInfo
     today = now.astimezone(ZoneInfo('Europe/Moscow')).date().isoformat()
     state = json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
+    directory.canonicalize(state, directory.publisher_registry()[1])
     client = client or network.Client()
     clock = time.monotonic()
     memo = {}
@@ -164,21 +205,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
-    active = [s for s in sources if state['sources'].get(s['source_id'],{}).get('active')]
-    candidates = [s for s in sources if s['stage'] in DUE and s not in active
-                  and state['sources'].get(s['source_id'],{}).get('retry','')<=today]
-    first = [s for s in candidates if s['stage']=='READY_TO_TEST' and not state['sources'].get(s['source_id'])]
-    other = sorted([s for s in candidates if s not in first],key=lambda s:(
-        not s.get('funding_channel'),not state['sources'].get(s['source_id'],{}).get('archive_candidate'), s.get('priority')!='P1',s.get('country_code')!='RU',
-        not bool(re.search(r'науч|журнал',str(s.get('category','')),re.I)),
-        -(s.get('historic_lenr') or 0),state['sources'].get(s['source_id'],{}).get('checked','')))
-    for source in active+first+other[:25]:
+    for source in rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial):
         if time.monotonic()-clock>maximum_seconds:
             break
         sid = source['source_id']
         status = state['sources'].setdefault(sid,{})
-        if (not status.get('active') and status.get('retry','')>today) or (status.get('success')==today and not initial):
-            continue
+        metrics = Counter()
         days = 30 if now.weekday()==6 else 14 if not status.get('success') else 7
         floor = min((now-timedelta(days=days)).date().isoformat(),status.get('success') or today)
         endpoints = [source.get(k) for k in ('rss_url','api_url','sitemap_url','funding_endpoint','endpoint','monitor_url','fallback_url','news_url','url')]
@@ -186,13 +218,18 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
             endpoints.insert(0,source['api_url'])
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
+        if status.get('verified_endpoint') and status.get('method') in ('API','RSS') and sid!='RSF':
+            endpoints.insert(0,status['verified_endpoint'])
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
         seen = set()
         found = []
         method = None
         error = 'NO_PUBLICATION_METADATA'
+        verified_endpoint = None
+        errors = []
         while queue and len(seen)<6 and time.monotonic()-clock<maximum_seconds:
             candidate,depth = queue.pop(0)
+            error = 'NO_PUBLICATION_METADATA'
             try:
                 loc = channel_url(candidate,floor)
                 if loc in seen:
@@ -205,6 +242,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                     parsed = parse.parse(body,end,meta.get('content-type','')) if http==200 else ([],[],old.get('method'))
                     memo[loc] = (end,http,meta,body,parsed)
                 end,http,meta,body,(rows,children,kind) = memo[loc]
+                metrics['parsed'] += len(rows)
                 valid = []
                 for item in rows:
                     try:
@@ -213,18 +251,23 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                         continue
                     if item['title'] and item.get('date') and item['date'][:10]<=today:
                         valid.append(item)
+                metrics['invalid_date_or_link'] += len(rows)-len(valid)
+                if valid:
+                    error='NO_RELEVANT_SAMPLE'
                 if not rows and kind in ('RSS','API'):
                     error='EMPTY_'+kind
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
                 if valid and (any(relevance(i,data,sid) for i in valid) or
                               source.get('funding_channel') and any(GRANT.search(i['title']) for i in valid)
-                              or status.get('active')):
+                              or status.get('active') and kind in ('RSS','API') and candidate==status.get('verified_endpoint')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),
                                               'sha256':hashlib.sha256(body).hexdigest(),'checked':today}
                     found.extend(valid)
                     method = kind
+                    verified_endpoint = candidate
+                    remember_channel(status,candidate,today,result='VERIFIED',method=kind,endpoint=end,records=len(valid))
                     # Follow only explicit same-origin next links, within the channel budget.
                     next_link = re.search(r'<([^>]+)>\s*;\s*rel="?next"?',meta.get('link',''))
                     if next_link and depth<2:
@@ -234,38 +277,50 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                             queue.insert(0,(next_url,depth+1))
                             continue
                     break
-                if http==304 and old.get('method') and status.get('method')==old['method']:
+                if http==304 and old.get('method') and status.get('active') and old.get('end'):
                     method = old['method']
+                    verified_endpoint = candidate
+                    remember_channel(status,candidate,today,result='UNCHANGED',method=method,endpoint=end)
                     break
-                if depth==0:
+                if depth < 2:
                     same = [c for c in children if urlsplit(c).hostname==urlsplit(end).hostname]
                     if sid=='RSF':
                         same=[c for c in same if '/news/found/' in c and c.rstrip('/').split('/')[-1]!='found']
-                    queue = [(c,1) for c in dict.fromkeys(same[:4])]+queue
+                    queue = [(c,depth+1) for c in dict.fromkeys(same[:4])]+queue
             except network.FetchError as exc:
                 error = str(exc)
             except (TimeoutError,network.socket.gaierror,parse.XML.ParseError) as exc:
-                error={TimeoutError:'TIMEOUT',network.socket.gaierror:'DNS_ERROR',parse.XML.ParseError:'INVALID_XML'}[type(exc)]
+                error='TIMEOUT' if isinstance(exc, TimeoutError) else 'DNS_ERROR' if isinstance(exc, network.socket.gaierror) else 'INVALID_XML'
             except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError,network.http.client.HTTPException):
                 error = 'FETCH_OR_PARSE_FAILED'
+            errors.append(error)
+            remember_channel(status,candidate,today,result=error)
         status['checked'] = today
+        status['attempted_at'] = datetime.now(timezone.utc).isoformat()
+        counters['attempted'] += 1
         if not method:
+            error=next((code for code in errors if code in network.ACCESS_ERRORS),error)
             failures = status.get('failures',0)+1
             status.update(code=error, failures=failures, retry=(now+timedelta(days=min(14,2**min(4,failures-1)))).date().isoformat())
             counters['errors']+=1
         else:
             status.update(active=True,success=today,method=method,failures=0,retry='',code='NO_NEW_ITEMS')
+            status.update(last_success_at=datetime.now(timezone.utc).isoformat(), verified_endpoint=verified_endpoint)
             counters['checked']+=1
             for item in found:
-                if item['date'][:10]<floor:
+                if item['date'][:10]<floor[:len(item['date'][:10])]:
+                    metrics['before_window'] += 1
                     continue
                 counters['detected']+=1
+                metrics['detected'] += 1
                 level = relevance(item,data,sid)
                 grant = source.get('funding_channel') and bool(GRANT.search(item['title']+' '+item['description'])) and bool(SCIENCE.search(item['title']+' '+item['description']))
                 if not level and not grant:
+                    metrics['out_of_scope'] += 1
                     continue
+                metrics['relevant'] += 1
                 tags = [label for label,pattern in TAGS.items() if re.search(pattern,item['title']+' '+item['description'],re.I)]
-                item.update(source=sid, country=source.get('country_code'), language=source.get('languages'),
+                item.update(source=sid, discovery_source=sid, country=source.get('country_code'), language=source.get('languages'),
                             detected=today, relevance=level or 'C',tags=tags,
                             type='Грантовый конкурс' if grant else 'Научная публикация' if item.get('doi') else 'Публикация источника',
                             entities=[e['name'] for e in entities if any(
@@ -274,15 +329,22 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                             grant=bool(grant), annotation='SOURCE_METADATA', historical=item['date'][:10]<(now-timedelta(days=14)).date().isoformat())
                 item['researchers']=[name for name in item['entities'] if name in researchers]
                 item['entities']=[name for name in item['entities'] if name not in researchers]
+                if grant:
+                    item['tags'] = sorted(set(item['tags']) | {'Финансирование'})
+                    item['funding_scope'] = 'LENR' if level in ('A','B') else 'RELATED'
+                    item['status'] = 'завершён' if item.get('deadline') and item['deadline'][:10]<today else 'не установлено'
                 choices = keys(item)
                 if (not item.get('description') or sid in ('OA','CROSS','DC')) and not any(k in aliases for k in choices):
                     uid=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
-                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title'],doi=item.get('doi')))
+                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title'],doi=item.get('doi'), discovery_source=sid))
+                    metrics['pending'] += 1
                     continue
                 existing = next((aliases[k] for k in choices if k in aliases),None)
                 if existing:
                     counters['duplicates']+=1
+                    metrics['duplicates'] += 1
                     saved=state['items'][existing]
+                    saved['discovery_sources'] = sorted(set(saved.get('discovery_sources', [])) | {sid, saved.get('discovery_source') or saved['source']})
                     if item['url']!=saved['url']:
                         saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
                     if grant and saved.get('source')==sid and (
@@ -300,6 +362,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                 state['items'][identifier]=dict(item,id=identifier)
                 aliases.update({k:identifier for k in choices})
                 counters['new']+=1
+                metrics['saved'] += 1
                 host=urlsplit(item['url']).hostname
                 if (level and added<5 and len(state['discovered'])<500 and host in reference_hosts and host not in registered_hosts
                         and host not in {'github.com','youtube.com','t.me','doi.org','x.com','facebook.com'}):
@@ -310,7 +373,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1200):
                     added+=1
                 status['code']='NEW_ITEMS'
             if found:
-                status['last_publication']=max(r['date'] for r in found)
+                status['last_publication']=max(status.get('last_publication') or '', *(r['date'] for r in found))
+        status['metrics'] = dict(metrics)
+        status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
     state['updated_at']=datetime.now(timezone.utc).isoformat()
     state['cycles'].append(dict(counters,completed_at=state['updated_at'],date=today,seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0))
@@ -324,8 +389,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('state',type=Path)
     parser.add_argument('--initial',action='store_true')
+    parser.add_argument('--seconds',type=int,default=1050)
+    parser.add_argument('--candidates',type=int,default=36)
+    parser.add_argument('--retries',type=int,default=12)
     args=parser.parse_args()
-    collect(args.state,initial=args.initial)
+    collect(args.state,initial=args.initial,maximum_seconds=args.seconds,candidate_limit=args.candidates,retry_limit=args.retries)
 
 
 if __name__=='__main__':

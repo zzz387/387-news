@@ -11,7 +11,7 @@ from .network import url
 
 FIELDS = ('id','title','date','description','country','language','relevance','tags','type',
           'deadline','grant','entities','researchers','funding_kind','amount','currency',
-          'ano','applicants','cofunding','status','cycle','publication_date_precision')
+          'ano','applicants','cofunding','status','cycle','publication_date_precision','funding_scope')
 MONTHS = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split()
 
 
@@ -49,7 +49,7 @@ def build(root, items, names):
     for raw in items:
         entry = {k:raw[k] for k in FIELDS if raw.get(k) is not None}
         entry.update(url=url(raw['url'],allow_http=raw.get('verified_http') is True),
-                     source=names.get(raw['source'],raw['source']), timestamp=stamp(raw['date']))
+                     source=names.get(raw['source'],raw['source']), source_id=raw['source'], timestamp=stamp(raw['date']))
         groups.setdefault(entry['date'][:7],[]).append(entry)
     manifest = dict(version=os.getenv('LENR_SHA') or sha256(json.dumps(items,sort_keys=True).encode()).hexdigest(),
                     total=len(items),files={},entries=[])
@@ -59,7 +59,7 @@ def build(root, items, names):
         atomic(path,rows)
         manifest['files'][period] = dict(count=len(rows),sha256=sha256(path.read_bytes()).hexdigest())
         manifest['entries'].extend({k:v for k,v in row.items() if k in
-            ('id','date','timestamp','source','country','type','tags','entities','researchers','relevance',
+            ('id','date','timestamp','source','source_id','country','type','tags','entities','researchers','relevance',
              'grant','funding_kind','deadline','status','ano')} for row in rows)
     atomic(root/'index.json',sorted(groups,reverse=True))
     atomic(root/'manifest.json',manifest)

@@ -8,7 +8,7 @@ import re
 import time
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-from . import monitor as mon, network, parse
+from . import monitor as mon, network, parse, sources as directory
 
 START = date(2025, 1, 1)
 
@@ -21,10 +21,12 @@ def query(loc, **updates):
 
 
 def initial_sources(registry):
-    return mon.source_rows(registry) + [
+    primary = mon.source_rows(registry)
+    hosts = {directory.host(row.get('url')) for row in primary}
+    return primary + [
         dict(source_id='RESERVE:'+r['host_group'], name=r['host_group'], url=r.get('url'),
              endpoint=r.get('example_url'), stage='REFERENCE_ONLY')
-        for r in registry['reference_hosts']
+        for r in registry['reference_hosts'] if directory.host(r.get('url')) not in hosts
     ]
 
 
@@ -158,6 +160,8 @@ def process(item, source, data, state, aliases, report, today):
     if existing:
         report['duplicates'] += 1
         saved=state['items'][existing]
+        saved['discovery_sources'] = sorted(set(saved.get('discovery_sources', [])) | {
+            source['source_id'], saved.get('discovery_source') or saved['source']})
         if saved['url']!=item['url']:
             saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
         for key in keys:
@@ -168,7 +172,7 @@ def process(item, source, data, state, aliases, report, today):
     if (not item.get('description') or (grant and source['source_id'] in ('RSF','FUND-RSF'))
             or source['source_id'] in ('OA','CROSS','DC') and not item.get('annotation')):
         state.setdefault('metadata_queue',{}).setdefault(identifier,dict(id=identifier,source=source['source_id'],
-            date=item['date'],url=item['url'],title=item['title'],doi=doi or None))
+            date=item['date'],url=item['url'],title=item['title'],doi=doi or None,discovery_source=source['source_id']))
         return
     state.get('metadata_queue',{}).pop(identifier,None)
     kind = (item['funding_kind'] if investment else 'Грантовый конкурс' if grant else 'Патент' if 'Патенты' in tags else
@@ -176,6 +180,7 @@ def process(item, source, data, state, aliases, report, today):
             'Научная публикация' if doi else 'Публикация источника')
     state['items'][identifier]=dict(item,id=identifier,source=source['source_id'],
         country=source.get('country_code'),language=source.get('languages'),detected=today,checked=today,
+        discovery_source=source['source_id'], funding_scope=('LENR' if level in ('A','B') else 'RELATED') if grant else None,
         relevance=level or 'C',tags=tags,type=kind,grant=grant,
         annotation=item.get('annotation','SOURCE_METADATA'),historical=True,origin='RETROSPECTIVE')
     aliases.update({k:identifier for k in keys})
@@ -232,6 +237,8 @@ def reconcile(batch, ids):
     for job in batch['jobs'].values():
         sid=job['source']
         if sid not in ids:
+            if sid in directory.publisher_registry()[1]:
+                job.update(status='superseded',finished=True,reason='SOURCE_ID_MERGED')
             continue
         source=ids[sid]
         if not job.get('finished') and not job['queue'] and not job['seen_urls'] and sid!='XLSX':
@@ -245,6 +252,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
         raise ValueError('INVALID_ARCHIVE_PERIOD')
     data=mon.registry()
     state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
+    directory.canonicalize(state,directory.publisher_registry()[1])
     sources=initial_sources(data)+state.get('discovered',[])
     eligible_ids={s['source_id'] for s in sources if s.get('stage') in mon.DUE}
     if group:
