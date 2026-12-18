@@ -73,7 +73,7 @@ def directory(sources, reserve, items, statuses):
         sid = source['source_id']
         status = statuses.get(sid, {})
         stage = source.get('stage')
-        if stage in ('REFERENCE_ONLY','OUT_OF_SCOPE'):
+        if stage in ('REFERENCE_ONLY','OUT_OF_SCOPE') or status.get('archival_only'):
             label = 'Справочный ресурс'
         elif stage == 'MANUAL':
             label = 'Ручная проверка'

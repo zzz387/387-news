@@ -211,3 +211,9 @@ class LenrTests(unittest.TestCase):
             sources.export(path,catalog)
             with ZipFile(path/'sources.xlsx') as workbook:
                 self.assertIn('Российский научный фонд',workbook.read('xl/worksheets/sheet1.xml').decode())
+
+    def test_legacy_https_upgrade_still_applies_url_validation(self):
+        self.assertEqual(monitor.channel_url('http://example.org/news', '2025-01-01'),'https://example.org/news')
+        for address in ('http://127.0.0.1/', 'http://user:pass@example.org/', 'http://example.org/?token=value'):
+            with self.assertRaises(network.FetchError):
+                monitor.channel_url(address,'2025-01-01')
