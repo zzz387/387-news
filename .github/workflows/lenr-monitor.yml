@@ -3,15 +3,15 @@ on: workflow_dispatch
 permissions:
   contents: write
 jobs:
-  public-evidence:
-    if: github.ref == 'refs/heads/codex/lenr-evidence'
+  read:
+    if: github.ref == 'refs/heads/codex/lenr-grants-dec18'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: python -m pip install beautifulsoup4
-      - run: python -m scripts.lenr.dec18_evidence
+      - run: python -m scripts.lenr.grants_dec18
       - run: |
-          git add dec18-results.json
-          git -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save public LENR metadata for editorial review'
-          git push origin HEAD:refs/heads/codex/lenr-evidence
+          git add grants-dec18.json
+          git -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save public competition summaries'
+          git push origin HEAD:refs/heads/codex/lenr-grants-dec18
