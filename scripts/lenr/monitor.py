@@ -120,6 +120,10 @@ def relevance(item, data, sid=None):
 
 
 def channel_url(value, since):
+    # Legacy registries often record an HTTP address for a site that now serves HTTPS.
+    # Upgrade only the scheme. Both the upgraded address and all redirects are validated.
+    if value.startswith('http://'):
+        value = 'https://' + value[len('http://'):]
     loc = network.url(value)
     p = urlsplit(loc)
     query = dict(parse_qsl(p.query))
@@ -158,6 +162,8 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
         status = statuses.get(source['source_id'], {})
         checked = status.get('checked') or ''
         if source.get('stage') not in DUE or status.get('success') == today and not initial:
+            continue
+        if status.get('archival_only') and (status.get('retry') or '') > today:
             continue
         if status.get('active'):
             active.append(source)
@@ -374,6 +380,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 status['code']='NEW_ITEMS'
             if found:
                 status['last_publication']=max(status.get('last_publication') or '', *(r['date'] for r in found))
+            last_publication = status.get('last_publication') or ''
+            if last_publication and last_publication[:4] < '2025':
+                status.update(active=False, archival_only=True, code='HISTORICAL_ONLY',
+                              retry=(now+timedelta(days=30)).date().isoformat())
+            else:
+                status.pop('archival_only',None)
         status['metrics'] = dict(metrics)
         status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
