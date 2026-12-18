@@ -221,5 +221,11 @@ def parse(body, base, content_type, *, historical=False):
     children = [urljoin(base,v) for v in doc.feeds]
     pattern=r'(?i)news|press|grant|funding|konkurs|competition|/20\d\d/|/issues?/|/article/|proceedings|/page/|PAGEN_\d+|mis-rt|/thread/'
     links=[urljoin(base,v) for v in doc.links if re.search(pattern,v)]
-    children += links if historical else links[:16]
+    if re.fullmatch(r'(?:www\.)?rscf\.ru',urlsplit(base).hostname or '') and urlsplit(base).path.rstrip('/')=='/news/found':
+        articles = [link for link in links if re.search(r'/news/found/[^/?]+/?$',urlsplit(link).path)]
+        # The archive begins with navigation and general press releases.
+        # Inspect scientific calls and result announcements within the same request budget.
+        articles.sort(key=lambda link: not bool(re.search(r'konkurs|priem-zayav|velikhov|megagrant',link,re.I)))
+        links = articles + links
+    children += links if historical else list(dict.fromkeys(links))[:16]
     return out,children,'HTML'

@@ -145,8 +145,7 @@ def process(item, source, data, state, aliases, report, today):
     if not item.get('title'):
         return
     level = mon.relevance(item,data,source['source_id'])
-    grant = bool(source.get('funding_channel') and mon.GRANT.search(item['title']+' '+item['description'])
-                 and mon.SCIENCE.search(item['title']+' '+item['description']))
+    grant = mon.grant_candidate(item,source)
     investment=bool(item.get('funding_kind'))
     if not level and not grant and not investment:
         report['excluded'] += 1

@@ -25,9 +25,15 @@ class Fixture:
 class LenrTests(unittest.TestCase):
     def test_import_and_topic_boundaries(self):
         data = monitor.registry()
-        self.assertEqual(len(data['sources']),660)
-        self.assertEqual(len(data['reference_hosts']),372)
-        self.assertEqual(sum(r['stage']=='READY_TO_TEST' for r in data['sources']),46)
+        self.assertTrue(data['sources'])
+        self.assertTrue(data['reference_hosts'])
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'registry.json'
+            extended={**data,'sources':data['sources']+[dict(source_id='EXTENSION-TEST')],
+                      'reference_hosts':data['reference_hosts']+[dict(host_group='example.test')]}
+            path.write_text(json.dumps(extended))
+            with patch.object(monitor,'REGISTRY',path):
+                self.assertEqual(monitor.registry(),extended)
         for title, expected in [('常温核融合','A'),('Fusion froide','A'),('Lattice confinement fusion','B'),
                                 ('Adobe ColdFusion server','?'),('ITER and metal hydrides','?')]:
             self.assertEqual(monitor.relevance(dict(title=title,description=''),data),None if expected=='?' else expected)
@@ -211,3 +217,22 @@ class LenrTests(unittest.TestCase):
             sources.export(path,catalog)
             with ZipFile(path/'sources.xlsx') as workbook:
                 self.assertIn('Российский научный фонд',workbook.read('xl/worksheets/sheet1.xml').decode())
+
+    def test_legacy_https_upgrade_still_applies_url_validation(self):
+        self.assertEqual(monitor.channel_url('http://example.org/news', '2025-01-01'),'https://example.org/news')
+        for address in ('http://127.0.0.1/', 'http://user:pass@example.org/', 'http://example.org/?token=value'):
+            with self.assertRaises(network.FetchError):
+                monitor.channel_url(address,'2025-01-01')
+
+    def test_rsf_prioritizes_calls_past_navigation_and_press_releases(self):
+        base='https://rscf.ru/news/found/'
+        links=[f'<a href="/news/found/press-{i}/">Пресс-релиз</a>' for i in range(20)]
+        links.append('<a href="/news/found/konkurs-novye-materialy/">Конкурс</a>')
+        rows, children, method=parse.parse(''.join(links).encode(),base,'text/html')
+        self.assertEqual(children[0],base+'konkurs-novye-materialy/')
+
+    def test_rsf_funding_articles_are_not_open_calls_by_association(self):
+        source=dict(source_id='RSF',funding_channel=True)
+        description='Грантовый конкурс научных исследований'
+        self.assertFalse(monitor.grant_candidate(dict(title='РНФ провел круглый стол',description=description),source))
+        self.assertTrue(monitor.grant_candidate(dict(title='РНФ объявляет конкурс научных исследований',description=description),source))

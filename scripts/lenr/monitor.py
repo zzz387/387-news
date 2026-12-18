@@ -48,6 +48,19 @@ SCIENCE = re.compile(r'energy|research|scien|material|prototype|physic|науч|
 DOI = re.compile(r'^10\.\d{4,9}/[^\s]+$',re.I)
 
 
+RSF_CALL = re.compile(r'объявля(?:ет|ют|ется)|объявлен[ао]?|при[её]м заявок|откры(?:вает|вается|т) конкурс|начинает конкурс',re.I)
+
+
+def grant_candidate(item, source):
+    if not source.get('funding_channel'):
+        return False
+    title = item['title']
+    text = title+' '+item['description']
+    if source['source_id'] == 'RSF' and not RSF_CALL.search(title):
+        return False
+    return bool(GRANT.search(text) and SCIENCE.search(text))
+
+
 def atomic(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temp = path.with_suffix('.tmp')
@@ -120,6 +133,10 @@ def relevance(item, data, sid=None):
 
 
 def channel_url(value, since):
+    # Legacy registries often record an HTTP address for a site that now serves HTTPS.
+    # Upgrade only the scheme. Both the upgraded address and all redirects are validated.
+    if value.startswith('http://'):
+        value = 'https://' + value[len('http://'):]
     loc = network.url(value)
     p = urlsplit(loc)
     query = dict(parse_qsl(p.query))
@@ -158,6 +175,8 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
         status = statuses.get(source['source_id'], {})
         checked = status.get('checked') or ''
         if source.get('stage') not in DUE or status.get('success') == today and not initial:
+            continue
+        if status.get('archival_only') and (status.get('retry') or '') > today:
             continue
         if status.get('active'):
             active.append(source)
@@ -223,6 +242,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
         seen = set()
         found = []
+        rscf_sample = []
         method = None
         error = 'NO_PUBLICATION_METADATA'
         verified_endpoint = None
@@ -252,6 +272,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     if item['title'] and item.get('date') and item['date'][:10]<=today:
                         valid.append(item)
                 metrics['invalid_date_or_link'] += len(rows)-len(valid)
+                if sid=='RSF':
+                    rscf_sample.extend(item for item in valid if directory.host(item['url'])=='rscf.ru')
                 if valid:
                     error='NO_RELEVANT_SAMPLE'
                 if not rows and kind in ('RSS','API'):
@@ -259,7 +281,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
                 if valid and (any(relevance(i,data,sid) for i in valid) or
-                              source.get('funding_channel') and any(GRANT.search(i['title']) for i in valid)
+                              any(grant_candidate(i,source) for i in valid)
                               or status.get('active') and kind in ('RSS','API') and candidate==status.get('verified_endpoint')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),
@@ -283,7 +305,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     remember_channel(status,candidate,today,result='UNCHANGED',method=method,endpoint=end)
                     break
                 if depth < 2:
-                    same = [c for c in children if urlsplit(c).hostname==urlsplit(end).hostname]
+                    same = [c for c in children if directory.host(c)==directory.host(end)]
                     if sid=='RSF':
                         same=[c for c in same if '/news/found/' in c and c.rstrip('/').split('/')[-1]!='found']
                     queue = [(c,depth+1) for c in dict.fromkeys(same[:4])]+queue
@@ -295,6 +317,14 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 error = 'FETCH_OR_PARSE_FAILED'
             errors.append(error)
             remember_channel(status,candidate,today,result=error)
+        if sid=='RSF' and not method and len({item['url'] for item in rscf_sample}) >= 2:
+            # This official archive has a separate thematic gate. A current
+            # sample can prove the parser even when it contains no open call.
+            method = 'HTML'
+            verified_endpoint = source['funding_endpoint']
+            found = rscf_sample
+            remember_channel(status,verified_endpoint,today,result='VERIFIED',method=method,
+                             endpoint=verified_endpoint,records=len(rscf_sample))
         status['checked'] = today
         status['attempted_at'] = datetime.now(timezone.utc).isoformat()
         counters['attempted'] += 1
@@ -314,7 +344,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 counters['detected']+=1
                 metrics['detected'] += 1
                 level = relevance(item,data,sid)
-                grant = source.get('funding_channel') and bool(GRANT.search(item['title']+' '+item['description'])) and bool(SCIENCE.search(item['title']+' '+item['description']))
+                grant = grant_candidate(item,source)
                 if not level and not grant:
                     metrics['out_of_scope'] += 1
                     continue
@@ -374,6 +404,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 status['code']='NEW_ITEMS'
             if found:
                 status['last_publication']=max(status.get('last_publication') or '', *(r['date'] for r in found))
+            last_publication = status.get('last_publication') or ''
+            if last_publication and last_publication[:4] < '2025':
+                status.update(active=False, archival_only=True, code='HISTORICAL_ONLY',
+                              retry=(now+timedelta(days=30)).date().isoformat())
+            else:
+                status.pop('archival_only',None)
         status['metrics'] = dict(metrics)
         status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
