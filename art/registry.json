@@ -60032,6 +60032,126 @@
           "api.artic.edu"
         ]
       }
+    },
+    "83d1bd343e5e434e4a9ad15b97c924f4c963a29a8d441148dc95105a5cbc7e2d": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-18T20:30:54.958973+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 33,
+        "smk/abstract": 17,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T02:30:37.831886+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 33,
+          "smk/abstract": 17,
+          "aic": 17
+        },
+        "retry_after": "2026-12-19T02:30:37.831886+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "2a8c8f1a35826a31a950c13e18a0e958cf1bab228cd51c116af09af61ce35837": {
+      "genre": "Линогравюра",
+      "at": "2026-12-18T20:31:12.668068+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 31,
+        "smk/linocut": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T02:30:37.831886+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 31,
+          "smk/linocut": 17
+        },
+        "retry_after": "2026-12-19T02:30:37.831886+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "2993a8f1a82ee0450bd786e3c190731cf1a47487417288451f664742407fd186": {
+      "genre": "Натурализм",
+      "at": "2026-12-18T20:31:30.387960+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 19,
+        "aic": 17,
+        "cleveland": 31
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T02:30:37.831886+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 19,
+          "aic": 17,
+          "cleveland": 31
+        },
+        "retry_after": "2026-12-19T02:30:37.831886+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "308f6acfbb86bb411737ef25ff9e9853b459a2384e89e8a367332d8861367c51": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-18T20:31:48.118613+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 13,
+        "cleveland": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T02:30:37.831886+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 13,
+          "cleveland": 25
+        },
+        "retry_after": "2026-12-19T02:30:37.831886+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
