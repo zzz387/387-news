@@ -624,5 +624,122 @@
         "title": "US20260371446A1 - Heat generating device and heat generating method - Google Patents"
       }
     ]
+  },
+  "patent_abstracts": {
+    "US20250022619A1": {
+      "status": "READ",
+      "publication_date": "2025-01-16",
+      "url": "https://patents.google.com/patent/US20250022619A1/en",
+      "pdf": null,
+      "title": "US20250022619A1 - Device and process for generating heat energy using low-energy nuclear reaction - Google Patents",
+      "abstract": "Abstract A device for obtaining thermal energy by means of a low-energy nuclear reaction includes a tubular reactor that is configured to receive a metallic reaction material and inductively heat the reaction material, the reactor having an electrically insulating and induction-permeable material. The device further includes a closure that can be sealed in a vacuum-tight manner and configured to allow introduction and exchange of different metallic reaction materials, a gas exchange connection for evacuation and introduction of reaction gas, one or more sensors to measure temperature or pressure in an interior of the reactor, and an inductor for generating an alternating magnetic field in the interior of the reactor. The reaction material can be inductively heated by applying an alternating voltage to the inductor, the closure, "
+    },
+    "US20250116423A1": {
+      "status": "READ",
+      "publication_date": "2025-04-10",
+      "url": "https://patents.google.com/patent/US20250116423A1/fr",
+      "pdf": null,
+      "title": "US20250116423A1 - Heat-generating device and boiler - Google Patents",
+      "abstract": ""
+    },
+    "US20250123029A1": {
+      "status": "READ",
+      "publication_date": "2025-04-17",
+      "url": "https://patents.google.com/patent/US20250123029A1/en",
+      "pdf": null,
+      "title": "US20250123029A1 - Heat generation device and heat generation element cooling method - Google Patents",
+      "abstract": "Abstract A heat generating device includes: a heat generating element that is capable of occluding hydrogen and generating heat using a heat generating reaction by quantum diffusion of the hydrogen; a heater that heats the heat generating element to cause quantum diffusion of the hydrogen in the heat generating element; a container that accommodates the heat generating element and the heater; a heat removal medium circulation unit that circulates a heat removal medium through a circulation path provided on an outer periphery of the container; an inert gas supply unit that supplies an inert gas for cooling the heat generating element into the container; a coolant supply unit that supplies a coolant for cooling the heat generating element into the container; and a container opening unit that opens the container."
+    },
+    "US20250146715A1": {
+      "status": "READ",
+      "publication_date": "2025-05-08",
+      "url": "https://patents.google.com/patent/US20250146715A1/ja",
+      "pdf": null,
+      "title": "US20250146715A1 - Heat utilization system and heat generating device - Google Patents",
+      "abstract": ""
+    },
+    "JP2025085488A": {
+      "status": "READ",
+      "publication_date": "2025-06-05",
+      "url": "https://patents.google.com/patent/JP2025085488A/ja",
+      "pdf": null,
+      "title": "JP2025085488A - 過剰熱起電力発生方法 - Google Patents",
+      "abstract": "Abstract 【課題】安全で安価に大量の熱及び電気を発生させることのできる過剰熱起電力発生方法を提供する。【解決手段】（１）と、前記反応炉を昇温して前記反応炉から不純物ガスを排出する工程（２）と、水素ガスを前記反応炉に入れる工程(３)と、前記反応炉内を加熱し温度上昇させる工程(４)と、を実施して前記反応体を発熱させること、を特徴とする過剰熱起電力発生方法。【選択図】なし"
+    },
+    "JP2025089417A": {
+      "status": "READ",
+      "publication_date": "2025-06-12",
+      "url": "https://patents.google.com/patent/JP2025089417A/ja",
+      "pdf": null,
+      "title": "JP2025089417A - 元素変換用固体核融合工程 - Google Patents",
+      "abstract": "Abstract 【課題】共振励起型常温核融合（固体核融合）を用いて、希少で産業に利用しずらかった元素の元素変換による生産を実用レベルにする。 【解決手段】水素含有金属１と対向電極２から成るコンデンサーを電子加速器とし、ＬＣ共振で発生させた０．７８ＭｅＶ以上の高エネルギー電子を以て水素含有金属内１で固体核融合反応を促進させる。その際、中性子結合連鎖反応とβ崩壊で元素変換が行われる結果、産業上利用可能な量の所望の元素が得られる。 【選択図】図１"
+    },
+    "JP2025096368A": {
+      "status": "READ",
+      "publication_date": "2025-06-26",
+      "url": "https://patents.google.com/patent/JP2025096368A/ja",
+      "pdf": null,
+      "title": "JP2025096368A - 共振励起型固体核融合装置と元素変換用固体核融合工程 - Google Patents",
+      "abstract": "Abstract 【課題】共振励起型常温核融合（固体核融合）装置の励起用電子のチャージ安定化と本発明を用いて元素変換・錬金の採算性を向上させる。 【解決手段】、開閉スイッチ２０をＯＦＦにして対向電極２に電子がチャージされ自動的に放電が終了し、多量の電子を安定的に蓄積できる。その電子をＬＣ共振で水素含有金属１に照射させることで固体核融合を促進させる。この改良によって核融合による発熱だけでなく元素変換・錬金の採算性の向上も可能となる。 【選択図】図１"
+    },
+    "US20250218610A1": {
+      "status": "READ",
+      "publication_date": "2025-07-03",
+      "url": "https://patents.google.com/patent/US20250218610A1/en",
+      "pdf": null,
+      "title": "US20250218610A1 - Nano-Engineered Materials for LENR - Google Patents",
+      "abstract": "Abstract Nanoengineered materials are disclosed for Low Energy Nuclear Reactions (LENRs). The nanoengineered materials include quasicrystals and quasicrystal approximants. The energy landscape of these materials is designed to increase a tunneling probability of atoms that participate in a fusion reaction. The nanoengineered materials are designed to have arrangements of atoms in which there are active sites in the material for LENR. The active sites may include networks of double wells designed into the material. In some examples, the design also limits the degrees of freedom for atoms in ways that increase a tunneling probability for tunneling of atoms into sites where fusion occurs."
+    },
+    "JP2025156484A": {
+      "status": "READ",
+      "publication_date": "2025-10-14",
+      "url": "https://patents.google.com/patent/JP2025156484A/en",
+      "pdf": null,
+      "title": "JP2025156484A - Method and apparatus for controlling low-energy nuclear reactions - Google Patents",
+      "abstract": "Abstract To provide a method and an apparatus for stopping a reaction, controlling its output, and extracting useful energy from a device by using the reaction.SOLUTION: An apparatus for controlling a reaction between deuterium gas and a three-dimensional nanostructured carbon material to generate energy and 4He atoms, comprises: a solid reactor vessel having an internal cavity; the three-dimensional nanostructured carbon material located in the internal cavity; a first conduit that is connected to the solid reactor vessel to provide flow communication to the internal cavity; a supply source of combustible gas in flow communication with the first conduit; a second conduit on the solid reactor vessel that provides flow communication to the internal cavity; a supply source of deuterium gas in flow communication with the internal c"
+    },
+    "US20250369653A1": {
+      "status": "PATENT_NUMBER_NOT_FOUND"
+    },
+    "WO2025253127A1": {
+      "status": "READ",
+      "publication_date": "2025-12-11",
+      "url": "https://patents.google.com/patent/WO2025253127A1/en",
+      "pdf": null,
+      "title": "WO2025253127A1 - Improvements in and relating to isotope production - Google Patents",
+      "abstract": "Abstract Methods and apparatus for production of isotopes are disclosed, such as isotopes for use in nuclear medicine. Isotopes so produced include Actinium-225, Lead-212, Terbium-161, Gold-199, Scandium-47, Copper-64, Copper-67, Bromine- 77, and/or Yttrium-90. Optionally, a target composition comprising a target isotope is irradiated with neutron radiation, wherein the neutron radiation comprises at least 50% neutrons generated by deuterium-tritium fusion, and optionally no more than 40% neutrons generated by deuterium-deuterium fusion, such as deuterium-tritium fusion generated by lattice confinement fusion in a nuclear fusion reactor. Product isotopes are produced via a nuclear reaction, such as a nuclear transmutation reaction."
+    },
+    "US20250378969A1": {
+      "status": "READ",
+      "publication_date": "2025-12-11",
+      "url": "https://patents.google.com/patent/US20250378969A1/en",
+      "pdf": null,
+      "title": "US20250378969A1 - Systems and methods for nuclear fusion - Google Patents",
+      "abstract": "Abstract The present disclosure provides methods and systems for generating heat from nuclear fusion. The methods and systems utilize host materials (such as metal nanoparticles) to host fusionable materials (such as deuterium). The host materials and/or fusionable materials are irradiated with electromagnetic radiation that induces phonon vibrations in the host material and/or fusionable materials. The phonon vibrations screen the Coulombic repulsion between fusionable material nuclei, thereby increasing a rate of nuclear fusion even at relatively low temperature and pressures. The methods and systems give rise to nuclear fusion reactions which produce energy or heat. The heat may be converted into useful energy using systems and methods for efficient heat dissipation and thermal management."
+    },
+    "CA3286696A1": {
+      "status": "READ",
+      "publication_date": "2026-01-19",
+      "url": "https://patents.google.com/patent/CA3286696A1/en",
+      "pdf": null,
+      "title": "CA3286696A1 - Heat generating device and heat generating method - Google Patents",
+      "abstract": "Abstract Provided is a heat generating device and a heat generating method capable of securing a temperature of a heat generating element heated by a heater while reducing an influence of an environmental temperature and increasing heat generating efficiency of the heat generating element. The heat generating device includes: a heat generating element 14 in which a multilayer film that generates heat by occluding and discharging hydrogen is formed on a surface of a support including a plurality of cylinders having different diameters arranged apart from each other in a circumferential direction, or having a spiral cross section with a larger diameter toward an outer peripheral side; a heater 12 at a center of the heat generating element; a sealed container 11 housing the heat generating element; a cylindrical partition wall 13 p"
+    },
+    "WO2026028231A2": {
+      "status": "READ",
+      "publication_date": "2026-02-05",
+      "url": "https://patents.google.com/patent/WO2026028231A2/en",
+      "pdf": null,
+      "title": "WO2026028231A2 - Apparatus for producing energy, and method for using the apparatus - Google Patents",
+      "abstract": ""
+    },
+    "US20260371446A1": {
+      "status": "READ",
+      "publication_date": "2026-11-19",
+      "url": "https://patents.google.com/patent/US20260371446A1/en",
+      "pdf": null,
+      "title": "US20260371446A1 - Heat generating device and heat generating method - Google Patents",
+      "abstract": "Abstract A heat generating device includes: a heat generating element in which a multilayer film that generates heat by occluding and discharging hydrogen is formed on a surface of a support made of at least one of a porous body, a hydrogen permeable film, and a proton conductor, and the support including a plurality of cylinders having different diameters arranged apart from each other in a circumferential direction, or the support having a spiral cross section with a larger diameter toward an outer peripheral side; a columnar heater provided at a center of the heat generating element; a sealed container housing the heat generating element; a cylindrical partition wall provided between an inner wall surface of the sealed container and an outermost layer of the heat generating element inside the sealed container; a supply line t"
+    }
   }
 }
