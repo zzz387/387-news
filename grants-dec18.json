@@ -741,5 +741,93 @@
       "title": "US20260371446A1 - Heat generating device and heat generating method - Google Patents",
       "abstract": "Abstract A heat generating device includes: a heat generating element in which a multilayer film that generates heat by occluding and discharging hydrogen is formed on a surface of a support made of at least one of a porous body, a hydrogen permeable film, and a proton conductor, and the support including a plurality of cylinders having different diameters arranged apart from each other in a circumferential direction, or the support having a spiral cross section with a larger diameter toward an outer peripheral side; a columnar heater provided at a center of the heat generating element; a sealed container housing the heat generating element; a cylindrical partition wall provided between an inner wall surface of the sealed container and an outermost layer of the heat generating element inside the sealed container; a supply line t"
     }
+  },
+  "reserve_verification": {
+    "https://iccf26.org/": {
+      "status": "READ",
+      "url": "https://iccf26.org/",
+      "method": "HTML",
+      "dated": 0,
+      "sample": [],
+      "title": "The 26th International Conference on Condensed Matter Nuclear Science | 26-30 May Aiina, Morioka, Japan",
+      "archive_links": []
+    },
+    "https://iccf26.org/program/": {
+      "status": "HTTP_404"
+    },
+    "https://blogde-jeanpaulbiberian.blogspot.com/feeds/posts/default?alt=rss": {
+      "status": "READ",
+      "url": "https://blogde-jeanpaulbiberian.blogspot.com/feeds/posts/default?alt=rss",
+      "method": "RSS",
+      "dated": 1,
+      "sample": [
+        {
+          "url": "https://blogde-jeanpaulbiberian.blogspot.com/2025/06/iccf26.html",
+          "date": "2025-06-05T07:53:00+00:00",
+          "title": "ICCF26",
+          "rel": "A",
+          "description": "La 26ème conférence internationale sur la fusion froide vient de se terminer à Morioka au Japon. La conférence se déroulait à la fois en présentiel et en distanciel. Au total plus de 180 personnes de nombreux pays étaient présentes. Ceux habituels du Japon, de Chine, des États-Unis, de l'Italie et de la France s'ajoutent maintenant les chercheurs et entreprises venant de l'Inde. Les progrès sont lents, mais consistants. En Europe, il a été questi"
+        }
+      ],
+      "title": "",
+      "archive_links": []
+    },
+    "https://blogde-jeanpaulbiberian.blogspot.com/": {
+      "status": "HTTP_429"
+    },
+    "https://www.lenr.net/feed/": {
+      "status": "ROBOTS_UNVERIFIED"
+    },
+    "https://www.lenr.net/": {
+      "status": "ROBOTS_UNVERIFIED"
+    },
+    "https://eth21.ru/": {
+      "status": "SSLError"
+    },
+    "https://eth21.ru/feed/": {
+      "status": "SSLError"
+    },
+    "https://hepcm.tilda.ws/": {
+      "status": "READ",
+      "url": "https://hepcm.tilda.ws/",
+      "method": "HTML",
+      "dated": 0,
+      "sample": [],
+      "title": "Семинар Чистолинова",
+      "archive_links": []
+    },
+    "https://www.wec24.org/": {
+      "status": "READ",
+      "url": "https://www.wec24.org/",
+      "method": "HTML",
+      "dated": 0,
+      "sample": [],
+      "title": "WEC19",
+      "archive_links": []
+    },
+    "https://www.coldfusion-power.com/": {
+      "status": "READ",
+      "url": "https://www.coldfusion-power.com/",
+      "method": "HTML",
+      "dated": 0,
+      "sample": [],
+      "title": "Cold Fusion Power International - Cold fusion energy power company home page",
+      "archive_links": []
+    },
+    "https://iccf20.net/": {
+      "status": "CRAWL_DELAY"
+    },
+    "https://ais2014.ru/": {
+      "status": "gaierror"
+    },
+    "https://www.vixri.ru/": {
+      "status": "ConnectionRefusedError"
+    },
+    "https://indico.cern.ch/": {
+      "status": "CRAWL_DELAY"
+    },
+    "https://mospace.umsystem.edu/": {
+      "status": "CRAWL_DELAY"
+    }
   }
 }
