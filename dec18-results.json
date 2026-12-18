@@ -1,0 +1,652 @@
+{
+  "https://api.crossref.org/works/10.35895/jpsi.1.1.61-75.2025": {
+    "title": [
+      "A Quantum Mechanical Aspect of Cold Fusion"
+    ],
+    "author": [
+      "Ayan Kumar Makar"
+    ],
+    "date": {
+      "date-parts": [
+        [
+          2025,
+          5,
+          31
+        ]
+      ]
+    },
+    "journal": [
+      "Journal of the Physical Society of Indonesia"
+    ],
+    "url": "https://journal.fisika.or.id/index.php/jpsi/article/view/25",
+    "description": "The current study presents a quantum mechanical model for low-energy nuclear fusion in a deuterium-loaded palladium lattice, based on the modification of the Coulomb interaction between deuterons due to environmental screening effects. In this framework, deuterons are treated as charged bosons embedded in a conductive metallic lattice, where their mutual repulsion is significantly reduced by the surrounding conduction electron cloud and collective plasma behavior. The interaction is modeled using a screened Coulomb (Yukawa-type) potential, and the probability of nuclear fusion is evaluated through a semiclassical WKB approximation. Numerical estimates incorporating realistic deuteron densities and lattice parameters yield tunneling probabilities and fusion rates consistent with non-negligible low-temperature fusion activity. The results obtained indicate that under high deuterium loading conditions, the environment-induced screening of "
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.18848251": {
+    "title": "LENR Pay to Persist",
+    "authors": [
+      "Lombardo, James"
+    ],
+    "dates": [
+      {
+        "date": "2026-03-03",
+        "dateType": "Issued"
+      },
+      {
+        "date": "2026-03-03",
+        "dateType": "Created"
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "“This paper reframes Low-Energy Nuclear Reactions (LENR/cold fusion) as a configuration-space problem using the Pay-to-Persist framework. Instead of brute-force approaches to overcoming Coulomb barriers, we propose principled materials design that lowers the metabolic cost (S[γ]) and increases recordability (R[γ]) of nuclear reaction pathways. Includes specific mechanisms (phonon coupling, plasmonic enhancement, defect engineering, topological materials, high-entropy alloys), testable predictions, and experimental protocols. Released under CC BY-SA 4.0 with viral open science requirements: any derivative work must remain open and freely accessible. Commercial use encouraged, privatization prohibited.”"
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.18848251",
+    "related": [
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.18848252",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://api.crossref.org/works/10.48165/jntas.2025.13.1.7": {
+    "title": [
+      "Quantum Simulation of Cold Fusion in the Medium of Superfluid Helium"
+    ],
+    "author": [
+      "Makar A K"
+    ],
+    "date": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          17
+        ]
+      ]
+    },
+    "journal": [
+      "Journal of Nuclear Technology in Applied Science"
+    ],
+    "url": "https://www.acspublisher.com/journals/index.php/jntas/article/view/17-12-2025",
+    "description": "The present paper explores the quantum simulation of cold fusion phenomena using superfluid helium. Leveraging the unique properties of superfluid helium, such as ultracold temperatures and stability, an approach has been taken to simu late D-D nuclear fusion relevant to cold fusion scenarios with Quantum Monte Carlo Methods and Density Functional Theory.Furthermore the present study investigates quantum degeneracy effects, including Bose-Einstein condensation and superfluidity that influence reaction dynamics and product distributions. Based on computational simulations and theoretical analysis the interplay be tween nuclear dynamics and quantum phenomena in cold fusion has been eluci dated.The present study proposes a promising approach to unlock the mysteries of cold fusion research and realizing practical fusion energy applications."
+  },
+  "https://basis-foundation.ru/general-competitions/theorphysics/research-grants/": {
+    "title": "Исследовательские гранты",
+    "excerpt": "Исследовательские гранты Подача заявок Исследовательские гранты Главная / Общие Конкурсы / ТеорФизика / Исследовательские гранты Комплексная программа исследовательских грантов Фонда «БАЗИС» направлена на поддержку активно работающих ученых, проводящих теоретические исследования в области фундаментальной физики. В первую очередь программа нацелена на поддержку студентов, аспирантов и молодых ученых, которые проводят исследования под руководством ведущих ученых, работающих на самом высоком международном уровне. Программа включает в себя следующие грантовые Конкурсы: Leader (Ведущий ученый) Junior Leader (Молодой ведущий ученый) PostDoc (Кандидат наук) Junior PostDoc (Молодой кандидат наук) PhD student (Аспирант или молодой ученый без степени) Конкурс Цели Требования к участникам Конкурса Leader (Ведущий ученый) Дать возможность т",
+    "links": {
+      "https://basis-foundation.ru/general-competitions/theorphysics/research-grants/application": "Подача заявок",
+      "https://basis-foundation.ru/general-competitions/": "Общие Конкурсы",
+      "https://basis-foundation.ru/summer-school/apply": "Подать заявку"
+    },
+    "facts": [
+      "Комплексная программа исследовательских грантов Фонда «БАЗИС» направлена на поддержку активно работающих ученых, проводящих теоретические исследования в области фундаментальной физики.",
+      "В первую очередь программа нацелена на поддержку студентов, аспирантов и молодых ученых, которые проводят исследования под руководством ведущих ученых, работающих на самом высоком международном уровне.",
+      "Заявитель – наличие степени* кандидата или доктора наук; не менее 11 публикаций** за последние 7 лет. В рамках Конкурса поддержку могут получить 2-4 молодых ученых (студентов/аспирантов/ кандидатов наук), работающих под руководством заявителя.",
+      "Заявитель – наличие степени* кандидата или доктора наук; не менее 11 публикаций** за последние 7 лет.",
+      "В рамках Конкурса поддержку могут получить 2-4 молодых ученых (студентов/аспирантов/ кандидатов наук), работающих под руководством заявителя.",
+      "Заявитель – возраст не более 49 лет; наличие степени кандидата или доктора наук, не менее 8 публикаций за последние 5 лет. В рамках Конкурса поддержку могут получить до 3 молодых ученых (студентов/аспирантов), работающих под руководством заявителя.",
+      "Заявитель – возраст не более 49 лет; наличие степени кандидата или доктора наук, не менее 8 публикаций за последние 5 лет.",
+      "В рамках Конкурса поддержку могут получить до 3 молодых ученых (студентов/аспирантов), работающих под руководством заявителя.",
+      "Поддержать талантливых молодых ученых со степенью кандидата наук Способствовать повышению научного уровня и актуальности их исследований",
+      "Поддержать талантливых молодых ученых со степенью кандидата наук",
+      "Заявитель – возраст не более 35 лет; наличие степени кандидата или доктора наук; не менее 6 публикаций за последние 5 лет.",
+      "Заявитель – возраст не более 33 лет; наличие степени кандидата наук; не менее 3 публикаций за последние 4 года.",
+      "Поддержать талантливых молодых ученых без степени Способствовать повышению научного уровня и актуальности их исследований",
+      "Поддержать талантливых молодых ученых без степени",
+      "Заявитель – возраст не более 29 лет; наличие степени магистра или диплома о высшем образовании; не менее 1 публикации за последние 2 года."
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.24517391": {
+    "title": "Compressing Time in LENR Research",
+    "authors": [
+      "Bregni, Alfredo"
+    ],
+    "dates": [
+      {
+        "date": "2026-12-13",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "Abstract Renewed research into Low Energy Nuclear Reactions (LENR) is plagued by a classic catch-22: the perceived need to understand the underlying physics in order to design the engineering, versus the practical obligation to build the engineering in order to explore the physics. Because this field operates on the scale of \"benchtop machines\" — in stark contrast to macro-scale thermonuclear hot fusion — this paper illustrates, purely as a methodological example, the conceptual design of a small multiparametric reactor capable of real-time landscape exploration, compressing research times and breaking the methodological impasse."
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.24517391",
+    "related": [
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.25151806",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.24517392",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://fpi.gov.ru/page154552536.html": {
+    "title": "Меры поддержки",
+    "excerpt": "Меры поддержки О Фонде Направления деятельности Меры поддержки Технологические соревнования Пресс-центр Контакты НАЧНИТЕ РАБОТАТЬ С НАМИ Подать заявку на реализацию проекта Отправьте заявку на реализацию проекта Скачать формы документов Кто может быть заявителем? Заявки на реализацию проектов принимаются от организаций любой формы собственности (за исключением некоммерческих организаций, являющихся иностранными агентами), в том числе структур оборонно-промышленного комплекса, высших учебных заведений, научно-исследовательских институтов различной ведомственной принадлежности, а также физических лиц, достигших совершеннолетия и имеющих российское гражданство. Как подать заявку? Заявку, подготовленную в соответствии с установленным образцом , можно привезти лично, отправить по почте на адрес: 121059, г. Москва, Бережковская наб., ",
+    "links": {
+      "https://fpi.gov.ru/page154552536.html": "Подать заявку на реализацию проекта"
+    },
+    "facts": [
+      "Меры поддержки",
+      "Комплект документов для оформления заявки на реализацию проекта Скачать",
+      "Комплект документов для оформления заявки на реализацию аванпроекта Скачать"
+    ]
+  },
+  "https://api.crossref.org/works/10.47363/jpsos/2025(7)297": {
+    "title": [
+      "Compensation  of  Coulomb  Interaction  of  Nuclei  in  Low-Energy  Nuclear Reactions"
+    ],
+    "author": [
+      "Liudmila Borisovna Boldyreva"
+    ],
+    "date": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          20
+        ]
+      ]
+    },
+    "journal": [
+      "Journal of Physics &amp; Optics Sciences"
+    ],
+    "url": "https://srcpublishers.com/physics-optics-sciences-jpsos/article/view/1787/1862",
+    "description": "The aim of this article is to show that compensation of Coulomb interaction for subsequent implementation of nuclear fusion (for example, between coaxial protons in nickel-hydrogen reactor) is a result of interaction of virtual photons created by these protons.Besides the compensation of Coulomb interaction, the concept of virtual photons can explain the following properties of the Low-Energy Nuclear Reactions: the formation of so-called “nuclear molecules”; “mass defect”; the radiation of electromagnetic oscillation and ball lightning; the generation of spin supercurrent. It is shown that the properties of spin supercurrent are analogous to many properties of radiation of nuclear reactor."
+  },
+  "https://rscf.ru/contests/?status=acceptance": {
+    "title": "Конкурсы | Российский научный фонд",
+    "excerpt": "Конкурсы | Российский научный фонд Конкурсы Гранты памяти Евгения Велихова Экспертиза Государственные премии Классификатор Поиск проектов Вопросы и ответы Как стать экспертом РНФ О Фонде Общие сведения Фонд сегодня Органы управления Попечительский совет Генеральный директор Правление Экспертные советы Международное сотрудничество Хозяйственная деятельность Закупки Инвестиции Аудит Результаты за 2025 год Десятилетие Фонда Эмблема Новости Новости Фонда СМИ о Фонде Интервью Пресс-релизы Журнал «Открывай с РНФ» Всероссийский лекторий РНФ Популяризация науки Расскажите о своем исследовании Документы Контакты Для СМИ ИАС ENG Конкурсы Ориентировочные сроки объявления конкурсов Инфографика по актуальным конкурсам РНФ, семинары и другие полезные ресурсы при написании заявки Вопросы по процедуре подачи заявок на конкурсы по фундаментальны",
+    "links": {
+      "https://rscf.ru/contests/": "Конкурсы",
+      "https://rscf.ru/contests/velikhov/": "Гранты памяти Евгения Велихова",
+      "https://rscf.ru/": "Результаты за 2025 год",
+      "https://rscf.ru/news/digests/": "Журнал «Открывай с РНФ»",
+      "https://rscf.ru/news/russian_lecture/": "Всероссийский лекторий РНФ",
+      "https://rscf.ru/fondfiles/documents/contests.pdf": "Инфографика по актуальным конкурсам РНФ, семинары и другие полезные ресурсы при написании заявки",
+      "https://rscf.ru/contests/?status=acceptance": "Прием заявок"
+    },
+    "facts": []
+  },
+  "https://api.datacite.org/dois/10.17605/osf.io/jg3qw": {
+    "title": "Adversarial, Preregistered Framework for Testing LENR Claims",
+    "authors": [
+      "Barton, James Robert"
+    ],
+    "dates": [
+      {
+        "date": "2026-01-24",
+        "dateType": "Created"
+      },
+      {
+        "date": "2026-01-24",
+        "dateType": "Updated"
+      },
+      {
+        "date": "2026",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2026,
+    "source": "OSF Registries",
+    "description": [
+      "This project contains a preregistered, adversarial framework developed through joint reasoning with large language models (ChatGPT and Grok) to define what would count as decisive evidence for LENR claims. The documents do not report experimental results. They define decision criteria, null-model budgets, hardware constraints, and execution protocols intended to prevent post-hoc interpretation and goalpost shifting. The framework is designed to be portable and executable by third-party laboratories."
+    ],
+    "url": "https://osf.io/jg3qw/",
+    "related": [
+      {
+        "relationType": "IsVersionOf",
+        "relatedIdentifier": "https://osf.io/dn98v",
+        "relatedIdentifierType": "URL"
+      }
+    ]
+  },
+  "https://api.crossref.org/works/10.1109/wsc68292.2025.11338954": {
+    "title": [
+      "Simulation-Based Design of the LENR System"
+    ],
+    "author": [
+      "John Clymer",
+      "Amar Vakil",
+      "Keryn Johnson"
+    ],
+    "date": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          7
+        ]
+      ]
+    },
+    "journal": [
+      "2025 Winter Simulation Conference (WSC)"
+    ],
+    "url": "https://ieeexplore.ieee.org/document/11338954/",
+    "description": ""
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.22694916": {
+    "title": "Beyond Static Screening: Dynamic Coherent Tunneling in Room-Temperature Nano-Structured LENR Systems",
+    "authors": [
+      "waqas, seif"
+    ],
+    "dates": [
+      {
+        "date": "2026-09-10",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "This preprint presents a novel, mathematically verified theoretical framework for Low-Energy Nuclear Reactions (LENR) at room temperature, challenging the conventional static electron screening model. We demonstrate that traditional Wentzel-Kramers-Brillouin (WKB) calculations fundamentally misrepresent quantum tunneling dynamics in nano-structured metallic lattices under resonant stimulation. The proposed \"Athena Paradigm\" introduces a Dynamic Coherent Screening Model where surface plasmon excitation (50–100 kHz) creates transient potential wells with effective screening energies reaching kilo-electron volt (keV) scales. Combined with piezonuclear lattice compression effects, this mechanism opens periodic \"tunneling windows\" that enhance the Gamow penetration factor by 40+ orders of magnitude compared to static predictions. Numerical simulations (with fully verified Python code) predict tunneling probabilities of P ~ 10⁻²⁵ to 10⁻⁶ unde"
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.22694916",
+    "related": [
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.22694917",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://rscf.ru/contests/velikhov/": {
+    "title": "Конкурс грантов РНФ памяти выдающегося ученого Евгения Велихова",
+    "excerpt": "Конкурс грантов РНФ памяти выдающегося ученого Евгения Велихова Конкурсы Гранты памяти Евгения Велихова Экспертиза Государственные премии Классификатор Поиск проектов Вопросы и ответы Как стать экспертом РНФ О Фонде Общие сведения Фонд сегодня Органы управления Попечительский совет Генеральный директор Правление Экспертные советы Международное сотрудничество Хозяйственная деятельность Закупки Инвестиции Аудит Результаты за 2025 год Десятилетие Фонда Эмблема Новости Новости Фонда СМИ о Фонде Интервью Пресс-релизы Журнал «Открывай с РНФ» Всероссийский лекторий РНФ Популяризация науки Расскажите о своем исследовании Документы Контакты Для СМИ ИАС ENG Конкурс грантов РНФ памяти выдающегося ученого Евгения Велихова С 2025 года Конкурс грантов РНФ памяти выдающегося ученого Евгения Велихова В 2025 году по предложению Президента Россий",
+    "links": {
+      "https://rscf.ru/contests/": "Конкурсы",
+      "https://rscf.ru/contests/velikhov/": "Гранты памяти Евгения Велихова",
+      "https://rscf.ru/": "Результаты за 2025 год",
+      "https://rscf.ru/news/digests/": "Журнал «Открывай с РНФ»",
+      "https://rscf.ru/news/russian_lecture/": "Всероссийский лекторий РНФ"
+    },
+    "facts": [
+      "С 2025 года",
+      "В 2025 году по предложению Президента Российской Федерации Владимира Путина Российский научный фонд запустил новую программу грантов памяти выдающегося русского ученого Евгения Павловича Велихова.",
+      "Ее цель — поддержка прорывных научных исследований, направленных на решение актуальных технологических задач в интересах реального сектора экономики.",
+      "Объем гранта от 50 до 100 млн рублей в год",
+      "12 проектов Победители 2025 и 2026 годов",
+      "2025 год",
+      "По итогам двух конкурсов поддержано пять проектов.",
+      "2026 год",
+      "По поручению Президента Российской Федерации Владимира Путина с 2026 года Российский научный фонд проводит конкурсы на получение грантов памяти выдающегося русского ученого Е. П. Велихова по направлению «Биоэкономика».",
+      "По итогам одного конкурса поддержано семь проектов."
+    ]
+  },
+  "https://www.uspto.gov/patents/search/patent-public-search": {
+    "title": "Patent Public Search | USPTO",
+    "excerpt": "Patent Public Search | USPTO Skip to main content An official website of the United States government Here’s how you know keyboard_arrow_down close An official website of the United States government Here’s how you know keyboard_arrow_down Official websites use .gov A .gov website belongs to an official government organization in the United States. The site is secure. A lock ( lock ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. warning Patent Public Search (PPUBS) will soon require users to sign in with a USPTO account . To ensure uninterrupted access and a smooth transition, current and prospective users who do not yet have an account are encouraged to create a USPTO account in advance . Search references Searchable indexes Operators Keyboard short",
+    "links": {},
+    "facts": []
+  },
+  "https://asi.ru/": {
+    "title": "Агентство стратегических инициатив по продвижению новых проектов",
+    "excerpt": "Агентство стратегических инициатив по продвижению новых проектов Агентство стратегических инициатив Агентство стратегических инициатив приглашает на свою площадку лидеров проектов и их команды с новыми идеями и решениями. Страну меняют люди Илья Мейлах Предложил связать производство криптовалюты и чистую экологичную энергию в своем проекте «Биоэнергия для новых технологий» 1 из 11 АСИ — Агентство стратегических инициатив, работающее вместе с лидерами над масштабными инициативами и объединяющее усилия общества, бизнеса и государства. Поддерживаем технологии и предпринимательство Улучшаем качество жизни Сохраняем окружающую среду Продвигаем внутренний туризм Развиваем креативную экономику Новости Больше новостей 18 декабря 2026 Цифровая лаборатория помогает младшим школьникам изучать окружающий мир через эксперименты 17 декабря 20",
+    "links": {
+      "https://asi.ru/news/207821": "18 декабря 2026 Цифровая лаборатория помогает младшим школьникам изучать окружающий мир через эксперименты",
+      "https://asi.ru/news/207822": "17 декабря 2026 Талантливые иностранцы из 98 стран подали почти тысячу заявок на переезд в Россию",
+      "https://asi.ru/news/207820": "17 декабря 2026 В Башкортостане разработали систему комплексной помощи женщинам в ситуации репродуктивного выбора",
+      "https://asi.ru/news/207819": "16 декабря 2026 АСИ предложило бизнесу технологии для снижения затрат и экологических рисков",
+      "https://asi.ru/news/207818": "16 декабря 2026 Комиссия Госсовета утвердила рекомендации по улучшению условий ведения бизнеса в регионах"
+    },
+    "facts": [
+      "Поддерживаем технологии и предпринимательство",
+      "18 декабря 2026 Цифровая лаборатория помогает младшим школьникам изучать окружающий мир через эксперименты",
+      "17 декабря 2026 Талантливые иностранцы из 98 стран подали почти тысячу заявок на переезд в Россию",
+      "17 декабря 2026 В Башкортостане разработали систему комплексной помощи женщинам в ситуации репродуктивного выбора",
+      "16 декабря 2026 АСИ предложило бизнесу технологии для снижения затрат и экологических рисков",
+      "16 декабря 2026 Комиссия Госсовета утвердила рекомендации по улучшению условий ведения бизнеса в регионах",
+      "Продвижение лидерских проектов через инструменты АСИ Сервис позволяет получить рекомендации экспертов Агентства и его партнёров по доработке проекта для возможности масштабирования и тиражирования. Получить консультацию по мерам государственной поддержки, принимать участие в меро",
+      "Получить консультацию по мерам государственной поддержки, принимать участие в мероприятиях Агентства и использовать его информационные возможности.",
+      "Провести мероприятие и найти единомышленников Сеть Точек кипения — площадки коллективной работы и проведения мероприятий от Калининграда до Камчатки. Точки кипения помогают местным командам запустить и масштабировать проекты, поддерживают встречи профильных сообществ. К сервису",
+      "Точки кипения помогают местным командам запустить и масштабировать проекты, поддерживают встречи профильных сообществ."
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.25123632": {
+    "title": "Mechanism of cold fusion II: Secondary thermonuclear D-D fusion and transmutation",
+    "authors": [
+      "Fukuta, Shin'ya"
+    ],
+    "dates": [
+      {
+        "date": "2026-12-15",
+        "dateType": "Issued"
+      },
+      {
+        "date": "2026-12-13",
+        "dateType": "Updated",
+        "dateInformation": "ver.2:  date and DOI are corrected."
+      },
+      {
+        "date": "2026-12-15",
+        "dateType": "Updated",
+        "dateInformation": "ver.3: In sec. 4, the description on Fig. 8 is corrected."
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "In the Pd-D system, flickering instantaneous hot spots, including mini-explosions, occur randomly. Neutrons with the energy ranging from 1 MeV to 14 MeV are also produced. In mini-explosions, we suggest that secondary thermonuclear D-D fusion is induced by primary exothermic dislocation-annihilation fusion. This reaction can be viewed as a miniature of a thermonuclear weapon. The shock wave of heavy water molecules is likely to cause the single-step fusion of an oxygen nucleus and deuterons, leading to the transmutation to elements such as aluminium and magnesium. It is considered that high-energy particles such as neutrons and protons associated with the D-D fusion trigger various nuclear reactions, leading to a variety of elemental transformations. The Ru and Rh appear to result from nuclear reactions in which aproton is removed from a Pd nucleus, such as the (n,α) reaction. Since a high-energy particle can trigger various nuclear rea"
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.25123632",
+    "related": [
+      {
+        "relationType": "IsReferencedBy",
+        "relatedIdentifier": "10.5281/zenodo.18266917",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsReferencedBy",
+        "relatedIdentifier": "https://jcfrs.org/wordpress/wp-content/uploads/2026/08/jcf25-proceedings.pdf#page=58",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "URL"
+      },
+      {
+        "relationType": "IsReferencedBy",
+        "relatedIdentifier": "10.5281/zenodo.19292807",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.25123633",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.25239209",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.25153378",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://basis-foundation.ru/news/contests": {
+    "title": "Открытие конкурсов",
+    "excerpt": "Открытие конкурсов Подача заявок Категории: Все Открытие конкурсов Тревел-гранты Итоги/Победители События и лекции Летняя школа Интервью. Кембридж Прочие интервью Открытие конкурсов Главная / Новости / Открытие конкурсов 19 октября 2026 Открыт конкурс «Спецкурс» (осень 2026) на получение грантов для разработки новых и обновления существующих спецкурсов по математике на Механико-математическом факультете МГУ Подробнее > 19 октября 2026 Открыт конкурс на получение грантов «Спецкурс» (осень 2026) для разработки новых и обновления существующих спецкурсов по физике на Физическом факультете МГУ Подробнее > 12 октября 2026 Открываются конкурсы «Лектор» и «Семинарист» осень 2026 для преподавателей Физического факультета МГУ Подробнее > 14 сентября 2026 Открываются конкурсы стипендий 2026 для аспирантов и студентов старших курсов для Физ",
+    "links": {
+      "https://basis-foundation.ru/news/application": "Подача заявок",
+      "https://basis-foundation.ru/news/contests": "Открытие конкурсов",
+      "https://basis-foundation.ru/news/grants": "Тревел-гранты",
+      "https://basis-foundation.ru/general-competitions/": "Общие Конкурсы",
+      "https://basis-foundation.ru/summer-school/apply": "Подать заявку"
+    },
+    "facts": [
+      "Тревел-гранты"
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.19779039": {
+    "title": "Historical Data Analysis of Condensed Matter Nuclear Reactions: From Hot Fusion to Cold Fusion",
+    "authors": [
+      "林, 锦义"
+    ],
+    "dates": [
+      {
+        "date": "2026-05-27",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "This paper presents a systematic reanalysis of experimental data on condensed matter nuclear reactions over the past three decades. Based on the physical fact that deuteron wavefunctions are confined in nanoscale potential wells in condensed matter environments, this paper argues that the conventional approach of interpreting data using free-space conceptual frameworks—such as “equivalent temperature,” “kinetic energy enhancement,” and “electron screening”—constitutes a hidden category error. Through a statistical comparison of the effective fusion rate constants Γ_eff between carbon-based systems (n = 31) and metal-based systems (n = 18), this paper reveals a robust difference of about 8-fold (p < 0.001), which can be independently explained by the geometric effect of the confinement scale, indicating that the baseline fusion probability is determined by the microscopic geometry of the material. Segmented scaling law analysis further s",
+      "本文对凝聚态核反应(condensed matter nuclear reaction)三十余年来的实验数据进行系统性的再分析。基于凝聚态环境中氘核波函数被约束在纳米尺度势阱这一物理事实,本文论证:传统研究中以“等效温度”“动能增强”“电子屏蔽”等自由空间概念框架去解读数据的方法,构成一个隐蔽的范畴错误。通过对碳基体系(n=31)与金属基体系(n=18)有效聚变速率常数的统计对比,本文指出二者存在约8倍的稳健差异(p<0.001),该差异可被约束尺度的几何效应独立解释,表明聚变概率的基准由材料微观几何决定。分段尺度律分析进一步揭示,系统在体积小于临界体积时呈现超线性功率增长(α=1.28),超出后趋于线性(α=0.89),这一行为与网络相干性的空间边界条件相吻合。基于上述分析,本文提出冷核聚变与热核聚变的根本分类学差异:热核聚变依赖动能穿透库仑势垒,是确定论的、利用无序热能的“运动穿透”过程;冷核聚变依赖波函数坍缩时空间位置重合,是非确定论的、仅能利用有序能量的“存在刷新”过程,其完整反应式为 D + D + 2e⁻ → ⁴He + 2e⁻ + 相干能量,区别于热核聚变的裸核反应 D + D → ⁴He + γ。这一分类学重新定义了凝聚态核反应的理论基础和工程方向。"
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.19779039",
+    "related": [
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "10.5281/zenodo.19777347",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "10.5281/zenodo.19817101",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "10.5281/zenodo.20319268",
+        "resourceTypeGeneral": "Text",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "10.5281/zenodo.20808765",
+        "resourceTypeGeneral": "Preprint",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.20052007",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.19779040",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.20405254",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.20020206",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.20046944",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://www.epo.org/en/searching-for-patents/technical/espacenet": {
+    "title": "Espacenet - patent search | epo.org",
+    "excerpt": "Espacenet - patent search | epo.org Skip to main content Skip to footer Technical information Espacenet - patent search Overview Facebook X Linkedin Email Espacenet - patent search Image With its worldwide coverage and search features, Espacenet offers free access to information about inventions and technical developments from 1782 to today. National patent offices' databases Open Espacenet Open classic Espacenet Espacenet is accessible to beginners and experts and is updated daily. It contains data on more than 150 million patent documents from around the world. Supporting information can help you understand whether a patent has been granted and if it is still in force. You can use Espacenet to: search and find patent publications machine-translate patent documents track the progress of emerging technologies find solutions to t",
+    "links": {},
+    "facts": []
+  },
+  "https://nti.fund/": {
+    "title": "Фонд НТИ",
+    "excerpt": "Фонд НТИ 07 декабря На Конгрессе молодых ученых высоко оценили результаты работы центров компетенций НТИ 07 декабря Фонд НТИ принял участие в VI Конгрессе молодых ученых 04 декабря Фонд НТИ и Банк ПСБ подписали соглашение о сотрудничестве в научно-технологической и цифровой сфере 02 декабря Фонд НТИ продемонстрировал разработки проектов на выставке «Технологический суверенитет: кооперация науки и бизнеса» 17 ноября Два частных спутника, созданных при поддержке Фонда НТИ, выведены на орбиту 13 ноября Результаты работы Центров компетенций НТИ представили на форуме «Баркемп 20.35» в Санкт-Петербурге О фонде Учредителями Фонда НТИ является Российская Федерация в лице Минпромторга России и АНО «Платформа НТИ». На основании распоряжения Правительства РФ от 20.09.2025 №2613-р функции и полномочия учредителя Фонда НТИ переданы от Минобр",
+    "links": {
+      "https://nti.fund/about/news/?ELEMENT_ID=4502": "На Конгрессе молодых ученых высоко оценили результаты работы центров компетенций НТИ",
+      "https://nti.fund/about/news/?ELEMENT_ID=4501": "Фонд НТИ принял участие в VI Конгрессе молодых ученых",
+      "https://nti.fund/about/news/?ELEMENT_ID=4500": "Фонд НТИ и Банк ПСБ подписали соглашение о сотрудничестве в научно-технологической и цифровой сфере",
+      "https://nti.fund/about/news/?ELEMENT_ID=4497": "Фонд НТИ продемонстрировал разработки проектов на выставке «Технологический суверенитет: кооперация науки и бизнеса»",
+      "https://nti.fund/about/news/?ELEMENT_ID=4494": "Два частных спутника, созданных при поддержке Фонда НТИ, выведены на орбиту",
+      "https://nti.fund/about/news/?ELEMENT_ID=4493": "Результаты работы Центров компетенций НТИ представили на форуме «Баркемп 20.35» в Санкт-Петербурге",
+      "https://nti.fund/support/space/": "Конкурсный отбор проектов НТИ 2026 («Перспективные космические технологии и сервисы», «Искусственный интеллект»)",
+      "https://nti.fund/support/selection_2026/": "Конкурсный отбор проектов НТИ 2026 («Беспилотные авиационные системы»)"
+    },
+    "facts": [
+      "Учредителями Фонда НТИ является Российская Федерация в лице Минпромторга России и АНО «Платформа НТИ». На основании распоряжения Правительства РФ от 20.09.2025 №2613-р функции и полномочия учредителя Фонда НТИ переданы от Минобрнауки России в адрес Минпромторга России.",
+      "Фонд НТИ — проектный офис Национальной технологической инициативы, оказывает финансовую и экспертную поддержку компаниям для реализации проектов НТИ из средств федерального бюджета.",
+      "Фонд представляет вузам и научным организациям прямую грантовую поддержку для проведения исследований и обучения специалистов в области сквозных технологий.",
+      "Конкурсный отбор получателей грантов на финансовое обеспечение поддержки научно-исследовательских и опытно-конструкторских работ для обеспечения технологической независимости и глобальной конкурентоспособности российских беспилотных авиационных систем по приоритетным направлениям"
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.22850333": {
+    "title": "The Metric Trace_ A Metrological Framework for Resolving LENR Irreproducibility",
+    "authors": [
+      "Aleksander, Alekseenko"
+    ],
+    "dates": [
+      {
+        "date": "2026-09-19",
+        "dateType": "Issued"
+      },
+      {
+        "date": "2026-09-19",
+        "dateType": "Created"
+      }
+    ],
+    "year": 2026,
+    "source": "Zenodo",
+    "description": [
+      "This preprint addresses the persistent problem of LENR irreproducibility by introducing the concept of the metric trace—a history-dependent state of a sample that influences nuclear reaction rates. We propose using the Attractor Scanner (a three-channel atomic clock array) to measure the metric trace before LENR experiments, enabling prediction of outcomes. We provide a physical model linking the metric trace to materials science parameters, a metrological characterization of the Scanner, a statistical plan for a 100-sample experiment, and a falsification criterion. This transforms LENR from a hit-or-miss phenomenon into a quantifiable, predictable process. This is the third document in a three-part verification program."
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.22850333",
+    "related": [
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.22850334",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.15292781": {
+    "title": "Esperimento LENR a Gas Secco con Controllo dello Spin e Neutrini",
+    "authors": [
+      "Pulvirenti, Alessandro"
+    ],
+    "dates": [
+      {
+        "date": "2025-04-27",
+        "dateType": "Issued"
+      },
+      {
+        "date": "2025-04-27",
+        "dateType": "Accepted"
+      }
+    ],
+    "year": 2025,
+    "source": "Zenodo",
+    "description": [
+      "Questo documento propone una configurazione sperimentale per l’esplorazione delle Reazioni Nucleari a Bassa Energia (LENR) basata su un approccio a gas secco, senza utilizzo di elettroliti. Il setup include la selezione antiparallela degli spin dei protoni, il controllo del potenziale di avvicinamento e la presenza di neutrini come facilitatori della riconfigurazione energetica locale. Vengono descritte le componenti principali dell’apparato, il protocollo operativo per la calibrazione e le modalità di monitoraggio dei risultati.Il presente lavoro non entra nei dettagli teorici e si limita alla descrizione del protocollo sperimentale, con l’obiettivo di condividere liberamente una possibile via per la verifica indipendente di processi LENR."
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.15292781",
+    "related": [
+      {
+        "relationType": "IsVersionOf",
+        "relatedIdentifier": "10.5281/zenodo.15292780",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://api.datacite.org/dois/10.5281/zenodo.17396246": {
+    "title": "DYN-LENR-alpha-delta-kappa_V5.1 — Fusion froide morphodynamique dans le Champ E / Morphodynamic Cold Fusion in the E-Field",
+    "authors": [
+      "Royer, Patrick",
+      "ChatGPT-5 (IA assistante)"
+    ],
+    "dates": [
+      {
+        "date": "2025-10-20",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2025,
+    "source": "Zenodo",
+    "description": [
+      "🇫🇷 Description (FR) Ce dépôt présente la modélisation morphodynamique de la fusion froide (LENR) dans le cadre de la Dynagénèse V5.1.Le phénomène est interprété comme une transition morphodynamique du Champ E, où les attracteurs d’instabilité (δ) et de cohérence (κ) franchissent une fenêtre critique gouvernée par l’exposant universel α = 2.427. Le modèle introduit une boucle d’auto-induction expérimentale et une optimisation bayésienne séquentielle, permettant de simuler et d’ajuster les conditions d’émergence de la cohérence morphodynamique (stabilité calorimétrique, exposant AE ≈ 2.4). Les fichiers associés comprennent : les fiches manifeste et bilingue (LaTeX et PDF), les figures issues des simulations (calorimétrie, AE, convergence BO), le code Python reproductible et les séries temporelles, la licence éthique DEL — Dynagénèse Ethical Licence. Ce travail s’inscrit dans le programme global de la Dynagénèse visant à unifier les proces"
+    ],
+    "url": "https://zenodo.org/doi/10.5281/zenodo.17396246",
+    "related": [
+      {
+        "relationType": "IsSupplementTo",
+        "relatedIdentifier": "10.5281/zenodo.17340974",
+        "resourceTypeGeneral": "Text",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsVersionOf",
+        "relatedIdentifier": "10.5281/zenodo.17396245",
+        "relatedIdentifierType": "DOI"
+      }
+    ]
+  },
+  "https://basis-foundation.ru/news/itogi": {
+    "title": "Итоги/Победители",
+    "excerpt": "Итоги/Победители Подача заявок Категории: Все Открытие конкурсов Тревел-гранты Итоги/Победители События и лекции Летняя школа Интервью. Кембридж Прочие интервью Итоги/Победители Главная / Новости / Итоги/Победители 16 декабря 2026 Объявлены победители конкурса «Стипендии – Механико-математический факультет МГУ» 2026 Подробнее > 16 декабря 2026 Объявлены победители конкурса «Стипендии – Физический факультет» 2026 Подробнее > 22 июля 2026 Раздел «\"Базис\" в лицах» – интервью и видеоролики об исследованиях наших грантополучателей Подробнее > 10 июля 2026 ОБЪЯВЛЕНЫ ПОБЕДИТЕЛИ КОНКУРСА «СПЕЦКУРС» ВЕСНА 2026 НА РАЗРАБОТКУ И ОБНОВЛЕНИЕ КУРСОВ НА ФИЗИЧЕСКОМ ФАКУЛЬТЕТЕ МГУ Подробнее > 7 июля 2026 ОБЪЯВЛЕНЫ ПОБЕДИТЕЛИ КОНКУРСА «СПЕЦКУРС» ВЕСНА 2026 НА РАЗРАБОТКУ И ОБНОВЛЕНИЕ КУРСОВ НА МЕХАНИКО-МАТЕМАТИЧЕСКОМ ФАКУЛЬТЕТЕ МГУ Подробнее > 18 и",
+    "links": {
+      "https://basis-foundation.ru/news/application": "Подача заявок",
+      "https://basis-foundation.ru/news/contests": "Открытие конкурсов",
+      "https://basis-foundation.ru/news/grants": "Тревел-гранты",
+      "https://basis-foundation.ru/general-competitions/": "Общие Конкурсы",
+      "https://basis-foundation.ru/summer-school/apply": "Подать заявку"
+    },
+    "facts": [
+      "Тревел-гранты"
+    ]
+  },
+  "https://api.datacite.org/dois/10.7910/dvn/yqfzh2": {
+    "title": "Supplementary Material for “A Two-Parameter Selection Rule for LENR Host Materials: Geometric Mass Proximity and d-Band Occupancy”",
+    "authors": [
+      "Menichella, Mario",
+      "Abundo, Ugo",
+      "Galli, Federico",
+      "Parchi, Guido"
+    ],
+    "dates": [
+      {
+        "date": "2026-05-14",
+        "dateType": "Submitted"
+      },
+      {
+        "date": "2026-05-14",
+        "dateType": "Available"
+      },
+      {
+        "date": "2026",
+        "dateType": "Issued"
+      }
+    ],
+    "year": 2026,
+    "source": "Harvard Dataverse",
+    "description": [
+      "Datasets and Python source code used to generate all tables, classifications, and figures presented in the paper, including the full 83-element dataset, verification tables, and figure-generation scripts."
+    ],
+    "url": "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/YQFZH2",
+    "related": []
+  },
+  "https://i.moscow/": {
+    "title": "Московский инновационный кластер — официальный сайт",
+    "excerpt": "Московский инновационный кластер — официальный сайт close close close Спасибо! Ваша заявка принята Закрыть close Станьте участником кластера Получите доступ к возможностям: Возможность увидеть потенциальных партнеров , узнать об их продуктах, оборудовании и других возможностях. Подбор научной организации, поставщика или производителя для участия в совместных проектах. Рекомендации по взаимодействию доступны в Личном кабинете. Подбор рекомендации по кооперации с другими участниками Инновационного кластера при заполнении подробной информации об организации. Сервис семантического поиска бизнес-партнера по ключевым словам требуемой услуги или компетенции для дальнейшего взаимодействия. Стать участником chevron_right Используя сайт вы соглашаетесь на применение файлов cookie* . Вы можете запретить сохранение cookie в настройках своег",
+    "links": {},
+    "facts": []
+  },
+  "https://api.datacite.org/dois/10.7910/dvn/ssqsif": {
+    "title": "Supplementary Data and Reproducibility Package for “Does Elevated Temperature Favor High-Output LENR Regimes? Within-System and Cross-Experimental Evidence”",
+    "authors": [
+      "Menichella, Mario"
+    ],
+    "dates": [
+      {
+        "date": "2026-11-30",
+        "dateType": "Submitted"
+      },
+      {
+        "date": "2026-12-03",
+        "dateType": "Available"
+      }
+    ],
+    "year": 2026,
+    "source": "Harvard Dataverse",
+    "description": [
+      "This dataset contains the supplementary data, digitised source figures, Python code, and numerical results supporting the article “Does Elevated Temperature Favor High-Output LENR Regimes? Within-System and Cross-Experimental Evidence”. It includes the main database (91 records from twelve experimental programmes), an extended dataset covering 18 additional programmes, a data dictionary, and a README with reproducibility instructions. The package enables independent regeneration of the quantitative analyses, statistical tests, tables, and figures. The manuscript's LaTeX source is excluded pending journal publication."
+    ],
+    "url": "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/SSQSIF",
+    "related": []
+  },
+  "https://sk.ru/foundation/grants/": {
+    "error": "SSLCertVerificationError"
+  }
+}
