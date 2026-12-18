@@ -829,5 +829,64 @@
     "https://mospace.umsystem.edu/": {
       "status": "CRAWL_DELAY"
     }
+  },
+  "rscf_monitor": {
+    "sources": {
+      "RSF": {
+        "channel_checks": {
+          "https://rscf.ru/news/found/": {
+            "date": "2026-12-18",
+            "result": "NO_PUBLICATION_METADATA"
+          },
+          "https://rscf.ru/news/found/rnf-provel-kruglyy-stol-posvyashchennyy-grantam-pamyati-evgeniya-velikhova/": {
+            "date": "2026-12-18",
+            "result": "NO_RELEVANT_SAMPLE"
+          },
+          "https://rscf.ru/news/found/vystavka-razrabotok-grantopoluchateley-rnf-na-vi-kongresse-molodykh-uchenykh/": {
+            "date": "2026-12-18",
+            "result": "NO_RELEVANT_SAMPLE"
+          },
+          "https://rscf.ru/news/found/popechitelskiy-sovet-rnf-opredelil-prioritety-deyatelnosti-fonda-na-2027-2029-gody/": {
+            "date": "2026-12-18",
+            "result": "NO_RELEVANT_SAMPLE"
+          },
+          "https://rscf.ru/news/found/vyshel-vtoroy-vypusk-nauchno-populyarnogo-videoproekta-rnf-i-nauka-mail-po-spirali-otkrytiy/": {
+            "date": "2026-12-18",
+            "result": "NO_RELEVANT_SAMPLE"
+          },
+          "https://rscf.ru/news/found/pobediteli-konkursa-telekanala-nauka-i-rnf-snimay-nauku-predstavili-svoi-issledovaniya-i-razrabotki-/": {
+            "date": "2026-12-18",
+            "result": "NO_RELEVANT_SAMPLE"
+          }
+        },
+        "checked": "2026-12-18",
+        "attempted_at": "2026-12-18T07:08:34.344710+00:00",
+        "code": "NO_RELEVANT_SAMPLE",
+        "failures": 1,
+        "retry": "2026-12-19",
+        "metrics": {
+          "parsed": 5,
+          "invalid_date_or_link": 0
+        },
+        "totals": {
+          "parsed": 5
+        }
+      }
+    },
+    "channels": {},
+    "items": {},
+    "cycles": [
+      {
+        "attempted": 1,
+        "errors": 1,
+        "completed_at": "2026-12-18T07:08:34.345015+00:00",
+        "date": "2026-12-18",
+        "seconds": 23.9,
+        "requests": 7,
+        "ai_requests": 0
+      }
+    ],
+    "discovered": [],
+    "updated_at": "2026-12-18T07:08:34.345015+00:00"
   }
 }
