@@ -229,6 +229,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
         seen = set()
         found = []
+        rscf_sample = []
         method = None
         error = 'NO_PUBLICATION_METADATA'
         verified_endpoint = None
@@ -258,6 +259,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     if item['title'] and item.get('date') and item['date'][:10]<=today:
                         valid.append(item)
                 metrics['invalid_date_or_link'] += len(rows)-len(valid)
+                if sid=='RSF':
+                    rscf_sample.extend(item for item in valid if directory.host(item['url'])=='rscf.ru')
                 if valid:
                     error='NO_RELEVANT_SAMPLE'
                 if not rows and kind in ('RSS','API'):
@@ -301,6 +304,14 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 error = 'FETCH_OR_PARSE_FAILED'
             errors.append(error)
             remember_channel(status,candidate,today,result=error)
+        if sid=='RSF' and not method and len({item['url'] for item in rscf_sample}) >= 2:
+            # This official archive has a separate thematic gate. A current
+            # sample can prove the parser even when it contains no open call.
+            method = 'HTML'
+            verified_endpoint = source['funding_endpoint']
+            found = rscf_sample
+            remember_channel(status,verified_endpoint,today,result='VERIFIED',method=method,
+                             endpoint=verified_endpoint,records=len(rscf_sample))
         status['checked'] = today
         status['attempted_at'] = datetime.now(timezone.utc).isoformat()
         counters['attempted'] += 1
