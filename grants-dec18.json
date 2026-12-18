@@ -430,5 +430,199 @@
   },
   "https://solidstatefusion.org/grants/": {
     "status": "CRAWL_DELAY"
+  },
+  "patent_verification": {
+    "US20250022619A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202500226191",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250022619A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20250022619A1 - Device and process for generating heat energy using low-energy nuclear reaction - Google Patents"
+      }
+    ],
+    "US20250116423A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202501164231",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250116423A1/fr",
+        "status": 200,
+        "verified": true,
+        "title": "US20250116423A1 - Heat-generating device and boiler - Google Patents"
+      }
+    ],
+    "US20250123029A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202501230291",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250123029A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20250123029A1 - Heat generation device and heat generation element cooling method - Google Patents"
+      }
+    ],
+    "US20250146715A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202501467151",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250146715A1/ja",
+        "status": 200,
+        "verified": true,
+        "title": "US20250146715A1 - Heat utilization system and heat generating device - Google Patents"
+      }
+    ],
+    "JP2025085488A": [
+      {
+        "url": "https://patents.google.com/patent/JP2025085488A/ja",
+        "status": 200,
+        "verified": true,
+        "title": "JP2025085488A - 過剰熱起電力発生方法 - Google Patents"
+      }
+    ],
+    "JP2025089417A": [
+      {
+        "url": "https://patents.google.com/patent/JP2025089417A/ja",
+        "status": 200,
+        "verified": true,
+        "title": "JP2025089417A - 元素変換用固体核融合工程 - Google Patents"
+      }
+    ],
+    "JP2025096368A": [
+      {
+        "url": "https://patents.google.com/patent/JP2025096368A/ja",
+        "status": 200,
+        "verified": true,
+        "title": "JP2025096368A - 共振励起型固体核融合装置と元素変換用固体核融合工程 - Google Patents"
+      }
+    ],
+    "US20250218610A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202502186101",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250218610A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20250218610A1 - Nano-Engineered Materials for LENR - Google Patents"
+      }
+    ],
+    "JP2025156484A": [
+      {
+        "url": "https://patents.google.com/patent/JP2025156484A/en",
+        "status": 200,
+        "verified": true,
+        "title": "JP2025156484A - Method and apparatus for controlling low-energy nuclear reactions - Google Patents"
+      }
+    ],
+    "US20250369653A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202503696531",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250369653A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20250369653A1 - Heating system and methods - Google Patents"
+      }
+    ],
+    "WO2025253127A1": [
+      {
+        "url": "https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2025253127",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://patents.google.com/patent/WO2025253127A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "WO2025253127A1 - Improvements in and relating to isotope production - Google Patents"
+      }
+    ],
+    "US20250378969A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202503789691",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20250378969A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20250378969A1 - Systems and methods for nuclear fusion - Google Patents"
+      }
+    ],
+    "CA3286696A1": [
+      {
+        "url": "https://patents.google.com/patent/CA3286696A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "CA3286696A1 - Heat generating device and heat generating method - Google Patents"
+      }
+    ],
+    "WO2026028231A2": [
+      {
+        "url": "https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026028231",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://patents.google.com/patent/WO2026028231A2/en",
+        "status": 200,
+        "verified": true,
+        "title": "WO2026028231A2 - Apparatus for producing energy, and method for using the apparatus - Google Patents"
+      }
+    ],
+    "US20260371446A1": [
+      {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/202603714461",
+        "status": "ROBOTS_UNVERIFIED"
+      },
+      {
+        "url": "https://www.uspto.gov/patents",
+        "status": "UNCONFIRMED"
+      },
+      {
+        "url": "https://patents.google.com/patent/US20260371446A1/en",
+        "status": 200,
+        "verified": true,
+        "title": "US20260371446A1 - Heat generating device and heat generating method - Google Patents"
+      }
+    ]
   }
 }
