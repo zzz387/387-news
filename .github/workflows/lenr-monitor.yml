@@ -1,15 +1,17 @@
 name: 387 News — LENR collection
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
-  verify-live:
+  public-evidence:
     if: github.ref == 'refs/heads/codex/lenr-evidence'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python -m pip install playwright
-      - run: python scripts/lenr/live_check.py
+      - run: python -m pip install beautifulsoup4
+      - run: python -m scripts.lenr.dec18_evidence
+      - run: |
+          git add dec18-results.json
+          git -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save public LENR metadata for editorial review'
+          git push origin HEAD:refs/heads/codex/lenr-evidence
