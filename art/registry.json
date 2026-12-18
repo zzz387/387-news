@@ -58750,6 +58750,545 @@
           "api.artic.edu"
         ]
       }
+    },
+    "663af158202f310777693bf5f68bb5f4925eb692da1e95cb40535790e733d01f": {
+      "genre": "Минималистичная живопись",
+      "at": "2026-12-18T09:08:05.237267+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 41,
+        "smk/minimalism": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Minimalism",
+        "pages": {
+          "aic": 17,
+          "cleveland": 41,
+          "smk/minimalism": 25
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "ac02d07bdfab4314305fdf19f6e874311dd0e9c4f89725e9d014c90f1be00a20": {
+      "genre": "Супрематизм",
+      "at": "2026-12-18T09:08:12.599722+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 15,
+        "cleveland": 41,
+        "smk/suprematism": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Suprematism",
+        "pages": {
+          "aic": 15,
+          "cleveland": 41,
+          "smk/suprematism": 25
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "18cf5bc0068cd6e3fe576fc2d8be29435470dccaa55ac7b40f1aedc7717b07b7": {
+      "genre": "Сюрреализм",
+      "at": "2026-12-18T09:08:19.897924+00:00",
+      "next_page": 3,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 45,
+        "smk/surrealism": 29
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Surrealism",
+        "pages": {
+          "aic": 17,
+          "cleveland": 45,
+          "smk/surrealism": 29
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "547e8c73fb8b3b9c05f1d3cbc7675aa7792754378c8e7709a693bbda1fceee2b": {
+      "genre": "Экспрессионизм",
+      "at": "2026-12-18T09:08:27.196021+00:00",
+      "next_page": 3,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 45,
+        "smk/expressionism": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Expressionism",
+        "pages": {
+          "aic": 17,
+          "cleveland": 45,
+          "smk/expressionism": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c5cd082f2da96f7a7324c51093075ea29c45f74322c166d36e6bea4c659b93d1": {
+      "genre": "Футуризм",
+      "at": "2026-12-18T09:08:34.680117+00:00",
+      "next_page": 3,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 45,
+        "smk/futurism": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Futurism",
+        "pages": {
+          "aic": 17,
+          "cleveland": 45,
+          "smk/futurism": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "e63f698b3f5ef5236c033c22659bd5c56f3d3e42eceb25f9cebcdf8981010ed8": {
+      "genre": "Геометрическая абстракция",
+      "at": "2026-12-18T09:08:42.202826+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 45,
+        "smk/geometricabstraction": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Geometric abstraction",
+        "pages": {
+          "aic": 17,
+          "cleveland": 45,
+          "smk/geometricabstraction": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "3b2ecdb7760fd9c75bf131d294f20d6605ad748f04f7257fc0d6224ec22f72b3": {
+      "genre": "Метафизическая живопись",
+      "at": "2026-12-18T09:08:49.465261+00:00",
+      "next_page": 3,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 45,
+        "smk/metaphysical": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Metaphysical",
+        "pages": {
+          "aic": 17,
+          "cleveland": 45,
+          "smk/metaphysical": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "089d76f5db390ccdc1b437cb28d991dbe9bf4142e17e446c7b621404be66967d": {
+      "genre": "Коллаж",
+      "at": "2026-12-18T09:08:58.776402+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 11,
+        "cleveland": 43,
+        "smk/collage": 23
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Collage",
+        "pages": {
+          "aic": 11,
+          "cleveland": 43,
+          "smk/collage": 23
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "ac3b4e9c2b4ba0a427d82ed2ebbb6a1fd16c8c3bd58dccb6743dda51b4bac7e6": {
+      "genre": "Ар-нуво",
+      "at": "2026-12-18T09:09:08.049693+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 45,
+        "smk/artnouveau": 27,
+        "smk/jugendstil": 27,
+        "smk/skønvirke": 27,
+        "aic": 11
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Art Nouveau",
+        "pages": {
+          "cleveland": 45,
+          "smk/artnouveau": 27,
+          "smk/jugendstil": 27,
+          "smk/skønvirke": 27,
+          "aic": 11
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "cf5367ccc79aacd73c285e1db1b4c2f70b6758313c2f4fd5766fbd05d0e0a598": {
+      "genre": "Романтизм",
+      "at": "2026-12-18T09:09:16.334434+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 16,
+        "cleveland": 43,
+        "smk/romanticism": 27,
+        "smk/romantik": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Romanticism",
+        "pages": {
+          "aic": 16,
+          "cleveland": 43,
+          "smk/romanticism": 27,
+          "smk/romantik": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "3df2efa035b0e1b6b93189980bbb7c34118d92ca0504c80476efefe7d73ce8f3": {
+      "genre": "Конструктивизм",
+      "at": "2026-12-18T09:09:26.680561+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 15,
+        "cleveland": 45,
+        "smk/constructivism": 27,
+        "smk/constructivist": 27,
+        "smk/konstruktivisme": 27,
+        "smk/konstruktivistisk": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Constructivism",
+        "pages": {
+          "aic": 15,
+          "cleveland": 45,
+          "smk/constructivism": 27,
+          "smk/constructivist": 27,
+          "smk/konstruktivisme": 27,
+          "smk/konstruktivistisk": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "f66e565b5b39c1876306a98ffae41a8f7220cb0f2e68c5be16a94ee75d7dddfc": {
+      "genre": "Символизм",
+      "at": "2026-12-18T09:09:33.991586+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 12,
+        "cleveland": 41,
+        "smk/symbolism": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Symbolism",
+        "pages": {
+          "aic": 12,
+          "cleveland": 41,
+          "smk/symbolism": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "330f4666694faeb9eef9b14524ff61c19a754429e78f34b18d573de84c989526": {
+      "genre": "Индустриальная графика",
+      "at": "2026-12-18T09:09:41.451135+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 41,
+        "smk/industrial": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Industrial",
+        "pages": {
+          "aic": 17,
+          "cleveland": 41,
+          "smk/industrial": 27
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "00118de0e0d5f25d0f2b8c44c0e8a9cfa7a3338ddf32caaa1a0439603ee2838f": {
+      "genre": "Кубизм",
+      "at": "2026-12-18T09:09:53.952545+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 41,
+        "smk/cubism": 27,
+        "smk/juangris": 27,
+        "smk/kubisme": 27,
+        "aic": 9
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Cubism",
+        "pages": {
+          "cleveland": 41,
+          "smk/cubism": 27,
+          "smk/juangris": 27,
+          "smk/kubisme": 27,
+          "aic": 9
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "eccc4e9715f9220f598378b46604d56ba36a1a32365d536fd31e5a6828ce0bd5": {
+      "genre": "Ар-деко",
+      "at": "2026-12-18T09:10:03.572865+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 11,
+        "cleveland": 39,
+        "smk/artdeco": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Art Deco",
+        "pages": {
+          "aic": 11,
+          "cleveland": 39,
+          "smk/artdeco": 25
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "cd83a65b4d75948b70365f4d1e16d74173d99944e97d170d158860b1e78c5065": {
+      "genre": "Плакатная графика",
+      "at": "2026-12-18T09:10:10.854542+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 35,
+        "smk/poster": 21
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Poster",
+        "pages": {
+          "aic": 4,
+          "cleveland": 35,
+          "smk/poster": 21
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "b3fa93634cc44db80f805ec56d7dda21c473993944f4bc164831b4f79fc3448b": {
+      "genre": "Историческая живопись",
+      "at": "2026-12-18T09:10:18.326398+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 15,
+        "cleveland": 41,
+        "smk/historypainting": 25
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "History painting",
+        "pages": {
+          "aic": 15,
+          "cleveland": 41,
+          "smk/historypainting": 25
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "10f77002e8eb438d4c562d586174187eadf520d61bba11df3d27a9f456b0a81b": {
+      "genre": "Импрессионизм",
+      "at": "2026-12-18T09:10:32.247775+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "smk/impressionism": 7,
+        "cleveland": 35
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_DISCOVERY_BUDGET",
+      "retry_after": "2026-12-18T15:07:58.704962+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "ART_DISCOVERY_BUDGET"
+      ],
+      "next_search": {
+        "query": "Impressionism",
+        "pages": {
+          "aic": 5,
+          "smk/impressionism": 7,
+          "cleveland": 35
+        },
+        "retry_after": "2026-12-18T15:07:58.704962+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -59717,6 +60256,26 @@
       "issue_id": "2026-12-17",
       "genre": "Метафизическая живопись",
       "queued_at": "2026-12-17"
+    },
+    "2026-12-18/impressionism": {
+      "issue_id": "2026-12-18",
+      "genre": "Импрессионизм",
+      "queued_at": "2026-12-18"
+    },
+    "2026-12-18/industrial": {
+      "issue_id": "2026-12-18",
+      "genre": "Индустриальная графика",
+      "queued_at": "2026-12-18"
+    },
+    "2026-12-18/watercolor": {
+      "issue_id": "2026-12-18",
+      "genre": "Акварель",
+      "queued_at": "2026-12-18"
+    },
+    "2026-12-18/collage": {
+      "issue_id": "2026-12-18",
+      "genre": "Коллаж",
+      "queued_at": "2026-12-18"
     }
   },
   "topup_done": {
