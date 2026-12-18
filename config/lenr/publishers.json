@@ -1,0 +1,125 @@
+{
+  "aliases": {
+    "FUND-RSF": "RSF",
+    "European Journal of Applied Physics": "EJP",
+    "news.newenergytimes.net": "NET",
+    "Interesting Engineering": "HF7EB48F485",
+    "Keizaikai": "HE053105F9F",
+    "Preprints.org": "PRE",
+    "Research Square": "H213802DAB1"
+  },
+  "publishers": [
+    [
+      "BULEF",
+      "BulEF",
+      "Electrical Engineering Faculty Conference",
+      "https://bulef.org/",
+      "BG",
+      "Конференции"
+    ],
+    [
+      "JPSI",
+      "JPSI",
+      "Journal of the Physical Society of Indonesia",
+      "https://journal.fisika.or.id/index.php/jpsi",
+      "ID",
+      "Научные журналы"
+    ],
+    [
+      "JNTAS",
+      "JNTAS",
+      "Journal of Nuclear Technology in Applied Science",
+      "https://www.acspublisher.com/journals/index.php/jntas",
+      null,
+      "Научные журналы"
+    ],
+    [
+      "JPSOS",
+      "JPSOS",
+      "Journal of Physics & Optics Sciences",
+      "https://srcpublishers.com/physics-optics-sciences-jpsos/",
+      null,
+      "Научные журналы"
+    ],
+    [
+      "SCIENCEOPEN",
+      "ScienceOpen",
+      "ScienceOpen",
+      "https://www.scienceopen.com/",
+      "DE",
+      "Библиография и репозитории"
+    ],
+    [
+      "NEEA",
+      "New Energy Exploitation and Application",
+      "New Energy Exploitation and Application",
+      "https://ojs.ukscip.com/index.php/neea",
+      null,
+      "Научные журналы"
+    ],
+    [
+      "ECS-MA",
+      "ECS Meeting Abstracts",
+      "ECS Meeting Abstracts",
+      "https://iopscience.iop.org/journal/2151-2043",
+      "US",
+      "Научные журналы"
+    ],
+    [
+      "NJASR",
+      "Novel Journal of Applied Sciences Research",
+      "Novel Journal of Applied Sciences Research",
+      "https://mkscienceset.com/",
+      null,
+      "Научные журналы"
+    ],
+    [
+      "PRE-RU",
+      "Препринты.ру",
+      "Препринты.ру",
+      "https://preprints.ru/",
+      "RU",
+      "Библиография и репозитории"
+    ],
+    [
+      "VANT-KIPT",
+      "Вопросы атомной науки и техники",
+      "Вопросы атомной науки и техники",
+      "https://vant.kipt.kharkov.ua/",
+      "UA",
+      "Научные журналы"
+    ],
+    [
+      "ICEST",
+      "ICEST",
+      "International Scientific Conference on Information, Communication and Energy Systems and Technologies",
+      "https://icestconf.org/",
+      null,
+      "Конференции"
+    ],
+    [
+      "AUTHOREA",
+      "Authorea",
+      "Authorea",
+      "https://www.authorea.com/",
+      "US",
+      "Библиография и репозитории"
+    ],
+    [
+      "CRC-PRESS",
+      "CRC Press",
+      "CRC Press",
+      "https://www.routledge.com/crcpress",
+      null,
+      "Прочие"
+    ],
+    [
+      "YOKOHAMA",
+      "Город Иокогама",
+      "Город Иокогама",
+      "https://www.city.yokohama.lg.jp/",
+      "JP",
+      "Государственные программы"
+    ]
+  ]
+}

@@ -76,7 +76,7 @@ class LenrTests(unittest.TestCase):
             (root/'index.html').write_text('<html><body>Main</body></html>')
             (root/'favicon.svg').write_text('<svg/>')
             (root/'assets').mkdir()
-            for file in ('style.css','lenr.css','lenr.js'):
+            for file in ('style.css','lenr.css','lenr.js','lenr-sources.js'):
                 (root/'assets'/file).touch()
             publish.render(root,{})
             output=site_checks.package(root,Path(temp)/'public')
@@ -182,3 +182,32 @@ class LenrTests(unittest.TestCase):
         self.assertFalse(state['metadata_queue'])
         self.assertEqual(import_records.merge(state,[article]),0)
         self.assertIsNone(monitor.relevance(dict(title='Liquid epoxidized natural rubber (LENR)',description=''),monitor.registry()))
+
+    def test_waiting_candidates_and_recheck_get_separate_slots(self):
+        rows = [dict(source_id=sid,stage='QUALIFY',priority=priority)
+                for sid,priority in [('p1','P1'),('p3','P3'),('old','P3'),('recent','P1'),('live','P3')]]
+        states = {'old':{'checked':'2026-11-18'},'recent':{'checked':'2026-12-17'},
+                  'live':{'active':True,'success':'2026-12-17'}}
+        first = monitor.rotation(rows,states,'2026-12-18',1,1)
+        self.assertEqual([row['source_id'] for row in first],['live','p1','old'])
+        states['p1'] = {'checked':'2026-12-18','retry':'2026-12-19'}
+        self.assertEqual(monitor.rotation(rows,states,'2026-12-18',1,1)[1]['source_id'],'p3')
+
+    def test_reconciled_directory_and_spreadsheet(self):
+        from zipfile import ZipFile
+        from scripts.lenr import sources
+        data = monitor.registry()
+        rows = monitor.source_rows(data)
+        self.assertEqual(sum(sources.host(r.get('url'))=='rscf.ru' for r in rows),1)
+        state={'items':{'id':dict(source='FUND-RSF',date='2026-01-03')}}
+        sources.canonicalize(state,sources.publisher_registry()[1])
+        self.assertEqual(state['items']['id']['source'],'RSF')
+        self.assertEqual(state['items']['id']['legacy_source'],'FUND-RSF')
+        catalog=sources.directory(rows,data['reference_hosts'],list(state['items'].values()),{})
+        self.assertFalse(any('code' in item for item in catalog['sources']))
+        self.assertEqual(next(r for r in catalog['sources'] if r['id']=='RSF')['year2026'],1)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)
+            sources.export(path,catalog)
+            with ZipFile(path/'sources.xlsx') as workbook:
+                self.assertIn('Российский научный фонд',workbook.read('xl/worksheets/sheet1.xml').decode())
