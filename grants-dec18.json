@@ -836,7 +836,10 @@
         "channel_checks": {
           "https://rscf.ru/news/found/": {
             "date": "2026-12-18",
-            "result": "NO_PUBLICATION_METADATA"
+            "result": "VERIFIED",
+            "method": "HTML",
+            "endpoint": "https://rscf.ru/news/found/",
+            "records": 5
           },
           "https://rscf.ru/news/found/rnf-provel-kruglyy-stol-posvyashchennyy-grantam-pamyati-evgeniya-velikhova/": {
             "date": "2026-12-18",
@@ -860,33 +863,99 @@
           }
         },
         "checked": "2026-12-18",
-        "attempted_at": "2026-12-18T07:08:34.344710+00:00",
-        "code": "NO_RELEVANT_SAMPLE",
-        "failures": 1,
-        "retry": "2026-12-19",
+        "attempted_at": "2026-12-18T07:10:34.737758+00:00",
+        "active": true,
+        "success": "2026-12-18",
+        "method": "HTML",
+        "failures": 0,
+        "retry": "",
+        "code": "NEW_ITEMS",
+        "last_success_at": "2026-12-18T07:10:34.737769+00:00",
+        "verified_endpoint": "https://rscf.ru/news/found/",
+        "last_publication": "2026-12-17T15:55:00+00:00",
         "metrics": {
           "parsed": 5,
-          "invalid_date_or_link": 0
+          "invalid_date_or_link": 0,
+          "detected": 5,
+          "relevant": 2,
+          "saved": 2,
+          "out_of_scope": 3
         },
         "totals": {
-          "parsed": 5
+          "parsed": 5,
+          "detected": 5,
+          "relevant": 2,
+          "saved": 2,
+          "out_of_scope": 3
         }
       }
     },
     "channels": {},
-    "items": {},
+    "items": {
+      "f518336f52ad9be6005ec323": {
+        "title": "РНФ провел круглый стол, посвященный грантам памяти Евгения Велихова",
+        "url": "https://rscf.ru/news/found/rnf-provel-kruglyy-stol-posvyashchennyy-grantam-pamyati-evgeniya-velikhova/",
+        "date": "2026-12-15T15:30:00+00:00",
+        "description": "11 декабря Российский научный фонд провел круглый стол, в ходе которого победители конкурса грантов памяти выдающегося русского ученого Евгения Павловича Велихова представили свои проекты и промежуточные результаты. Модератором мероприятия выступил помощник Президента РФ, председатель Попечительского совета РНФ Андрей Фурсенко.",
+        "source": "RSF",
+        "discovery_source": "RSF",
+        "country": "RU",
+        "language": "ru",
+        "detected": "2026-12-18",
+        "relevance": "C",
+        "tags": [
+          "Финансирование"
+        ],
+        "type": "Грантовый конкурс",
+        "entities": [],
+        "grant": true,
+        "annotation": "SOURCE_METADATA",
+        "historical": false,
+        "researchers": [],
+        "funding_scope": "RELATED",
+        "status": "не установлено",
+        "id": "f518336f52ad9be6005ec323"
+      },
+      "2fe5e6699012c329a1c21e57": {
+        "title": "Выставка разработок грантополучателей РНФ на VI Конгрессе молодых ученых",
+        "url": "https://rscf.ru/news/found/vystavka-razrabotok-grantopoluchateley-rnf-na-vi-kongresse-molodykh-uchenykh/",
+        "date": "2026-12-17T15:55:00+00:00",
+        "description": "На VI Конгрессе молодых ученых на стенде РНФ были представлены разработки ученых, работающих при поддержке Фонда. Исследования выполнены в рамках конкурсов фундаментальных проектов, а также конкурсов грантов памяти Евгения Велихова.",
+        "source": "RSF",
+        "discovery_source": "RSF",
+        "country": "RU",
+        "language": "ru",
+        "detected": "2026-12-18",
+        "relevance": "C",
+        "tags": [
+          "Технологические разработки",
+          "Финансирование"
+        ],
+        "type": "Грантовый конкурс",
+        "entities": [],
+        "grant": true,
+        "annotation": "SOURCE_METADATA",
+        "historical": false,
+        "researchers": [],
+        "funding_scope": "RELATED",
+        "status": "не установлено",
+        "id": "2fe5e6699012c329a1c21e57"
+      }
+    },
     "cycles": [
       {
         "attempted": 1,
-        "errors": 1,
-        "completed_at": "2026-12-18T07:08:34.345015+00:00",
+        "checked": 1,
+        "detected": 5,
+        "new": 2,
+        "completed_at": "2026-12-18T07:10:34.741080+00:00",
         "date": "2026-12-18",
-        "seconds": 23.9,
+        "seconds": 16.0,
         "requests": 7,
         "ai_requests": 0
       }
     ],
     "discovered": [],
-    "updated_at": "2026-12-18T07:08:34.345015+00:00"
+    "updated_at": "2026-12-18T07:10:34.741080+00:00"
   }
 }
