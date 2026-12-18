@@ -1,52 +1,46 @@
 from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 from pathlib import Path
-import json,re
-from urllib.parse import urljoin,urlsplit
+import json,re,subprocess
+from urllib.parse import urlsplit
 from . import network
-CANDIDATES={
- 'basis-foundation.ru':['https://basis-foundation.ru/news/contests','https://basis-foundation.ru/general-competitions/theorphysics/research-grants/application','https://basis-foundation.ru/news/itogi'],
- 'www.rscf.ru':['https://www.rscf.ru/contests/?status=acceptance','https://www.rscf.ru/contests/velikhov/','https://www.rscf.ru/contests/'],
- 'nti.fund':['https://nti.fund/about/news/','https://nti.fund/'],
- 'fpi.gov.ru':['https://fpi.gov.ru/page154552536.html'],
- 'asi.ru':['https://asi.ru/','https://asi.ru/news/207819/'],
- 'solidstatefusion.org':['https://solidstatefusion.org/grants/'],
-}
-expected=re.compile(r'заяв|202[567]|грант|открыт|физик|соревнован|материал|funding|proposal|solicitation|deadline',re.I)
-def clean(s, length=360):
-    return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}', '', ' '.join(s.split()))[:length]
-def run(host):
+network.MIME+=('application/pdf',)
+data=json.load(open('config/lenr/registry.json'))
+def clean(s):return re.sub(r'\S+@\S+|https?://\S+|[\w/+=-]{52,}', '', ' '.join(s.split()))[:460]
+def verify(p):
+    number=p['publication_number']
+    if number.startswith('US'):
+        roots=['https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/'+re.sub(r'\D','',number),'https://www.uspto.gov/patents']
+    elif number.startswith('WO'):
+        roots=['https://patentscope.wipo.int/search/en/detail.jsf?docId='+number[:-2]]
+    else: roots=[]
+    roots.append(p['url'])
     client=network.Client()
-    results={}
-    q=list(CANDIDATES[host])
-    visited=set()
-    while q and len(visited)<18:
-        u=q.pop(0)
-        if u in visited:continue
-        visited.add(u)
+    results=[]
+    for u in roots:
         try:
-            end,_,_,body=client.get(u)
-            doc=BeautifulSoup(body,'html.parser')
-            for n in doc.select('style,script,nav,header,footer,noscript,form'):n.decompose()
-            paragraphs=[clean(x.get_text(' ',strip=True)) for x in doc.select('h1,h2,h3,p,td,li,time,article') if expected.search(x.get_text(' ',strip=True))][:32]
-            links={}
-            for a in doc.select('a[href]'):
-                try:loc=network.url(urljoin(end,a['href']))
-                except network.FetchError:continue
-                if urlsplit(loc).hostname!=urlsplit(end).hostname:continue
-                title=clean(a.get_text(' ',strip=True),170)
-                parent=clean(a.parent.get_text(' ',strip=True),350)
-                if expected.search(title) or expected.search(parent):
-                    links[loc]=[title,parent]
-                    if (host=='basis-foundation.ru' and re.search(r'/news/[^/]+/|^https://basis-foundation.ru/news/[^/]+\d',loc)
-                            and re.search('физик|теор',parent,re.I) and not re.search('faq|application|math',loc)):
-                        q.append(loc)
-            results[u]={'status':'READ','title':clean(doc.title.get_text()) if doc.title else '',
-                        'facts':list(dict.fromkeys(paragraphs)), 'links':dict(list(links.items())[:65])}
+            end,code,head,body=client.get(u)
+            if 'pdf' in head.get('content-type','') and body.startswith(b'%PDF'):
+                page=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=body,capture_output=True,timeout=10).stdout.decode(errors='replace')
+                if re.sub(r'\D','',number) not in re.sub(r'\D','',page[:1600]):raise ValueError('PATENT_NUMBER_NOT_FOUND')
+                root=page.upper().split('ABSTRACT',1)[0]
+                results.append(dict(url=end,status=code,verified=True,header=clean(root)))
+                break
+            soup=BeautifulSoup(body,'html.parser')
+            meta={t.get('scheme') or t.get('name'):t.get('content') for t in soup.select('meta[content]')}
+            title=soup.title.get_text() if soup.title else ''
+            if number in title.replace(' ','') or number in str(meta.get('publicationNumber','')):
+                results.append(dict(url=end,status=code,verified=True,title=clean(title)))
+                break
+            results.append(dict(url=end,status='UNCONFIRMED'))
         except Exception as exc:
-            results[u]={'status':str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__}
-    return results
-with ThreadPoolExecutor(4) as pool:
-    results={url:r for batch in pool.map(run,CANDIDATES) for url,r in batch.items()}
-Path('grants-dec18.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+            results.append(dict(url=u,status=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__))
+    return number,results
+candidates=[p for p in data['patents'] if p['publication_date'][:4] in ('2025','2026')]
+with ThreadPoolExecutor(max_workers=2) as pool:
+    results=dict(pool.map(verify,candidates))
+p=Path('grants-dec18.json')
+data=json.loads(p.read_text())
+data['patent_verification']=results
+p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
 
