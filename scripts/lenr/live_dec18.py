@@ -1,0 +1,61 @@
+from playwright.sync_api import sync_playwright
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+from io import BytesIO
+import json,shutil
+URL='https://387.su'
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+    page=browser.new_page(viewport={'width':390,'height':844})
+    errors=[]
+    page.on('pageerror',lambda e: errors.append(type(e).__name__))
+    page.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).hostname=='387.su' else route.abort())
+    page.set_default_timeout(10000)
+    def visit(path):
+        result=page.goto(path if path.startswith(URL) else URL+path,wait_until='domcontentloaded')
+        assert result.ok
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
+    catalog=page.request.get(URL+'/lenr/data/sources.json').json()
+    manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
+    assert manifest['total']>=234
+    assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
+    visit('/lenr/')
+    assert page.locator('#source-panel').is_hidden()
+    page.click('#source-toggle')
+    assert page.locator('#source-toggle').inner_text()==f'Источники ({len(catalog["sources"])}) ▴'
+    page.fill('#source-panel input','Российский научный фонд')
+    page.wait_for_selector('.source-entry')
+    assert page.locator('.source-entry a[target=_blank]').count()==1
+    assert page.locator('.source-entry a[target=_blank]').first.get_attribute('href').endswith('rscf.ru/')
+    page.locator('.source-entry a').last.click()
+    page.wait_for_selector('article')
+    assert 'source_id=RSF' in page.url
+    assert page.evaluate("Array.from(document.querySelectorAll('article')).every(x=>x.querySelectorAll('a').length===1 && x.lastElementChild.textContent==='Первоисточник →')")
+    visit('/lenr/sources/')
+    page.wait_for_selector('.source-list details')
+    page.select_option('#source-panel [name=status]','Мониторинг работает')
+    assert page.locator('.source-entry').count()==sum(x['status']=='Мониторинг работает' for x in catalog['sources'])
+    with ZipFile(BytesIO(page.request.get(URL+'/lenr/data/sources.xlsx').body())) as z:
+        assert 'Источники LENR' in z.read('xl/workbook.xml').decode()
+    assert page.request.get(URL+'/lenr/data/sources.csv').ok
+    count=0
+    for route in ('/lenr/','/lenr/grants/'):
+        visit(route)
+        page.wait_for_selector('article')
+        links=page.locator('.lenr-archive a').evaluate_all('(links)=>links.map(a=>a.href)')
+        for link in links:
+            visit(link)
+            page.wait_for_selector('article')
+        count+=len(links)
+    for route in ('/lenr/stats/','/adm/','/lenr/sources/'):
+        visit(route)
+        assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, nofollow'
+    visit('/adm/')
+    page.wait_for_function('document.querySelector("#publication").textContent.includes("Публикация проверена")')
+    page.set_viewport_size(dict(width=1440,height=900))
+    visit('/lenr/?q=ниобий')
+    page.wait_for_selector('article')
+    assert not errors,errors
+    print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed')))
+    browser.close()
+
