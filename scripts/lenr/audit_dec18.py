@@ -18,7 +18,7 @@ def bucket(row):
     domain='.'.join(parts[-3:] if len(parts)>2 and parts[-2] in ('co','org','ac','gov','edu') else parts[-2:])
     return int(hashlib.sha256(domain.encode()).hexdigest()[:8],16)%6
 rows=[row for row in all_rows if row['source_id'] not in active and row['stage'] in monitor.DUE and bucket(row)==index]
-print(json.dumps(dict(group=index,assigned=len(rows)),flush=True))
+print(json.dumps(dict(group=index,assigned=len(rows))), flush=True)
 with patch.object(monitor,'source_rows',return_value=rows):
     monitor.collect(Path(f'audit-{index}.json'),maximum_seconds=1430,candidate_limit=len(rows),retry_limit=0)
 
