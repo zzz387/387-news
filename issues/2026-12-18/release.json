@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-18",
+  "number": 55,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "4220868a60d663a090457fb282ca3cbb26ace56b10950e418a420f73948d5836",
+      "markdown": "96e148c7140ee1c1e9d663f51d175ed0c369aae703048e1a26569c6f69c8ffb8"
+    },
+    "feature-02": {
+      "html": "b14a957e78913ff4e2334990c970453a4d6eeca586f99a040a1343a6833457b3",
+      "markdown": "3510435dc416965bf938d84b2d8b5dc6b6627c7bbd8729cac1f6373c1446d96a"
+    },
+    "feature-03": {
+      "html": "090c3d0e7ae17002a59337c6213ccd2855431abc138641503352a98a3b7ac4d5",
+      "markdown": "a3312222e40998bdc73ae8653f9d6612081d71616c937baebc3a02db410feddb"
+    },
+    "feature-04": {
+      "html": "6b17ca0d64f55b504955468009ae748d8de2dde57c6544d3d1a28476d731d379",
+      "markdown": "6322180a93c492870c05641305d9a5a7dea37b6603bbc588d647d85e51fca817"
+    },
+    "feature-05": {
+      "html": "f2261865df612aa26ae9da359ce618a34ee266d160438334a79fb55f7b52c670",
+      "markdown": "b2e98576993972188821b971d3c71c15e76b46b1bb2a37e0daa55de77e24c853"
+    },
+    "feature-06": {
+      "html": "4ede250f959b6ff8602044df93138d3a6e69e0f30e0f30f593915122508b3579",
+      "markdown": "d723f68b076aa5b7968aee150d6869b761affb002e02a3c13cc9318b1259267e"
+    },
+    "feature-07": {
+      "html": "f0fa0db15d797303de211a730be7093ca992f2f277fdd8755575f804559c708c",
+      "markdown": "3dd948b9029e446c7f1d1e8a197f6a6e0ca9cab1bd496bed52463912c5b1ebcc"
+    },
+    "feature-08": {
+      "html": "f9cc9d10d29adf9883da72e7d3d8883f9c01301673a5ae4376b2f452241affb6",
+      "markdown": "92c3a5c0dd36190b877c6f0380b6475207ba65901130e804b7478e266cd2e9a3"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-18T06:00:16.172982+03:00",
+  "release_not_before": "2026-12-18T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 9,
+    "released_at": "2026-12-18T06:00:00.000141+03:00",
+    "release_not_before": "2026-12-18T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 9,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "e5df533a5fba8cbc353847df385d3016654eca5aa6dec5d62312a83caf9aa5e4",
+        "date": "2026-12-18",
+        "article_id": "94758192997dacacc95de507e4abfe3deceb9703e621ebcd5ac472a152de2f5f",
+        "text_hash": "b4dcbc48d68a924626356f0f7967ed594607038ea69a85dccc3e4fbc4bea8b18",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "79bb44814623e09252c48863e979f13fca255c5751bfe6340c09245d6198bcad",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "8297fadd3e05875b0c6395c4a8222edd49a23f00a98efeb57625aa026712f41f",
+        "date": "2026-12-18",
+        "article_id": "6989d3c8f0c5048d11626d1d3e4b2e93ffb806c2ee48b6f87399dd4762182621",
+        "text_hash": "bfc3ab0bf1d3daab1498fa81d84e300a7a83541c39759e8fdb9f0a05966f03c9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8baa1f7163b85d63f3516053dd6578be6c0e35fbcd2c7a42547b39b0566b814f",
+        "genre": "Конструктивизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "de5e12775a251e4a9fb3b93446e4cf6e7b911e7e209788c6bca1f74e9dd38aa7",
+        "date": "2026-12-18",
+        "article_id": "2231f3df9e95d8a547254c24f14a4dcb7e06bf19c768e29bd97fadacaaa3062a",
+        "text_hash": "9c720137305855d6169b2981d96804ad77ad7bbaf136530992e1d442739b8f30",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "91b7542457464ca2cf845df7445f8a42ef6acfc8bf60fc174c99d476cfb2efc3",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "14df093d7a13e9e6272a4c74786ecfe48cdeaa97c05f1b9a5cba7ed7b75098a5",
+        "date": "2026-12-18",
+        "article_id": "fba3e471c76260b4075ca89e3afaf3ca7a70fc36bd6433c6df185df36a1e1293",
+        "text_hash": "d5fd6b6050bca2c6eeec75e58460f8ec501fb286a53ea78d89e281f6d0193eae",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4842b6438673465c04ea3f4840c9285108a6f5c6c25d99e3aff82cbcc766207e",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "97fc7047b97db43011d58dc0e2509aa15f8953be17a4edfe35d9a2a3b6d54bec",
+        "date": "2026-12-18",
+        "article_id": "efd58a9e4d4f79a7bba260b5e570e6588da5d83c5b7041f491dcf7bc700d29ca",
+        "text_hash": "3ccb80ab3d941e9925637f8d6f59dab00b2ab67d34d2fc7a5dd0e085a64ecc03",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "0dc53897f4b35182ed74c046718417dd7ba9c4b31e593931517912b305a0ed56",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "3d406fd60f37e1519dade58f006690bd99b44bf7b34cb8eecf0183e13f277b0f",
+        "date": "2026-12-18",
+        "article_id": "89ec4be997da78262f9275119a5e083106d230ac0f036866e16b3f104365f4ab",
+        "text_hash": "ed37129d9f5851b57c7f24fee542ab41943a328f260a194c552a2d2a284bf65c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "66fc2e4e66b9243a4b1e7da732718d42d67a55a4c5fe8dc12f9a1e718a4c98d3",
+        "genre": "Символизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "f9e00519e44308c69dde08d27e77e39e850c38db520a9dd87d5a243c2db266e3",
+        "date": "2026-12-18",
+        "article_id": "120ba9c4c5b543d2780cf79623c87d9fcef9e0d14d6e93523ee791355754a9c0",
+        "text_hash": "0fedb72562f32315194d95f533c176d8b410599ffd07aca48a176e8fc7f9d1b6",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "21e1501d6e4959297d2c6379fa27d4036b50a13cd6a2f2cfeb7bb5fef05fe77c",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "bdb7aa6a2bad14f43e53bb5f82ed733cb3ff9811932523c7bc36940964dda9e7",
+        "date": "2026-12-18",
+        "article_id": "7ca3e8ce32b9977d55be157153e08825d039f9b5d5a9ea9c76630871ebe161f8",
+        "text_hash": "ab56fbf34420c9eca2c63439494750e836b60655c7efeb5ef4f0b7d3e5d37ffd",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "24d00350fcd20ca34ea178dc3ce1616efb1f39c2bc9d744330735b31ccba6484",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Миграция амурских соколов",
+      "text": "Ежегодно амурские соколы совершают перелет протяженностью около 22 000 километров из Азии в Африку. Во время остановки в индийском штате Нагаленд миллион этих птиц за 15 дней поедает до 2 миллиардов насекомых.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/amur-falcon-migration",
+        "title": "“When a million of these pint-sized predators stop over for 15 days, they’ll devour a staggering 2 billion insects”",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-16T02:34:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Дизайн домашнего кабинета",
+      "text": "В декабрьском номере журнала SALON-interior дизайнеры поделились решениями по обустройству рабочих мест. Специалисты советуют прятать технику в тумбы с вентиляцией и использовать акустические панели для комфортной работы.",
+      "source": {
+        "url": "https://salon.ru/article/samye-udobnye-resheniya-v-dizajne-domashnego-kabineta-mneniya-profi-80622",
+        "title": "Самые удобные решения в дизайне домашнего кабинета: мнения профи",
+        "publisher": "salon.ru",
+        "language": "ru",
+        "published": "2026-12-11"
+      }
+    },
+    {
+      "kind": "news",
+      "title": "Активность интернет-ботов",
+      "text": "Согласно годовому отчету компании Cloudflare, в 2026 году интернет-боты впервые стали генерировать большинство веб-запросов. На их долю приходится около трех из пяти обращений к серверам, при этом доля поисковых краулеров сокращается в пользу алгоритмов, собирающих данные для обучения нейросетей.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+        "title": "Bots have taken over the internet. The data confirms it",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-16T09:00:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Основание служения",
+      "text": "Институт базовых жизненных принципов (IBLP) ведет свою историю с 1961 года. Первоначально организация, называвшаяся Campus Teams, занималась социальной работой с уличными группировками в Чикаго.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/died-bill-gothard-homeschooling-duggar-family-iblp/",
+        "title": "Died: Bill Gothard, Controversial Minister Whose Movement Shaped Millions - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-16T00:34:03+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Производительность труда и ИИ-инструменты",
+      "text": "В ходе испытаний, проведенных в августе 2025 года, исследователи из некоммерческой организации METR столкнулись с трудностями в поиске добровольцев для выполнения задач без использования искусственного интеллекта. Ранее, в начале 2025 года, подобный эксперимент показал, что ИИ-помощники могут замедлять работу программистов при выполнении реальных задач.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+        "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-09T09:54:05-05:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Академическая среда Нотр-Дама",
+      "text": "В университете Нотр-Дам активно обсуждался вопрос назначения преподавателя с иными взглядами на моральные доктрины церкви на руководящую должность в одном из институтов. В результате дискуссий и протестов кандидат приняла решение отказаться от предложенной позиции.",
+      "source": {
+        "url": "https://firstthings.com/notre-dames-postponed-reckoning/",
+        "title": "Notre Dame’s Postponed Reckoning",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-10T06:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Российский бренд для высоких мужчин",
+      "text": "В России начал работу бренд мужской одежды CAPSLOCK, ориентированный на покупателей с ростом от 184 см. Модели разрабатываются с учетом специфических пропорций, включая длину рукавов, положение плечевой линии и расположение карманов.",
+      "source": {
+        "url": "https://moskvichmag.ru/moda/naryadnye-bahily-velnes-ochki-i-chto-eshhe-poyavilos-v-magazinah-na-etoj-nedele/",
+        "title": "Нарядные бахилы, велнес-очки и что еще появилось в магазинах на этой неделе",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-17T03:10:23+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Извержение вулкана Тоба",
+      "text": "Около 74 000 лет назад на Суматре произошло крупнейшее вулканическое извержение за последние 2,6 миллиона лет. В результате образовалась кальдера, в которой сейчас находится самое большое вулканическое озеро на Земле.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/toba-supervolcano-has-fuel-for-eruptions-but-not-as-big-as-its-past-ones/",
+        "title": "Toba supervolcano has fuel for eruptions, but not as big as its past ones",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-08T16:52:35+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Баптистские корни главы Nvidia",
+      "text": "Дженсен Хуанг, переехав в США из Тайваня в возрасте девяти лет, некоторое время учился и жил в баптистской школе-интернате Oneida Baptist Institute в Кентукки. Позже он пожертвовал 2 миллиона долларов на строительство женского общежития, которое было открыто в 2019 году и названо в его честь.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/jensen-huang-nvidia-southern-baptist-kentucky-taiwan/",
+        "title": "Jensen Huang’s Surprising Southern Baptist Roots - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-16T11:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 9,
+  "homepage_hash": "f079ec1d795b0f13020cbf508f97c57431bb2cfdf8876fc04b86d8844bd5d026",
+  "overview_hash": "1ae784cdd3f2869c721ffb417c57a9dbc71b621ea25e9c0ce1b9ae8bd1385d6f",
+  "markdown_hash": "9c576f06f94739af6676245a19c70f8e92309e20baf7f6dd169a52d1d220f169"
+}
