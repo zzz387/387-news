@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as XML
 
 
@@ -122,6 +122,10 @@ def parse(body, base, content_type, *, historical=False):
             if not isinstance(r,dict):
                 continue
             stamp = r.get('date_gmt') or r.get('date') or r.get('firstPublicationDate') or r.get('publication_date') or r.get('publicationDate') or r.get('publicationYear')
+            if isinstance(r.get('dates'),list):
+                issued=next((x.get('date') for x in r['dates'] if isinstance(x,dict)
+                             and x.get('dateType')=='Issued' and date(x.get('date'))),None)
+                stamp=issued or stamp
             published = r.get('published-online') or r.get('published') or r.get('issued')
             if not stamp and isinstance(published,dict):
                 parts = published.get('date-parts')
@@ -131,6 +135,17 @@ def parse(body, base, content_type, *, historical=False):
                 stamp = published
             loc = r.get('URL') or r.get('link') or r.get('url') or r.get('id')
             doi = r.get('DOI') or r.get('doi')
+            if isinstance(doi,str):
+                doi=re.sub(r'^https?://(?:dx\.)?doi.org/', '', doi.strip(),flags=re.I)
+            else:
+                doi=None
+            if urlsplit(base).hostname=='api.openalex.org':
+                primary=r.get('primary_location')
+                loc=primary.get('landing_page_url') if isinstance(primary,dict) else None
+                if doi and re.fullmatch(r'10\.\d{4,9}/\S+',doi):
+                    loc='https://doi.org/'+doi
+                elif not isinstance(loc,str) or not loc.startswith('https://') or loc.startswith('https://openalex.org/'):
+                    continue
             if 'ntrs.nasa.gov/' in base and str(r.get('id','')).isdigit():
                 loc='https://ntrs.nasa.gov/citations/'+str(r['id'])
             if doi and not (isinstance(loc,str) and loc.startswith('https://')):

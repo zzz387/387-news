@@ -2,6 +2,9 @@
 import http.client
 import ipaddress
 import socket
+import ssl
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 import time
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
@@ -9,6 +12,11 @@ from urllib.robotparser import RobotFileParser
 AGENT = '387NewsLENR/1.0 (+https://387.su/lenr/)'
 MIME = ('text/html', 'application/xhtml+xml', 'application/rss+xml', 'application/atom+xml',
         'application/xml', 'text/xml', 'application/json', 'text/plain')
+
+
+ACCESS_ERRORS = {'ROBOTS_UNVERIFIED','ROBOTS_DENIED','HTTP_401','HTTP_403','HTTP_405',
+                 'DNS_ERROR','TIMEOUT','TLS_ERROR','CRAWL_DELAY','REDIRECT_LIMIT','UNSAFE_URL',
+                 'UNSUPPORTED_MIME','HTTP_429','HTTP_404','HTTP_410','RESPONSE_TOO_LARGE'}
 
 
 class FetchError(Exception):
@@ -44,6 +52,7 @@ class Client:
         self.robots = {}
         self.last = {}
         self.requests = 0
+        self.cooldowns = {}
 
     def request(self, target, headers):
         p = urlsplit(target)
@@ -53,6 +62,8 @@ class Client:
         if not addresses or any(not ipaddress.ip_address(a).is_global or ipaddress.ip_address(a).is_multicast for a in addresses):
             raise FetchError('NON_PUBLIC_ADDRESS')
         origin = p.scheme+'://'+p.netloc
+        if self.cooldowns.get(p.hostname,0) > time.monotonic():
+            raise FetchError('HTTP_429')
         delay = self.robots.get(origin)
         gap = max(1, delay.crawl_delay('387NewsLENR') or delay.crawl_delay('*') or 0) if delay else 1
         wait = gap - (time.monotonic() - self.last.get(origin,0))
@@ -77,6 +88,8 @@ class Client:
                 if len(body)>5_000_000:
                     raise FetchError('RESPONSE_TOO_LARGE')
             return response.status,meta,body
+        except ssl.SSLError:
+            raise FetchError('TLS_ERROR') from None
         finally:
             connection.close()
 
@@ -85,7 +98,14 @@ class Client:
         for _ in range(4):
             origin = urlsplit(target).scheme+'://'+urlsplit(target).netloc
             if origin not in self.robots:
-                status,_,body = self.request(origin+'/robots.txt',{})
+                status,robots_headers,body = self.request(origin+'/robots.txt',{})
+                if status == 429:
+                    self.rate_limited(target, robots_headers)
+                if status in (301,302,307,308):
+                    redirected = url(urljoin(origin+'/robots.txt',robots_headers.get('location','')),allow_http=allow_http)
+                    old, new = urlsplit(origin), urlsplit(redirected)
+                    if new.path=='/robots.txt' and new.hostname.removeprefix('www.')==old.hostname.removeprefix('www.'):
+                        status,_,body = self.request(redirected,{})
                 if status not in (200,404,410):
                     raise FetchError('ROBOTS_UNVERIFIED')
                 if status==200 and body.lstrip().startswith(b'<'):
@@ -100,7 +120,18 @@ class Client:
                 target = url(urljoin(target,meta.get('location','')),allow_http=allow_http and target.startswith('http://'))
                 headers = None
                 continue
+            if status == 429:
+                self.rate_limited(target, meta)
             if status not in (200,304):
                 raise FetchError('HTTP_'+str(status))
             return target,status,meta,body
         raise FetchError('REDIRECT_LIMIT')
+
+    def rate_limited(self, target, headers):
+        raw = headers.get('retry-after','')
+        try:
+            delay = int(raw) if raw.isdigit() else (parsedate_to_datetime(raw)-datetime.now(timezone.utc)).total_seconds()
+        except (ValueError,TypeError):
+            delay = 60
+        self.cooldowns[urlsplit(target).hostname] = time.monotonic() + max(60,delay)
+        raise FetchError('HTTP_429')
