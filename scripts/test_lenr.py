@@ -230,3 +230,9 @@ class LenrTests(unittest.TestCase):
         links.append('<a href="/news/found/konkurs-novye-materialy/">Конкурс</a>')
         rows, children, method=parse.parse(''.join(links).encode(),base,'text/html')
         self.assertEqual(children[0],base+'konkurs-novye-materialy/')
+
+    def test_rsf_funding_articles_are_not_open_calls_by_association(self):
+        source=dict(source_id='RSF',funding_channel=True)
+        description='Грантовый конкурс научных исследований'
+        self.assertFalse(monitor.grant_candidate(dict(title='РНФ провел круглый стол',description=description),source))
+        self.assertTrue(monitor.grant_candidate(dict(title='РНФ объявляет конкурс научных исследований',description=description),source))

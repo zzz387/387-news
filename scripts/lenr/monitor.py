@@ -48,6 +48,19 @@ SCIENCE = re.compile(r'energy|research|scien|material|prototype|physic|науч|
 DOI = re.compile(r'^10\.\d{4,9}/[^\s]+$',re.I)
 
 
+RSF_CALL = re.compile(r'объявля(?:ет|ют|ется)|объявлен[ао]?|при[её]м заявок|откры(?:вает|вается|т) конкурс|начинает конкурс',re.I)
+
+
+def grant_candidate(item, source):
+    if not source.get('funding_channel'):
+        return False
+    title = item['title']
+    text = title+' '+item['description']
+    if source['source_id'] == 'RSF' and not RSF_CALL.search(title):
+        return False
+    return bool(GRANT.search(text) and SCIENCE.search(text))
+
+
 def atomic(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temp = path.with_suffix('.tmp')
@@ -268,7 +281,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
                 if valid and (any(relevance(i,data,sid) for i in valid) or
-                              source.get('funding_channel') and any(GRANT.search(i['title']) for i in valid)
+                              any(grant_candidate(i,source) for i in valid)
                               or status.get('active') and kind in ('RSS','API') and candidate==status.get('verified_endpoint')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),
@@ -331,7 +344,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 counters['detected']+=1
                 metrics['detected'] += 1
                 level = relevance(item,data,sid)
-                grant = source.get('funding_channel') and bool(GRANT.search(item['title']+' '+item['description'])) and bool(SCIENCE.search(item['title']+' '+item['description']))
+                grant = grant_candidate(item,source)
                 if not level and not grant:
                     metrics['out_of_scope'] += 1
                     continue
