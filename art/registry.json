@@ -16690,6 +16690,54 @@
       "width": 339,
       "height": 480,
       "added_at": "2026-12-18T09:29:42.686691+00:00"
+    },
+    "cb7dbfd1ccab4cc31d393df9a87825ab99569754da47fbbd10624a029aaf8bfd": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:127226",
+      "title": "Beach, St. Malo",
+      "artist": "Maurice Prendergast (American, born Newfoundland [now Canada], 1858–1924)",
+      "year": "c. 1907",
+      "source_url": "https://clevelandart.org/art/1949.543",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Beach, St. Malo watercolor with gouache over graphite A native of Boston, Prendergast made several excursions to France, where he became interested in the decorative color patterns of such French painters as Edouard Vuillard (1868–1940) and Pierre Bonnard (1867-1947). ['America, early 20th Century'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-19/watercolor",
+      "id": "cb7dbfd1ccab4cc31d393df9a87825ab99569754da47fbbd10624a029aaf8bfd",
+      "path": "assets/art/watercolor/cb7dbfd1ccab4cc31d393df9a87825ab99569754da47fbbd10624a029aaf8bfd.webp",
+      "sha256": "9e0425c1822b12d3e675967662dd0d4b39118eaa5c75d9f73531894945892f58",
+      "original_sha256": "7436a5861630c8e3c10f02abd925c30d07da51d1dd522e9db1416cfbbb1afcb6",
+      "visual_hash": "3828414866552746803",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 337,
+      "added_at": "2026-12-19T10:10:36.000647+00:00"
+    },
+    "7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:710192",
+      "title": "The Storm",
+      "artist": "August Delâtre (French, 1822–1907)",
+      "year": "1871",
+      "source_url": "https://clevelandart.org/art/2026.34",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 2,
+      "genre_evidence": "The Storm etching Auguste Delâtre was best known as a master printer but also worked avidly as an etcher throughout his career. Known only by this single impression, this print by Delâtre shows a stormy view of Paris and the Seine River with a windmill silhouetted in the foreground as clouds roll over the city. Delâtre chose a tan paper and let ink remain on the surface of his printing plate to create a distinct mood, enhanced by the weather’s dramatic ephemerality. The artist’s studio, works, and equipment had been destroyed shortly before this print was made, during the siege of Paris in 1870, and he had been forced to flee Paris for England until 1876. Created in 1871, while living in exile, this etching conveyed nostalgia for a city that he had left behind. ['France'] Print ",
+      "genre_id": "etching",
+      "verified": true,
+      "topup_task_id": "2026-12-19/etching",
+      "id": "7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb",
+      "path": "assets/art/etching/7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb.webp",
+      "sha256": "276e59e03b00632c25e56d907407b9222e898f516adf3c401fb2cbe4d8291674",
+      "original_sha256": "199da1b48e7889d34b7db9d8291356956004d22cdabf16b81af58783b20ee9fe",
+      "visual_hash": "17889831897155792112",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 363,
+      "added_at": "2026-12-19T10:10:50.312018+00:00"
     }
   },
   "sets": {
@@ -60979,6 +61027,189 @@
           "api.artic.edu"
         ]
       }
+    },
+    "95056a4241da5bac412f91e832a8f509682442d28ce31101617b298dc17d1572": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-19T10:09:36.477601+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 35,
+        "smk/abstract": 17,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T16:09:19.424247+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 35,
+          "smk/abstract": 17,
+          "aic": 17
+        },
+        "retry_after": "2026-12-19T16:09:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "15458eb6773dd77d0607ec1e39f62d5fea6f941a6292cdfdcd28ae3ea50aa871": {
+      "genre": "Линогравюра",
+      "at": "2026-12-19T10:09:54.278612+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 33,
+        "smk/linocut": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T16:09:19.424247+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 33,
+          "smk/linocut": 17
+        },
+        "retry_after": "2026-12-19T16:09:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "f83137a2ab4875f26a5c20bf01bfad7b3780290397bb64ec5a5d541d40a86eb3": {
+      "genre": "Натурализм",
+      "at": "2026-12-19T10:10:12.085043+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 19,
+        "aic": 17,
+        "cleveland": 33
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T16:09:19.424247+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 19,
+          "aic": 17,
+          "cleveland": 33
+        },
+        "retry_after": "2026-12-19T16:09:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "bcf1fc6f53e30dcf1210af935563c2c025a29335576a28dc89df7c414221bf5a": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-19T10:10:29.867470+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 13,
+        "cleveland": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-19T16:09:19.424247+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 13,
+          "cleveland": 27
+        },
+        "retry_after": "2026-12-19T16:09:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "5a67ff31b5e2ba5003f061f25d2797ee9b15278cb35a737b06eed4f3fee95c6f": {
+      "genre": "Акварель",
+      "at": "2026-12-19T10:10:43.550712+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:123411",
+        "cma:127226"
+      ],
+      "added": [
+        "cb7dbfd1ccab4cc31d393df9a87825ab99569754da47fbbd10624a029aaf8bfd"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-19T10:39:19.424247+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-19T10:39:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "718477e94f17b53065c31d385a97301e13e84102c301898f434ef0d5a4673fad": {
+      "genre": "Офорт",
+      "at": "2026-12-19T10:10:57.846156+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 4,
+        "cleveland": 2
+      },
+      "checked_ids": [
+        "cma:710192"
+      ],
+      "added": [
+        "7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-19T10:39:19.424247+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Etching",
+        "pages": {
+          "aic": 4,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-19T10:39:19.424247+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -62281,6 +62512,14 @@
     "2026-12-18/watercolor": {
       "artwork_id": "d4dc4cd259a293eaa10d896031d729a17341f9b84169c40d2d45efc8833a076e",
       "completed_at": "2026-12-18T09:29:42.686691+00:00"
+    },
+    "2026-12-19/watercolor": {
+      "artwork_id": "cb7dbfd1ccab4cc31d393df9a87825ab99569754da47fbbd10624a029aaf8bfd",
+      "completed_at": "2026-12-19T10:10:36.000647+00:00"
+    },
+    "2026-12-19/etching": {
+      "artwork_id": "7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb",
+      "completed_at": "2026-12-19T10:10:50.312018+00:00"
     }
   }
 }
