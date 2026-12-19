@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-19",
+  "number": 56,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "837b3bd004c399e45a6c819a8df36bcf9d6974c501a2f150b4e9bad099fbbeb8",
+      "markdown": "3efc7fa91b256f88a451ee29f9b9de4f538c017d7acbec5ce9111512b22cf3a8"
+    },
+    "feature-02": {
+      "html": "9388e0ed8101d25f28b28bd09a46d9ba16469f1b48ba4d91da03f59853f5237c",
+      "markdown": "27fe8486c61044970b571dbdaac2947b5e557fa54f35e12e2cb0652602544a5a"
+    },
+    "feature-03": {
+      "html": "6ef22e3bd79ece56709685a9d6d46f6ec01c7264a94d00849391d293d8ec21e5",
+      "markdown": "5ad83fff47b95c6efa37e11663bdd816b6a99d080194905db91c1f1b242bae52"
+    },
+    "feature-04": {
+      "html": "69d0c1c54175a21f52c6328868e2c886f637a31b8124309e75cb1e69367d7d2a",
+      "markdown": "f6dc552f3e7ef9c255c449f91d28c33c2030f16440774dcd1bc168c6300b438f"
+    },
+    "feature-05": {
+      "html": "9820cf80dcc35d9d5e72234f4f275b4f6d1e4ef127a573d0b77cfe1cdd06a6c9",
+      "markdown": "a7765341f2aaeb8d387037438d10ff0f248b4f12e3bd6a70496a88ee11b1f0dc"
+    },
+    "feature-06": {
+      "html": "fff29c3fb07d947e0c94aa1aa16187e252486b30169eb48b4f6b3ed97e18f061",
+      "markdown": "602ae2198c3b51f2565073160a10664b07c6d5f91e279e9f926271b5a3aa13ca"
+    },
+    "feature-07": {
+      "html": "5480817b1cb0b5a88ec12a45da694b3d7a7c5c7b74986ac9443ab85b740033c8",
+      "markdown": "2defa40379c104a628feda321dd7c3465d02e4f2fc52a94752529b32f1d68e60"
+    },
+    "feature-08": {
+      "html": "a9000fa42143f474105f8097c1ed29917d81c3e5506fdb3593554e15f6baadaa",
+      "markdown": "c7e17fdc57dfb2ce57938e0c697a15be073f00b97730a6bd67b65605584fd6a9"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-19T06:00:11.802252+03:00",
+  "release_not_before": "2026-12-19T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 4,
+    "released_at": "2026-12-19T06:00:00.000167+03:00",
+    "release_not_before": "2026-12-19T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 4,
+    "light_deficit": 4,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "1f4e0ba320b725d438d785e0074e48338b71a79dbe5a780f1ba2f0780c5dd25c",
+        "date": "2026-12-19",
+        "article_id": "39f0c517ce4107841332fd1d942c86a7296182ce4b5a75e64d63779f888d7cd9",
+        "text_hash": "8a979df03bb0f289714177bf832d786e32a1266205e53138f2960ebb61e6636d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "00696eb4e3e198bdaf1081f84977eb91d85289ae9d9d981ca6501cdfa299afd7",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "80b17ca6a899b0827a7eb9bd5d3fb24cdfd1dae6239aa0cd86e46a2f84b7cf58",
+        "date": "2026-12-19",
+        "article_id": "575cb3ae6e20d3b65b00f037a2a728cd45bf938d9c6b649eeca7794d45eba915",
+        "text_hash": "e3a58b15400c16e62d1d2c6c1c447335e89739ac153ee31e09e4fd80da6ccfee",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "39b8935f0af7104db8c4f486c85be7a5ba511252dc57737f0b6374ab4adf348b",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "9a4b34825f07875fe082bfcb61625059b53e5ba60e5925de878bf264b5a47941",
+        "date": "2026-12-19",
+        "article_id": "0fc49e82e75d24b253b4b3bfaed700ab4558fb99b8f45424fda640561eef580f",
+        "text_hash": "a2a97ae92c9cc09a2fffc68861bfcc10bc9167f8a2b008a97a3793b46562efe7",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "dba1f229963922bd12d9330bb2d6da70c32f632ca072e7464bb1837d165f2013",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "9ef69c1a7f0748faa3f7d49e7b3c6f7083303d1050b341615c2073ae9925ae50",
+        "date": "2026-12-19",
+        "article_id": "b429b49ead10dfda96e58dde775b31ec12b9a58c2b188eb66475727a17f41783",
+        "text_hash": "2ec1b9a62a2bd9dcb769c2ca95cfc667fa8ab8015104311c37a4512525b7c0d0",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d3c15a2986c01aba62834bddaee3e8a7112eeed4665851182b19165449b52753",
+        "genre": "Символизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "fc2af9bb6fce606f17bade5714b7b105df1a404f41450fd4271db80f2cd1630e",
+        "date": "2026-12-19",
+        "article_id": "04958944a59899361f001caced5c9909a72a1ab149fbbb5b714bf3d60e649772",
+        "text_hash": "888e527144c5df66bf7a44226bc1674cce824fed36841f96bc0fd392dcdd1a60",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "dc56fdbb2432d1db35bbb3a49757eb8bb91767f471dbd20209860ec51448b02a",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "03f5bb6012d1453d8e7d911b4e40527f1b17449361c01d244165cfddc42f08de",
+        "date": "2026-12-19",
+        "article_id": "b292d205a85a1f4a88f69bc69cbcd303ca1649c79e9252502d5b7de160af94b8",
+        "text_hash": "a6bf39de439f9e9cfd959d61b92710e892395989578b05024d15ee10fd56eca8",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9df8ea663ae318965098557f3d13b4cd5fc591f7cb23907025beae9f80c2555c",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "9f40505bec071209d9d394f9932523c48cc7005bd8f2d19d72f5381a53979038",
+        "date": "2026-12-19",
+        "article_id": "8f41817ba4c8984649207b8277a2f8848cbffc249587b76a7443ee620311b90b",
+        "text_hash": "a2c0ebae64fe4141816993a03cddd7163eb9b18345ee1fa4ebce9a73d6004196",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "eec6dc3e5439aba8ed33ffe5fcdab48978685075e0f480697116711c507b98ec",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "e53570beae7e437c8c89bfb2db0a5e89f612f4aa9a467799cc269d3263477bbc",
+        "date": "2026-12-19",
+        "article_id": "6c20753041cb9c3bc2a2330bd234f0513d230ddd609006d3a80100459d236fa1",
+        "text_hash": "08c4f86c344ddd1ea1939c5fd5164a217075b11b51b5db403c64c5b7339ff2fe",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c67688042394f9d9d07de1bf39d91a0961ca66cb370402e322f5cc37087acd95",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "historical_fact",
+      "title": "Следы древних попугаев в Сибири",
+      "text": "Находка ископаемых останков попугаев в районе озера Байкал свидетельствует о том, что эти птицы 16–18 миллионов лет назад жили значительно севернее, чем современные виды.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/why-does-europe-have-no-native-parrots",
+        "title": "Why does Europe have no native parrots?",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-18T10:03:12+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "История конфетных тростей",
+      "text": "Традиционные рождественские конфеты в форме трости до начала XX века были исключительно белыми. Мятный вкус стал добавляться в них только в начале 1900-х годов.",
+      "source": {
+        "url": "https://www.mentalfloss.com/geography/maps/most-popular-christmas-candy-by-state-map?utm_source=RSS",
+        "title": "The Most Popular Christmas Candy in Every State, Mapped",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-18T20:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Новогодняя елка на наноуровне",
+      "text": "Ученые из Международной иберийской лаборатории нанотехнологий создали молекулярную структуру в форме елки из 39 атомов углерода. Для визуализации квантовых состояний молекулы они использовали данные атомно-силовой микроскопии.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
+        "title": "Celebrate the holidays with this nanoscale Christmas tree",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-17T20:51:14+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Традиционные названия полнолуния в декабре",
+      "text": "Коренные народы Северной Америки использовали разные имена для последнего полнолуния года. В частности, народ кри называл его «Луной взрывающихся деревьев» из-за треска веток в сильные морозы.",
+      "source": {
+        "url": "https://www.mentalfloss.com/culture/folklore-mythology/spiritual-meaning-december-cold-moon?utm_source=RSS",
+        "title": "The Spiritual Meaning of December's Cold Moon",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-18T22:00:00Z"
+      }
+    }
+  ],
+  "light_count": 4,
+  "homepage_hash": "df0b8f291cd5121c463dc62ba3b9b78ccdea58c83f576a7a47f31fda40948ab4",
+  "overview_hash": "836ca9700e2075165067293b337bbe231c52481183f52a0d1e1aeb98a58e6aa9",
+  "markdown_hash": "f22980d6dfc37cc4c161daac92c9589827b33a55ed1dce15eabd9405b75a83cd"
+}
