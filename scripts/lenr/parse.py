@@ -182,7 +182,7 @@ def parse(body, base, content_type, *, historical=False):
                     continue
                 fields.setdefault(key,n.get('href') or ''.join(n.itertext()))
             out.append(record(fields.get('title'),urljoin(base,fields.get('link','')),
-                         fields.get('published') or fields.get('pubDate') or fields.get('date'),
+                         fields.get('published') or fields.get('pubDate') or fields.get('date') or fields.get('updated'),
                          fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id')))
         return out,[],'RSS'
     doc = Document()
@@ -201,9 +201,9 @@ def parse(body, base, content_type, *, historical=False):
                 loc = n.get('url') or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
-    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','pubdate','publish-date') if k in doc.meta),None)
+    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','DC.Date.dateSubmitted','pubdate','publish-date') if k in doc.meta),None)
     if not out and stamp:
-        out.append(record(doc.meta.get('citation_title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
+        out.append(record(doc.meta.get('citation_title') or doc.meta.get('DC.Title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
                           stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))
     if base.startswith('https://www.cleanplanet.co.jp/en/news/'):
         for href,label in doc.labels:

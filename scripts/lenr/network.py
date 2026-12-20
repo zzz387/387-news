@@ -6,8 +6,10 @@ import ssl
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 import time
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
+
+from . import retry
 
 AGENT = '387NewsLENR/1.0 (+https://387.su/lenr/)'
 MIME = ('text/html', 'application/xhtml+xml', 'application/rss+xml', 'application/atom+xml',
@@ -42,7 +44,7 @@ def url(value, *, allow_http=False):
         else:
             raise ValueError
         query = urlencode([(k,v) for k,v in pairs if not k.lower().startswith('utm_') and k.lower() not in ('fbclid','gclid')])
-        return urlunsplit((p.scheme,host,p.path or '/',query,''))
+        return urlunsplit((p.scheme,host,quote(p.path or '/', safe="/%:@!$&'()*+,;=-._~"),query,''))
     except (ValueError,TypeError,AttributeError,UnicodeError):
         raise FetchError('UNSAFE_URL') from None
 
@@ -55,6 +57,25 @@ class Client:
         self.cooldowns = {}
 
     def request(self, target, headers):
+        for attempt in range(2):
+            try:
+                status, meta, body = self._request(target, headers)
+            except (TimeoutError, ConnectionError, socket.gaierror, http.client.RemoteDisconnected):
+                if attempt:
+                    raise
+                time.sleep(retry.delay(attempt))
+                continue
+            if status not in retry.TRANSIENT:
+                return status,meta,body
+            wait=retry.delay(attempt,retry.retry_after(meta.get('retry-after','')))
+            if status==429 or wait>8:
+                self.cooldowns[urlsplit(target).hostname] = time.monotonic()+max(wait,1)
+                return status,meta,body
+            if attempt:
+                return status,meta,body
+            time.sleep(wait)
+
+    def _request(self, target, headers):
         p = urlsplit(target)
         port = 443 if p.scheme=='https' else 80
         infos = socket.getaddrinfo(p.hostname,port,type=socket.SOCK_STREAM)
@@ -73,9 +94,18 @@ class Client:
             time.sleep(wait)
         self.last[origin] = time.monotonic()
         self.requests += 1
+        def connect(_address, timeout, source_address):
+            # All fallbacks use only the already verified DNS answers.
+            last = None
+            for address in dict.fromkeys(addresses[:3]):
+                try:
+                    return socket.create_connection((address,port),min(timeout,4),source_address)
+                except OSError as exc:
+                    last = exc
+            raise last
         transport = http.client.HTTPSConnection if port==443 else http.client.HTTPConnection
         connection = transport(p.hostname,timeout=10)
-        connection._create_connection = lambda address, timeout, source_address: socket.create_connection((addresses[0],port),timeout,source_address)
+        connection._create_connection = connect
         try:
             connection.request('GET',p.path+('?' + p.query if p.query else ''),headers={'User-Agent':AGENT,**headers})
             response = connection.getresponse()
@@ -105,9 +135,9 @@ class Client:
                     redirected = url(urljoin(origin+'/robots.txt',robots_headers.get('location','')),allow_http=allow_http)
                     old, new = urlsplit(origin), urlsplit(redirected)
                     if new.path=='/robots.txt' and new.hostname.removeprefix('www.')==old.hostname.removeprefix('www.'):
-                        status,_,body = self.request(redirected,{})
+                        status,robots_headers,body = self.request(redirected,{})
                 if status not in (200,404,410):
-                    raise FetchError('ROBOTS_UNVERIFIED')
+                    raise FetchError('ROBOTS_UNVERIFIED_HTTP_'+str(status))
                 if status==200 and body.lstrip().startswith(b'<'):
                     raise FetchError('ROBOTS_UNVERIFIED')
                 rules = RobotFileParser()
