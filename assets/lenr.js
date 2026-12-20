@@ -129,7 +129,7 @@
     const date=node('time',row.date.slice(0,10));
     date.dateTime=row.date;
     item.append(date,node('p',[row.source,row.country,row.type,...values(row,'tags')].filter(Boolean).join(' · ')));
-    item.append(node('h2',row.title));
+    item.append(node('h2',row.title_ru || row.title));
     if (grants) {
       const remaining=days(row);
       const status=remaining!==null && remaining<0 ? 'завершён' : row.status;
@@ -140,7 +140,7 @@
       if (row.amount) item.append(node('p',[row.amount,row.currency==='RUB' && String(row.amount).includes('руб') ? '' : row.currency].filter(Boolean).join(' ')));
       if (row.grant) item.append(node('p',[row.applicants,row.cofunding,'Участие АНО — '+(row.ano || 'не установлено')].filter(Boolean).join(' · ')));
     }
-    if (row.description) item.append(node('p',row.description));
+    if (row.teaser_ru || row.description) item.append(node('p',row.teaser_ru || row.description));
     const link=node('a','Первоисточник →');
     const original=new URL(row.url);
     if (!['https:','http:'].includes(original.protocol)) throw Error('URL');

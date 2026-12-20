@@ -165,6 +165,8 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
                       last_success=today)
     elif sample_proof:
         result['current_status']='MATERIAL_ONLY'
+    elif all(t['result'] in ('HTTP_401','HTTP_403','ROBOTS_DENIED') for t in tests):
+        result['current_status']='ACCESS_RESTRICTED'
     elif row.get('reference_url') and row['stage']=='RESERVE':
         result['current_status']='RESERVE_REFERENCE_UNCONFIRMED'
     else:
@@ -173,7 +175,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
     return result
 
 
-def pdf_evidence(body):
+def pdf_evidence(body, title):
     """Recognize a visible abstract on the first two pages, never infer from a title."""
     if not body.startswith(b'%PDF-'):
         return False
@@ -186,7 +188,8 @@ def pdf_evidence(body):
     text = result.stdout[:100_000].decode('utf-8','replace')
     abstract = re.search(r'(?im)^\s*(?:abstract|аннотация)\s*[:.—-]?\s*(.{100,2000}?)(?=\n\s*\n|\Z)',
                          text,re.S)
-    return bool(abstract)
+    tokens = re.findall(r'\w+',monitor.normal(title))[:10]
+    return bool(abstract and len(tokens)>=3 and ' '.join(tokens) in ' '.join(re.findall(r'\w+',monitor.normal(text))))
 
 
 def metadata_evidence(record, client, today):
@@ -205,7 +208,7 @@ def metadata_evidence(record, client, today):
             end, _, headers, body = client.get(endpoint)
             mime = headers.get('content-type','')
             if mime.split(';')[0].lower()=='application/pdf':
-                if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today) and pdf_evidence(body):
+                if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today) and pdf_evidence(body, record['title']):
                     return dict(teaser_evidence_type='OPEN_PDF_ABSTRACT',teaser_evidence_url=sources.safe_url(end),
                                 original_title=record['title'],publication_date=record['date'],
                                 canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY')
@@ -216,7 +219,8 @@ def metadata_evidence(record, client, today):
         for item in rows:
             same_doi = doi and (item.get('doi') or '').lower()==doi.lower()
             same_title = monitor.normal(item['title']) == monitor.normal(record['title'])
-            if candidate(item,today) and (same_doi or same_title) and len(item.get('description',''))>=100:
+            match = same_doi if doi and item.get('doi') else same_title
+            if candidate(item,today) and match and len(item.get('description',''))>=100:
                 return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),
                             original_title=item['title'],publication_date=item['date'],
                             canonical_url=sources.safe_url(item['url']),last_verified=today,
@@ -249,6 +253,8 @@ def run(path, *, seconds=420, batch=70, new=False):
         client.save_policy(state)
         monitor.atomic(path,state)
     remaining = [sid for sid in check['ids'] if sid not in check['results']]
+    remaining.sort(key=lambda sid: (rows.get(sid,{}).get('stage')=='RESERVE',
+                                    rows.get(sid,{}).get('priority')!='P1'))
     # Reserve time for the metadata backlog on each pass.
     source_deadline = deadline - min(90, seconds/5)
     for sid in remaining[:batch]:
@@ -261,7 +267,7 @@ def run(path, *, seconds=420, batch=70, new=False):
                                  state.get('sources',{}).get(sid,{}),client,today,source_deadline)
             if proof is None:
                 if not rows[sid]['candidate_endpoints']:
-                    check['results'][sid] = dict(current_status='NO_REGISTERED_URL',last_test=today)
+                    check['results'][sid] = dict(current_status='NO_REGISTERED_URL')
                 continue
             check['results'][sid] = proof
         save()
@@ -280,7 +286,8 @@ def run(path, *, seconds=420, batch=70, new=False):
 
 
 def progress(check):
-    return dict(sources_tested=len(check['results']),sources_total=len(check['ids']),
+    return dict(sources_tested=sum(bool(row.get('test_evidence')) for row in check['results'].values()),
+                sources_accounted=len(check['results']),sources_total=len(check['ids']),
                 by_status=dict(Counter(r['current_status'] for r in check['results'].values())),
                 metadata=dict(Counter(r['status'] for r in check['metadata'].values())),
                 metadata_total=len(check['metadata_ids']),requests=check['requests'],
