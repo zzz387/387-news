@@ -16738,6 +16738,54 @@
       "width": 480,
       "height": 363,
       "added_at": "2026-12-19T10:10:50.312018+00:00"
+    },
+    "88114f41bb2e10b9e3df664ae32ed5c3e2b8b1ffeab95ce65fa0724ecec16a17": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:144290",
+      "title": "Cormorant Cliff, Jamestown, Rhode Island",
+      "artist": "William Trost Richards (American, 1833–1905)",
+      "year": "1877",
+      "source_url": "https://clevelandart.org/art/1969.125",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Cormorant Cliff, Jamestown, Rhode Island watercolor and gouache As a young artist, Richards was influenced by John Ruskin’s <em>Modern Painters</em>. Richards’s interest in Ruskin was particularly reflected in the younger artist’s meticulous geological studies made directly from nature. Richards strove for the fidelity to nature that he saw in the Pre-Raphaelite paintings exhibited in a show of British art at the Pennsylvania Academy in 1858. He is best known for his seascapes. Like the Impressionists, he was interested in capturing natural light and reflections on water and wet beaches, but his handling was tighter and his palette more tonal. ['America'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-20/watercolor",
+      "id": "88114f41bb2e10b9e3df664ae32ed5c3e2b8b1ffeab95ce65fa0724ecec16a17",
+      "path": "assets/art/watercolor/88114f41bb2e10b9e3df664ae32ed5c3e2b8b1ffeab95ce65fa0724ecec16a17.webp",
+      "sha256": "22182fe7630b21a1a0b7b6835a7bc33218bbd83fe28a10a2f84c0ddb4d23920c",
+      "original_sha256": "b8f5869e7bb7ed38ac248f70a4814ba09a63629690b27ac530cd7f31aa4535f4",
+      "visual_hash": "15630946234873739512",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 298,
+      "added_at": "2026-12-20T09:30:49.348169+00:00"
+    },
+    "603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:149107",
+      "title": "Scenes of Witchcraft: Evening",
+      "artist": "Salvator Rosa (Italian, 1615–1673)",
+      "year": "c. 1645–49",
+      "source_url": "https://clevelandart.org/art/1977.37.3",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 2,
+      "genre_evidence": "Scenes of Witchcraft: Evening oil on canvas At dusk, Rosa's hags gather around a cauldron. Above their incantations soars a conjured skeleton holding an hourglass symbolizing the brevity of life. In its left hand, the demonic creature holds a capital letter <em>A</em> from which extends a plumb line; as ancient signs of the moon and judgment, this strange combination of symbols embodies the nocturnal judgment the witches are doling out below. Though more rare in paint, the detailed portrayal of witches at their spells enjoyed a long literary tradition. The wax effigy alludes to classical literature by Virgil and Horace that described love magic. Poets in the 1500s and 1600s continued the tradition, writing verse about witches concocting potions and performing love spells. In Rosa's own poem \"La Strega (The Witch),\" the jilted Phyllis vows to take revenge on her feeble lover, listing the ingredients for her black magic: \"ground powders, mystic gems, snakes and owls, stinking blood. . . ",
+      "genre_id": "oil",
+      "verified": true,
+      "topup_task_id": "2026-12-20/oil",
+      "id": "603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15",
+      "path": "assets/art/oil/603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15.webp",
+      "sha256": "11ec9fab0880c4b6639108da6e13c096ca0df6889a27d7f94948f7ad3b63cedb",
+      "original_sha256": "6fac3656c9a87a31c5426f54b2f34550f26378446463d062b6f4a833572abe08",
+      "visual_hash": "16204205329743003744",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 478,
+      "added_at": "2026-12-20T09:31:04.899345+00:00"
     }
   },
   "sets": {
@@ -62576,6 +62624,184 @@
           "api.artic.edu"
         ]
       }
+    },
+    "77740495303a16c5f9f5a153eaf17de613f013e43392251f8f5622c802668ae8": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-20T09:30:21.198856+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 37,
+        "smk/abstract": 19,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-20T15:30:14.362202+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 37,
+          "smk/abstract": 19,
+          "aic": 17
+        },
+        "retry_after": "2026-12-20T15:30:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "faff734232cce28d6aa13b7628a8ea80485eec0734502adb7dce5d48b04b73c0": {
+      "genre": "Линогравюра",
+      "at": "2026-12-20T09:30:28.198609+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 35,
+        "smk/linocut": 19
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-20T15:30:14.362202+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 35,
+          "smk/linocut": 19
+        },
+        "retry_after": "2026-12-20T15:30:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "2ebc2d69c8e967f17911dd8ef74c78db11a389c4e6afef86cbffb033c1280447": {
+      "genre": "Натурализм",
+      "at": "2026-12-20T09:30:35.282757+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 21,
+        "aic": 17,
+        "cleveland": 35
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-20T15:30:14.362202+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 21,
+          "aic": 17,
+          "cleveland": 35
+        },
+        "retry_after": "2026-12-20T15:30:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "9dc7315a0abc1be509d66d408470cf7a6d9e3753190c5737389c81a367542ec1": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-20T09:30:42.360471+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 15,
+        "cleveland": 29
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-20T15:30:14.362202+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 15,
+          "cleveland": 29
+        },
+        "retry_after": "2026-12-20T15:30:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "144d15f924c17f139c079effc1a88d5014c5ebadf8e283fb9c676f1910dfc221": {
+      "genre": "Акварель",
+      "at": "2026-12-20T09:30:57.876411+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:144290"
+      ],
+      "added": [
+        "88114f41bb2e10b9e3df664ae32ed5c3e2b8b1ffeab95ce65fa0724ecec16a17"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-20T10:00:14.362202+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-20T10:00:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "768fc85f92b000e8223d09bfbf59c2df6b49515f1a6577d0b66af960668aa179": {
+      "genre": "Масло",
+      "at": "2026-12-20T09:31:13.434082+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 2
+      },
+      "checked_ids": [
+        "cma:149107"
+      ],
+      "added": [
+        "603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-20T10:00:14.362202+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Oil on canvas",
+        "pages": {
+          "aic": 5,
+          "cleveland": 2
+        },
+        "retry_after": "2026-12-20T10:00:14.362202+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -63906,6 +64132,14 @@
     "2026-12-19/etching": {
       "artwork_id": "7ff504f5a93d47a593cac0d51eedbe8ec29a845d2ca3f409827270e00d90b7fb",
       "completed_at": "2026-12-19T10:10:50.312018+00:00"
+    },
+    "2026-12-20/watercolor": {
+      "artwork_id": "88114f41bb2e10b9e3df664ae32ed5c3e2b8b1ffeab95ce65fa0724ecec16a17",
+      "completed_at": "2026-12-20T09:30:49.348169+00:00"
+    },
+    "2026-12-20/oil": {
+      "artwork_id": "603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15",
+      "completed_at": "2026-12-20T09:31:04.899345+00:00"
     }
   }
 }
