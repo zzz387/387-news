@@ -324,5 +324,10 @@
     "method": "HTML",
     "valid": 0,
     "sample": []
+  },
+  "NC_issuer": {
+    "url": "https://www.nature.com/articles/s41467-026-74421-1?error=cookies_not_supported&code=03c97360-c251-4249-9986-0c0f79bbe5ca",
+    "status": 200,
+    "records": []
   }
 }
