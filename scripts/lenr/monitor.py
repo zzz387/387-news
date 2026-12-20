@@ -117,7 +117,7 @@ def relevance(item, data, sid=None):
     if re.search(r'epoxidized natural rubber|lady macbeth|superheavy (?:elements|nuclei)|lenr/pedot',text) and not re.search(
             r'low.energy nuclear reactions?|condensed matter nuclear|lattice confinement fusion',text):
         return None
-    if sid in ('JCMNS','JCF','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
+    if sid in ('JCMNS','JCF','JMT','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
         if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
             return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'
     for level, indexes in (('A',(0,9)),('B',(1,))):
@@ -143,7 +143,8 @@ def channel_url(value, since):
     if p.hostname=='api.crossref.org':
         query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
         if p.path=='/works':
-            query['query.bibliographic']='low energy nuclear reactions cold fusion'
+            if 'query.title' not in query:
+                query.setdefault('query.bibliographic','low energy nuclear reactions cold fusion')
     if p.hostname=='api.crossref.org' and p.path.startswith('/journals/'):
         query.update(rows='50',select='title,DOI,author,published,abstract')
     if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
@@ -284,6 +285,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 if valid:
                     error='NO_RELEVANT_SAMPLE'
                 if not rows and kind in ('RSS','API'):
+                    if (http==200 and status.get('active') and candidate==status.get('verified_endpoint')
+                            and kind==status.get('method') and parse.empty_collection(body,kind)):
+                        method = kind
+                        verified_endpoint = candidate
+                        remember_channel(status,candidate,today,result='VERIFIED_EMPTY_WINDOW',method=kind,endpoint=end,records=0)
+                        break
                     error='EMPTY_'+kind
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
@@ -415,7 +422,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             if found:
                 status['last_publication']=max(status.get('last_publication') or '', *(r['date'] for r in found))
             last_publication = status.get('last_publication') or ''
-            if last_publication and last_publication[:4] < '2025':
+            if last_publication and last_publication[:4] < '2025' and sid not in ('CROSS','DC','OA','JCMNS','NTRS'):
                 status.update(active=False, archival_only=True, code='HISTORICAL_ONLY',
                               retry=(now+timedelta(days=30)).date().isoformat())
             else:

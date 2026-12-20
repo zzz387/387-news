@@ -107,6 +107,24 @@ def decode(body, content_type):
     return body.decode(encoding if encoding in ('windows-1251','cp1251','koi8-r','shift_jis','iso-8859-1') else 'utf-8','replace')
 
 
+def empty_collection(body, method):
+    """Recognize empty API/feed envelopes on a previously verified endpoint."""
+    if method=='API':
+        obj=json.loads(body)
+        if isinstance(obj,list):
+            return not obj
+        if isinstance(obj,dict):
+            message=obj.get('message')
+            if isinstance(message,dict) and message.get('items')==[]:
+                return message.get('total-results')==0
+            return obj.get('results')==[] or obj.get('data')==[]
+    elif method=='RSS':
+        root=XML.fromstring(body)
+        name=root.tag.rsplit('}',1)[-1]
+        return name=='feed' or (name=='rss' and root.find('channel') is not None)
+    return False
+
+
 def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):

@@ -342,3 +342,9 @@ class LenrTests(unittest.TestCase):
         self.assertFalse(resumed.robots['https://example.org'].can_fetch('387NewsLENR','https://example.org/internal'))
         self.assertEqual(resumed.robots['https://example.org'].crawl_delay('387NewsLENR'),15)
         self.assertEqual(resumed.cooldown_codes['example.org'],'CRAWL_DELAY')
+
+    def test_confirmed_empty_window_requires_a_known_envelope(self):
+        self.assertTrue(parse.empty_collection(b'{"message":{"total-results":0,"items":[]}}','API'))
+        self.assertFalse(parse.empty_collection(b'{"message":{"status":"maintenance"}}','API'))
+        self.assertFalse(parse.empty_collection(b'<error/>','RSS'))
+        self.assertTrue(parse.empty_collection(b'<rss><channel><title>Journal</title></channel></rss>','RSS'))

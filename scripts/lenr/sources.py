@@ -156,7 +156,7 @@ def directory(sources, reserve, items, statuses):
                          news=safe_url(source.get('news_url') or source.get('funding_endpoint')),
                          aliases=source.get('alternative_names', []),
                          historical_domains=sorted({host(u) for u in source.get('historic_site_aliases', []) if u and host(u)}),
-                         channels=[url for url, check in observed.items() if check.get('result') in ('VERIFIED', 'UNCHANGED')]))
+                         channels=[url for url, check in observed.items() if check.get('result') in ('VERIFIED', 'UNCHANGED', 'VERIFIED_EMPTY_WINDOW')]))
     extra = [dict(id='RESERVE:'+r['host_group'], name=r['host_group'],
                   url=safe_url(r.get('url')), group='Резервные источники', country='Не установлена',
                   description='Домен из списка сопутствующих ссылок. Самостоятельный поток проверяется.',
