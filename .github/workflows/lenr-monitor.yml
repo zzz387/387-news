@@ -1,210 +1,38 @@
 name: 387 News — LENR collection
-
-on:
-  schedule:
-    - cron: '47 5 * * *'
-    - cron: '43 14 * * *'
-    - cron: '13 6,8,10,12,16,18,20 * * *'
-    - cron: '31 7,9,11,13,15,17,19 * * *'
-  workflow_dispatch:
-    inputs:
-      verify_only:
-        description: Verify the saved snapshot through HTTPS without deployment
-        type: boolean
-        default: false
-      source:
-        description: Requalify one stable source ID
-        type: string
-      audit:
-        description: Qualify a larger batch of waiting sources
-        type: boolean
-        default: false
-      publish_only:
-        description: Publish and verify the current snapshot without collection
-        type: boolean
-        default: false
-      start:
-        description: 'Optional archive start date (YYYY-MM-DD)'
-        type: string
-      end:
-        description: 'Optional archive end date (YYYY-MM-DD)'
-        type: string
-      group:
-        description: 'Optional source ID, country code or qualification group'
-        type: string
-  push:
-    branches: [main]
-    paths: ['.github/workflows/lenr-monitor.yml', 'assets/lenr*', 'scripts/lenr/**', 'config/lenr/**']
-
+on: workflow_dispatch
 permissions:
   contents: read
-
-concurrency:
-  group: 387-news-lenr-collection
-  cancel-in-progress: false
-
 jobs:
-  collect:
-    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+  route-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    outputs:
-      deploy: ${{ steps.save.outputs.deploy }}
-      verify: ${{ steps.save.outputs.verify }}
-      state_sha: ${{ steps.save.outputs.state_sha }}
-    permissions:
-      contents: write
+    timeout-minutes: 5
     steps:
-      - name: Configure Git transport
-        run: git config --global http.version HTTP/1.1
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Restore monitoring state
-        id: restore
-        run: |
-          set -euo pipefail
-          state="$RUNNER_TEMP/lenr-state"
-          source scripts/lenr/git-retry.sh
-          mkdir "$state"
-          ref=$(git_retry git ls-remote --heads origin refs/heads/lenr-data)
-          if [[ -n "$ref" ]]; then
-            git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-            git worktree add --detach "$state" FETCH_HEAD
-          else
-            git -C "$state" init
-          fi
-      - name: Collect daily public metadata
-        if: inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
-        env:
-          AUDIT: ${{ inputs.audit }}
-          CRON: ${{ github.event.schedule }}
-        run: |
-          args=(--seconds 600)
-          if [[ "$AUDIT" == true ]]; then
-            args=(--seconds 1500 --candidates 160 --retries 32)
-          elif [[ "$CRON" == '31 7,9,11,13,15,17,19 * * *' ]]; then
-            args=(--seconds 720 --candidates 48 --retries 12)
-          fi
-          python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
-      - name: Continue the bounded archive pass
-        if: github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
-        env:
-          FROM_DATE: ${{ inputs.start }}
-          TO_DATE: ${{ inputs.end }}
-          SOURCE_GROUP: ${{ inputs.group }}
-        run: |
-          set -euo pipefail
-          args=()
-          [[ -z "$FROM_DATE" ]] || args+=(--start "$FROM_DATE")
-          [[ -z "$TO_DATE" ]] || args+=(--end "$TO_DATE")
-          [[ -z "$SOURCE_GROUP" ]] || args+=(--group "$SOURCE_GROUP")
-          budget=600
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then budget=1800; fi
-          python -m scripts.lenr.backfill "$RUNNER_TEMP/lenr-state/state.json" --seconds "$budget" "${args[@]}"
-      - name: Requalify selected source
-        if: inputs.source != '' && !inputs.verify_only && !inputs.publish_only
-        env:
-          SOURCE_ID: ${{ inputs.source }}
-        run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
-      - name: Save accumulated results
-        id: save
-        if: always() && steps.restore.outcome == 'success'
-        env:
-          VERIFY_ONLY: ${{ inputs.verify_only }}
-          PUBLISH_ONLY: ${{ inputs.publish_only }}
-          COLLECTION_RESULT: ${{ job.status }}
-        run: |
-          set -euo pipefail
-          state="$RUNNER_TEMP/lenr-state"
-          source scripts/lenr/git-retry.sh
-          test -f "$state/state.json" || exit 1
-          if [[ "$VERIFY_ONLY" == true ]]; then
-            echo "state_sha=$(git -C "$state" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            echo "verify=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git -C "$state" add state.json
-          if git -C "$state" diff --cached --quiet; then
-            if [[ "$COLLECTION_RESULT" != success ]]; then echo COLLECTION_FAILED; fi
-            if [[ "$GITHUB_EVENT_NAME" == push || "$PUBLISH_ONLY" == true ]]; then
-              echo "deploy=true" >> "$GITHUB_OUTPUT"
-            else
-              sha=$(git -C "$state" rev-parse HEAD)
-              probe=0
-              python -m scripts.lenr.publish --is-live "$sha" || probe=$?
-              if [[ "$probe" == 1 ]]; then
-                echo "deploy=true" >> "$GITHUB_OUTPUT"
-              elif [[ "$probe" != 0 ]]; then
-                echo "state_sha=$sha" >> "$GITHUB_OUTPUT"
-                echo "verify=true" >> "$GITHUB_OUTPUT"
-              fi
-            fi
-            exit 0
-          fi
-          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public LENR monitoring state'
-          git fetch "$state" HEAD
-          git_retry git push origin FETCH_HEAD:refs/heads/lenr-data
-          if [[ "$COLLECTION_RESULT" == success ]]; then echo COLLECTION_OK; else echo COLLECTION_PARTIAL; fi
-          echo STATE_SAVED
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-
-  deploy:
-    concurrency:
-      group: 387-news-pages
-      cancel-in-progress: false
-    needs: collect
-    outputs:
-      state_sha: ${{ steps.delivery.outputs.state_sha }}
-      code_sha: ${{ steps.delivery.outputs.code_sha }}
-    if: always() && needs.collect.outputs.deploy == 'true' && vars.NEWS_RELEASE_APPROVED == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-      actions: read
-    environment:
-      name: github-pages
-      url: ${{ steps.delivery.outputs.page_url }}
-    steps:
-      - name: Configure Git transport
-        run: git config --global http.version HTTP/1.1
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: ./.github/actions/publish-site
-        id: delivery
-        with:
-          fallback: 'false'
-
-  verify:
-    needs: [collect, deploy]
-    if: always() && (needs.deploy.result == 'success' || needs.collect.outputs.verify == 'true')
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - name: Configure Git transport
-        run: git config --global http.version HTTP/1.1
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.deploy.outputs.code_sha || github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Verify the saved or deployed snapshot
-        env:
-          LENR_SHA: ${{ needs.deploy.outputs.state_sha || needs.collect.outputs.state_sha }}
-        run: |
-          set -euo pipefail
-          source scripts/lenr/git-retry.sh
-          git_retry git fetch --no-tags --depth=1 origin "$LENR_SHA"
-          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-verify.json"
-          python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-verify.json" --root "$RUNNER_TEMP/lenr-verify"
-          python -m scripts.lenr.publish --verify-public --root "$RUNNER_TEMP/lenr-verify"
-          python -m scripts.site_checks --attempts 5
+      - run: |
+          git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/state.json"
+          python - "$RUNNER_TEMP/state.json" <<'PY'
+          import json,sys,time
+          from scripts.lenr import routes,network
+          from datetime import date
+          state=json.load(open(sys.argv[1]))
+          data=routes.monitor.registry()
+          rows=routes.inventory(data,state)
+          source_rows={row['source_id']:row for row in routes.monitor.source_rows(data)}
+          client=network.Client(allow_pdf=True)
+          today=date.today().isoformat()
+          for sid in ('CP','JCMNS','NC','CROSS'):
+              row=routes.audit_source(sid,rows[sid],data,source_rows[sid],state['sources'].get(sid,{}),client,today,time.monotonic()+25)
+              print(json.dumps({sid:row},ensure_ascii=False),flush=True)
+          for uid, record in list(state.get('metadata_queue',{}).items())[:12]:
+              outcome=routes.metadata_evidence(record,client,today)
+              print(json.dumps({uid:outcome},ensure_ascii=False),flush=True)
+              if outcome['status']=='EVIDENCE_READY' and outcome['teaser_evidence_type']!='OPEN_PDF_ABSTRACT':
+                  try:
+                      _,_,items,_,_=routes.read(client,outcome['teaser_evidence_url'])
+                      found=next((it for it in items if it['title']==outcome['original_title']),None)
+                      if found:
+                          print(json.dumps(dict(uid=uid,abstract_excerpt=found['description'][:650]),ensure_ascii=False),flush=True)
+                  except Exception:
+                      pass
+          PY
