@@ -1,38 +1,72 @@
-name: 387 News — LENR collection
-on: workflow_dispatch
+name: 387 News — LENR route audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      restart:
+        description: Start another full pass and replace the audit checkpoint
+        type: boolean
+        default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: 387-news-lenr-collection
+  cancel-in-progress: false
+
 jobs:
-  route-proof:
+  audit:
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/codex/lenr-route-proof'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
+    permissions:
+      contents: write
     steps:
+      - name: Configure Git transport
+        run: git config --global http.version HTTP/1.1
       - uses: actions/checkout@v4
-      - run: |
-          git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/state.json"
-          python - "$RUNNER_TEMP/state.json" <<'PY'
-          import json,sys,time
-          from scripts.lenr import routes,network
-          from datetime import date
-          state=json.load(open(sys.argv[1]))
-          data=routes.monitor.registry()
-          rows=routes.inventory(data,state)
-          source_rows={row['source_id']:row for row in routes.monitor.source_rows(data)}
-          client=network.Client(allow_pdf=True)
-          today=date.today().isoformat()
-          for sid in ('CP','JCMNS','NC','CROSS'):
-              row=routes.audit_source(sid,rows[sid],data,source_rows[sid],state['sources'].get(sid,{}),client,today,time.monotonic()+25)
-              print(json.dumps({sid:row},ensure_ascii=False),flush=True)
-          for uid, record in list(state.get('metadata_queue',{}).items())[:12]:
-              outcome=routes.metadata_evidence(record,client,today)
-              print(json.dumps({uid:outcome},ensure_ascii=False),flush=True)
-              if outcome['status']=='EVIDENCE_READY' and outcome['teaser_evidence_type']!='OPEN_PDF_ABSTRACT':
-                  try:
-                      _,_,items,_,_=routes.read(client,outcome['teaser_evidence_url'])
-                      found=next((it for it in items if it['title']==outcome['original_title']),None)
-                      if found:
-                          print(json.dumps(dict(uid=uid,abstract_excerpt=found['description'][:650]),ensure_ascii=False),flush=True)
-                  except Exception:
-                      pass
-          PY
+      - name: Read current public LENR checkpoint
+        id: restore
+        env:
+          REQUESTED: ${{ github.event_name == 'workflow_dispatch' }}
+          RESTART: ${{ inputs.restart }}
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+          git worktree add --detach "$RUNNER_TEMP/lenr-route-state" FETCH_HEAD
+          STATE="$RUNNER_TEMP/lenr-route-state/state.json"
+          active="$(jq -r '.route_audit != null and .route_audit.completed_at == null' "$STATE")"
+          if [[ "$active" == true || "$RESTART" == true || "$REQUESTED" == true ]]; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Qualify the next bounded batch
+        if: steps.restore.outputs.active == 'true'
+        env:
+          RESTART: ${{ inputs.restart }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ "$RESTART" != true ]] || args+=(--new)
+          python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --seconds 360 "${args[@]}"
+      - name: Preserve the audit checkpoint
+        if: always() && steps.restore.outputs.active == 'true'
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          state="$RUNNER_TEMP/lenr-route-state"
+          git -C "$state" add state.json
+          if git -C "$state" diff --cached --quiet; then exit 0; fi
+          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Checkpoint LENR source route audit'
+          git fetch "$state" HEAD
+          git_retry git push origin FETCH_HEAD:refs/heads/lenr-data
+      - name: Export route diagnostics
+        if: steps.restore.outputs.active == 'true'
+        run: python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --export "$RUNNER_TEMP/lenr-route-export"
+      - uses: actions/upload-artifact@v4
+        if: steps.restore.outputs.active == 'true'
+        with:
+          name: lenr-route-audit
+          path: ${{ runner.temp }}/lenr-route-export/
+          retention-days: 7
