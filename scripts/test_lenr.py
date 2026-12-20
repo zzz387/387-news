@@ -351,6 +351,13 @@ class LenrTests(unittest.TestCase):
 
 
 class LenrRouteAuditTests(unittest.TestCase):
+    def test_society_feed_requires_the_specific_conference_series(self):
+        from scripts.lenr import monitor
+        article=dict(title='Cold fusion and LENR: RNBE conference',description='')
+        self.assertIsNone(monitor.relevance(article,monitor.registry(),'IWA'))
+        article['title']='IWAHLM workshop on cold fusion'
+        self.assertEqual(monitor.relevance(article,monitor.registry(),'IWA'),'A')
+
     def test_article_alone_is_not_a_renewable_route(self):
         from scripts.lenr import routes
         from unittest.mock import patch

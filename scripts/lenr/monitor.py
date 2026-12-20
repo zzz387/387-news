@@ -112,6 +112,9 @@ def normal(text):
 
 def relevance(item, data, sid=None):
     text = normal(item['title']+' '+item['description'])
+    # The host publishes events for multiple independent conference series.
+    if sid=='IWA' and not re.search(r'\biwahlm\b|workshop on anomalies in hydrogen[- ]loaded metals',text):
+        return None
     if re.search(r'adobe|\bcfml\b|coldfusion server',text):
         return None
     if re.search(r'epoxidized natural rubber|lady macbeth|superheavy (?:elements|nuclei)|lenr/pedot',text) and not re.search(
