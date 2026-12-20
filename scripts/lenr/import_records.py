@@ -32,6 +32,11 @@ def validate(record):
         archive.stamp(record['deadline'])
     record['publication_date_precision']={4:'year',7:'month',10:'day'}.get(len(when),'time')
     record['url']=network.url(record['url'],allow_http=record.get('verified_http') is True)
+    record['title_ru']=record['title']
+    record['teaser_ru']=record['description']
+    for field in ('discovery_endpoint','teaser_evidence_url'):
+        if record.get(field):
+            record[field]=network.url(record[field])
     record['alternatives']=[network.url(x) for x in record.get('alternatives',[])]
     if record.get('doi') and not monitor.DOI.fullmatch(record['doi']):
         raise ValueError('INVALID_DOI')

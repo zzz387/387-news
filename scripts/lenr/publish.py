@@ -136,6 +136,15 @@ def render(root, state):
     target=root/'lenr'
     manifest=archive.build(target/'data',items,source_names)
     catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
+    routes_found = state.get('route_audit',{}).get('results',{})
+    for row in catalog['sources']:
+        route = routes_found.get(row['id'])
+        if route:
+            row['route_status'] = route['current_status']
+            row['route_checked'] = route.get('last_test')
+            row['route_success'] = route.get('last_success')
+            row['routes'] = [dict(method=proof['method'],url=directory.safe_url(proof['endpoint']))
+                             for proof in [route.get('primary_route'),*route.get('fallback_routes',[])] if proof]
     atomic(target/'data/sources.json',catalog)
     directory.export(target/'data',catalog)
     data_root=target/'data'
