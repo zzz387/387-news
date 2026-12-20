@@ -1,139 +1,16 @@
 name: 387 News — LENR collection
-
-on:
-  schedule:
-    - cron: '47 5 * * *'
-    - cron: '43 14 * * *'
-    - cron: '13 6,8,10,12,16,18,20 * * *'
-    - cron: '31 7,9,11,13,15,17,19 * * *'
-  workflow_dispatch:
-    inputs:
-      audit:
-        description: Qualify a larger batch of waiting sources
-        type: boolean
-        default: false
-      publish_only:
-        description: Publish and verify the current snapshot without collection
-        type: boolean
-        default: false
-      start:
-        description: 'Optional archive start date (YYYY-MM-DD)'
-        type: string
-      end:
-        description: 'Optional archive end date (YYYY-MM-DD)'
-        type: string
-      group:
-        description: 'Optional source ID, country code or qualification group'
-        type: string
-  push:
-    branches: [main]
-    paths: ['.github/workflows/lenr-monitor.yml', 'assets/lenr*', 'scripts/lenr/**', 'config/lenr/**']
-
+on: workflow_dispatch
 permissions:
-  contents: read
-
-concurrency:
-  group: 387-news-lenr-collection
-  cancel-in-progress: false
-
+  contents: write
 jobs:
-  collect:
-    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+  audit:
+    if: github.ref == 'refs/heads/codex/lenr-endpoint-proof'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    outputs:
-      deploy: ${{ steps.save.outputs.deploy }}
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Restore monitoring state
-        id: restore
-        run: |
-          set -euo pipefail
-          state="$RUNNER_TEMP/lenr-state"
-          mkdir "$state"
-          ref=$(git ls-remote --heads origin refs/heads/lenr-data)
-          if [[ -n "$ref" ]]; then
-            git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-            git worktree add --detach "$state" FETCH_HEAD
-          else
-            git -C "$state" init
-          fi
-      - name: Collect daily public metadata
-        if: inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
-        env:
-          AUDIT: ${{ inputs.audit }}
-          CRON: ${{ github.event.schedule }}
-        run: |
-          args=(--seconds 600)
-          if [[ "$AUDIT" == true ]]; then
-            args=(--seconds 1500 --candidates 160 --retries 32)
-          elif [[ "$CRON" == '31 7,9,11,13,15,17,19 * * *' ]]; then
-            args=(--seconds 720 --candidates 48 --retries 12)
-          fi
-          python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
-      - name: Continue the bounded archive pass
-        if: github.event_name == 'workflow_dispatch' && !inputs.publish_only && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
-        env:
-          FROM_DATE: ${{ inputs.start }}
-          TO_DATE: ${{ inputs.end }}
-          SOURCE_GROUP: ${{ inputs.group }}
-        run: |
-          set -euo pipefail
-          args=()
-          [[ -z "$FROM_DATE" ]] || args+=(--start "$FROM_DATE")
-          [[ -z "$TO_DATE" ]] || args+=(--end "$TO_DATE")
-          [[ -z "$SOURCE_GROUP" ]] || args+=(--group "$SOURCE_GROUP")
-          budget=600
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then budget=1800; fi
-          python -m scripts.lenr.backfill "$RUNNER_TEMP/lenr-state/state.json" --seconds "$budget" "${args[@]}"
-      - name: Save accumulated results
-        id: save
-        if: always() && steps.restore.outcome == 'success'
-        run: |
-          set -euo pipefail
-          state="$RUNNER_TEMP/lenr-state"
-          test -f "$state/state.json" || exit 0
-          python -m scripts.lenr.publish "$state/state.json" --root "$RUNNER_TEMP/lenr-render"
-          git -C "$state" add state.json
-          if git -C "$state" diff --cached --quiet; then
-            if [[ "$GITHUB_EVENT_NAME" == push ]] || ! python -m scripts.lenr.publish --is-live "$(git -C "$state" rev-parse HEAD)"; then
-              echo "deploy=true" >> "$GITHUB_OUTPUT"
-            fi
-            exit 0
-          fi
-          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public LENR monitoring state'
-          git fetch "$state" HEAD
-          git push origin FETCH_HEAD:refs/heads/lenr-data
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-
-  deploy:
-    concurrency:
-      group: 387-news-pages
-      cancel-in-progress: false
-    needs: collect
-    if: needs.collect.outputs.deploy == 'true' && vars.NEWS_RELEASE_APPROVED == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-      actions: read
-    environment:
-      name: github-pages
-      url: ${{ steps.delivery.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: ./.github/actions/publish-site
-        id: delivery
-      - run: python -m scripts.site_checks --attempts 5
+      - run: python -m scripts.lenr.endpoint_probe
+      - run: |
+          git add endpoint-proof.json
+          git -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save permitted endpoint checks'
+          git push origin HEAD:refs/heads/codex/lenr-endpoint-proof
