@@ -326,3 +326,19 @@ class LenrTests(unittest.TestCase):
         run=subprocess.run(['bash','-c',script],cwd=monitor.ROOT,text=True,capture_output=True,check=True)
         self.assertIn('recovered',run.stdout)
         self.assertEqual(run.stderr.count('Temporary Git transport failure'),1)
+
+    def test_confirmed_robots_policy_survives_deferred_runner(self):
+        import time
+        client=network.Client()
+        with patch.object(client,'_request',return_value=(200,{},b'User-agent: *\nCrawl-delay: 15\nDisallow: /internal')):
+            with self.assertRaisesRegex(network.FetchError,'ROBOTS_DENIED'):
+                client.get('https://example.org/internal')
+        state={}
+        client.cooldowns['example.org']=time.monotonic()+15
+        client.cooldown_codes['example.org']='CRAWL_DELAY'
+        client.save_policy(state)
+        resumed=network.Client()
+        resumed.restore_policy(state)
+        self.assertFalse(resumed.robots['https://example.org'].can_fetch('387NewsLENR','https://example.org/internal'))
+        self.assertEqual(resumed.robots['https://example.org'].crawl_delay('387NewsLENR'),15)
+        self.assertEqual(resumed.cooldown_codes['example.org'],'CRAWL_DELAY')

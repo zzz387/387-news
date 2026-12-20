@@ -52,6 +52,7 @@ def url(value, *, allow_http=False):
 class Client:
     def __init__(self):
         self.robots = {}
+        self.robots_checked = {}
         self.last = {}
         self.requests = 0
         self.cooldowns = {}
@@ -148,6 +149,7 @@ class Client:
                 rules = RobotFileParser()
                 rules.parse(body.decode('utf-8','replace').splitlines() if body else ['User-agent: *','Allow: /'])
                 self.robots[origin] = rules
+                self.robots_checked[origin] = time.time()
             if not self.robots[origin].can_fetch('387NewsLENR',target):
                 raise FetchError('ROBOTS_DENIED')
             status,meta,body = self.request(target,headers or {})
@@ -161,6 +163,31 @@ class Client:
                 raise FetchError('HTTP_'+str(status))
             return target,status,meta,body
         raise FetchError('REDIRECT_LIMIT')
+
+    def restore_policy(self, state):
+        for origin, cached in state.get('robots_cache',{}).items():
+            if not isinstance(cached,dict) or not 0 <= time.time()-cached['checked'] < 6*3600:
+                continue
+            rules=RobotFileParser()
+            rules.parse(cached['rules'].splitlines())
+            self.robots[origin]=rules
+            self.robots_checked[origin]=cached['checked']
+        for host, row in state.get('deferred_domains',{}).items():
+            remaining=row['until']-time.time()
+            if remaining>0:
+                self.cooldowns[host]=time.monotonic()+remaining
+                self.cooldown_codes[host]=row['reason']
+
+    def save_policy(self, state):
+        state['robots_cache']={
+            origin: dict(checked=self.robots_checked[origin],rules=str(rules))
+            for origin,rules in self.robots.items()
+            if origin in self.robots_checked and len(str(rules))<=48_000
+        }
+        state['deferred_domains']={
+            host: dict(until=time.time()+deadline-time.monotonic(),reason=self.cooldown_codes[host])
+            for host,deadline in self.cooldowns.items() if deadline>time.monotonic()
+        }
 
     def rate_limited(self, target, headers):
         raw = headers.get('retry-after','')
