@@ -1,0 +1,328 @@
+{
+  "NAT": {
+    "endpoint": "https://api.crossref.org/journals/0028-0836/works?rows=35&select=title,DOI,URL,published,abstract&query.title=lattice+confinement+fusion",
+    "final": "https://api.crossref.org/journals/0028-0836/works?rows=35&select=title%2CDOI%2CURL%2Cpublished%2Cabstract&query.title=lattice+confinement+fusion",
+    "http": 200,
+    "method": "API",
+    "valid": 35,
+    "sample": []
+  },
+  "NC": {
+    "endpoint": "https://api.crossref.org/journals/2041-1723/works?rows=35&select=title,DOI,URL,published,abstract&query.title=low+energy+nuclear+reactions",
+    "final": "https://api.crossref.org/journals/2041-1723/works?rows=35&select=title%2CDOI%2CURL%2Cpublished%2Cabstract&query.title=low+energy+nuclear+reactions",
+    "http": 200,
+    "method": "API",
+    "valid": 35,
+    "sample": [
+      {
+        "title": "Enhanced nuclear fusion in the sub-keV energy regime",
+        "url": "https://doi.org/10.1038/s41467-026-74421-1",
+        "date": "2026-07-18",
+        "description": "Abstract Nuclear fusion requires overcoming or traversing a repulsive Coulomb barrier of hundreds of kiloelectronvolts, rendering the probability of fusion at sub-keV energies vanishingly small. Yet in condensed matter, the electronic and structural environment of reacting nuclei can profoundly alter fusion rates. Here we demonstrate that deuterium–deuterium fusion within metallic foils exhibits a pronounced reaction yield plateau (i.e., a finite, non-vanishing yield floor) below 2 keV—in stark contrast to the expected exponential suppression at low energy. At the lowest energies measured, this corresponds to fusion yields enhanced by more than 10¹⁸ relative to bare-nucleus (unscreened) expectations. Using a dual-chamber platform that combines electrochemical deuterium loading with low-energy ion-beam bombardment, we observe this behavior in both palladium and titanium hydrides. These results reveal a previously unrecognized regime of low-energy nuclear reactions in solids, demonstrating that materials degrees of freedom can fundamentally renormalize tunneling probabilities and fusion cross-sections.",
+        "doi": "10.1038/s41467-026-74421-1"
+      }
+    ]
+  },
+  "JCMNS": {
+    "endpoint": "https://api.crossref.org/journals/2227-3123/works?rows=50&select=title,DOI,URL,published,abstract",
+    "final": "https://api.crossref.org/journals/2227-3123/works?rows=50&select=title%2CDOI%2CURL%2Cpublished%2Cabstract",
+    "http": 200,
+    "method": "API",
+    "valid": 50,
+    "sample": [
+      {
+        "title": "High Energy Density and Power Density Events in Lattice-enabled Nuclear Reaction Experiments and Generators",
+        "url": "https://doi.org/10.70923/001c.72391",
+        "date": "2016-06-01",
+        "description": "The rapid release of energy from Lattice Enabled (or Low Energy) Nuclear Reactions is of interest for three reasons. First, it constrains and challenges theories about the mechanism(s) active in producing LENR. Next, it might heavily influence the design of heat and electrical generators based on LENR, since they have to be safe for use by a wide variety of people. Finally, there has long been interest in whether or not LENR could be used to augment existing weapons or produce to entirely new weapons. This paper first reviews reports in the literature of meltdowns or explosions that might have been caused by LENR. Then, each of the three areas cited above is examined. It is clear that reported high energy or high power events will heavily impact theories about LENR and the development of safe products. It is unclear now if LENR will be weaponized in any form. Control of the initiation of explosive LENR events is obviously necessary for that possibility.",
+        "doi": "10.70923/001c.72391"
+      },
+      {
+        "title": "Revisiting the Early BARC Tritium Results",
+        "url": "https://doi.org/10.70923/001c.72331",
+        "date": "2015-03-01",
+        "description": "Within days of the F&P announcement of 1989, several groups at BARC embarked on a program to look for the generation of neutrons and tritium when deuterium (or hydrogen) is loaded into metals such as Pd, Ti and Ni. Electrolytic, gas and plasma loading techniques were deployed. Post run electrolyte samples were analyzed for tritium content using standard liquid scintillation techniques. In the case of gas and plasma loaded “dry” samples, surface tritium content was measured directly using windowless beta counters. Autoradiography was deployed as a very effective tool to monitor the spatial distribution of tritium in the near surface layers of test samples. The first confirmation of copious tritium generation was obtained on 21 April 1989 in a commercial “Milton Roy” Pd–D2O electrolytic cell. The results obtained during the first year of the BARC Cold Fusion campaign were presented at ICCF 1 in March 1990 where we reported observing tritium generation in 22 different electrolytic cells, which were set up totally independently by diverse research groups. The present paper revisits the early BARC tritium results obtained in a variety of experimental configurations during the period 198",
+        "doi": "10.70923/001c.72331"
+      },
+      {
+        "title": "Alternatives to Calorimetry",
+        "url": "https://doi.org/10.70923/001c.72538",
+        "date": "2020-02-01",
+        "description": "Since the first publication of Martin Fleischman and Stanley Pons in 1989, the majority of articles in the LENR field have focused on calorimetry. Many calorimetry experiments are masterpieces of science. Nevertheless, despite the experimental evidence, the results indicating excessive heat have not convinced the scientific community. For this purpose, we propose three relatively simple techniques: The “Fusion Diode” effect, the Reifenschweiler effect and a new postulated effect, not yet observed: the magnetic alignment of the tritium pairs.",
+        "doi": "10.70923/001c.72538"
+      },
+      {
+        "title": "Stimulated (B11p) LENR and Emission of Nuclear Particles in Hydroborates in the Region of Phase Transfer Point",
+        "url": "https://doi.org/10.70923/001c.72290",
+        "date": "2014-05-01",
+        "description": "In this work, we consider the characteristics of proton (hydrogen) processes that take place in a special class of crystals (hydroborates), linked to the task of isolating and separating hydrogen and nuclear fusion with the participation of hydrogen. Preliminary results on observation of stimulated B11 + p = He4 + 􏱹E reaction in hydroborates are presented.",
+        "doi": "10.70923/001c.72290"
+      },
+      {
+        "title": "Progress in Condensed Cluster Fusion Theory",
+        "url": "https://doi.org/10.70923/001c.72138",
+        "date": "2011-02-01",
+        "description": "The theoretical models on Condensed Cluster Fusion in the dynamic ordering process of deuterons in condensed matter (especially PdDx lattice) have been elaborated in three steps in the period from 1989 to 2009. The present paper briefly reviews theoretical modeling, mathematical formulation and quantitative estimations of multi-body deuteron fusion rates, time-dependent screening effect by electron clouds, and time-dependent size of condensing clusters as 4D/TSC. TSC is the tetrahedral symmetric condensate and key idea for clustering and dynamic condensation. Final products of 4D fusion are mainly 4He nuclei with 2–5 MeV main component and 23.8 MeV minor component.",
+        "doi": "10.70923/001c.72138"
+      },
+      {
+        "title": "Arguments for the Anomalous Solutions of the Dirac Equations",
+        "url": "https://doi.org/10.70923/001c.72367",
+        "date": "2016-02-01",
+        "description": "In this paper, we look into the difficult question of electron deep levels in the hydrogen atom. An introduction shows some general considerations on these orbits as “anomalous” (and usually rejected) solutions of relativistic quantum equations. The first part of our study is devoted to a discussion of the arguments against the deep orbits and for them, as exemplified in published solutions. We examine each of the principal negative arguments found in the literature and show how it is possible to resolve the questions raised. In fact, most of the problems are related to the singularity of the Coulomb potential when considering the nucleus as a point charge, and so they can be easily resolved when considering a more realistic potential with finite value inside the nucleus. In the second part, we consider specific works on deep orbits as solutions of the relativistic Schrödinger and of the Dirac equations, named Dirac Deep Levels (DDLs). The latter presents the most complete solution and development for spin 1/2 particles, and includes an infinite family of DDL solutions. We examine particularities of these DDL solutions and more generally of the anomalous solutions. We next analyze",
+        "doi": "10.70923/001c.72367"
+      },
+      {
+        "title": "Electromagnetic Emission in the kHz to GHz Range Associated with Heat Production During Electrochemical Loading of Deuterium into Palladium: A Summary and Analysis of Results Obtained by Different Research Groups",
+        "url": "https://doi.org/10.70923/001c.72402",
+        "date": "2016-06-01",
+        "description": "here is a small literature on the combination of low energy nuclear reactions (LENR) experiments and radiofrequencies (RF). The papers are worth attention in case they can teach anything about the mechanisms behind LENR. Application of RF to LENR electrochemical cells in the mid-1990s clearly showed increases in the production of excess power. More recently, RF have been measured in LENR cells. However, it is still possible that those data are artifacts of the operation of the system, and not indicative of LENR. It has been suggested that the appearance of RF in LENR experiments is the cause of LENR, and not merely a manifestation of such reactions. That possibility has significant implications. In the present paper, we summarize and analyze the results obtained by different research groups concerning the application and emission of RF in the kHz to GHz range associated with heat production during electrochemical loading of deuterium into palladium.",
+        "doi": "10.70923/001c.72402"
+      },
+      {
+        "title": "Application of Correlated wave Packets for Stimulation of LENR in Remote Targets",
+        "url": "https://doi.org/10.70923/001c.72560",
+        "date": "2020-08-01",
+        "description": "The paper discusses the features of the formation, evolution and propagation of coherent wave packets and their energy character- istics. Such packages can be created with a certain effect on a slow moving particles. A feature of such packets is a self-controlled remote collapse, in the zone of which there is a very strong self-compression of the packet and a giant increase in the fluctuation of its kinetic energy. Such correlated states can be used to carry out LENR reactions in remote targets.",
+        "doi": "10.70923/001c.72560"
+      },
+      {
+        "title": "Relativity and Electron Deep Orbits of the Hydrogen Atom",
+        "url": "https://doi.org/10.70923/001c.72410",
+        "date": "2016-11-01",
+        "description": "This work continues our previous works on electron deep orbits of the hydrogen atom. An introduction shows the importance of the deep orbits of hydrogen (H or D) for research in the LENR domain, and gives some general considerations on the Electron Deep Orbits (EDOs). In a first part we quickly recall the known criticism against the EDO and how we face it. In particular, a solution to fix all problems is to consider a modified Coulomb potential with finite value inside the nucleus. For this reason, we deeply analyzed the specific work of Maly and Va’vra on deep orbits as solutions of the Dirac equation, with such a modified Coulomb potential without singular point. Then, by using a more complete ansatz, we made numerous computations on the wavefunctions of these EDOs, allowing to confirm the approximate size of the mean radii ⟨r⟩ of orbits and to find further properties. Moreover, we observed that the essential element for obtaining deep orbits solutions is special relativity. At a first glance, this fact results from an obvious algebraic property of the expression of energy levels obtained by the relativistic equations. Now, a comparative analysis of the relativistic and of the no",
+        "doi": "10.70923/001c.72410"
+      },
+      {
+        "title": "Fabrication, Characterization, and Evaluation of Excess Heat in Zirconium–Nickel–Palladium Alloys",
+        "url": "https://doi.org/10.70923/001c.72198",
+        "date": "2012-05-01",
+        "description": "Prior gas loading experiments of Zirconium–Nickel–Palladium alloys have been reported to generate a greater amount of heat with deuterium than with hydrogen. What is intriguing about these experiments was the long-term heat observed. Others, using commercial materials of similar composition, have been unable to observe long-term heat. We also have been unable to observe long-term heat in the commercial materials and materials prepared at NRL. Furthermore, when tested using our gas-loading protocol of measuring both the heat during pressurization and evacuation, these alloys do not show much, if any, excess heat and the majority of the heat observed can be attributed to chemistry.",
+        "doi": "10.70923/001c.72198"
+      },
+      {
+        "title": "Excess Power Gain Using Deuterated Niobium",
+        "url": "https://doi.org/10.70923/001c.163362",
+        "date": "2026-06-02",
+        "description": "The incremental excess power gain in LANR using the niobium [Nb] Phusor®type component in D2O, vs platinum as the anode [with a very high impedance solution] was⇠ 2.88 +/0.21, compared to the ohmic control (⇠1). Nb offers a possible alternative to palladium, with Nb having unique magnetic and high temperature properties.",
+        "doi": "10.70923/001c.163362"
+      },
+      {
+        "title": "Isotope Effect for Heat Generation upon Pressurizing Nano-Pd/Silica Systems with Hydrogen Isotope Gases",
+        "url": "https://doi.org/10.70923/001c.72249",
+        "date": "2014-05-01",
+        "description": "The isotope effect for heat generation upon pressurization with hydrogen isotope gases was clearly observed in a reproducible manner for nano-Pd/silica systems. For Pd/zeolite, the isotope effect decreased with increasing cycle of pressurization and almost disappeared at several cycles, whereas the effect was observed up to 15 cycles or more for Pd/FSM. Pd particles with sizes less than 2 nm are suggested to be essential for the isotope effect to be clearly observable.",
+        "doi": "10.70923/001c.72249"
+      },
+      {
+        "title": "Investigation of the Photo Neutron Reaction Threshold in Deuterium Located in a Crystal Lattice of Hf, Zr and Ti41,5Zr41,5(Ni-Pd)17",
+        "url": "https://doi.org/10.70923/001c.134026",
+        "date": "2025-03-01",
+        "description": "We present experimental observations of nuclear reactions in deuterated metals irradiated with low energy gamma quanta obtained by deceleration of an monoenergetic electron beam on a tantalum target. It was found that under gamma irradiation of deuterated materials HfD2, ZrD2 and (Ti41,5Zr41,5(Ni-Pd)17)D1,63, the threshold energy for the photo neutron reaction was 2.225 ± 0.01 MeV. This value coincided within the measurement accuracy with the threshold value of the photo neutron reaction for deuterium in a free state (2.225 MeV).",
+        "doi": "10.70923/001c.134026"
+      },
+      {
+        "title": "Excess Energy Generation using a Nano-sized Multilayer Metal Composite and Hydrogen Gas",
+        "url": "https://doi.org/10.70923/001c.72546",
+        "date": "2020-08-01",
+        "description": "New type of excess heat experiments using a nano-sized metal multilayer composite and hydrogen gas have been performed based on the permeation-induced transmutation experiments with multilayer thin film and excess heat experiments with nano-particles. Two nano-sized metal multilayer composite samples, which were composed of Ni, Cu, CaO, Y2O3 thin films on bulk Ni (25 mm × 25 mm × 0.1 mm), were placed in a vacuum chamber. These samples were fabricated by Ar ion beam sputtering method. After baking of the samples, H2 gas was introduced into the chamber up to about 230 Pa at 250◦C. Then, the Ni based multilayer thin films started to absorb H2 gas. Amount of absorbed H2 gas can be evaluated by the pressure measurement of the chamber. Typically, after about 50,000 s, H2 gas was evacuated and simultaneously the samples were heated up by the ceramic heater up to 500–900◦C. The evacuation and heating process seem to trigger heat generation reactions. Heat burst phenomena were simultaneously detected by a radiation thermometer looking at the surface of the multilayer thin film and a thermocouple located near the metal composite. It shows that heat measurement by the thermocouple embedded in",
+        "doi": "10.70923/001c.72546"
+      },
+      {
+        "title": "The Importance of the Removal of Helium from Nano-Pd Particles after Solid Fusion",
+        "url": "https://doi.org/10.70923/001c.72234",
+        "date": "2014-05-01",
+        "description": "According to the measuring results of our paper presented at ICCF15 (2009), helium as an important evidence of solid-state fusion has been confirmed clearly by mass analyzer “QMS”. After one solid fusion cycle, the produced helium remained inside the particles. To measure the quantity of helium correctly, the residual helium inside these particles must be completely removed. However, it is not very easy. In this paper, one of the methods to solve the problem of the removal from the nano-Pd particle is discussed.",
+        "doi": "10.70923/001c.72234"
+      }
+    ]
+  },
+  "CROSS": {
+    "endpoint": "https://api.crossref.org/works?rows=35&select=title,DOI,URL,published,abstract&query.title=lattice+confinement+fusion",
+    "final": "https://api.crossref.org/works?rows=35&select=title%2CDOI%2CURL%2Cpublished%2Cabstract&query.title=lattice+confinement+fusion",
+    "http": 200,
+    "method": "API",
+    "valid": 31,
+    "sample": [
+      {
+        "title": "Possible in-lattice confinement fusion (LCF)",
+        "url": "https://doi.org/10.1063/1.50411",
+        "date": "1996",
+        "description": "",
+        "doi": "10.1063/1.50411"
+      },
+      {
+        "title": "Lattice Confinement of Hydrogen in FCC Metals for Fusion Reactions",
+        "url": "https://doi.org/10.70923/001c.72526",
+        "date": "2019-08-01",
+        "description": "Clusters of H isotope atoms segregated to vacancies, divacancies and vacancy–impurity complexes in FCC metals are proposed as fuel for low energy nuclear reactions (LENR). Such clusters combine extremely high H atomic density, large values of screening potential, and as a result, a low LENR ignition energy in eV region. Besides, high average H density can be achieved due to the superabundant vacancy state (SAV) formation. These conclusions are made based on the density functional theory (DFT) modeling of these clusters, estimations of the nuclear reaction rates using experimental data for the nuclear reaction cross sections and a wide set of experimental studies of charging and recharging of various Ni samples with H and D atoms.The results were analyzed using temperature programmed desorption. The experiments confirmed extremely high loading of Ni samples with H isotopes. We discuss the problem of suitable ignition mechanisms and sustainability conditions.",
+        "doi": "10.70923/001c.72526"
+      },
+      {
+        "title": "Accessing Icy World Oceans Using Lattice Confinement Fusion Fast Fission",
+        "url": "https://doi.org/10.13182/nets22-38638",
+        "date": "2022",
+        "description": "",
+        "doi": "10.13182/nets22-38638"
+      },
+      {
+        "title": "NASA's New Shortcut to Fusion Power: Lattice Confinement Fusion Eliminates Massive Magnets and Powerful Lasers",
+        "url": "https://doi.org/10.1109/mspec.2022.9729961",
+        "date": "2022-03",
+        "description": "",
+        "doi": "10.1109/mspec.2022.9729961"
+      }
+    ]
+  },
+  "NTRS": {
+    "endpoint": "https://ntrs.nasa.gov/api/citations/search?q=lattice%20confinement%20fusion&page.size=8",
+    "final": "https://ntrs.nasa.gov/api/citations/search?q=lattice+confinement+fusion&page.size=8",
+    "http": 200,
+    "method": "API",
+    "valid": 0,
+    "sample": []
+  },
+  "JMT": {
+    "endpoint": "https://jcfrs.org/wp-json/wp/v2/posts?search=proceedings&per_page=15&_fields=date,link,title,excerpt",
+    "final": "https://jcfrs.org/wp-json/wp/v2/posts?search=proceedings&per_page=15&_fields=date%2Clink%2Ctitle%2Cexcerpt",
+    "http": 200,
+    "method": "API",
+    "valid": 12,
+    "sample": []
+  },
+  "SFS": {
+    "endpoint": "https://www.sfsnmc.org/index.php?rest_route=/wp/v2/posts&per_page=20&_fields=date,link,title,excerpt",
+    "error": "CRAWL_DELAY"
+  },
+  "CP": {
+    "endpoint": "https://www.cleanplanet.co.jp/en/news/",
+    "final": "https://www.cleanplanet.co.jp/en/news/",
+    "http": 200,
+    "method": "HTML",
+    "valid": 20,
+    "sample": [
+      {
+        "title": "In March 2027, Clean Planet will relocate its Quantum Hydrogen Energy (QHe) development center to Shin-Yokohama, where the new facility will have approximately 3.3 times the floor space of the current site. INFO",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_en.pdf",
+        "date": "2026-12-16",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet received strategic investment from Gas One Holdings. Press release: “Gas One Holdings Makes Strategic Investment in Clean Planet to Advance the Commercialization of Quantum Hydrogen Energy and Build a Stable Hydrogen Supply Infrastructure.” CAPITAL",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/09/20260910_GasOne_CleanPlanet_jp.pdf",
+        "date": "2026-09-10",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet was featured in a paper written by MIT researchers and Cambridge Emeritus Professor: “Gatekeeping: a Partial History of Cold Fusion.” SCIENCE",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/03/Gatekeeping-a-Partial-History-of-Cold-Fusion.pdf",
+        "date": "2026-03-31",
+        "description": ""
+      },
+      {
+        "title": "Quantum Hydrogen Energy (QHe) by Clean Planet was featured in the report “ENERGY SOVEREIGNTY AND THE NEW POWER ARCHITECTURE” published by Key Capital Hong Kong. MEDIA",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/03/KCHK_Energy_Soverignty_and_the_New_Power_Architecture.pdf",
+        "date": "2026-03-24",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet received strategic investment from Sankei Building Co., Ltd. Press release: “Sankei Building Invests in Clean Planet. Positioning Next-Generation Clean Energy as New Infrastructure Envisioning Sustainable Cities of the Future with Quantum Hydrogen Energy” CAPITAL",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/03/Press-Release_SankeiBuilding_CleanPlanet_eng.pdf",
+        "date": "2026-03-11",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet received investment. ”Redefining the Future of Energy: Clean Planet Initiates Full-Scale Commercialization of Quantum Hydrogen Energy Strategic Investment of Approx. JPY 500 Million Ignites Global Expansion and Mass Production Phase” CAPITAL",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/02/Press-release_Clean-Planet_en.pdf",
+        "date": "2026-01-29",
+        "description": ""
+      },
+      {
+        "title": "Key Capital Hong Kong featured Clean Planet’s Quantum Hydrogen Energy (QHe) in its latest market insight report on AI data center power, titled “The Coming Energy Crisis of AI – Why Solid-State Fusion Could Be the Only Way Out.” MEDIA",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/20251015_The-Coming-Energy-Crisis-of-AI-Why-Solid-State-Fusion-Could-Be-the-Only-Way-Out-Oct-2025.pdf",
+        "date": "2025-10-29",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet and Mitsubishi Corporation entered into a capital and business alliance for commercialization of Quantum Hydrogen Energy and global market development to achieve net-zero emissions. CAPITAL",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2022/07/220708_CP_MC_PressRelease_EN.pdf",
+        "date": "2022-07-08",
+        "description": ""
+      },
+      {
+        "title": "Clean Planet and Miura signed agreement to jointly develop industrial boilers powered by Quantum Hydrogen Energy. INFO",
+        "url": "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2021/09/210928_NR_Miura_CleanPlanet_en_final2.pdf",
+        "date": "2021-09-28",
+        "description": ""
+      }
+    ]
+  },
+  "BE": {
+    "endpoint": "https://brillouinenergy.com/news",
+    "final": "https://brillouinenergy.com/news",
+    "http": 200,
+    "method": "HTML",
+    "valid": 1,
+    "sample": []
+  },
+  "AST": {
+    "endpoint": "https://www.astralsystems.com/news-and-media",
+    "final": "https://www.astralsystems.com/news-and-media",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  },
+  "CHME": {
+    "endpoint": "https://cleanhme.eu/index.php?rest_route=/wp/v2/posts&per_page=20&_fields=date,link,title,excerpt",
+    "error": "TimeoutError"
+  },
+  "FUND-BASIS": {
+    "endpoint": "https://basis-foundation.ru/news/contests",
+    "final": "https://basis-foundation.ru/news/contests",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  },
+  "FUND-ASI": {
+    "endpoint": "https://asi.ru/feeds/news.xml",
+    "final": "https://asi.ru/feeds/news.xml",
+    "http": 200,
+    "method": "RSS",
+    "valid": 20,
+    "sample": []
+  },
+  "FUND-ROSATOM": {
+    "endpoint": "https://rosatom.ru/journalist/news/",
+    "final": "https://rosatom.ru/press_center/news/",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  },
+  "FUND-FPI": {
+    "endpoint": "https://fpi.gov.ru/page154552536.html",
+    "final": "https://fpi.gov.ru/page154552536.html",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  },
+  "FUND-NTI": {
+    "endpoint": "https://nti.fund/about/news/",
+    "final": "https://nti.fund/about/news/",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  },
+  "FUND-MOS": {
+    "endpoint": "https://i.moscow/pilot/grant",
+    "final": "https://i.moscow/pilot/grant",
+    "http": 200,
+    "method": "HTML",
+    "valid": 0,
+    "sample": []
+  }
+}
