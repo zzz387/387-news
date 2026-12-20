@@ -391,7 +391,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                 code='INVALID_XML'
             report['errors']+=1
             report['last_error']=code
-            transient=code in ('HTTP_429','HTTP_503','CRAWL_DELAY','DNS_ERROR','TIMEOUT','FETCH_OR_PARSE_FAILED')
+            transient=code in ('HTTP_408','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504','CRAWL_DELAY','DNS_ERROR','TIMEOUT','FETCH_OR_PARSE_FAILED')
             attempts=job.setdefault('attempts',{})
             attempts[loc]=attempts.get(loc,0)+1
             if transient and attempts[loc]<3:
