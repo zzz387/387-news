@@ -163,7 +163,10 @@ def parse(body, base, content_type, *, historical=False):
             if isinstance(stamp,int):
                 stamp=str(stamp)
             if isinstance(loc,str):
-                out.append(record(title,loc,stamp,description,doi=doi))
+                out.append(record(title,loc,stamp,description,doi=doi,
+                                  authors=[plain(' '.join(str(author.get(k) or '') for k in ('given','family')))
+                                           for author in (r['author'] if isinstance(r.get('author'),list) else [])[:20]
+                                           if isinstance(author,dict)]))
         return out, [], 'API'
     if ('xml' in content_type and 'xhtml' not in content_type) or body.lstrip().startswith((b'<?xml',b'<rss',b'<urlset',b'<sitemapindex')):
         if re.search(br'<!\s*(DOCTYPE|ENTITY)', body,re.I):
@@ -182,7 +185,7 @@ def parse(body, base, content_type, *, historical=False):
                     continue
                 fields.setdefault(key,n.get('href') or ''.join(n.itertext()))
             out.append(record(fields.get('title'),urljoin(base,fields.get('link','')),
-                         fields.get('published') or fields.get('pubDate') or fields.get('date') or fields.get('updated'),
+                         fields.get('published') or fields.get('pubDate') or fields.get('date'),
                          fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id')))
         return out,[],'RSS'
     doc = Document()

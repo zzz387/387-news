@@ -55,6 +55,7 @@ class Client:
         self.last = {}
         self.requests = 0
         self.cooldowns = {}
+        self.cooldown_codes = {}
 
     def request(self, target, headers):
         for attempt in range(2):
@@ -69,7 +70,9 @@ class Client:
                 return status,meta,body
             wait=retry.delay(attempt,retry.retry_after(meta.get('retry-after','')))
             if status==429 or wait>8:
-                self.cooldowns[urlsplit(target).hostname] = time.monotonic()+max(wait,1)
+                host=urlsplit(target).hostname
+                self.cooldowns[host] = time.monotonic()+max(wait,1)
+                self.cooldown_codes[host]='HTTP_'+str(status)
                 return status,meta,body
             if attempt:
                 return status,meta,body
@@ -84,11 +87,13 @@ class Client:
             raise FetchError('NON_PUBLIC_ADDRESS')
         origin = p.scheme+'://'+p.netloc
         if self.cooldowns.get(p.hostname,0) > time.monotonic():
-            raise FetchError('HTTP_429')
+            raise FetchError(self.cooldown_codes.get(p.hostname,'HTTP_429'))
         delay = self.robots.get(origin)
         gap = max(1, delay.crawl_delay('387NewsLENR') or delay.crawl_delay('*') or 0) if delay else 1
         wait = gap - (time.monotonic() - self.last.get(origin,0))
         if wait > 8:
+            self.cooldowns[p.hostname] = time.monotonic()+wait
+            self.cooldown_codes[p.hostname] = 'CRAWL_DELAY'
             raise FetchError('CRAWL_DELAY')
         if wait > 0:
             time.sleep(wait)
@@ -163,5 +168,7 @@ class Client:
             delay = int(raw) if raw.isdigit() else (parsedate_to_datetime(raw)-datetime.now(timezone.utc)).total_seconds()
         except (ValueError,TypeError):
             delay = 60
-        self.cooldowns[urlsplit(target).hostname] = time.monotonic() + max(60,delay)
+        host=urlsplit(target).hostname
+        self.cooldowns[host] = time.monotonic()+max(60,delay)
+        self.cooldown_codes[host] = 'HTTP_429'
         raise FetchError('HTTP_429')

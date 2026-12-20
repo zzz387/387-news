@@ -214,6 +214,15 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     directory.canonicalize(state, directory.publisher_registry()[1])
     client = client or network.Client()
     clock = time.monotonic()
+    deferred=state.setdefault('deferred_domains',{})
+    if isinstance(client,network.Client):
+        for host, row in list(deferred.items()):
+            seconds=row['until']-time.time()
+            if seconds>0:
+                client.cooldowns[host] = clock+seconds
+                client.cooldown_codes[host] = row['reason']
+            else:
+                del deferred[host]
     memo = {}
     aliases = {k:i for i,row in state['items'].items() for k in keys(row)}
     counters = Counter()
@@ -418,6 +427,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                               retry=(now+timedelta(days=30)).date().isoformat())
             else:
                 status.pop('archival_only',None)
+        if isinstance(client,network.Client):
+            for host, deadline in client.cooldowns.items():
+                remaining=deadline-time.monotonic()
+                if remaining>0:
+                    deferred[host]=dict(until=time.time()+remaining,reason=client.cooldown_codes[host])
         status['metrics'] = dict(metrics)
         status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
