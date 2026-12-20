@@ -128,6 +128,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
                 proof = dict(endpoint=durable or safe, adapter='HTML' if parent else adapter,
                              method=method_for(durable or safe), sample_material_url=sources.safe_url(sample['url']),
                              sample_material_title=sample['title'], sample_material_date=sample['date'],
+                             latest_dated_record=max(record['date'] for record in valid),
                              teaser_evidence='SOURCE_DESCRIPTION' if sample.get('description') else None)
                 if durable and proof['endpoint'] not in {p['endpoint'] for p in verified}:
                     verified.append(proof)
@@ -157,7 +158,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
     elif row['stage']=='OUT_OF_SCOPE':
         result['current_status']='OUT_OF_SCOPE_REVIEW' if sample_proof else 'OUT_OF_SCOPE_NO_SIGNAL'
     elif verified:
-        latest = verified[0]['sample_material_date']
+        latest = verified[0]['latest_dated_record']
         recurring = latest[:4] >= str(int(today[:4])-1)
         result.update(primary_route=verified[0],fallback_routes=verified[1:],
                       endpoint=verified[0]['endpoint'],adapter=verified[0]['adapter'],
