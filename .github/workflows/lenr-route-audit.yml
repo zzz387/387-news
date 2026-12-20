@@ -1,0 +1,74 @@
+name: 387 News — LENR route audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      restart:
+        description: Start another full pass and replace the audit checkpoint
+        type: boolean
+        default: false
+  schedule:
+    - cron: '1 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 387-news-lenr-collection
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - name: Configure Git transport
+        run: git config --global http.version HTTP/1.1
+      - uses: actions/checkout@v4
+      - name: Read current public LENR checkpoint
+        id: restore
+        env:
+          REQUESTED: ${{ github.event_name == 'workflow_dispatch' }}
+          RESTART: ${{ inputs.restart }}
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+          git worktree add --detach "$RUNNER_TEMP/lenr-route-state" FETCH_HEAD
+          STATE="$RUNNER_TEMP/lenr-route-state/state.json"
+          active="$(jq -r '.route_audit != null and .route_audit.completed_at == null' "$STATE")"
+          if [[ "$active" == true || "$RESTART" == true || "$REQUESTED" == true ]]; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Qualify the next bounded batch
+        if: steps.restore.outputs.active == 'true'
+        env:
+          RESTART: ${{ inputs.restart }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ "$RESTART" != true ]] || args+=(--new)
+          python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --seconds 360 "${args[@]}"
+      - name: Preserve the audit checkpoint
+        if: always() && steps.restore.outputs.active == 'true'
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          state="$RUNNER_TEMP/lenr-route-state"
+          git -C "$state" add state.json
+          if git -C "$state" diff --cached --quiet; then exit 0; fi
+          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Checkpoint LENR source route audit'
+          git fetch "$state" HEAD
+          git_retry git push origin FETCH_HEAD:refs/heads/lenr-data
+      - name: Export route diagnostics
+        if: steps.restore.outputs.active == 'true'
+        run: python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --export "$RUNNER_TEMP/lenr-route-export"
+      - uses: actions/upload-artifact@v4
+        if: steps.restore.outputs.active == 'true'
+        with:
+          name: lenr-route-audit
+          path: ${{ runner.temp }}/lenr-route-export/
+          retention-days: 7

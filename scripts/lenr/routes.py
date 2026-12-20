@@ -1,0 +1,329 @@
+"""Resumable public route qualification, independent of the daily retry schedule."""
+import argparse
+from collections import Counter
+import csv
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+from urllib.parse import quote, urlsplit
+
+from . import monitor, network, parse, sources
+
+CONFIG = monitor.REGISTRY.parent / 'source-routes.json'
+FIELDS = ('rss_url', 'api_url', 'news_url', 'funding_endpoint', 'monitor_url',
+          'endpoint', 'sitemap_url', 'archive_url', 'fallback_url', 'url')
+BIBLIOGRAPHIC = {'api.crossref.org', 'api.openalex.org', 'api.datacite.org',
+                 'www.ebi.ac.uk', 'export.arxiv.org', 'ntrs.nasa.gov'}
+
+
+def seed(data, state):
+    rows = {}
+    for source in monitor.source_rows(data) + state.get('discovered', []):
+        sid = source['source_id']
+        domain = sources.host(source.get('url'))
+        endpoints = list(dict.fromkeys(url for value in (source.get(k) for k in FIELDS)
+                                       if (url := sources.safe_url(value))))
+        identifiers = {'JCMNS': ['2227-3123'], 'NC': ['2041-1723'], 'NAT': ['1476-4687']}.get(sid, [])
+        queries = [f'site:{domain} "{term}"' for term in ('LENR', 'cold fusion', 'холодный синтез',
+                                                          '低エネルギー核反応', '低能核反应')] if domain else []
+        rows[sid] = dict(source_name=source['name'], canonical_domain=domain,
+                         alternative_domains=sorted({sources.host(x) for x in source.get('historic_site_aliases', [])
+                                                     if sources.host(x) and sources.host(x)!=domain}),
+                         source_type=source.get('source_type') or source.get('category'),
+                         priority=source.get('priority') or 'P3', stage=source.get('stage'),
+                         relevant_topics=source.get('specialization') or source.get('filter_query'),
+                         primary_route=None, fallback_routes=[], adapter=None, endpoint=None,
+                         search_queries=queries, author_queries=[], organization_queries=[],
+                         issn=identifiers, doi_prefixes=[], monitoring_interval=source.get('cadence_days') or 7,
+                         access_requirements=source.get('auth'), last_test=None, last_success=None,
+                         test_evidence=[], sample_material_url=None, sample_material_title=None,
+                         teaser_evidence=None, current_status='NOT_YET_TESTED',
+                         candidate_endpoints=endpoints)
+    return rows
+
+
+def inventory(data, state):
+    rows = seed(data, state)
+    if CONFIG.exists():
+        configured = json.loads(CONFIG.read_text())['sources']
+        for sid, row in rows.items():
+            manual = configured.get(sid, {})
+            for key in ('search_queries','author_queries','organization_queries','issn','doi_prefixes'):
+                row[key] = manual.get(key, row[key])
+            row['candidate_endpoints'] = list(dict.fromkeys(
+                row['candidate_endpoints'] + manual.get('candidate_endpoints', [])))
+    known = {row['canonical_domain'] for row in rows.values()}
+    for reserve in data['reference_hosts']:
+        domain = reserve['host_group']
+        matched = sources.host(reserve.get('url')) in known or domain in known
+        link = sources.safe_url(reserve.get('example_url'))
+        loc = sources.safe_url(reserve.get('url'))
+        rows['RESERVE:'+domain] = dict(source_name=domain, canonical_domain=domain,
+                                      priority='P3', stage='RESERVE',
+                                      candidate_endpoints=[x for x in (loc, link) if x],
+                                      duplicate_domain=matched, reference_url=link,
+                                      reference_types=reserve.get('link_types',{}))
+    return rows
+
+
+def method_for(endpoint):
+    return 'BIBLIOGRAPHIC' if urlsplit(endpoint).hostname in BIBLIOGRAPHIC else 'DIRECT'
+
+
+def read(client, loc):
+    # The daily client validates robots, every redirect, DNS and MIME.
+    target = monitor.channel_url(loc, '2025-01-01') if loc.startswith('http://') else loc
+    end, status, headers, body = client.get(target)
+    content_type = headers.get('content-type','')
+    if content_type.split(';')[0].lower()=='application/pdf':
+        return end, status, [], [], 'PDF'
+    found, children, adapter = parse.parse(body, end, content_type)
+    return end, status, found, children, adapter
+
+
+def candidate(item, today):
+    return bool(item.get('title') and item.get('date') and item['date'][:10] <= today
+                and sources.safe_url(item.get('url')))
+
+
+def listing_endpoint(endpoint):
+    path = urlsplit(endpoint).path.lower()
+    return not re.search(r'/20\d\d/\d{1,2}/|/(?:articles?|citations|thread)/[^/]+/?$|\.pdf$',path)
+
+
+def audit_source(sid, row, data, source, status, client, today, deadline):
+    endpoints = row['candidate_endpoints']
+    previous = status.get('verified_endpoint')
+    repeats = [previous] if previous and listing_endpoint(previous) else []
+    # Journal scope associates bibliographic records with the publisher by ISSN.
+    for issn in row.get('issn',[]):
+        query = '?rows=30&query.bibliographic=low+energy+nuclear+reactions'
+        if sid=='JCMNS':
+            query = '?rows=30'
+        repeats.append(f'https://api.crossref.org/journals/{issn}/works{query}')
+    queue = [(loc,None) for loc in dict.fromkeys(repeats+endpoints)]
+    tests, verified, sample_proof = [], [], None
+    seen = set()
+    while queue and len(seen)<6 and time.monotonic()<deadline:
+        loc, parent = queue.pop(0)
+        safe = sources.safe_url(loc)
+        if not safe or safe in seen:
+            continue
+        seen.add(safe)
+        try:
+            end, http, found, children, adapter = read(client,safe)
+            valid = [item for item in found if candidate(item,today)]
+            related = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,source)]
+            tests.append(dict(endpoint=safe,adapter=adapter,http=http,dated=len(valid),relevant=len(related),
+                              result='RELEVANT_SAMPLE' if related else 'DATED_METADATA' if valid else 'NO_PUBLICATION_METADATA'))
+            # A single HTML article qualifies its listing parent only if the
+            # parent actually linked to it during this very audit.
+            collection = adapter in ('RSS','API') or len({i['url'] for i in valid})>=2
+            durable = parent or (safe if collection and listing_endpoint(safe) else None)
+            if related:
+                sample = max(related,key=lambda item: (bool(item.get('description')), item['date']))
+                proof = dict(endpoint=durable or safe, adapter='HTML' if parent else adapter,
+                             method=method_for(durable or safe), sample_material_url=sources.safe_url(sample['url']),
+                             sample_material_title=sample['title'], sample_material_date=sample['date'],
+                             teaser_evidence='SOURCE_DESCRIPTION' if sample.get('description') else None)
+                if durable and proof['endpoint'] not in {p['endpoint'] for p in verified}:
+                    verified.append(proof)
+                sample_proof = sample_proof or proof
+            if len(verified)>=2:
+                break
+            if not parent and listing_endpoint(safe) and not (adapter=='SITEMAP' and safe.endswith('.pdf')):
+                same = [link for link in children if sources.host(link)==sources.host(end)
+                        and sources.safe_url(link) and sources.safe_url(link)!=safe]
+                # Prioritize feed/dated links. A generic home URL is not the
+                # enduring route when it only links to a news landing page.
+                same.sort(key=lambda link: not bool(re.search(r'/20\d\d/|feed|rss|\.xml',link,re.I)))
+                queue = [(link,safe) for link in dict.fromkeys(same[:2])]+queue
+        except network.FetchError as exc:
+            tests.append(dict(endpoint=safe,result=str(exc)))
+        except (OSError,ValueError,TypeError,AttributeError,KeyError,IndexError,network.http.client.HTTPException) as exc:
+            tests.append(dict(endpoint=safe,result=type(exc).__name__))
+    result = dict(last_test=today,test_evidence=tests,primary_route=None,fallback_routes=[],
+                  sample_material_url=None,sample_material_title=None,teaser_evidence=None,
+                  current_status='ROUTE_UNCONFIRMED',last_success=None,adapter=None,endpoint=None)
+    if not tests:
+        return None
+    if sample_proof:
+        result.update({k:sample_proof[k] for k in ('sample_material_url','sample_material_title','teaser_evidence')})
+    if row.get('duplicate_domain'):
+        result['current_status']='DUPLICATE_DOMAIN'
+    elif row['stage']=='OUT_OF_SCOPE':
+        result['current_status']='OUT_OF_SCOPE_REVIEW' if sample_proof else 'OUT_OF_SCOPE_NO_SIGNAL'
+    elif verified:
+        latest = verified[0]['sample_material_date']
+        recurring = latest[:4] >= str(int(today[:4])-1)
+        result.update(primary_route=verified[0],fallback_routes=verified[1:],
+                      endpoint=verified[0]['endpoint'],adapter=verified[0]['adapter'],
+                      current_status=verified[0]['method'] if recurring else 'HISTORICAL_ONLY',
+                      last_success=today)
+    elif sample_proof:
+        result['current_status']='MATERIAL_ONLY'
+    elif row.get('reference_url') and row['stage']=='RESERVE':
+        result['current_status']='RESERVE_REFERENCE_UNCONFIRMED'
+    else:
+        result['manual_task']=dict(url=endpoints[0] if endpoints else None,
+                                   interval_days=30, instruction='Проверить раздел публикаций и наличие датированной тематической записи. Сверить официальный канал и условия доступа.')
+    return result
+
+
+def pdf_evidence(body):
+    """Recognize a visible abstract on the first two pages, never infer from a title."""
+    if not body.startswith(b'%PDF-'):
+        return False
+    try:
+        # Poppler accepts bytes on stdin and returns bounded first-page text.
+        result = subprocess.run(['pdftotext','-f','1','-l','2','-enc','UTF-8','-','-'],
+                                input=body,capture_output=True,timeout=6,check=True)
+    except (OSError,subprocess.SubprocessError):
+        return False
+    text = result.stdout[:100_000].decode('utf-8','replace')
+    abstract = re.search(r'(?im)^\s*(?:abstract|аннотация)\s*[:.—-]?\s*(.{100,2000}?)(?=\n\s*\n|\Z)',
+                         text,re.S)
+    return bool(abstract)
+
+
+def metadata_evidence(record, client, today):
+    loc = record.get('url')
+    doi = record.get('doi')
+    providers = []
+    if isinstance(doi,str) and monitor.DOI.fullmatch(doi):
+        if doi.startswith('10.5281/zenodo.'):
+            providers.append(('https://api.datacite.org/dois?query='+quote('doi:'+doi), 'BIBLIOGRAPHIC_ABSTRACT'))
+        else:
+            providers.append(('https://api.crossref.org/works?rows=5&filter=doi:'+quote(doi), 'BIBLIOGRAPHIC_ABSTRACT'))
+    if sources.safe_url(loc):
+        providers.append((loc,'PUBLISHER_METADATA'))
+    for endpoint, evidence_type in providers:
+        try:
+            end, _, headers, body = client.get(endpoint)
+            mime = headers.get('content-type','')
+            if mime.split(';')[0].lower()=='application/pdf':
+                if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today) and pdf_evidence(body):
+                    return dict(teaser_evidence_type='OPEN_PDF_ABSTRACT',teaser_evidence_url=sources.safe_url(end),
+                                original_title=record['title'],publication_date=record['date'],
+                                canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY')
+                continue
+            rows, _, _ = parse.parse(body,end,mime)
+        except (network.FetchError,OSError,ValueError,TypeError,AttributeError,KeyError,network.http.client.HTTPException):
+            continue
+        for item in rows:
+            same_doi = doi and (item.get('doi') or '').lower()==doi.lower()
+            same_title = monitor.normal(item['title']) == monitor.normal(record['title'])
+            if candidate(item,today) and (same_doi or same_title) and len(item.get('description',''))>=100:
+                return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),
+                            original_title=item['title'],publication_date=item['date'],
+                            canonical_url=sources.safe_url(item['url']),last_verified=today,
+                            status='EVIDENCE_READY')
+    return dict(status='WAITING_FOR_EVIDENCE',last_verified=today)
+
+
+def run(path, *, seconds=420, batch=70, new=False):
+    data = monitor.registry()
+    state = json.loads(path.read_text())
+    rows = inventory(data,state)
+    check = state.get('route_audit')
+    if new or not check:
+        check = dict(started_at=datetime.now(timezone.utc).isoformat(),
+                     ids=list(rows),metadata_ids=list(state.get('metadata_queue',{})),
+                     results={},metadata={},requests=0)
+        state['route_audit'] = check
+    if check.get('completed_at'):
+        return check
+    client = network.Client(allow_pdf=True)
+    client.restore_policy(state)
+    deadline = time.monotonic()+seconds
+    today = datetime.now(timezone.utc).date().isoformat()
+    raw = {s['source_id']:s for s in monitor.source_rows(data)+state.get('discovered',[])}
+    requests = 0
+    def save():
+        nonlocal requests
+        check['requests'] += client.requests-requests
+        requests = client.requests
+        client.save_policy(state)
+        monitor.atomic(path,state)
+    remaining = [sid for sid in check['ids'] if sid not in check['results']]
+    # Reserve time for the metadata backlog on each pass.
+    source_deadline = deadline - min(90, seconds/5)
+    for sid in remaining[:batch]:
+        if time.monotonic()>=source_deadline:
+            break
+        if sid not in rows:
+            check['results'][sid] = dict(current_status='REMOVED_FROM_REGISTRY',last_test=today)
+        else:
+            proof = audit_source(sid,rows[sid],data,raw.get(sid,{'source_id':sid}),
+                                 state.get('sources',{}).get(sid,{}),client,today,source_deadline)
+            if proof is None:
+                if not rows[sid]['candidate_endpoints']:
+                    check['results'][sid] = dict(current_status='NO_REGISTERED_URL',last_test=today)
+                continue
+            check['results'][sid] = proof
+        save()
+    pending = [uid for uid in check['metadata_ids'] if uid not in check['metadata']]
+    for uid in pending[:20]:
+        if time.monotonic()>=deadline:
+            break
+        record = state.get('metadata_queue',{}).get(uid)
+        check['metadata'][uid] = metadata_evidence(record,client,today) if record else {'status':'RESOLVED'}
+        save()
+    if len(check['results'])==len(check['ids']) and len(check['metadata'])==len(check['metadata_ids']):
+        check['completed_at'] = datetime.now(timezone.utc).isoformat()
+    save()
+    print(json.dumps(progress(check),ensure_ascii=False),flush=True)
+    return check
+
+
+def progress(check):
+    return dict(sources_tested=len(check['results']),sources_total=len(check['ids']),
+                by_status=dict(Counter(r['current_status'] for r in check['results'].values())),
+                metadata=dict(Counter(r['status'] for r in check['metadata'].values())),
+                metadata_total=len(check['metadata_ids']),requests=check['requests'],
+                completed_at=check.get('completed_at'))
+
+
+def export(root, state):
+    rows = inventory(monitor.registry(),state)
+    audit = state.get('route_audit')
+    for sid, result in (audit or {}).get('results',{}).items():
+        if sid in rows:
+            rows[sid].update(result)
+    root.mkdir(exist_ok=True,parents=True)
+    report = dict(progress=progress(audit) if audit else None,sources=rows)
+    monitor.atomic(root/'lenr-routes.json',report)
+    flattened = []
+    fields = ['source_id'] + sorted(set().union(*(row.keys() for row in rows.values())))
+    for sid, row in rows.items():
+        values = [sid] + [json.dumps(row[k],ensure_ascii=False) if isinstance(row.get(k),(list,dict)) else row.get(k)
+                          for k in fields[1:]]
+        flattened.append(["'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for v in values])
+    with (root/'lenr-routes.csv').open('w',newline='',encoding='utf-8-sig') as file:
+        csv.writer(file).writerows([fields,*flattened])
+    sources.write_xlsx(root/'lenr-routes.xlsx',[fields,*flattened])
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('state',type=Path)
+    parser.add_argument('--seed',action='store_true')
+    parser.add_argument('--new',action='store_true')
+    parser.add_argument('--seconds',type=int,default=420)
+    parser.add_argument('--batch',type=int,default=70)
+    parser.add_argument('--export',type=Path)
+    args = parser.parse_args()
+    if args.seed:
+        monitor.atomic(CONFIG,{'sources':seed(monitor.registry(),json.loads(args.state.read_text()))})
+    elif args.export:
+        export(args.export,json.loads(args.state.read_text()))
+    else:
+        run(args.state,seconds=args.seconds,batch=args.batch,new=args.new)
+
+
+if __name__=='__main__':
+    main()

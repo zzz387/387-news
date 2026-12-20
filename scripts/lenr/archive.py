@@ -11,7 +11,9 @@ from .network import url
 
 FIELDS = ('id','title','date','description','country','language','relevance','tags','type',
           'deadline','grant','entities','researchers','funding_kind','amount','currency',
-          'ano','applicants','cofunding','status','cycle','publication_date_precision','funding_scope')
+          'ano','applicants','cofunding','status','cycle','publication_date_precision','funding_scope',
+          'original_title','title_ru','teaser_ru','discovery_method','discovery_endpoint',
+          'teaser_evidence_type','teaser_evidence_url','confidence','last_verified')
 MONTHS = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split()
 
 

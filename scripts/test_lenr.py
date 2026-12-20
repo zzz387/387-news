@@ -348,3 +348,30 @@ class LenrTests(unittest.TestCase):
         self.assertFalse(parse.empty_collection(b'{"message":{"status":"maintenance"}}','API'))
         self.assertFalse(parse.empty_collection(b'<error/>','RSS'))
         self.assertTrue(parse.empty_collection(b'<rss><channel><title>Journal</title></channel></rss>','RSS'))
+
+
+class LenrRouteAuditTests(unittest.TestCase):
+    def test_article_alone_is_not_a_renewable_route(self):
+        from scripts.lenr import routes
+        from unittest.mock import patch
+        article='https://publisher.example/2026/12/16/material'
+        record=dict(title='Cold fusion experiment',date='2026-12-16',url=article,description='')
+        row=dict(stage='QUALIFY', candidate_endpoints=[article])
+        with patch.object(routes,'read',return_value=(article,200,[record],[],'HTML')):
+            outcome=routes.audit_source('X',row,routes.monitor.registry(),{}, {}, None,'2026-12-20',float('inf'))
+        self.assertEqual(outcome['current_status'],'MATERIAL_ONLY')
+        self.assertIsNone(outcome['primary_route'])
+
+    def test_listing_with_followed_article_is_a_renewable_route(self):
+        from scripts.lenr import routes
+        from unittest.mock import patch
+        article='https://publisher.example/2026/12/16/material'
+        listing='https://publisher.example/news/'
+        record=dict(title='Cold fusion experiment',date='2026-12-16',url=article,description='Publisher abstract')
+        row=dict(stage='QUALIFY', candidate_endpoints=[listing])
+        with patch.object(routes,'read',side_effect=[(listing,200,[],[article],'HTML'),
+                                                   (article,200,[record],[],'HTML')]):
+            outcome=routes.audit_source('X',row,routes.monitor.registry(),{}, {}, None,'2026-12-20',float('inf'))
+        self.assertEqual(outcome['current_status'],'DIRECT')
+        self.assertEqual(outcome['primary_route']['endpoint'],listing)
+        self.assertEqual(outcome['sample_material_url'],article)
