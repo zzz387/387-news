@@ -120,6 +120,14 @@ def relevance(item, data, sid=None):
     if sid in ('JCMNS','JCF','JMT','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
         if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
             return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'
+    for pattern, level in (
+        (r'cold nuclear fusion|solid[- ]state fusion|lattice[- ]assisted fusion|格子閉じ込め核融合|格点约束聚变', 'B'),
+        (r'低エネルギー核反応|低能核反应|核冷聚变|reacciones nucleares de baja energ[ií]a|'
+         r'réactions nucléaires à basse énergie|reazioni nucleari a bassa energia|'
+         r'niederenergetische kernreaktionen|quantum hydrogen energy|量子水素エネルギー|量子氢能', 'A'),
+    ):
+        if re.search(pattern,text):
+            return level
     for level, indexes in (('A',(0,9)),('B',(1,))):
         for index in indexes:
             for term in data['topic_dictionary'][index]['terms'].split('; '):
@@ -245,6 +253,10 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             endpoints.insert(0,source['api_url'])
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
+        route = state.get('route_audit',{}).get('results',{}).get(sid,{})
+        if route.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
+            endpoints[:0] = [entry['endpoint'] for entry in
+                             [route['primary_route'],*route.get('fallback_routes',[])]]
         if status.get('verified_endpoint') and status.get('method') in ('API','RSS') and sid!='RSF':
             endpoints.insert(0,status['verified_endpoint'])
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
@@ -300,6 +312,13 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),
                                               'sha256':hashlib.sha256(body).hexdigest(),'checked':today}
+                    evidence_url = directory.safe_url(candidate)
+                    for item in valid:
+                        item.update(discovery_method=kind,discovery_endpoint=evidence_url,
+                                    original_title=item['title'],last_verified=today)
+                        if item.get('description'):
+                            item.update(teaser_evidence_type={'RSS':'FEED_DESCRIPTION','API':'API_ABSTRACT'}.get(kind,'PUBLISHER_METADATA'),
+                                        teaser_evidence_url=evidence_url if kind in ('RSS','API') else item['url'])
                     found.extend(valid)
                     method = kind
                     verified_endpoint = candidate
@@ -383,7 +402,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 choices = keys(item)
                 if (not item.get('description') or sid in ('OA','CROSS','DC')) and not any(k in aliases for k in choices):
                     uid=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
-                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title'],doi=item.get('doi'), discovery_source=sid))
+                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title'],doi=item.get('doi'), discovery_source=sid,
+                                                                     discovery_method=item.get('discovery_method'),discovery_endpoint=item.get('discovery_endpoint')))
                     metrics['pending'] += 1
                     continue
                 existing = next((aliases[k] for k in choices if k in aliases),None)

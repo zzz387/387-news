@@ -43,6 +43,19 @@
         }
         card.append(title, element('p', row.description),
           element('p', [row.country,row.status,'2025 · '+row.year2025,'2026 · '+row.year2026].join(' · ')));
+        for (const [index, route] of (row.routes || []).entries()) {
+          if (!route.url || !/^https?:\/\//i.test(route.url)) continue;
+          const link = element('a', (index ? 'Резервный маршрут' : 'Основной маршрут') + ' · ' +
+            (route.method === 'BIBLIOGRAPHIC' ? 'библиографический' : 'прямой'));
+          link.href = route.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          card.append(link);
+        }
+        if (row.route_checked) {
+          card.append(element('p', 'Проверен ' + row.route_checked +
+            (row.route_success ? ' · успешно прочитан ' + row.route_success : '')));
+        }
         if (row.total) {
           const link = element('a', 'Публикации · '+row.total);
           link.href = '/lenr/?' + new URLSearchParams({source_id:row.id});

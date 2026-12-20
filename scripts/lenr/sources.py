@@ -177,13 +177,17 @@ def export(root, directory):
     with (root/'sources.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerows([("'" + v if v.lstrip().startswith(('=','+','-','@')) else v) for v in row] for row in records)
+    write_xlsx(root/'sources.xlsx', records)
+
+
+def write_xlsx(path, records):
     office = 'http://schemas.openxmlformats.org'
     spreadsheet = office + '/spreadsheetml/2006/main'
     relationships = office + '/officeDocument/2006/relationships'
     def rel(kind, target):
         return (f'<Relationships xmlns="{office}/package/2006/relationships">'
                 f'<Relationship Id="rId1" Type="{relationships}/{kind}" Target="{target}"/></Relationships>')
-    with ZipFile(root/'sources.xlsx', 'w', ZIP_DEFLATED) as workbook:
+    with ZipFile(path, 'w', ZIP_DEFLATED) as workbook:
         workbook.writestr('[Content_Types].xml', f'<Types xmlns="{office}/package/2006/content-types">'
             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
             '<Default Extension="xml" ContentType="application/xml"/>'
@@ -196,7 +200,7 @@ def export(root, directory):
         with workbook.open('xl/worksheets/sheet1.xml','w') as stream:
             stream.write(f'<worksheet xmlns="{spreadsheet}"><sheetData>'.encode())
             for row in records:
-                cells = ''.join(f'<c t="inlineStr"><is><t>{escape(v)}</t></is></c>' for v in row)
+                cells = ''.join(f'<c t="inlineStr"><is><t>{escape(str(v if v is not None else ""))}</t></is></c>' for v in row)
                 stream.write(f'<row>{cells}</row>'.encode())
             stream.write(b'</sheetData></worksheet>')
 

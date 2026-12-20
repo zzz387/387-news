@@ -50,7 +50,8 @@ def url(value, *, allow_http=False):
 
 
 class Client:
-    def __init__(self):
+    def __init__(self, *, allow_pdf=False):
+        self.allow_pdf = allow_pdf
         self.robots = {}
         self.robots_checked = {}
         self.last = {}
@@ -118,7 +119,8 @@ class Client:
             meta = {k.lower():v for k,v in response.getheaders()}
             body = b''
             if response.status == 200:
-                if meta.get('content-type','').split(';')[0].lower() not in MIME and not meta.get('content-type','').split(';')[0].lower().endswith(('+json','+xml')):
+                mime = meta.get('content-type','').split(';')[0].lower()
+                if mime not in MIME and not mime.endswith(('+json','+xml')) and not (self.allow_pdf and mime=='application/pdf'):
                     raise FetchError('UNSUPPORTED_MIME')
                 body = response.read(5_000_001)
                 if len(body)>5_000_000:

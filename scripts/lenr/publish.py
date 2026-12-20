@@ -7,7 +7,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
-from . import archive, sources as directory, retry
+from . import archive, routes, sources as directory, retry
 from hashlib import sha256
 import shutil
 import re
@@ -136,6 +136,15 @@ def render(root, state):
     target=root/'lenr'
     manifest=archive.build(target/'data',items,source_names)
     catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
+    routes_found = state.get('route_audit',{}).get('results',{})
+    for row in catalog['sources']:
+        route = routes_found.get(row['id'])
+        if route:
+            row['route_status'] = route['current_status']
+            row['route_checked'] = route.get('last_test')
+            row['route_success'] = route.get('last_success')
+            row['routes'] = [dict(method=proof['method'],url=directory.safe_url(proof['endpoint']))
+                             for proof in [route.get('primary_route'),*route.get('fallback_routes',[])] if proof]
     atomic(target/'data/sources.json',catalog)
     directory.export(target/'data',catalog)
     data_root=target/'data'
@@ -255,6 +264,19 @@ def render(root, state):
     body += '<h2>Последний цикл сбора</h2>'+table(['Показатель','Значение'],
         [(label,cycles[-1].get(key,0) if cycles else None) for label,key in
          [('Проверено','attempted'),('Новых','new'),('Дубли','duplicates'),('HTTP-запросы','requests'),('Запросы ИИ','ai_requests')]])
+    if state.get('route_audit'):
+        report = routes.export(root/'adm',state)
+        totals = report['progress']
+        body += '<h2>Проверка маршрутов LENR</h2>'
+        body += table(['Показатель','Значение'],[
+            ('Проверено', f"{totals['sources_tested']} из {totals['sources_total']}"),
+            ('Запросы к источникам', totals['requests']),
+            ('Полный проход завершён', totals['completed_at'] or 'В работе'),
+        ])
+        body += table(['Маршрут или результат проверки','Источники'],sorted(totals['by_status'].items()))
+        body += '<p>Реестр маршрутов: ' + ' · '.join(
+            f'<a href="/adm/lenr-routes.{ext}" download>{ext.upper()}</a>'
+            for ext in ('json','csv','xlsx')) + '</p>'
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
