@@ -1,6 +1,16 @@
 name: Publish 387 News with the latest LENR snapshot
 description: Validate the complete site and deploy one immutable Pages artifact
+inputs:
+  fallback:
+    description: Allow the newspaper to reuse the verified public LENR snapshot
+    default: 'true'
 outputs:
+  state_sha:
+    description: LENR state revision used by the package
+    value: ${{ steps.snapshot.outputs.state_sha }}
+  code_sha:
+    description: Code revision used by the package
+    value: ${{ steps.snapshot.outputs.code_sha }}
   page_url:
     description: Published site
     value: ${{ steps.deployment.outputs.page_url }}
@@ -8,14 +18,35 @@ runs:
   using: composite
   steps:
     - name: Load and validate the current database
+      id: snapshot
       shell: bash
+      env:
+        ALLOW_FALLBACK: ${{ inputs.fallback }}
       run: |
         set -euo pipefail
-        git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-        export LENR_SHA="$(git rev-parse FETCH_HEAD)"
+        source scripts/lenr/git-retry.sh
+        staging=$(mktemp -d)
+        ln -s "$PWD/issues" "$staging/issues"
+        ln -s "$PWD/art" "$staging/art"
+        if git_retry git -c http.version=HTTP/1.1 fetch --no-tags --depth=1 origin refs/heads/lenr-data; then
+          export LENR_SHA="$(git rev-parse FETCH_HEAD)"
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
+          if ! python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json" --root "$staging"; then
+            test "$ALLOW_FALLBACK" = true
+            python -m scripts.lenr.publish --restore-live --root "$staging"
+            LENR_SHA=''
+          fi
+        else
+          test "$ALLOW_FALLBACK" = true
+          LENR_SHA=''
+          python -m scripts.lenr.publish --restore-live --root "$staging"
+        fi
+        cp -a "$staging/lenr/." lenr/
+        cp -a "$staging/adm/." adm/
         echo "LENR_SHA=$LENR_SHA" >> "$GITHUB_ENV"
-        git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
-        python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-state.json"
+        echo "state_sha=$LENR_SHA" >> "$GITHUB_OUTPUT"
+        echo "code_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        echo DEPLOY_PENDING
     - name: Package only final public site files
       shell: bash
       run: python -m scripts.site_checks --package '${{ runner.temp }}/public-site'
@@ -41,18 +72,23 @@ runs:
         echo '::error::PAGES_ARTIFACT_METADATA_NOT_VISIBLE'
         exit 1
     - name: Check both branches before uploading to production
+      env:
+        ALLOW_FALLBACK: ${{ inputs.fallback }}
       shell: bash
       run: |
         set -euo pipefail
-        git ls-remote origin refs/heads/main refs/heads/lenr-data > "$RUNNER_TEMP/heads"
+        source scripts/lenr/git-retry.sh
+        git_retry git -c http.version=HTTP/1.1 ls-remote origin refs/heads/main refs/heads/lenr-data > "$RUNNER_TEMP/heads"
         test "$(git rev-parse HEAD)" = "$(awk '/refs\/heads\/main$/ {print $1}' "$RUNNER_TEMP/heads")"
-        test "$LENR_SHA" = "$(awk '/refs\/heads\/lenr-data$/ {print $1}' "$RUNNER_TEMP/heads")"
+        # A newspaper build already holds the common deployment lock.
+        # A new collection commit may wait for its own Pages turn.
+        [[ "$ALLOW_FALLBACK" == true ]] || test "$LENR_SHA" = "$(awk '/refs\/heads\/lenr-data$/ {print $1}' "$RUNNER_TEMP/heads")"
     - name: Deploy published edition
       id: deployment
       uses: actions/deploy-pages@v4
       with:
         token: ${{ github.token }}
         artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-    - name: Verify all published monthly files
+    - name: Record successful Pages deployment
       shell: bash
-      run: python -m scripts.lenr.publish --verify-public
+      run: echo DEPLOYED

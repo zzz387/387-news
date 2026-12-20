@@ -107,6 +107,24 @@ def decode(body, content_type):
     return body.decode(encoding if encoding in ('windows-1251','cp1251','koi8-r','shift_jis','iso-8859-1') else 'utf-8','replace')
 
 
+def empty_collection(body, method):
+    """Recognize empty API/feed envelopes on a previously verified endpoint."""
+    if method=='API':
+        obj=json.loads(body)
+        if isinstance(obj,list):
+            return not obj
+        if isinstance(obj,dict):
+            message=obj.get('message')
+            if isinstance(message,dict) and message.get('items')==[]:
+                return message.get('total-results')==0
+            return obj.get('results')==[] or obj.get('data')==[]
+    elif method=='RSS':
+        root=XML.fromstring(body)
+        name=root.tag.rsplit('}',1)[-1]
+        return name=='feed' or (name=='rss' and root.find('channel') is not None)
+    return False
+
+
 def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):
@@ -163,7 +181,10 @@ def parse(body, base, content_type, *, historical=False):
             if isinstance(stamp,int):
                 stamp=str(stamp)
             if isinstance(loc,str):
-                out.append(record(title,loc,stamp,description,doi=doi))
+                out.append(record(title,loc,stamp,description,doi=doi,
+                                  authors=[plain(' '.join(str(author.get(k) or '') for k in ('given','family')))
+                                           for author in (r['author'] if isinstance(r.get('author'),list) else [])[:20]
+                                           if isinstance(author,dict)]))
         return out, [], 'API'
     if ('xml' in content_type and 'xhtml' not in content_type) or body.lstrip().startswith((b'<?xml',b'<rss',b'<urlset',b'<sitemapindex')):
         if re.search(br'<!\s*(DOCTYPE|ENTITY)', body,re.I):
@@ -201,9 +222,9 @@ def parse(body, base, content_type, *, historical=False):
                 loc = n.get('url') or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
-    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','pubdate','publish-date') if k in doc.meta),None)
+    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','DC.Date.dateSubmitted','pubdate','publish-date') if k in doc.meta),None)
     if not out and stamp:
-        out.append(record(doc.meta.get('citation_title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
+        out.append(record(doc.meta.get('citation_title') or doc.meta.get('DC.Title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
                           stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))
     if base.startswith('https://www.cleanplanet.co.jp/en/news/'):
         for href,label in doc.labels:

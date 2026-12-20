@@ -117,7 +117,7 @@ def relevance(item, data, sid=None):
     if re.search(r'epoxidized natural rubber|lady macbeth|superheavy (?:elements|nuclei)|lenr/pedot',text) and not re.search(
             r'low.energy nuclear reactions?|condensed matter nuclear|lattice confinement fusion',text):
         return None
-    if sid in ('JCMNS','JCF','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
+    if sid in ('JCMNS','JCF','JMT','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
         if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
             return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'
     for level, indexes in (('A',(0,9)),('B',(1,))):
@@ -143,7 +143,8 @@ def channel_url(value, since):
     if p.hostname=='api.crossref.org':
         query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
         if p.path=='/works':
-            query['query.bibliographic']='low energy nuclear reactions cold fusion'
+            if 'query.title' not in query:
+                query.setdefault('query.bibliographic','low energy nuclear reactions cold fusion')
     if p.hostname=='api.crossref.org' and p.path.startswith('/journals/'):
         query.update(rows='50',select='title,DOI,author,published,abstract')
     if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
@@ -205,7 +206,7 @@ def remember_channel(status, candidate, today, **details):
         status.setdefault('channel_checks', {})[safe] = dict(date=today, **details)
 
 
-def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, candidate_limit=36, retry_limit=12):
+def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, candidate_limit=36, retry_limit=12, source_id=None):
     data = registry()
     now = now or datetime.now(timezone.utc)
     from zoneinfo import ZoneInfo
@@ -214,6 +215,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     directory.canonicalize(state, directory.publisher_registry()[1])
     client = client or network.Client()
     clock = time.monotonic()
+    if isinstance(client,network.Client):
+        client.restore_policy(state)
     memo = {}
     aliases = {k:i for i,row in state['items'].items() for k in keys(row)}
     counters = Counter()
@@ -224,7 +227,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
-    for source in rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial):
+    selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial)
+    if source_id:
+        selected = [source for source in sources if source['source_id']==source_id]
+        if not selected or selected[0].get('stage') not in DUE:
+            raise ValueError('SOURCE_NOT_ELIGIBLE_FOR_AUTOMATIC_QUALIFICATION')
+    for source in selected:
         if time.monotonic()-clock>maximum_seconds:
             break
         sid = source['source_id']
@@ -277,6 +285,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 if valid:
                     error='NO_RELEVANT_SAMPLE'
                 if not rows and kind in ('RSS','API'):
+                    if (http==200 and status.get('active') and candidate==status.get('verified_endpoint')
+                            and kind==status.get('method') and parse.empty_collection(body,kind)):
+                        method = kind
+                        verified_endpoint = candidate
+                        remember_channel(status,candidate,today,result='VERIFIED_EMPTY_WINDOW',method=kind,endpoint=end,records=0)
+                        break
                     error='EMPTY_'+kind
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
@@ -313,8 +327,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 error = str(exc)
             except (TimeoutError,network.socket.gaierror,parse.XML.ParseError) as exc:
                 error='TIMEOUT' if isinstance(exc, TimeoutError) else 'DNS_ERROR' if isinstance(exc, network.socket.gaierror) else 'INVALID_XML'
-            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError,network.http.client.HTTPException):
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError,network.http.client.HTTPException) as exc:
                 error = 'FETCH_OR_PARSE_FAILED'
+                remember_channel(status,candidate,today,result=error,error_type=type(exc).__name__)
+                errors.append(error)
+                continue
             errors.append(error)
             remember_channel(status,candidate,today,result=error)
         if sid=='RSF' and not method and len({item['url'] for item in rscf_sample}) >= 2:
@@ -329,7 +346,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         status['attempted_at'] = datetime.now(timezone.utc).isoformat()
         counters['attempted'] += 1
         if not method:
-            error=next((code for code in errors if code in network.ACCESS_ERRORS),error)
+            error=next((code for code in errors if code in network.ACCESS_ERRORS or code.startswith('ROBOTS_UNVERIFIED')),error)
             failures = status.get('failures',0)+1
             status.update(code=error, failures=failures, retry=(now+timedelta(days=min(14,2**min(4,failures-1)))).date().isoformat())
             counters['errors']+=1
@@ -405,11 +422,13 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             if found:
                 status['last_publication']=max(status.get('last_publication') or '', *(r['date'] for r in found))
             last_publication = status.get('last_publication') or ''
-            if last_publication and last_publication[:4] < '2025':
+            if last_publication and last_publication[:4] < '2025' and sid not in ('CROSS','DC','OA','JCMNS','NTRS'):
                 status.update(active=False, archival_only=True, code='HISTORICAL_ONLY',
                               retry=(now+timedelta(days=30)).date().isoformat())
             else:
                 status.pop('archival_only',None)
+        if isinstance(client,network.Client):
+            client.save_policy(state)
         status['metrics'] = dict(metrics)
         status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
@@ -428,8 +447,9 @@ def main():
     parser.add_argument('--seconds',type=int,default=1050)
     parser.add_argument('--candidates',type=int,default=36)
     parser.add_argument('--retries',type=int,default=12)
+    parser.add_argument('--source')
     args=parser.parse_args()
-    collect(args.state,initial=args.initial,maximum_seconds=args.seconds,candidate_limit=args.candidates,retry_limit=args.retries)
+    collect(args.state,initial=args.initial,maximum_seconds=args.seconds,candidate_limit=args.candidates,retry_limit=args.retries,source_id=args.source)
 
 
 if __name__=='__main__':

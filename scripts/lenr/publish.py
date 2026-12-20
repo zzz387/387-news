@@ -7,7 +7,10 @@ from pathlib import Path
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
-from . import archive, sources as directory
+from . import archive, sources as directory, retry
+from hashlib import sha256
+import shutil
+import re
 from copy import deepcopy
 import time
 
@@ -135,6 +138,14 @@ def render(root, state):
     catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
     atomic(target/'data/sources.json',catalog)
     directory.export(target/'data',catalog)
+    data_root=target/'data'
+    manifest['catalog_sha256']=sha256((data_root/'sources.json').read_bytes()).hexdigest()
+    manifest['snapshot']=sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
+    atomic(data_root/'manifest.json',manifest)
+    snapshot=data_root/'snapshots'/manifest['snapshot']
+    snapshot.mkdir(parents=True,exist_ok=True)
+    for name in ('manifest.json','index.json','sources.json',*(period+'.json' for period in manifest['files'])):
+        shutil.copyfile(data_root/name,snapshot/name)
     counts=Counter(i['date'][:7] for i in items)
     grants=[i for i in items if i.get('grant') or i.get('funding_kind')]
     source_button = f'<button type="button" id="source-toggle" data-count="{len(sources)}" aria-controls="source-panel" aria-expanded="false">Источники ({len(sources)}) ▾</button>'
@@ -203,6 +214,7 @@ def render(root, state):
     ann=sum(i.get('annotation')=='RUSSIAN_ATTRIBUTED' for i in items)
     body+='<h2>Снимок LENR</h2>'+table(['Этап','Результат'],[
         ('Версия базы', manifest['version'][:12]),
+        ('Состояние сохранено',state.get('updated_at')),
         ('Очередь аннотаций · квота Gemini', 'До 6 запросов в сутки, подтверждённый свободный бюджет не установлен'),
         ('Даты без успешного обхода за последние 7 дней', ', '.join(
             str(datetime.fromisoformat(today).date()-timedelta(days=n)) for n in range(1,8)
@@ -233,46 +245,134 @@ def render(root, state):
         [(x['date'],x.get('new',0),x.get('duplicates',0),x.get('errors',0),x.get('seconds')) for x in reversed(cycles[-30:])])
     body += '<h2>Последние ошибки обхода</h2>'+table(['Источник','Код','Проверка','Следующая попытка'],
         [(source_names.get(k,k),v.get('code'),v.get('checked'),v.get('retry')) for k,v in statuses.items() if v.get('failures')])
+    audit=directory.audit_rows(sources,statuses)
+    atomic(root/'adm/lenr-sources.json',audit)
+    body += '<h2>Состояние источников</h2>'+table(['Статус','Источники'],Counter(row['status'] for row in audit).most_common())
+    body += '<p><a href="/adm/lenr-sources.json" download>Выгрузить аудит источников (JSON)</a></p>'
+    body += '<section id="lenr-source-audit" class="source-filters"><label>Источник <input data-filter="name" type="search"></label><label>Страна <input data-filter="country" type="search"></label><label>Приоритет <input data-filter="priority" type="search"></label><label>Код <input data-filter="code" type="search"></label></section>'
+    body += '<div id="lenr-source-audit-table">'+table(['Источник','Страна','Приоритет','Код','Статус','Последний успех','Повтор','Действие'],
+        [(r['name'],r['country'],r['priority'],r['code'],r['status'],r['last_success'],r['retry'],r['recommendation']) for r in audit])+'</div>'
+    body += '<h2>Последний цикл сбора</h2>'+table(['Показатель','Значение'],
+        [(label,cycles[-1].get(key,0) if cycles else None) for label,key in
+         [('Проверено','attempted'),('Новых','new'),('Дубли','duplicates'),('HTTP-запросы','requests'),('Запросы ИИ','ai_requests')]])
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
 
-def verify_public():
+ROUTES = ('/lenr/','/lenr/grants/','/lenr/stats/','/lenr/sources/','/adm/')
+
+
+def verify_public(root=ROOT, fetch=None, attempts=5):
     from scripts import site_checks
+    from urllib.error import HTTPError
     base = 'https://387.su'
-    home = site_checks.fetch(base+'/')
-    sitemap = site_checks.fetch(base+'/sitemap.xml')
-    for route in ('/lenr/','/lenr/grants/','/lenr/stats/','/lenr/sources/','/adm/'):
-        body = site_checks.fetch(base+route)
-        if 'content="noindex, nofollow"' not in body or route in home or route in sitemap:
-            raise RuntimeError('LENR_PUBLIC_ROUTE_INVALID')
-    manifest=json.loads((ROOT/'lenr/data/manifest.json').read_text())
-    local_catalog=json.loads((ROOT/'lenr/data/sources.json').read_text())
-    for attempt in range(5):
+    read = lambda path: retry.web(fetch or site_checks.fetch,base+path)
+    manifest=json.loads((root/'lenr/data/manifest.json').read_text())
+    snapshot=manifest.get('snapshot')
+    prefix='/lenr/data/snapshots/'+snapshot+'/' if snapshot else '/lenr/data/'
+    print('PUBLIC_VERIFICATION_PENDING',flush=True)
+    for attempt in range(attempts):
         try:
-            public_catalog=json.loads(site_checks.fetch(base+'/lenr/data/sources.json?v='+manifest['version']))
-            if public_catalog!=local_catalog:
+            public=json.loads(read('/lenr/data/manifest.json'))
+            if public != manifest:
+                raise ValueError('LENR_SNAPSHOT_NOT_VISIBLE')
+            home=read('/')
+            sitemap=read('/sitemap.xml')
+            for route in ROUTES:
+                body=read(route)
+                if 'content="noindex, nofollow"' not in body or route in home or route in sitemap:
+                    raise RuntimeError('LENR_PUBLIC_ROUTE_INVALID')
+                if route=='/adm/' and 'data-version="'+manifest['version']+'"' not in body:
+                    raise ValueError('LENR_DIAGNOSTICS_NOT_VISIBLE')
+            catalog=read(prefix+'sources.json')
+            if snapshot and sha256(catalog.encode()).hexdigest()!=manifest['catalog_sha256']:
                 raise ValueError('LENR_SOURCE_CATALOG_MISMATCH')
-            count=archive.validate(lambda path:site_checks.fetch(base+'/lenr/data/'+path+'?v='+manifest['version']),manifest)
+            if json.loads(catalog)!=json.loads((root/'lenr/data/sources.json').read_text()):
+                raise ValueError('LENR_SOURCE_CATALOG_MISMATCH')
+            count=archive.validate(lambda name:read(prefix+name),manifest)
             break
-        except (ValueError,OSError,RuntimeError):
-            if attempt==4: raise
-            time.sleep(6)
-    print(json.dumps(dict(https='verified',routes=5,months=len(manifest['files']),items=count,version=manifest['version'])))
+        except (ValueError,OSError,RuntimeError) as exc:
+            if attempt+1==attempts or (isinstance(exc,HTTPError) and exc.code not in retry.TRANSIENT | {404}):
+                print('PUBLIC_VERIFICATION_FAILED',flush=True)
+                raise
+            if isinstance(exc,HTTPError) and retry.retry_after(exc.headers.get('Retry-After','') if exc.headers else '')>30:
+                print('PUBLIC_VERIFICATION_FAILED',flush=True)
+                raise
+            time.sleep(retry.delay(attempt))
+    print(json.dumps(dict(status='PUBLIC_VERIFIED',https='verified',routes=len(ROUTES),months=len(manifest['files']),
+                          items=count,version=manifest['version'],snapshot=snapshot)))
+
+
+def restore_live(root):
+    """Reuse the last coherent public snapshot if fresh LENR assembly fails."""
+    from scripts import site_checks
+    from tempfile import TemporaryDirectory
+    read = lambda rel: retry.web(site_checks.fetch,'https://387.su'+rel)
+    manifest=json.loads(read('/lenr/data/manifest.json'))
+    snapshot=manifest.get('snapshot')
+    if snapshot and not re.fullmatch(r'[a-f0-9]{64}',snapshot):
+        raise ValueError('INVALID_SNAPSHOT_PATH')
+    if not all(re.fullmatch(r'\d{4}(?:-\d\d)?',period) for period in manifest['files']):
+        raise ValueError('INVALID_ARCHIVE_PATH')
+    prefix='/lenr/data/snapshots/'+snapshot+'/' if snapshot else '/lenr/data/'
+    with TemporaryDirectory() as temp:
+        staging=Path(temp)
+        data=staging/'lenr/data'
+        data.mkdir(parents=True)
+        for name in ('manifest.json','index.json','sources.json',*(period+'.json' for period in manifest['files'])):
+            (data/name).write_text(read(prefix+name),encoding='utf-8')
+        archive.validate(lambda name:(data/name).read_text(encoding='utf-8'),manifest)
+        if snapshot and sha256((data/'sources.json').read_bytes()).hexdigest()!=manifest['catalog_sha256']:
+            raise ValueError('LENR_SOURCE_CATALOG_MISMATCH')
+        if snapshot:
+            destination=data/'snapshots'/snapshot
+            destination.mkdir(parents=True)
+            for path in data.glob('*.json'):
+                shutil.copyfile(path,destination/path.name)
+        directory.export(data,json.loads((data/'sources.json').read_text()))
+        for route in ROUTES:
+            path=staging/route.strip('/')/'index.html'
+            path.parent.mkdir(parents=True,exist_ok=True)
+            body=read(route)
+            if 'content="noindex, nofollow"' not in body or (route=='/adm/' and 'data-version="'+manifest['version']+'"' not in body):
+                raise ValueError('LENR_FALLBACK_ROUTE_MISMATCH')
+            path.write_text(body,encoding='utf-8')
+        try:
+            audit=read('/adm/lenr-sources.json')
+        except OSError:
+            audit=None
+        if audit is not None:
+            json.loads(audit)
+            (staging/'adm/lenr-sources.json').write_text(audit,encoding='utf-8')
+        coverage=read('/adm/lenr-coverage.json')
+        json.loads(coverage)
+        (staging/'adm/lenr-coverage.json').write_text(coverage,encoding='utf-8')
+        if json.loads(read('/lenr/data/manifest.json'))!=manifest:
+            raise ValueError('LENR_FALLBACK_SNAPSHOT_CHANGED')
+        for section in ('lenr','adm'):
+            shutil.copytree(staging/section,root/section,dirs_exist_ok=True)
+    print('LENR_FALLBACK_VERIFIED',manifest['version'])
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('state',type=Path,nargs='?')
     parser.add_argument('--verify-public',action='store_true')
+    parser.add_argument('--restore-live',action='store_true')
     parser.add_argument('--root',type=Path,default=ROOT)
     parser.add_argument('--is-live')
     args = parser.parse_args()
     if args.is_live:
         from scripts import site_checks
-        live=json.loads(site_checks.fetch('https://387.su/lenr/data/manifest.json'))
+        try:
+            live=json.loads(retry.web(site_checks.fetch,'https://387.su/lenr/data/manifest.json'))
+        except (OSError,ValueError,RuntimeError):
+            raise SystemExit(2) from None
         raise SystemExit(0 if live['version']==args.is_live else 1)
-    if args.verify_public:
-        verify_public()
+    if args.restore_live:
+        restore_live(args.root)
+    elif args.verify_public:
+        verify_public(args.root)
     else:
         render(args.root,json.loads(args.state.read_text()) if args.state and args.state.exists() else {})
 

@@ -12,7 +12,11 @@
   async function load() {
     const message = panel.querySelector('[role=status]');
     try {
-      const response = await fetch('/lenr/data/sources.json');
+      const manifestResponse = await fetch('/lenr/data/manifest.json', {cache:'no-cache'});
+      if (!manifestResponse.ok) throw Error();
+      const manifest = await manifestResponse.json();
+      const snapshot = /^[a-f0-9]{64}$/.test(manifest.snapshot || '') ? 'snapshots/'+manifest.snapshot+'/' : '';
+      const response = await fetch('/lenr/data/'+snapshot+'sources.json');
       if (!response.ok) throw Error();
       const {sources, reserve} = await response.json();
       const controls = panel.querySelector('form');
@@ -86,4 +90,17 @@
   } else {
     loaded = load();
   }
+})();
+
+(() => {
+  const panel = document.querySelector('#lenr-source-audit');
+  if (!panel) return;
+  const rows = document.querySelectorAll('#lenr-source-audit-table tbody tr');
+  const fields = [...panel.querySelectorAll('input')];
+  panel.addEventListener('input', () => {
+    const terms = fields.map(field => field.value.trim().toLocaleLowerCase());
+    for (const row of rows) {
+      row.hidden = !terms.every((term,index) => row.cells[index].textContent.toLocaleLowerCase().includes(term));
+    }
+  });
 })();

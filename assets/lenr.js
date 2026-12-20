@@ -20,10 +20,12 @@
     count.textContent = 'Индекс архива временно недоступен.';
     return;
   }
+  const directory = /^[a-f0-9]{64}$/.test(manifest.snapshot || '')
+    ? '/lenr/data/snapshots/' + manifest.snapshot + '/' : '/lenr/data/';
   async function load(period) {
     if (!cache.has(period)) {
       cache.set(period, (async () => {
-        const res = await fetch('/lenr/data/' + period + '.json?v=' + manifest.version);
+        const res = await fetch(directory + period + '.json');
         if (!res.ok) throw Error();
         const raw = await res.arrayBuffer();
         const meta = manifest.files[period];

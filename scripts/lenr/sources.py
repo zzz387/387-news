@@ -64,6 +64,61 @@ def safe_url(value):
         return None
 
 
+def monitoring_status(source, result):
+    code = result.get('code','')
+    if source.get('stage')=='OUT_OF_SCOPE':
+        return 'NOT_RELEVANT'
+    if result.get('archival_only') or source.get('stage')=='REFERENCE_ONLY':
+        return 'HISTORICAL_ONLY'
+    if source.get('stage')=='MANUAL':
+        return 'MANUAL_REVIEW'
+    if result.get('active'):
+        if result.get('failures'):
+            return 'ACTIVE_TEMPORARY_FAILURE'
+        return 'ACTIVE_NO_NEW_ITEMS' if code=='NO_NEW_ITEMS' else 'ACTIVE'
+    if not result.get('checked'):
+        return 'NOT_YET_TESTED'
+    if code.startswith(('ROBOTS_', 'HTTP_401','HTTP_403','HTTP_405')):
+        return 'ACCESS_RESTRICTED'
+    if code in ('HTTP_408','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504',
+                'DNS_ERROR','CRAWL_DELAY','TLS_ERROR','TIMEOUT'):
+        return 'TEMPORARILY_UNAVAILABLE'
+    if code=='NO_RELEVANT_SAMPLE':
+        return 'METADATA_ONLY'
+    if code=='EMPTY_API':
+        return 'NEEDS_API'
+    if source.get('browser_required') is True:
+        return 'NEEDS_BROWSER'
+    return 'NEEDS_PARSER'
+
+
+def audit_rows(sources, statuses):
+    rows = []
+    for source in sources:
+        sid=source['source_id']
+        status=statuses.get(sid,{})
+        checks = [dict(url=safe_url(url), result=entry.get('result'), date=entry.get('date'),
+                       method=entry.get('method'),error_type=entry.get('error_type'))
+                  for url,entry in status.get('channel_checks',{}).items() if safe_url(url)]
+        category=monitoring_status(source,status)
+        alternate=[safe_url(source.get(key)) for key in ('rss_url','api_url','fallback_url','sitemap_url')]
+        rows.append(dict(id=sid,name=source['name'],url=safe_url(source.get('url')),
+                         country=source.get('country') or source.get('country_code') or 'Не установлена',
+                         priority=source.get('priority') or 'P3',stage=source.get('stage'),
+                         status=category,code=status.get('code'),last_success=status.get('last_success_at') or status.get('success'),
+                         retry=status.get('retry'),checked=status.get('checked'),
+                         channels=checks, alternatives=sorted({url for url in alternate if url}),
+                         recommendation={
+                             'ACCESS_RESTRICTED':'Проверить официальный разрешённый канал',
+                             'NEEDS_PARSER':'Проверить извлечение датированных публикаций',
+                             'NEEDS_API':'Проверить параметры API или резервную ленту',
+                             'NEEDS_BROWSER':'Проверить разрешение на браузерный сбор',
+                             'METADATA_ONLY':'Проверить тематическую выборку',
+                             'TEMPORARILY_UNAVAILABLE':'Дождаться следующего окна',
+                         }.get(category,'')))
+    return rows
+
+
 def directory(sources, reserve, items, statuses):
     totals = Counter((item['source'], item['date'][:4]) for item in items)
     all_years = Counter(item['source'] for item in items)
@@ -95,13 +150,13 @@ def directory(sources, reserve, items, statuses):
         observed = status.get('channel_checks', {})
         rows.append(dict(id=sid, name=source['name'], url=safe_url(source.get('url')), group=group,
                          country=source.get('country') or source.get('country_code') or 'Не установлена',
-                         description=str(description)[:325], status=label, total=all_years[sid],
+                         description=str(description)[:325], status=label, monitoring=monitoring_status(source,status), total=all_years[sid],
                          year2025=totals[sid, '2025'], year2026=totals[sid, '2026'],
                          priority=source.get('priority') or 'P3', checked=status.get('checked'),
                          news=safe_url(source.get('news_url') or source.get('funding_endpoint')),
                          aliases=source.get('alternative_names', []),
                          historical_domains=sorted({host(u) for u in source.get('historic_site_aliases', []) if u and host(u)}),
-                         channels=[url for url, check in observed.items() if check.get('result') in ('VERIFIED', 'UNCHANGED')]))
+                         channels=[url for url, check in observed.items() if check.get('result') in ('VERIFIED', 'UNCHANGED', 'VERIFIED_EMPTY_WINDOW')]))
     extra = [dict(id='RESERVE:'+r['host_group'], name=r['host_group'],
                   url=safe_url(r.get('url')), group='Резервные источники', country='Не установлена',
                   description='Домен из списка сопутствующих ссылок. Самостоятельный поток проверяется.',

@@ -236,3 +236,115 @@ class LenrTests(unittest.TestCase):
         description='Грантовый конкурс научных исследований'
         self.assertFalse(monitor.grant_candidate(dict(title='РНФ провел круглый стол',description=description),source))
         self.assertTrue(monitor.grant_candidate(dict(title='РНФ объявляет конкурс научных исследований',description=description),source))
+
+    def test_public_verification_retries_first_page_and_waits_for_snapshot(self):
+        from urllib.error import HTTPError
+        from urllib.parse import urlparse
+        from collections import Counter
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            publish.render(root,{})
+            calls=Counter()
+            def fetch(url):
+                route=urlparse(url).path
+                calls[route]+=1
+                if route=='/lenr/data/manifest.json' and calls[route]==1:
+                    return '{"version":"previous"}'
+                if route=='/' and calls[route]==1:
+                    raise HTTPError(url,503,'temporary',{'Retry-After':'4'},None)
+                if route in ('/','/sitemap.xml'):
+                    return ''
+                path=root/route.lstrip('/')
+                return ((path/'index.html') if path.is_dir() else path).read_text()
+            with patch('time.sleep') as sleep:
+                publish.verify_public(root,fetch)
+            self.assertEqual(calls['/'],2)
+            self.assertEqual(calls['/lenr/data/manifest.json'],2)
+            self.assertIn(4,sleep.call_args_list[-1].args)
+
+    def test_public_verification_rejects_mixed_index(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            publish.render(root,{})
+            def fetch(url):
+                route=url.split('https://387.su',1)[1]
+                if route in ('/','/sitemap.xml'):
+                    return ''
+                if route.endswith('/index.json'):
+                    return '["old-month"]'
+                path=root/route.lstrip('/')
+                return ((path/'index.html') if path.is_dir() else path).read_text()
+            with self.assertRaisesRegex(ValueError,'LENR_INDEX_MISMATCH'):
+                publish.verify_public(root,fetch,attempts=1)
+
+    def test_unicode_path_and_crawl_protection(self):
+        self.assertEqual(network.url('https://example.org/日本/%E6%96%87'),
+                         'https://example.org/%E6%97%A5%E6%9C%AC/%E6%96%87')
+        with self.assertRaises(network.FetchError):
+            network.url('https://example.org/日本?token=hidden')
+        client=network.Client()
+        with patch.object(client,'_request',return_value=(200,{},b'User-agent: *\nDisallow: /paper')) as request:
+            with self.assertRaisesRegex(network.FetchError,'ROBOTS_DENIED'):
+                client.get('https://example.org/paper')
+            self.assertEqual(request.call_count,1)
+
+    def test_failed_public_request_respects_long_retry_after(self):
+        from urllib.error import HTTPError
+        from scripts.lenr import retry
+        url='https://387.su/'
+        with patch('time.sleep') as sleep:
+            with self.assertRaises(HTTPError):
+                retry.web(lambda _: (_ for _ in ()).throw(HTTPError(url,429,'retry',{'Retry-After':'120'},None)),url)
+        sleep.assert_not_called()
+
+    def test_503_and_dns_retry_with_bounded_request_count(self):
+        import socket
+        client=network.Client()
+        with patch.object(client,'_request',side_effect=[socket.gaierror('temporary'),(200,{},b'OK')]) as request, patch('time.sleep'):
+            self.assertEqual(client.request('https://example.org/a',{})[0],200)
+            self.assertEqual(request.call_count,2)
+        with patch.object(client,'_request',return_value=(503,{},b'')) as request, patch('time.sleep'):
+            self.assertEqual(client.request('https://example.org/a',{})[0],503)
+            self.assertEqual(request.call_count,2)
+
+    def test_git_transport_retries_without_weakening_push(self):
+        import subprocess
+        script = """
+        set -e
+        source scripts/lenr/git-retry.sh
+        sleep() { :; }
+        call=0
+        connection() {
+          call=$((call+1))
+          if [[ "$call" == 1 ]]; then echo 'curl 92 HTTP/2 CANCEL' >&2; return 128; fi
+          echo recovered
+        }
+        git_retry connection
+        rejected() { echo 'non-fast-forward' >&2; return 1; }
+        if git_retry rejected; then exit 6; fi
+        """
+        run=subprocess.run(['bash','-c',script],cwd=monitor.ROOT,text=True,capture_output=True,check=True)
+        self.assertIn('recovered',run.stdout)
+        self.assertEqual(run.stderr.count('Temporary Git transport failure'),1)
+
+    def test_confirmed_robots_policy_survives_deferred_runner(self):
+        import time
+        client=network.Client()
+        with patch.object(client,'_request',return_value=(200,{},b'User-agent: *\nCrawl-delay: 15\nDisallow: /internal')):
+            with self.assertRaisesRegex(network.FetchError,'ROBOTS_DENIED'):
+                client.get('https://example.org/internal')
+        state={}
+        client.cooldowns['example.org']=time.monotonic()+15
+        client.cooldown_codes['example.org']='CRAWL_DELAY'
+        client.save_policy(state)
+        resumed=network.Client()
+        resumed.restore_policy(state)
+        self.assertFalse(resumed.robots['https://example.org'].can_fetch('387NewsLENR','https://example.org/internal'))
+        self.assertEqual(resumed.robots['https://example.org'].crawl_delay('387NewsLENR'),15)
+        self.assertEqual(resumed.cooldown_codes['example.org'],'CRAWL_DELAY')
+
+    def test_confirmed_empty_window_requires_a_known_envelope(self):
+        self.assertTrue(parse.empty_collection(b'{"message":{"total-results":0,"items":[]}}','API'))
+        self.assertFalse(parse.empty_collection(b'{"message":{"status":"maintenance"}}','API'))
+        self.assertFalse(parse.empty_collection(b'<error/>','RSS'))
+        self.assertTrue(parse.empty_collection(b'<rss><channel><title>Journal</title></channel></rss>','RSS'))

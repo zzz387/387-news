@@ -278,6 +278,8 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     today=datetime.now(timezone.utc).date().isoformat()
     aliases={k:i for i,row in state['items'].items() for k in mon.keys(row)}
     client=client or network.Client()
+    if isinstance(client,network.Client):
+        client.restore_policy(state)
     deadline=time.monotonic()+budget_seconds
     leads=json.loads((mon.REGISTRY.parent/'archive-leads.json').read_text())
     for year in years:
@@ -391,7 +393,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                 code='INVALID_XML'
             report['errors']+=1
             report['last_error']=code
-            transient=code in ('HTTP_429','HTTP_503','CRAWL_DELAY','DNS_ERROR','TIMEOUT','FETCH_OR_PARSE_FAILED')
+            transient=code in ('HTTP_408','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504','CRAWL_DELAY','DNS_ERROR','TIMEOUT','FETCH_OR_PARSE_FAILED')
             attempts=job.setdefault('attempts',{})
             attempts[loc]=attempts.get(loc,0)+1
             if transient and attempts[loc]<3:
@@ -405,6 +407,8 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                     report['status']='partial' if report.get('valid_pages') else 'unavailable'
         reconcile_job(job,report,ids[sid])
         touched+=1
+        if isinstance(client,network.Client):
+            client.save_policy(state)
         mon.atomic(path,state)
     reconcile(batch,ids)
     if touched:
