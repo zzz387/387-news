@@ -472,3 +472,26 @@ class FastAuditTests(unittest.TestCase):
             self.assertEqual(outcome['errors'],{'ValueError':1})
             self.assertNotIn('two',outcome['results'])
             self.assertTrue(path.is_file())
+
+    def test_metadata_survives_queue_reordering_and_metadata_only_batches(self):
+        from scripts.lenr import fast_audit
+        rows={'a':dict(canonical_domain='example.org',candidate_endpoints=['https://example.org/'])}
+        check=dict(ids=['a'],results={},alternative_results={},metadata_ids=['m'],metadata={})
+        metadata={'m':{'url':'https://example.org/material'}}
+        jobs=[job for lane in fast_audit.task_plan(check,rows,metadata,4) for job in lane]
+        self.assertEqual([(job[0],job[1]) for job in jobs],[('METADATA','m'),('PRIMARY','a')])
+        check['results']['a']={'current_status':'DIRECT'}
+        jobs=[job for lane in fast_audit.task_plan(check,rows,metadata,4) for job in lane]
+        self.assertEqual([(job[0],job[1]) for job in jobs],[('METADATA','m')])
+
+    def test_reserve_redirect_requires_source_identity_check(self):
+        from scripts.lenr import routes
+        from unittest.mock import patch
+        start='https://publisher.example/'
+        end='https://mirror.example/feed/'
+        record=dict(title='Cold fusion experiment',date='2026-12-16',url='https://mirror.example/paper',description='')
+        row=dict(stage='RESERVE',canonical_domain='publisher.example',candidate_endpoints=[start])
+        with patch.object(routes,'read',return_value=(end,200,[record],[],'RSS')):
+            result=routes.audit_source('RESERVE:publisher.example',row,routes.monitor.registry(),{}, {}, None,'2026-12-21',float('inf'))
+        self.assertIsNone(result['primary_route'])
+        self.assertEqual(result['current_status'],'RESERVE_REDIRECT_REVIEW')
