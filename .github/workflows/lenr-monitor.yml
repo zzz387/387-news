@@ -33,7 +33,7 @@ jobs:
           from xml.etree import ElementTree
           import re
           proof=state['metadata_evidence']['61964ef670f5726e056b7878']
-          targets={'EDITORIAL':proof['teaser_evidence_url']}
+          targets={'NTI_DIAG':'https://nti.fund/about/news/'}
           def inspect(pair):
               sid,url=pair
               public=network.Client(max_crawl_wait=45)
@@ -43,6 +43,17 @@ jobs:
               except (OSError,network.FetchError) as exc:
                   return dict(id=sid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
               mime=headers.get('content-type','')
+              if sid=='NTI_DIAG':
+                  from scripts.lenr import catalogue_cards
+                  markup=routes.parse.decode(body,mime)
+                  parser=catalogue_cards.Blocks({'news-list'})
+                  parser.feed(markup)
+                  examples=[[(href,catalogue_cards.words(parts)[:160]) for href,parts in box['links']]
+                            for box in parser.blocks[:3]]
+                  soup=BeautifulSoup(markup,'html.parser')
+                  date_card=next((x for x in soup.select('.news-list') if x.select_one('a[href]')),None)
+                  return dict(id=sid,blocks=len(parser.blocks),examples=examples,
+                              snippet=str(date_card)[:1600] if date_card else None)
               if sid=='EDITORIAL':
                   rows,_,_=routes.parse.parse(body,end,mime)
                   item=next((x for x in rows if x['url']==proof['canonical_url'] and
