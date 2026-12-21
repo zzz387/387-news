@@ -644,3 +644,20 @@ class OpenCatalogueTests(unittest.TestCase):
         self.assertEqual(rows[0]['url'],'https://doi.org/10.1234/abc')
         self.assertEqual(urlsplit(following[0]).netloc,'archive.example')
         self.assertEqual(parse_qs(urlsplit(following[0]).query),{'verb':['ListRecords'],'resumptionToken':['cursor+42']})
+
+    def test_scoped_newsletter_cannot_confirm_unrelated_shared_host_sources(self):
+        from scripts.lenr import monitor, routes
+        from unittest.mock import patch
+        data=monitor.registry()
+        rss='https://solidstatefusion.org/feed/'
+        material=dict(title='Cold fusion conference',date='2026-12-19',
+                      url='https://solidstatefusion.org/news/meeting/',description='LENR programme')
+        self.assertIsNone(monitor.relevance(material,data,'MC'))
+        self.assertIsNone(monitor.relevance(material,data,'ANT'))
+        self.assertIsNone(monitor.relevance(material,data,'JMT'))
+        material['title']='JCF26 conference on cold fusion'
+        self.assertEqual(monitor.relevance(material,data,'JMT'),'A')
+        row=dict(stage='QUALIFY',canonical_domain='anthropoceneinstitute.com',candidate_endpoints=[rss])
+        with patch.object(routes,'read',return_value=(rss,200,[material],[],'RSS')):
+            result=routes.audit_source('ANT',row,data,{}, {}, None,'2026-12-21',float('inf'))
+        self.assertEqual(result['current_status'],'ROUTE_UNCONFIRMED')

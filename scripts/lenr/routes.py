@@ -119,6 +119,10 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
         try:
             end, http, found, children, adapter = read(client,safe)
             valid = [item for item in found if candidate(item,today)]
+            canonical = row.get('canonical_domain')
+            if canonical and method_for(end)=='DIRECT':
+                verified_domains = {canonical,*row.get('alternative_domains',[])}
+                valid = [item for item in valid if sources.host(item['url']) in verified_domains]
             related = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,source)]
             tests.append(dict(endpoint=safe,final_url=sources.safe_url(end),adapter=adapter,http=http,dated=len(valid),relevant=len(related),
                               result='RELEVANT_SAMPLE' if related else 'DATED_METADATA' if valid else 'NO_PUBLICATION_METADATA'))
