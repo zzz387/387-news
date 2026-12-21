@@ -256,7 +256,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             endpoints.insert(0,source['api_url'])
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
-        route = state.get('route_audit',{}).get('results',{}).get(sid,{})
+        audit = state.get('route_audit',{})
+        route = audit.get('results',{}).get(sid,{})
+        alternate = audit.get('alternative_results',{}).get(sid,{})
+        if alternate.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
+            route = alternate
         if route.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
             endpoints[:0] = [entry['endpoint'] for entry in
                              [route['primary_route'],*route.get('fallback_routes',[])]]

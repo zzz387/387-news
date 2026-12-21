@@ -382,3 +382,93 @@ class LenrRouteAuditTests(unittest.TestCase):
         self.assertEqual(outcome['current_status'],'DIRECT')
         self.assertEqual(outcome['primary_route']['endpoint'],listing)
         self.assertEqual(outcome['sample_material_url'],article)
+
+
+class FastAuditTests(unittest.TestCase):
+    def test_partition_covers_four_lanes_and_keeps_shared_host_together(self):
+        from scripts.lenr import fast_audit
+        jobs=[('PRIMARY',host,host,1) for host in 'abcde']
+        jobs.append(('METADATA','citation','a',2))
+        lanes=fast_audit.partition(jobs,4)
+        self.assertTrue(all(lanes))
+        self.assertCountEqual([job for lane in lanes for job in lane],jobs)
+        self.assertEqual(sum(any(job[2]=='a' for job in lane) for lane in lanes),1)
+
+    def test_patch_preserves_normal_collection_and_starts_alternative_pass(self):
+        from scripts.lenr import fast_audit
+        state={'items':{'new-during-audit':{'title':'Independent update'}},'metadata_queue':{},
+               'route_audit':dict(started_at='old',ids=['a','b'],metadata_ids=['m'],
+                                  results={'a':{'current_status':'DIRECT'}},metadata={},requests=9)}
+        patch=dict(id='run-1',generation='old',ids=['a','b'],metadata_ids=['m'],
+                   results={'b':{'current_status':'ROUTE_UNCONFIRMED'}},alternative_results={},
+                   metadata={'m':{'status':'EVIDENCE_READY'}},requests=4,policy={},
+                   planned_workers=4,workers=3,errors={'TimeoutError':1},seconds=7)
+        self.assertTrue(fast_audit.merge(state,patch))
+        check=state['route_audit']
+        self.assertEqual(check['metadata']['m']['status'],'RESOLVED')
+        self.assertEqual(check['requests'],13)
+        self.assertIn('new-during-audit',state['items'])
+        self.assertEqual(fast_audit.next_phase(check),'ALTERNATIVE')
+        self.assertFalse(fast_audit.merge(state,patch))
+        second=patch | dict(id='run-2',results={},metadata={},
+                            alternative_results={'b':{'current_status':'BIBLIOGRAPHIC'}})
+        self.assertTrue(fast_audit.merge(state,second))
+        self.assertEqual(fast_audit.effective(check)['b']['current_status'],'BIBLIOGRAPHIC')
+        self.assertIn('fast_completed_at',check)
+
+    def test_alternative_skips_previous_endpoint_and_uses_official_alias(self):
+        from scripts.lenr import fast_audit
+        row=dict(candidate_endpoints=['https://example.org/'],alternative_domains=['example.net'])
+        choice=fast_audit.alternative(row,{'test_evidence':[{'endpoint':'https://example.org/'}]})
+        self.assertNotIn('https://example.org/',choice['candidate_endpoints'])
+        self.assertIn('https://example.net/feed/',choice['candidate_endpoints'])
+
+    def test_parallel_requests_serialize_same_host_alias_but_not_other_hosts(self):
+        from scripts.lenr import fast_audit
+        from concurrent.futures import ThreadPoolExecutor
+        from unittest.mock import patch
+        import threading
+        client=fast_audit.AuditClient()
+        entered=threading.Event()
+        release=threading.Event()
+        second=threading.Event()
+        def request(_client,target,headers):
+            if target.endswith('/first'):
+                entered.set()
+                if not release.wait(2):
+                    raise AssertionError('other host did not advance')
+            if target.endswith('/second'):
+                second.set()
+            return target
+        with patch.object(fast_audit.network.Client,'request',request), ThreadPoolExecutor(4) as pool:
+            first=pool.submit(client.request,'https://www.example.org/first',{})
+            self.assertTrue(entered.wait(1))
+            same=pool.submit(client.request,'https://example.org/second',{})
+            other=pool.submit(client.request,'https://elsewhere.org/other',{})
+            self.assertEqual(other.result(1),'https://elsewhere.org/other')
+            self.assertFalse(second.is_set())
+            release.set()
+            first.result(1)
+            same.result(1)
+        self.assertTrue(second.is_set())
+
+    def test_worker_failure_keeps_successful_checkpoint(self):
+        from scripts.lenr import fast_audit
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        rows={key:dict(canonical_domain=f'{key}.example',candidate_endpoints=[f'https://{key}.example/'])
+              for key in ('one','two','three','four')}
+        def audit(key,*args):
+            if key=='two':
+                raise ValueError('simulated parser failure')
+            return {'current_status':'DIRECT','test_evidence':[{'result':'RELEVANT_SAMPLE'}]}
+        with TemporaryDirectory() as tmp, patch.object(fast_audit.routes,'inventory',return_value=rows), \
+                patch.object(fast_audit.routes,'audit_source',side_effect=audit):
+            path=Path(tmp)/'partial.json'
+            outcome=fast_audit.collect({'metadata_queue':{}},path,'proof',requested=True)
+            self.assertEqual(outcome['workers'],4)
+            self.assertEqual(len(outcome['results']),3)
+            self.assertEqual(outcome['errors'],{'ValueError':1})
+            self.assertNotIn('two',outcome['results'])
+            self.assertTrue(path.is_file())

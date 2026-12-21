@@ -136,7 +136,8 @@ def render(root, state):
     target=root/'lenr'
     manifest=archive.build(target/'data',items,source_names)
     catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
-    routes_found = state.get('route_audit',{}).get('results',{})
+    from .fast_audit import effective
+    routes_found = effective(state.get('route_audit',{}))
     for row in catalog['sources']:
         route = routes_found.get(row['id'])
         if route:
@@ -273,6 +274,30 @@ def render(root, state):
             ('Запросы к источникам', totals['requests']),
             ('Полный проход завершён', totals['completed_at'] or 'В работе'),
         ])
+        if totals.get('mode'):
+            last = totals['last_batch']
+            total = totals['sources_total']
+            checked = totals['sources_accounted']
+            rate = last['progress'] * 60 / max(1,last['seconds'])
+            ready = sum(bool(item.get('teaser_ru')) or item.get('annotation')=='RUSSIAN_ATTRIBUTED'
+                        for item in items)
+            body += f'<progress aria-label="Первый этап" value="{checked}" max="{total}"></progress>'
+            body += table(['Показатель','Значение'],[
+                ('Режим', totals['mode']), ('Этап', totals['phase']),
+                ('Первый этап', f"{checked} из {total}"),
+                ('Оценка до окончания первого этапа, минут', totals['forecast_first_minutes']),
+                ('Контроль прогресса', 'Три пакета без результата · повтор по расписанию' if totals['stalled'] else 'Продолжается по контрольной точке'),
+                ('Второй этап', f"{totals['alternatives_checked']} из {totals['alternatives_total']}"),
+                ('Проверены по сети', f"{100*totals['sources_tested']/max(1,total):.1f}%"),
+                ('Подтверждён постоянный маршрут', f"{100*totals['routes_confirmed']/max(1,total):.1f}%"),
+                ('Готовый русский тизер среди опубликованных', f"{ready} из {len(items)} · {100*ready/max(1,len(items)):.1f}%"),
+                ('Ожидают обогащения', len(state.get('metadata_queue',{}))),
+                ('Работали в последнем пакете', last['workers']),
+                ('Скорость пакета, заданий/мин', round(rate,1)),
+                ('Следующее окно UTC', '07, 22, 37, 52 минуты часа' if totals['mode']=='FAST_AUDIT' else 'Штатное расписание'),
+                ('Последнее сохранение', last['saved_at']),
+            ])
+            body += table(['Причина','Проверки'],sorted(totals['errors'].items(),key=lambda entry:-entry[1])[:12])
         body += table(['Маршрут или результат проверки','Источники'],sorted(totals['by_status'].items()))
         body += '<p>Реестр маршрутов: ' + ' · '.join(
             f'<a href="/adm/lenr-routes.{ext}" download>{ext.upper()}</a>'

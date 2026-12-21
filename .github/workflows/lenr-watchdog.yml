@@ -1,14 +1,16 @@
 name: 387 News — LENR delivery recovery
 on:
+  schedule:
+    - cron: '49 * * * *'
   workflow_run:
-    workflows: ['387 News — LENR collection']
+    workflows: ['387 News — LENR collection', '387 News — LENR route audit']
     types: [completed]
     branches: [main]
 permissions:
   actions: write
   contents: read
 concurrency:
-  group: lenr-recovery-${{ github.event.workflow_run.id }}
+  group: lenr-recovery-${{ github.event.workflow_run.id || 'fast-audit-stall' }}
   cancel-in-progress: false
 jobs:
   recover:
@@ -32,3 +34,25 @@ jobs:
           if [[ "$run" != $'1\tfailure' ]]; then exit 0; fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$FAILED_RUN/rerun-failed-jobs"
 
+
+  resume-stalled-audit:
+    if: github.event_name == 'schedule' && github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Resume a stalled route audit once per watchdog window
+        run: |
+          set -euo pipefail
+          API="repos/$GITHUB_REPOSITORY"
+          gh api -H 'Accept: application/vnd.github.raw+json' "$API/contents/state.json?ref=lenr-data" > "$RUNNER_TEMP/lenr-audit-state.json"
+          active=$(jq -r '.route_audit != null and .route_audit.fast_completed_at == null' "$RUNNER_TEMP/lenr-audit-state.json")
+          [[ "$active" == true ]] || exit 0
+          last=$(jq -r '[.route_audit.fast_batches[]? | select(.progress>0)][-1].saved_at // .route_audit.started_at' "$RUNNER_TEMP/lenr-audit-state.json")
+          [[ $(($(date -u +%s)-$(date -u -d "$last" +%s))) -ge 2700 ]] || exit 0
+          gh api "$API/actions/workflows/lenr-route-audit.yml/runs?branch=main&per_page=5" > "$RUNNER_TEMP/lenr-audit-runs.json"
+          [[ $(jq '[.workflow_runs[]|select(.status != "completed")]|length' "$RUNNER_TEMP/lenr-audit-runs.json") == 0 ]] || exit 0
+          latest=$(jq -r '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"' "$RUNNER_TEMP/lenr-audit-runs.json")
+          [[ $(($(date -u +%s)-$(date -u -d "$latest" +%s))) -ge 1800 ]] || exit 0
+          gh workflow run lenr-route-audit.yml --repo "$GITHUB_REPOSITORY" --ref main
