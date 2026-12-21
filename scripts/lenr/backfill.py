@@ -140,7 +140,7 @@ def next_pages(loc,end,headers,body,method,count):
     return [],False
 
 
-def process(item, source, data, state, aliases, report, today):
+def process(item, source, data, state, aliases, pending_aliases, report, today):
     try:
         item['url'] = network.url(item['url'],allow_http=item.get('verified_http') is True)
     except network.FetchError:
@@ -177,22 +177,19 @@ def process(item, source, data, state, aliases, report, today):
         return
     # Feed excerpts and abstracts are evidence. The title alone never becomes an annotation.
     identifier=hashlib.sha256(keys[0].encode()).hexdigest()[:24]
-    if (not item.get('description') or (grant and source['source_id'] in ('RSF','FUND-RSF'))
-            or source['source_id'] in ('OA','CROSS','DC') and not item.get('annotation')):
-        state.setdefault('metadata_queue',{}).setdefault(identifier,dict(id=identifier,source=source['source_id'],
-            date=item['date'],url=item['url'],title=item['title'],doi=doi or None,discovery_source=source['source_id']))
-        return
-    state.get('metadata_queue',{}).pop(identifier,None)
     kind = (item['funding_kind'] if investment else 'Грантовый конкурс' if grant else 'Патент' if 'Патенты' in tags else
             'Конференционный материал' if 'Конференции и семинары' in tags else
             'Научная публикация' if doi else 'Публикация источника')
-    state['items'][identifier]=dict(item,id=identifier,source=source['source_id'],
-        country=source.get('country_code'),language=source.get('languages'),detected=today,checked=today,
-        discovery_source=source['source_id'], funding_scope=('LENR' if level in ('A','B') else 'RELATED') if grant else None,
-        relevance=level or 'C',tags=tags,type=kind,grant=grant,
-        annotation=item.get('annotation','SOURCE_METADATA'),historical=True,origin='RETROSPECTIVE')
-    aliases.update({k:identifier for k in keys})
-    report['saved'] += 1
+    item.update(source=source['source_id'],country=source.get('country_code'),language=source.get('languages'),
+                detected=today,discovery_source=source['source_id'],
+                funding_scope=('LENR' if level in ('A','B') else 'RELATED') if grant else None,
+                relevance=level or 'C',tags=tags,type=kind,grant=grant,historical=True,origin='RETROSPECTIVE')
+    if any(key in pending_aliases for key in keys):
+        report['duplicates'] += 1
+    else:
+        report['pending'] = report.get('pending',0)+1
+    mon.queue_for_review(state,item,identifier,pending_aliases,keys,today)
+
 
 
 def financing_record(item, url, data, body):
@@ -286,6 +283,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     jobs=batch['jobs']
     today=datetime.now(timezone.utc).date().isoformat()
     aliases={k:i for i,row in state['items'].items() for k in mon.keys(row)}
+    pending_aliases={k:i for i,row in state.get('metadata_queue',{}).items() for k in mon.keys(row)}
     client=client or network.Client()
     if isinstance(client,network.Client):
         client.restore_policy(state)
@@ -322,7 +320,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
         sid=job['source']
         report=batch['coverage'].setdefault(job['year'],{}).setdefault(sid,
             dict(seen=0,relevant=0,excluded=0,duplicates=0,saved=0,pages=0,errors=0,status='partial'))
-        for metric in ('seen','relevant','excluded','duplicates','saved','pages','errors'):
+        for metric in ('seen','relevant','excluded','duplicates','saved','pending','pages','errors'):
             report.setdefault(metric,0)
         job['status']='running'
         loc=job['queue'][0]
@@ -376,7 +374,12 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                     source=by_host.get(host,{'source_id':host or sid})
                     financing_record(item,loc,data,body)
                 before=report['relevant']
-                process(item,source,data,state,aliases,report,today)
+                item.update(discovery_method=method,discovery_endpoint=directory.safe_url(loc))
+                if item.get('description') and method in ('RSS','API','HTML'):
+                    item.update(teaser_evidence_type={'RSS':'FEED_DESCRIPTION','API':'API_ABSTRACT',
+                                                      'HTML':'PUBLISHER_METADATA'}[method],
+                                teaser_evidence_url=directory.safe_url(loc if method!='HTML' else final))
+                process(item,source,data,state,aliases,pending_aliases,report,today)
                 if (report['relevant']>before and method in ('API','RSS')
                         and sid in eligible_ids
                         and not state['sources'].get(sid,{}).get('active')):
