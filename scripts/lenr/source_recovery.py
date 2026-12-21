@@ -1,0 +1,271 @@
+"""Qualify individually configured channels without replaying either FAST_AUDIT pass."""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import urljoin, urlsplit
+
+from . import fast_audit, monitor, network, routes, sources
+
+CONFIG = monitor.REGISTRY.parent/'source-recovery.json'
+PRIORITY = {'P1': 0, 'P2': 1, 'P3': 2}
+
+
+def plans():
+    return json.loads(CONFIG.read_text())
+
+
+def scope(item, recipe):
+    """Check record attribution separately from topic matching."""
+    kind = recipe['scope']
+    if kind == 'issn':
+        return recipe['identity'] in item.get('issns', ())
+    if kind == 'ntrs':
+        return sources.host(item['url']) == 'ntrs.nasa.gov' and bool(
+            re.fullmatch(r'/citations/\d+', urlsplit(item['url']).path))
+    if kind == 'award':
+        return recipe['identity'] in item.get('awards', ())
+    if kind == 'platform':
+        return sources.host(item['url']) == recipe['identity'] and '/article/' in urlsplit(item['url']).path
+    return sources.host(item['url']) == recipe['identity'] and bool(
+        re.search(recipe['article_path'], urlsplit(item['url']).path))
+
+
+def selected(state, recipe_by_id, today, limit):
+    audit = state['route_audit']
+    prior = fast_audit.effective(audit)
+    checked = state.get('source_recovery', {}).get('checks', {})
+    pending = []
+    for sid, config in recipe_by_id.items():
+        if not config['routes'] or checked.get(sid,{}).get('route'):
+            continue
+        if prior.get(sid, {}).get('current_status') in fast_audit.SUCCESS:
+            continue
+        if state.get('sources', {}).get(sid, {}).get('active'):
+            continue
+        previous = checked.get(sid, {})
+        digest = sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
+        if previous.get('recipe') == digest and previous['next_check'] > today:
+            continue
+        pending.append((sid, config, digest))
+    pending.sort(key=lambda entry:(PRIORITY.get(entry[1]['priority'],3),
+                                   checked.get(entry[0],{}).get('next_check','')))
+    return pending[:limit]
+
+
+def official_links(body, base, content_type, recipe):
+    document = routes.parse.Document()
+    document.feed(routes.parse.decode(body,content_type))
+    links = (urljoin(base,v) for v in document.links)
+    return list(dict.fromkeys(link for link in links if link != base and sources.safe_url(link)
+                              and scope({'url':link},recipe)))
+
+
+def check_route(sid, recipe, raw, data, client, today, deadline):
+    endpoint = recipe['endpoint']
+    method = routes.method_for(endpoint)
+    if recipe['scope'] in ('award','platform','issn','ntrs'):
+        method = 'BIBLIOGRAPHIC'
+    tests = []
+    adapter = None
+    samples = []
+    try:
+        final, http, records, children, adapter = routes.read(client, endpoint)
+        if sources.host(final) != sources.host(endpoint):
+            return [dict(endpoint=endpoint,final_url=sources.safe_url(final),result='OWNER_REDIRECT_REVIEW')], None
+        if recipe['scope']=='official':
+            _, _, meta, body = client.get(final)
+            links = official_links(body,final,meta.get('content-type',''),recipe) if adapter=='HTML' else []
+            for link in links:
+                if time.monotonic()>=deadline:
+                    continue
+                try:
+                    article, _, items, _, _ = routes.read(client,link)
+                    records.extend(item for item in items if sources.host(article)==recipe['identity'])
+                    tests.append(dict(endpoint=link,result='ARTICLE_METADATA' if items else 'NO_PUBLICATION_METADATA'))
+                except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+                    tests.append(dict(endpoint=link,result=error_code(exc)))
+                if len(tests)>=3:
+                    break
+        valid = [item for item in records if routes.candidate(item,today) and scope(item,recipe)]
+        relevant = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,raw)]
+        samples = [item for item in relevant if len(item.get('description',''))>=100]
+        if not samples:
+            pdf = next((item for item in relevant if urlsplit(item['url']).path.lower().endswith('.pdf')),None)
+            if pdf and time.monotonic()<deadline:
+                try:
+                    final_pdf, _, headers, body = client.get(pdf['url'])
+                    if (scope({'url':final_pdf},recipe) and
+                            headers.get('content-type','').split(';')[0]=='application/pdf'):
+                        evidence = routes.pdf_evidence(body,pdf['title'],ocr=True)
+                        if evidence:
+                            samples.append({**pdf,'evidence':evidence})
+                except (network.FetchError,OSError) as exc:
+                    tests.append(dict(endpoint=pdf['url'],result=error_code(exc)))
+        tests.insert(0,dict(endpoint=endpoint,final_url=sources.safe_url(final),http=http,
+                           dated=len(valid),relevant=len(relevant),with_description=len(samples),
+                           result='RELEVANT_SAMPLE' if samples else 'TEASER_EVIDENCE_MISSING' if relevant
+                           else 'NO_RELEVANT_SAMPLE' if valid else 'NO_PUBLICATION_METADATA'))
+    except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+        tests.append(dict(endpoint=endpoint,result=error_code(exc)))
+        return tests,None
+    if not samples:
+        return tests,None
+    cutoff = (date.fromisoformat(today)-timedelta(days=365)).isoformat()
+    recent = [item for item in samples if item['date'][:10]>=cutoff[:min(10,len(item['date']))]]
+    # Keep evidence for one-off and historical material without declaring an ongoing route.
+    recurring = adapter in ('API','RSS') or len({item['url'] for item in valid})>=2
+    sample = max(recent or samples,key=lambda item:item['date'])
+    proof = dict(endpoint=endpoint,adapter=adapter,method=method,scope=recipe['scope'],
+                 identity=recipe['identity'],article_path=recipe.get('article_path'),
+                 sample_material_url=sources.safe_url(sample['url']),
+                 sample_material_title=sample['title'],sample_material_date=sample['date'],
+                 teaser_evidence=sample.get('evidence','SOURCE_DESCRIPTION'))
+    tests[0]['sample'] = proof
+    if not recent or not recurring or recipe.get('research_only'):
+        return tests,None
+    return tests,proof
+
+
+def error_code(exc):
+    return str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__
+
+
+def run(path, *, seconds=150, limit=24, client=None, today=None):
+    state = json.loads(path.read_text())
+    if not state.get('route_audit',{}).get('initial_fast_completed_at'):
+        raise ValueError('FAST_AUDIT_NOT_COMPLETED')
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    data = monitor.registry()
+    raw = {source['source_id']:source for source in monitor.source_rows(data)+state.get('discovered',[])}
+    jobs = selected(state,plans(),today,limit)
+    if not jobs:
+        print('SOURCE_RECOVERY_NO_PLANNED_CHECKS',flush=True)
+        return
+    client = client or fast_audit.AuditClient()
+    client.restore_policy(state)
+    deadline = time.monotonic()+seconds
+    recovery = state.setdefault('source_recovery',{})
+    checks = recovery.setdefault('checks',{})
+    recovery.setdefault('started',today)
+    lanes = fast_audit.partition([(sid,config,sources.host(config['routes'][0]['endpoint']),1)
+                                 for sid,config,_ in jobs],4)
+    digests = {sid:digest for sid,_,digest in jobs}
+
+    def work(lane):
+        for sid,config,_,_ in lane:
+            if time.monotonic()>=deadline:
+                break
+            tests = []
+            verified = []
+            for recipe in config['routes']:
+                if time.monotonic()>=deadline:
+                    break
+                attempt, proof = check_route(sid,recipe,raw.get(sid,{'source_id':sid}),data,client,today,deadline)
+                tests.extend(attempt)
+                if proof:
+                    verified.append(proof)
+            if tests:
+                yield sid, tests, verified
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(list,work(lane)) for lane in lanes if lane]
+        for future in futures:
+            for sid, tests, verified in future.result():
+                old = checks.get(sid,{})
+                transient = all(test['result'] in ('TIMEOUT','TimeoutError','gaierror','HTTP_429',
+                                                    'HTTP_503','CRAWL_DELAY') for test in tests)
+                checks[sid] = dict(recipe=digests[sid],checked=today,
+                    next_check=(date.fromisoformat(today)+timedelta(days=14 if transient else 90)).isoformat(),
+                    attempts=(old.get('attempts',[])+tests)[-40:],
+                    status='VERIFIED' if verified else 'RESEARCH_CONTINUES')
+                if verified:
+                    proof = verified[0]
+                    checks[sid]['route'] = dict(proof,current_status=proof['method'],
+                        primary_route=proof,fallback_routes=verified[1:],last_test=today,last_success=today,
+                        test_evidence=tests)
+                monitor.atomic(path,state)
+    client.save_policy(state)
+    recovery['requests'] = recovery.get('requests',0)+client.requests
+    monitor.atomic(path,state)
+    print(json.dumps({'mode':'SOURCE_RECOVERY','batch':len(jobs),'checked':len(checks),
+                      'confirmed':sum('route' in row for row in checks.values())}),flush=True)
+
+
+def effective(state):
+    result = fast_audit.effective(state.get('route_audit',{}))
+    for sid, row in state.get('source_recovery',{}).get('checks',{}).items():
+        if row.get('route') and result.get(sid,{}).get('current_status') not in fast_audit.SUCCESS:
+            result[sid] = row['route']
+    return result
+
+
+def reporting(root, state):
+    registry = routes.inventory(monitor.registry(),state)
+    audit = state.get('route_audit',{})
+    found = effective(state)
+    checks = state.get('source_recovery',{}).get('checks',{})
+    configured = plans()
+    columns = ('ID','Название','Официальный адрес','Группа','Приоритет','Предыдущий статус',
+               'Проверенные варианты и результаты','Следующий шаг','Следующая проверка',
+               'Действие владельца','Платный сервис','Регистрация или разрешение')
+    connected = [('ID','Название','Метод','Адрес','Проверочный материал')]
+    problem = [columns]
+    status = Counter()
+    for sid,row in registry.items():
+        saved = found.get(sid,{})
+        live = state.get('sources',{}).get(sid,{})
+        active = saved.get('current_status') in fast_audit.SUCCESS or live.get('active')
+        if active:
+            proof = saved.get('primary_route') or {}
+            method = ('BIBLIOGRAPHIC' if proof.get('method')=='BIBLIOGRAPHIC'
+                      else proof.get('adapter') or live.get('method') or saved.get('current_status'))
+            status[method or 'OTHER'] += 1
+            connected.append((sid,row['source_name'],method,proof.get('endpoint') or live.get('verified_endpoint'),
+                              proof.get('sample_material_url')))
+            continue
+        check = checks.get(sid,{})
+        recipe = configured.get(sid,{})
+        attempts = [test for phase in ('results','alternative_results') for test in
+                     audit.get(phase,{}).get(sid,{}).get('test_evidence',[])]+check.get('attempts',[])
+        outcomes = list(dict.fromkeys(f"{test['endpoint']} [{test['result']}]" for test in attempts))
+        code = saved.get('current_status','NOT_YET_TESTED')
+        limited = any('ROBOTS' in t['result'] or t['result'] in ('HTTP_401','HTTP_403') for t in attempts)
+        next_step = recipe.get('next_step') or {
+            'NO_REGISTERED_URL':'Установить полный официальный адрес по исходной библиографической записи.',
+            'DUPLICATE_DOMAIN':'Сопоставить идентификаторы с действующей записью владельца домена.',
+            'HISTORICAL_ONLY':'Проверить преемника и дату последнего выпуска по архиву.',
+            'MATERIAL_ONLY':'Найти оглавление или каталог, содержащий уже обнаруженную запись.',
+            'OUT_OF_SCOPE_NO_SIGNAL':'Проверить по профильным публикациям принадлежность к тематике.',
+        }.get(code,'Установить издателя и сопоставить известные публикации с оглавлением или репозиторием.')
+        problem.append((sid,row['source_name'],next(iter(row.get('candidate_endpoints',[])),None),
+                        recipe.get('group') or row.get('source_type') or row.get('stage'),row.get('priority'),
+                        code,'\n'.join(outcomes),next_step,check.get('next_check'),
+                        recipe.get('owner_action') or ('Запросить у владельца официальный открытый канал.' if limited else 'Уточняется'),
+                        'Не установлен','Требует уточнения у владельца' if limited else 'Не установлено'))
+    sources.write_xlsx(root/'lenr-recovery-problems.xlsx',problem)
+    sources.write_xlsx(root/'lenr-recovery-connected.xlsx',connected)
+    return dict(total=len(registry),working=len(connected)-1,remaining=len(problem)-1,
+                configured=len(configured),checked=len(checks),
+                recovered=sum('route' in check for check in checks.values()),methods=dict(status))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('state',type=Path)
+    parser.add_argument('--export',type=Path)
+    args = parser.parse_args()
+    if args.export:
+        args.export.mkdir(parents=True,exist_ok=True)
+        print(json.dumps(reporting(args.export,json.loads(args.state.read_text())),ensure_ascii=False))
+    else:
+        run(args.state)
+
+
+if __name__=='__main__':
+    main()

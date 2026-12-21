@@ -373,8 +373,9 @@ def review_task(row, result, followup):
 def export(root, state):
     rows = inventory(monitor.registry(),state)
     audit = state.get('route_audit')
-    from .fast_audit import effective, next_phase
-    effective_routes = effective(audit or {})
+    from .fast_audit import next_phase
+    from .source_recovery import effective
+    effective_routes = effective(state)
     for sid, result in effective_routes.items():
         if sid in rows:
             rows[sid].update(result)

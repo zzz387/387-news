@@ -1,0 +1,326 @@
+{
+  "NTRS": {
+    "priority": "P1",
+    "group": "Библиографические базы",
+    "routes": [
+      {
+        "endpoint": "https://ntrs.nasa.gov/api/citations/search?q=%22lattice+confinement+fusion%22&page.size=20",
+        "scope": "ntrs",
+        "identity": "ntrs.nasa.gov"
+      }
+    ],
+    "next_step": "Сверить поисковый ответ по идентификатору цитирования и датированным отчётам NASA."
+  },
+  "NASA": {
+    "priority": "P1",
+    "group": "Научные организации",
+    "routes": [
+      {
+        "endpoint": "https://ntrs.nasa.gov/api/citations/search?q=%22lattice+confinement+fusion%22&page.size=20",
+        "scope": "ntrs",
+        "identity": "ntrs.nasa.gov",
+        "research_only": true
+      }
+    ],
+    "next_step": "Сопоставить результаты NTRS с указанием центра Glenn, не приписывая центру всю коллекцию NASA."
+  },
+  "NAT": {
+    "priority": "P1",
+    "group": "Научные журналы",
+    "routes": [
+      {
+        "endpoint": "https://api.crossref.org/journals/1476-4687/works?rows=25&query.title=lattice+confinement+fusion",
+        "scope": "issn",
+        "identity": "1476-4687"
+      },
+      {
+        "endpoint": "https://api.crossref.org/journals/0028-0836/works?rows=25&query.title=cold+fusion",
+        "scope": "issn",
+        "identity": "0028-0836"
+      }
+    ],
+    "next_step": "Сверить журнальные ISSN, даты Crossref и аннотации издателя."
+  },
+  "CHME": {
+    "priority": "P1",
+    "group": "Проекты",
+    "routes": [
+      {
+        "endpoint": "https://api.crossref.org/works?rows=25&filter=award.number%3A951974",
+        "scope": "award",
+        "identity": "951974",
+        "research_only": true
+      }
+    ],
+    "next_step": "Сопоставить DOI с грантом 951974 и официальным результатом проекта, сохранив издателя статьи."
+  },
+  "CORD": {
+    "priority": "P1",
+    "group": "Европейские гранты",
+    "routes": [
+      {
+        "endpoint": "https://cordis.europa.eu/project/id/951974/reporting",
+        "scope": "official",
+        "identity": "cordis.europa.eu",
+        "article_path": "/article/id/|/project/id/951974/results"
+      }
+    ],
+    "next_step": "Сверить отчёт проекта 951974 со ссылками на датированные результаты; даты проекта не датируют публикацию."
+  },
+  "JS": {
+    "priority": "P1",
+    "group": "Библиографические базы",
+    "routes": [
+      {
+        "endpoint": "https://api.jstage.jst.go.jp/searchapi/do?service=3&keyword=%E5%B8%B8%E6%B8%A9%E6%A0%B8%E8%9E%8D%E5%90%88&count=25",
+        "scope": "platform",
+        "identity": "jstage.jst.go.jp"
+      }
+    ],
+    "next_step": "Проверить поля Atom API J-STAGE и переход на официальную страницу статьи."
+  },
+  "BE": {
+    "priority": "P1",
+    "group": "Разработчики",
+    "routes": [
+      {
+        "endpoint": "https://brillouinenergy.com/news",
+        "scope": "official",
+        "identity": "brillouinenergy.com",
+        "article_path": "/\\d{4}/|/news/[^/]+"
+      }
+    ],
+    "next_step": "Извлечь дату и заголовок из карточек раздела компании. Для датированных PDF проверить открытый текст."
+  },
+  "HYL": {
+    "priority": "P1",
+    "group": "Разработчики",
+    "routes": [
+      {
+        "endpoint": "https://hylenr.com/spotlight",
+        "scope": "official",
+        "identity": "hylenr.com",
+        "article_path": "/(?:spotlight|press-releases?|article|news)/[^/]+"
+      }
+    ],
+    "next_step": "Проверить ссылки Spotlight на самостоятельные датированные публикации и право на автоматическое чтение."
+  },
+  "AST": {
+    "priority": "P1",
+    "group": "Разработчики",
+    "routes": [
+      {
+        "endpoint": "https://www.astralsystems.com/publications?80426e70_page=1",
+        "scope": "official",
+        "identity": "astralsystems.com",
+        "article_path": "/(?:news|publications)/[^/]+"
+      }
+    ],
+    "next_step": "Сопоставить таблицу Publications с DOI, отделяя LENR от других технологий компании."
+  },
+  "IKAR": {
+    "priority": "P1",
+    "group": "Научные журналы",
+    "routes": [
+      {
+        "endpoint": "https://ikar.udm.ru/mis-rt.htm",
+        "scope": "official",
+        "identity": "ikar.udm.ru",
+        "article_path": "/files/pdf/|/mis-rt[^/]*\\.htm$",
+        "research_only": true
+      }
+    ],
+    "next_step": "Сопоставить выпуски МИС-РТ с датами в оглавлении. Сканам требуется OCR с проверкой заголовка."
+  },
+  "RKC": {
+    "priority": "P1",
+    "group": "Исторические сборники",
+    "routes": [
+      {
+        "endpoint": "https://ikar.udm.ru/sb/sb89-4.htm",
+        "scope": "official",
+        "identity": "ikar.udm.ru",
+        "article_path": "/sb/|/files/pdf/",
+        "research_only": true
+      }
+    ],
+    "next_step": "Сопоставить страницы сборника с выходными данными и отдельными PDF, проверить существование свежего тома."
+  },
+  "ICCF": {
+    "priority": "P1",
+    "group": "Конференции",
+    "routes": [
+      {
+        "endpoint": "https://iccf-27.org/welcome/",
+        "scope": "official",
+        "identity": "iccf-27.org",
+        "article_path": "/[^/]*(?:program|agenda|proceedings|abstract)[^/]*",
+        "research_only": true
+      }
+    ],
+    "next_step": "Проверить программу и сборник ICCF-27: даты докладов не заменяют даты публикации."
+  },
+  "RSF": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://rscf.ru/contests/",
+        "scope": "official",
+        "identity": "rscf.ru",
+        "article_path": "/contests/[^/]+|/news/found/[^/]+"
+      }
+    ],
+    "next_step": "Сверить объявления конкурса, дату публикации и документацию, отделив итоги от текущих конкурсов."
+  },
+  "FUND-MINOBR": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://minobrnauki.gov.ru/press-center/news/",
+        "scope": "official",
+        "identity": "minobrnauki.gov.ru",
+        "article_path": "/press-center/news/[^/]+"
+      }
+    ],
+    "next_step": "Сверить официальный раздел пресс-центра с конкурсными объявлениями для научных коллективов."
+  },
+  "FUND-FASIE": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://fasie.ru/competitions/",
+        "scope": "official",
+        "identity": "fasie.ru",
+        "article_path": "/competitions/[^/]+"
+      }
+    ],
+    "next_step": "Найти карточки конкурса и документацию через разрешённый официальный канал."
+  },
+  "FUND-SK": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://sk.ru/foundation/",
+        "scope": "official",
+        "identity": "sk.ru",
+        "article_path": "/news/[^/]+|/foundation/[^/]+"
+      }
+    ],
+    "next_step": "Проверить раздел Фонда и разрешённые каналы конкурсов, сохранив проверку TLS."
+  },
+  "FUND-FPI": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://fpi.gov.ru/press/news/",
+        "scope": "official",
+        "identity": "fpi.gov.ru",
+        "article_path": "/press/news/[^/]+|/competition/[^/]+"
+      }
+    ],
+    "next_step": "Отделить датированные конкурсы и требования к заявителям от пресс-релизов."
+  },
+  "FUND-FPG": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://xn--80afcdbalict6afooklqi5o.xn--p1ai/public/contest/index",
+        "scope": "official",
+        "identity": "xn--80afcdbalict6afooklqi5o.xn--p1ai",
+        "article_path": "/public/contest/[^/]+"
+      }
+    ],
+    "next_step": "Установить публичные карточки конкурса, доступ и правила участия НКО."
+  },
+  "FUND-NTI": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://nti.fund/about/news/",
+        "scope": "official",
+        "identity": "nti.fund",
+        "article_path": "/about/news/|/support/"
+      }
+    ],
+    "next_step": "Сверить новости конкурсов с официальной документацией и датами."
+  },
+  "FUND-ASI": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://asi.ru/feeds/news.xml",
+        "scope": "official",
+        "identity": "asi.ru",
+        "article_path": "/news/\\d+"
+      }
+    ],
+    "next_step": "Проверить RSS на объявления о грантах, исключить нетематические новости."
+  },
+  "FUND-ROSATOM": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://www.rosatom.ru/journalist/news/",
+        "scope": "official",
+        "identity": "rosatom.ru",
+        "article_path": "/journalist/news/[^/]+"
+      }
+    ],
+    "next_step": "Найти относящиеся к исследованиям конкурсы в официальном пресс-центре."
+  },
+  "FUND-MOS": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://i.moscow/pilot/grant",
+        "scope": "official",
+        "identity": "i.moscow",
+        "article_path": "/(?:pilot|export|grants)/[^/]+"
+      }
+    ],
+    "next_step": "Идентифицировать документацию технологических конкурсов и архив датированных объявлений."
+  },
+  "FUND-BASIS": {
+    "priority": "P1",
+    "group": "Российские гранты",
+    "routes": [
+      {
+        "endpoint": "https://basis-foundation.ru/general-competitions/theorphysics/research-grants/",
+        "scope": "official",
+        "identity": "basis-foundation.ru",
+        "article_path": "/news/[^/]+|/general-competitions/"
+      }
+    ],
+    "next_step": "Сверить фонд, сроки, самостоятельные циклы конкурса и публикации итогов."
+  },
+  "ARPA": {
+    "priority": "P1",
+    "group": "Зарубежные гранты",
+    "routes": [
+      {
+        "endpoint": "https://arpa-e-foa.energy.gov/",
+        "scope": "official",
+        "identity": "arpa-e-foa.energy.gov",
+        "article_path": "/Default\\.aspx|/FOA/[^/]+"
+      }
+    ],
+    "next_step": "Сопоставить официальные FOA с темой и датой объявления, не принимать даты обновления каталога за публикацию."
+  },
+  "LF": {
+    "priority": "P1",
+    "group": "Профильные сообщества",
+    "routes": [],
+    "next_step": "Все обращения к robots.txt дали HTTP 403. Установить разрешённый экспорт или официальный поисковый интерфейс отдельно от закрытого раздела форума.",
+    "owner_action": "Запросить у владельца LENR Forum подтверждение доступа к официальному каналу или документированному API."
+  }
+}

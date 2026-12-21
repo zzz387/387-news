@@ -275,8 +275,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
-    from .fast_audit import SUCCESS, effective
-    audited_routes = {sid:route for sid,route in effective(state.get('route_audit',{})).items()
+    from .fast_audit import SUCCESS
+    from .source_recovery import effective, official_links, scope
+    audited_routes = {sid:route for sid,route in effective(state).items()
                       if route.get('current_status') in SUCCESS and route.get('primary_route')}
     sources = [{**source,'audited_channel':True,
                 'stage':'QUALIFY' if source.get('stage')=='MANUAL' else source.get('stage')}
@@ -300,9 +301,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
         route = audited_routes.get(sid)
+        scoped = {}
         if route:
-            endpoints[:0] = [entry['endpoint'] for entry in
-                             [route['primary_route'],*route.get('fallback_routes',[])]]
+            verified = [route['primary_route'],*route.get('fallback_routes',[])]
+            endpoints[:0] = [entry['endpoint'] for entry in verified]
+            scoped.update((entry['endpoint'],entry) for entry in verified if entry.get('scope'))
         if status.get('verified_endpoint') and status.get('method') in ('API','RSS') and sid!='RSF':
             endpoints.insert(0,status['verified_endpoint'])
         queue = [(v,0) for v in dict.fromkeys(v for v in endpoints if isinstance(v,str) and v)]
@@ -328,6 +331,14 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     parsed = parse.parse(body,end,meta.get('content-type','')) if http==200 else ([],[],old.get('method'))
                     memo[loc] = (end,http,meta,body,parsed)
                 end,http,meta,body,(rows,children,kind) = memo[loc]
+                recipe = scoped.get(candidate)
+                if recipe:
+                    if directory.host(end)!=directory.host(candidate):
+                        continue
+                    if http==200 and kind=='HTML' and recipe['scope']=='official':
+                        children = official_links(body,end,meta.get('content-type',''),recipe)
+                        scoped.update((child,recipe) for child in children)
+                    rows = [item for item in rows if scope(item,recipe)]
                 metrics['parsed'] += len(rows)
                 valid = []
                 for item in rows:

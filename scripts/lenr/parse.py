@@ -193,8 +193,12 @@ def parse(body, base, content_type, *, historical=False):
                     loc='https://doi.org/'+doi
                 elif not isinstance(loc,str) or not loc.startswith('https://') or loc.startswith('https://openalex.org/'):
                     continue
-            if 'ntrs.nasa.gov/' in base and str(r.get('id','')).isdigit():
+            if urlsplit(base).hostname=='ntrs.nasa.gov' and str(r.get('id','')).isdigit():
                 loc='https://ntrs.nasa.gov/citations/'+str(r['id'])
+                publications = r.get('publications')
+                if isinstance(publications,list):
+                    stamp = stamp or next((p['publicationDate'] for p in publications
+                                           if isinstance(p,dict) and date(p.get('publicationDate'))), None)
             if doi and not (isinstance(loc,str) and loc.startswith('https://')):
                 loc = 'https://doi.org/'+str(doi)
             title = r.get('title') or r.get('display_name')
@@ -210,7 +214,12 @@ def parse(body, base, content_type, *, historical=False):
             if isinstance(stamp,int):
                 stamp=str(stamp)
             if isinstance(loc,str):
+                issns = r.get('ISSN')
+                funders = r.get('funder')
                 out.append(record(title,loc,stamp,description,doi=doi,
+                                  issns=[i for i in issns if isinstance(i,str)] if isinstance(issns,list) else [],
+                                  awards=[a for f in funders if isinstance(f,dict) and isinstance(f.get('award'),list)
+                                          for a in f['award'] if isinstance(a,str)] if isinstance(funders,list) else [],
                                   authors=[plain(' '.join(str(author.get(k) or '') for k in ('given','family')))
                                            for author in (r['author'] if isinstance(r.get('author'),list) else [])[:20]
                                            if isinstance(author,dict)]))
