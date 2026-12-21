@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as XML
 
 
@@ -117,12 +117,31 @@ def empty_collection(body, method):
             message=obj.get('message')
             if isinstance(message,dict) and message.get('items')==[]:
                 return message.get('total-results')==0
+            result_list = obj.get('resultList')
+            if isinstance(result_list,dict) and obj.get('hitCount')==0:
+                return result_list.get('result')==[]
             return obj.get('results')==[] or obj.get('data')==[]
     elif method=='RSS':
         root=XML.fromstring(body)
         name=root.tag.rsplit('}',1)[-1]
         return name=='feed' or (name=='rss' and root.find('channel') is not None)
     return False
+
+
+def is_europe_pmc(value):
+    endpoint = urlsplit(value)
+    return endpoint.hostname=='www.ebi.ac.uk' and endpoint.path=='/europepmc/webservices/rest/search'
+
+
+def europe_pmc_query(value, start, end='*'):
+    endpoint = urlsplit(value)
+    params = dict(parse_qsl(endpoint.query))
+    terms = params.get('query','').strip()
+    if not terms:
+        raise ValueError('EUROPE_PMC_QUERY_REQUIRED')
+    params.update(query=f'({terms}) AND FIRST_PDATE:[{start} TO {end}]',
+                  resultType='core',pageSize='25',cursorMark='*',format='json')
+    return urlunsplit(endpoint._replace(query=urlencode(params)))
 
 
 def parse(body, base, content_type, *, historical=False):
@@ -157,6 +176,16 @@ def parse(body, base, content_type, *, historical=False):
                 doi=re.sub(r'^https?://(?:dx\.)?doi.org/', '', doi.strip(),flags=re.I)
             else:
                 doi=None
+            if is_europe_pmc(base):
+                provider = r.get('source')
+                identifier = r.get('id')
+                if doi and re.fullmatch(r'10\.\d{4,9}/\S+',doi):
+                    loc = 'https://doi.org/'+doi
+                elif isinstance(provider,str) and re.fullmatch(r'[A-Z]{2,5}',provider) and (
+                        isinstance(identifier,str) and re.fullmatch(r'[A-Za-z0-9._-]{1,60}',identifier)):
+                    loc = f'https://europepmc.org/article/{provider}/{identifier}'
+                else:
+                    continue
             if urlsplit(base).hostname=='api.openalex.org':
                 primary=r.get('primary_location')
                 loc=primary.get('landing_page_url') if isinstance(primary,dict) else None
@@ -211,7 +240,14 @@ def parse(body, base, content_type, *, historical=False):
                                           identifier or 'https://doi.org/'+doi,
                                           next(iter(fields.get('date',[])),None),
                                           next(iter(fields.get('description',[])),None),doi=doi))
-            return records, [], 'API'
+            token = next((node.text.strip() for node in root.iter()
+                          if local(node)=='resumptionToken' and node.text and node.text.strip()),'')
+            endpoint = urlsplit(base)
+            current = dict(parse_qsl(endpoint.query))
+            following = []
+            if token and len(token)<=2048 and token!=current.get('resumptionToken') and current.get('verb')=='ListRecords':
+                following.append(urlunsplit(endpoint._replace(query=urlencode(dict(verb='ListRecords',resumptionToken=token)))))
+            return records, following, 'API'
         out = []
         for item in (n for n in root.iter() if local(n) in ('item','entry')):
             fields = {}

@@ -617,3 +617,30 @@ class FastAuditTests(unittest.TestCase):
         with patch.object(resumed,'request',return_value=(200,{},b'page')) as transport:
             self.assertEqual(resumed.get(original)[0],selected)
             transport.assert_called_once_with(selected,{})
+
+
+class OpenCatalogueTests(unittest.TestCase):
+    def test_europe_pmc_keeps_dates_and_paginates_valid_records(self):
+        from scripts.lenr import backfill, parse
+        from urllib.parse import parse_qs, urlsplit
+        site='https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3ALENR'
+        first=parse.europe_pmc_query(site,'2025-01-01','2026-12-21')
+        body=b'{"hitCount":26,"nextCursorMark":"next+page","resultList":{"result":[{"source":"MED","id":"1234","title":"Low energy nuclear reactions","firstPublicationDate":"2025-03-04"}]}}'
+        rows, _, method=parse.parse(body,first,'application/json')
+        self.assertEqual(rows[0]['url'],'https://europepmc.org/article/MED/1234')
+        self.assertEqual(rows[0]['date'],'2025-03-04')
+        pages, complete=backfill.next_pages(first,first,{},body,method,len(rows))
+        self.assertFalse(complete)
+        self.assertEqual(parse_qs(urlsplit(pages[0]).query)['cursorMark'],['next+page'])
+        self.assertIn('FIRST_PDATE:[2025-01-01 TO 2026-12-21]',parse_qs(urlsplit(pages[0]).query)['query'][0])
+
+    def test_oai_cursor_stays_on_proven_endpoint(self):
+        from scripts.lenr import parse
+        from urllib.parse import parse_qs, urlsplit
+        url='https://archive.example/oai?verb=ListRecords&metadataPrefix=oai_dc'
+        body=b'<OAI-PMH><ListRecords><record><metadata><title>Cold fusion study</title><identifier>10.1234/abc</identifier><date>2025-02-02</date></metadata></record><resumptionToken>cursor+42</resumptionToken></ListRecords></OAI-PMH>'
+        rows, following, method=parse.parse(body,url,'application/xml')
+        self.assertEqual(method,'API')
+        self.assertEqual(rows[0]['url'],'https://doi.org/10.1234/abc')
+        self.assertEqual(urlsplit(following[0]).netloc,'archive.example')
+        self.assertEqual(parse_qs(urlsplit(following[0]).query),{'verb':['ListRecords'],'resumptionToken':['cursor+42']})
