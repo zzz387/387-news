@@ -19,6 +19,10 @@ on:
         description: Qualify a larger batch of waiting sources
         type: boolean
         default: false
+      source_recovery:
+        description: Run the next individually configured source recovery batch
+        type: boolean
+        default: false
       publish_only:
         description: Publish and verify the current snapshot without collection
         type: boolean
@@ -76,7 +80,7 @@ jobs:
             git -C "$state" init
           fi
       - name: Collect daily public metadata
-        if: inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
+        if: inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
         env:
           AUDIT: ${{ inputs.audit }}
           CRON: ${{ github.event.schedule }}
@@ -88,6 +92,9 @@ jobs:
             args=(--seconds 720 --candidates 48 --retries 12)
           fi
           python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
+      - name: Qualify the next configured SOURCE_RECOVERY batch
+        if: inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true || github.event.schedule == '43 14 * * *'
+        run: python -m scripts.lenr.source_recovery "$RUNNER_TEMP/lenr-state/state.json"
       - name: Continue the bounded archive pass
         if: github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
         env:

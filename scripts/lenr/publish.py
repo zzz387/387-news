@@ -7,7 +7,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
-from . import archive, routes, sources as directory, retry
+from . import archive, routes, source_recovery, sources as directory, retry
 from hashlib import sha256
 import shutil
 import re
@@ -136,8 +136,7 @@ def render(root, state):
     target=root/'lenr'
     manifest=archive.build(target/'data',items,source_names)
     catalog=directory.directory(sources,data['reference_hosts'],items,statuses)
-    from .fast_audit import effective
-    routes_found = effective(state.get('route_audit',{}))
+    routes_found = source_recovery.effective(state)
     for row in catalog['sources']:
         route = routes_found.get(row['id'])
         if route:
@@ -304,6 +303,21 @@ def render(root, state):
         body += '<p>Реестр маршрутов: ' + ' · '.join(
             f'<a href="/adm/lenr-routes.{ext}" download>{ext.upper()}</a>'
             for ext in ('json','csv','xlsx')) + '</p>'
+    if state.get('route_audit',{}).get('initial_fast_completed_at'):
+        recovery = source_recovery.reporting(root/'adm',state)
+        body += '<h2>Индивидуальное восстановление источников</h2>'
+        body += table(['Показатель','Значение'],[
+            ('Источник включён в реестр',recovery['total']),
+            ('Работает',recovery['working']), ('Осталось',recovery['remaining']),
+            ('Индивидуальных планов',recovery['configured']),
+            ('Планов с результатом проверки',recovery['checked']),
+            ('Новых подтверждённых маршрутов',recovery['recovered']),
+            ('Ожидают тизеров',len(state.get('metadata_queue',{}))),
+            ('Опубликовано',len(items)),
+        ])
+        body += table(['Метод','Работающих источников'],sorted(recovery['methods'].items()))
+        body += ('<p><a href="/adm/lenr-recovery-problems.xlsx" download>Очередь восстановления (XLSX)</a> · '
+                 '<a href="/adm/lenr-recovery-connected.xlsx" download>Работающие источники (XLSX)</a></p>')
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
