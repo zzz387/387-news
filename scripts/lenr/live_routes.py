@@ -62,6 +62,15 @@ with sync_playwright() as pw:
     assert page.locator('progress[aria-label="Первый этап"]').count()==1
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
     assert page.get_by_role('heading',name='Индивидуальное восстановление источников').is_visible()
+    assert page.get_by_role('heading',name='SOURCE_RECOVERY 2.0').is_visible()
+    directory=page.request.get(URL+'/adm/lenr-recovery-v2.json').json()
+    assert len(directory)>=1058 and len({row['source_id'] for row in directory})==len(directory)
+    assert page.request.get(URL+'/adm/lenr-recovery-v2.csv').ok
+    for book in ('v2','owner'):
+        response=page.request.get(URL+f'/adm/lenr-recovery-{book}.xlsx')
+        assert response.ok
+        with ZipFile(BytesIO(response.body())) as workbook:
+            assert workbook.testzip() is None
     for name in ('problems','connected'):
         rel=f'/adm/lenr-recovery-{name}.xlsx'
         assert page.locator(f'a[href="{rel}"]').count()==1
