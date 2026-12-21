@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -106,6 +106,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
         repeats.append(f'https://api.crossref.org/journals/{issn}/works{query}')
     queue = [(loc,None) for loc in dict.fromkeys(repeats+endpoints)]
     tests, verified, sample_proof = [], [], None
+    redirected_reserve = False
     seen = set()
     while queue and len(seen)<6 and time.monotonic()<deadline:
         loc, parent = queue.pop(0)
@@ -117,15 +118,19 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
             end, http, found, children, adapter = read(client,safe)
             valid = [item for item in found if candidate(item,today)]
             related = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,source)]
-            tests.append(dict(endpoint=safe,adapter=adapter,http=http,dated=len(valid),relevant=len(related),
+            tests.append(dict(endpoint=safe,final_url=sources.safe_url(end),adapter=adapter,http=http,dated=len(valid),relevant=len(related),
                               result='RELEVANT_SAMPLE' if related else 'DATED_METADATA' if valid else 'NO_PUBLICATION_METADATA'))
             # A single HTML article qualifies its listing parent only if the
             # parent actually linked to it during this very audit.
             collection = adapter in ('RSS','API') or len({i['url'] for i in valid})>=2
-            durable = parent or (safe if collection and listing_endpoint(safe) else None)
+            durable = safe if collection and (adapter in ('API','RSS') or listing_endpoint(safe)) else parent
+            foreign_reserve = row['stage']=='RESERVE' and sources.host(end)!=row.get('canonical_domain')
+            redirected_reserve |= foreign_reserve
+            if foreign_reserve:
+                durable = None
             if related:
                 sample = max(related,key=lambda item: (bool(item.get('description')), item['date']))
-                proof = dict(endpoint=durable or safe, adapter='HTML' if parent else adapter,
+                proof = dict(endpoint=durable or safe, adapter='HTML' if durable==parent and parent else adapter,
                              method=method_for(durable or safe), sample_material_url=sources.safe_url(sample['url']),
                              sample_material_title=sample['title'], sample_material_date=sample['date'],
                              latest_dated_record=max(record['date'] for record in valid),
@@ -159,11 +164,16 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
         result['current_status']='OUT_OF_SCOPE_REVIEW' if sample_proof else 'OUT_OF_SCOPE_NO_SIGNAL'
     elif verified:
         latest = verified[0]['latest_dated_record']
-        recurring = latest[:4] >= str(int(today[:4])-1)
+        recent = (datetime.fromisoformat(today)-timedelta(days=365)).date().isoformat()
+        recurring = latest[:10]>=recent[:min(len(latest),10)]
         result.update(primary_route=verified[0],fallback_routes=verified[1:],
                       endpoint=verified[0]['endpoint'],adapter=verified[0]['adapter'],
                       current_status=verified[0]['method'] if recurring else 'HISTORICAL_ONLY',
                       last_success=today)
+    elif redirected_reserve:
+        result['current_status']='RESERVE_REDIRECT_REVIEW'
+        result['manual_task']=dict(url=endpoints[0],interval_days=30,
+                                   instruction='Установить связь исходного домена с владельцем адреса перенаправления.')
     elif sample_proof:
         result['current_status']='MATERIAL_ONLY'
     elif all(t['result'] in ('HTTP_401','HTTP_403','ROBOTS_DENIED') for t in tests):

@@ -483,3 +483,15 @@ class FastAuditTests(unittest.TestCase):
         check['results']['a']={'current_status':'DIRECT'}
         jobs=[job for lane in fast_audit.task_plan(check,rows,metadata,4) for job in lane]
         self.assertEqual([(job[0],job[1]) for job in jobs],[('METADATA','m')])
+
+    def test_reserve_redirect_requires_source_identity_check(self):
+        from scripts.lenr import routes
+        from unittest.mock import patch
+        start='https://publisher.example/'
+        end='https://mirror.example/feed/'
+        record=dict(title='Cold fusion experiment',date='2026-12-16',url='https://mirror.example/paper',description='')
+        row=dict(stage='RESERVE',canonical_domain='publisher.example',candidate_endpoints=[start])
+        with patch.object(routes,'read',return_value=(end,200,[record],[],'RSS')):
+            result=routes.audit_source('RESERVE:publisher.example',row,routes.monitor.registry(),{}, {}, None,'2026-12-21',float('inf'))
+        self.assertIsNone(result['primary_route'])
+        self.assertEqual(result['current_status'],'RESERVE_REDIRECT_REVIEW')
