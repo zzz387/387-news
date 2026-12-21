@@ -120,7 +120,10 @@ def queue(state, today):
 def plan(state, today, only=None):
     bins = [[] for _ in range(SHARDS)]
     placements = {}
-    ready = [row for row in queue(state,today) if row['task'] and (only is None or row['id']==only)]
+    targets = {sid.strip() for sid in only.split(',') if sid.strip()} if only else None
+    if targets is not None and not 1<=len(targets)<=8:
+        raise ValueError('INVALID_SOURCE_BATCH_SIZE')
+    ready = [row for row in queue(state,today) if row['task'] and (targets is None or row['id'] in targets)]
     for row in ready:
         host = sources.host(row['task'][1]['endpoint'])
         if host not in placements:
