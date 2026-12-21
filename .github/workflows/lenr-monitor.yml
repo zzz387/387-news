@@ -20,16 +20,8 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          ids=('087c3ee679654ef38ba522fc','cdc5ebcf74484fca4f73f6f6','5b89817cf68ba64bdd6214ad')
-          for uid in ids:
-              record=state['metadata_queue'].get(uid)
-              proof=state['route_audit']['metadata'].get(uid)
-              if not record or not proof or proof['status']!='EVIDENCE_READY':
-                  continue
-              try:
-                  _,_,items,_,_=routes.read(client,proof['teaser_evidence_url'])
-                  item=next(it for it in items if it['title']==proof['original_title'] and len(it.get('description',''))>=100)
-                  print(json.dumps(dict(id=uid,doi=record.get('doi'),proof=proof,abstract_excerpt=item['description'][:420]),ensure_ascii=False),flush=True)
-              except (network.FetchError,StopIteration,OSError,ValueError) as exc:
-                  print(json.dumps(dict(id=uid,status=type(exc).__name__)),flush=True)
+          endpoint=state['route_audit']['metadata']['087c3ee679654ef38ba522fc']['teaser_evidence_url']
+          _,_,_,body=client.get(endpoint)
+          item=next(it for it in json.loads(body)['message']['items'] if it['DOI']=='10.31224/6438')
+          print(json.dumps({key:item.get(key) for key in ('publisher','institution','container-title','type','URL')},ensure_ascii=False),flush=True)
           PY
