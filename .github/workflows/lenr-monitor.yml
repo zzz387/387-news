@@ -20,13 +20,8 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          proof=state['metadata_evidence']['ce9c19ece8c7040a0538f1df']
-          endpoint=proof['teaser_evidence_url']
-          _,_,records,_,_=routes.read(client,endpoint)
-          for record in records:
-              if record['url']==proof['canonical_url'] and record['title']==proof['original_title']:
-                  print(json.dumps(dict(date=record['date'],article=record['url'],description=record['description'][:450]),ensure_ascii=False),flush=True)
-                  break
-          else:
-              print('EDITORIAL_SOURCE_SAMPLE_NOT_PRESENT',flush=True)
+          endpoint='https://www.osti.gov/api/v1/records?search=machine+learning&rows=25'
+          _,http,records,_,_=routes.read(client,endpoint)
+          dates=[item['date'] for item in records if item.get('date')]
+          print(json.dumps(dict(endpoint=endpoint,http=http,dated=len(dates),latest=max(dates,default=None))),flush=True)
           PY
