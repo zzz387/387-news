@@ -7,7 +7,7 @@ from . import parse
 from .sources import safe_url, host
 
 BRILLOUIN = 'brillouin-card-v1'
-NTI = 'nti-news-card-v1'
+NTI = 'nti-news-card-v2'
 JSTAGE = 'jstage-search-atom-v1'
 VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
 
@@ -58,8 +58,10 @@ class Blocks(HTMLParser):
         for _,block in self.stack:
             if block is not None:
                 block['text'].append(text)
-        if self.link_stack:
-            self.link_stack[-1][1].append(text)
+        # NTI's public cards nest two anchors for the same article. The
+        # wrapping link includes the date and the inner link supplies the title.
+        for _,parts in self.link_stack:
+            parts.append(text)
 
 
 def words(parts):

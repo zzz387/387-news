@@ -1,0 +1,23 @@
+{
+  "queue_id": "61964ef670f5726e056b7878",
+  "source": "ECW",
+  "url": "https://e-catworld.com/2026/02/12/book-review-the-pico-physics-revolution-marco-bresci/",
+  "original_title": "Book Review: The Pico-Physics Revolution by Mario Menichella (Marco Bresci)",
+  "title": "Марко Бреши о книге Марио Меникеллы «Революция пикофизики»",
+  "description": "Марко Бреши рецензирует книгу Марио Меникеллы «Революция пикофизики», посвящённую вопросам низкоэнергетических ядерных реакций. Меникелла предлагает пересмотреть некоторые положения фундаментальной физики, чтобы объяснить обсуждаемые явления. Публикация знакомит с замыслом книги и с подходом, который автор предлагает для интерпретации LENR.",
+  "date": "2026-02-12T04:21:37",
+  "tags": [
+    "Аналитика и дискуссии",
+    "Теоретические исследования"
+  ],
+  "relevance": "A",
+  "type": "Рецензия на книгу",
+  "language": "en",
+  "discovery_source": "ECW",
+  "discovery_method": "API",
+  "teaser_evidence_type": "API_ABSTRACT",
+  "teaser_evidence_url": "https://e-catworld.com/wp-json/wp/v2/posts?after=2026-01-01T00%3A00%3A00&before=2026-12-17T23%3A59%3A59&per_page=50&page=1&_fields=date%2Clink%2Ctitle%2Cexcerpt",
+  "last_verified": "2026-12-21",
+  "confidence": "PUBLISHER_DESCRIPTION",
+  "annotation_origin": "CODEX_GPT"
+}

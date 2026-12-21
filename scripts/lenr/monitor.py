@@ -275,6 +275,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
+    from .catalogue_cards import BRILLOUIN, NTI
     from .fast_audit import SUCCESS
     from .source_recovery import effective, nti_details, official_links, scope
     audited_routes = {sid:route for sid,route in effective(state).items()
@@ -340,7 +341,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                         children = official_links(body,end,meta.get('content-type',''),recipe)
                         scoped.update((child,recipe) for child in children)
                     rows = [item.copy() for item in rows if scope(item,recipe)]
-                    if recipe.get('parser')=='nti-news-card-v1':
+                    if recipe.get('parser')==NTI:
                         nti_details(rows,client,data,source,clock+maximum_seconds)
                 metrics['parsed'] += len(rows)
                 valid = []
@@ -381,7 +382,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                         item.update(discovery_method=kind,discovery_endpoint=evidence_url,
                                     original_title=item['title'],last_verified=today)
                         if item.get('description'):
-                            from_list = item.get('catalogue_adapter')=='brillouin-card-v1'
+                            from_list = item.get('catalogue_adapter')==BRILLOUIN
                             item.update(teaser_evidence_type={'RSS':'FEED_DESCRIPTION','API':'API_ABSTRACT'}.get(kind,'PUBLISHER_METADATA'),
                                         teaser_evidence_url=evidence_url if from_list or kind in ('RSS','API') else item['url'])
                     found.extend(valid)
