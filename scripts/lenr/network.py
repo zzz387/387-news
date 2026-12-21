@@ -58,6 +58,7 @@ class Client:
         self.requests = 0
         self.cooldowns = {}
         self.cooldown_codes = {}
+        self.observed_redirects = {}
 
     def request(self, target, headers):
         for attempt in range(2):
@@ -135,6 +136,10 @@ class Client:
 
     def get(self, target, headers=None, *, allow_http=False):
         target = url(target,allow_http=allow_http)
+        original = target
+        cached = self.observed_redirects.get(original)
+        if cached and 0<=time.time()-cached['checked']<1800 and not headers:
+            target = url(cached['target'],allow_http=allow_http and original.startswith('http://'))
         for _ in range(4):
             origin = urlsplit(target).scheme+'://'+urlsplit(target).netloc
             if origin not in self.robots:
@@ -159,6 +164,8 @@ class Client:
             status,meta,body = self.request(target,headers or {})
             if status in (301,302,303,307,308):
                 target = url(urljoin(target,meta.get('location','')),allow_http=allow_http and target.startswith('http://'))
+                if target != original and len(self.observed_redirects)<2048:
+                    self.observed_redirects[original] = dict(target=target,checked=time.time())
                 headers = None
                 continue
             if status == 429:
@@ -171,6 +178,8 @@ class Client:
     def restore_policy(self, state):
         timestamp = time.time()
         clock = time.monotonic()
+        self.observed_redirects = {source: row for source,row in state.get('observed_redirects',{}).items()
+                                   if 0<=timestamp-row['checked']<1800}
         for host, row in state.get('last_requests',{}).items():
             age = timestamp-row['checked']
             if 0<=age<21600:
@@ -193,6 +202,8 @@ class Client:
     def save_policy(self, state):
         timestamp = time.time()
         clock = time.monotonic()
+        state['observed_redirects'] = {source:row for source,row in self.observed_redirects.items()
+                                       if 0<=timestamp-row['checked']<1800}
         state['last_requests'] = {host:dict(checked=timestamp+at-clock)
                                   for host,at in self.last.items() if clock-at<21600}
         state['robots_cache']={

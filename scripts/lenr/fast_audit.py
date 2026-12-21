@@ -86,6 +86,9 @@ def alternative(row, previous):
 
 
 def next_phase(check):
+    focus = check.get('focus',{})
+    if any(sid not in focus['results'] for sid in focus.get('ids',[])):
+        return 'FOCUS'
     if any(sid not in check['results'] for sid in check['ids']):
         return 'PRIMARY'
     if any(sid not in check.get('alternative_results',{}) for sid in check.get('alternative_ids',[])):
@@ -115,6 +118,9 @@ def task_plan(check, rows, metadata, workers):
     jobs = []
     identifiers = check['ids'] if phase=='PRIMARY' else check.get('alternative_ids',[]) if phase=='ALTERNATIVE' else []
     done = check['results'] if phase=='PRIMARY' else check['alternative_results']
+    if phase=='FOCUS':
+        identifiers = check['focus']['ids']
+        done = check['focus']['results']
     for sid in identifiers:
         if sid in done:
             continue
@@ -125,7 +131,7 @@ def task_plan(check, rows, metadata, workers):
     # Every active lane services its metadata items periodically without a
     # fixed per-batch source limit.
     meta_jobs = [('METADATA', uid, domain(metadata.get(uid,{}).get('url') or '') or uid, 2)
-                 for uid in check['metadata_ids'] if uid not in check['metadata']]
+                 for uid in check['metadata_ids'] if phase!='FOCUS' and uid not in check['metadata']]
     lanes = partition(jobs+meta_jobs,workers)
     for lane in lanes:
         source_jobs = [job for job in lane if job[0]!='METADATA']
@@ -139,10 +145,26 @@ def task_plan(check, rows, metadata, workers):
     return lanes
 
 
-def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
+def focus_plan(rows, selector, batch_id):
+    normalized = selector.casefold()
+    ids = [sid for sid,row in rows.items()
+           if normalized in {sid.casefold(),str(row.get('priority')).casefold(),str(row.get('canonical_domain')).casefold()}
+           or normalized=='reserve' and sid.startswith('RESERVE:')]
+    if not ids:
+        raise ValueError('UNKNOWN_AUDIT_SCOPE')
+    return dict(id=batch_id,selector=selector,ids=ids,results={})
+
+
+def collect(state, path, batch_id, seconds=600, workers=4, requested=False, focus=None):
     data = monitor.registry()
     rows = routes.inventory(data,state)
     check = prepare(state,rows,requested)
+    if focus:
+        if not check:
+            raise ValueError('AUDIT_NOT_INITIALIZED')
+        if next_phase(check)=='FOCUS':
+            raise ValueError('FOCUSED_AUDIT_ALREADY_PENDING')
+        check['focus'] = focus_plan(rows,focus,batch_id)
     if not check or next_phase(check)=='COMPLETE' and check.get('fast_completed_at'):
         return None
     queues = task_plan(check,rows,state.get('metadata_queue',{}),workers)
@@ -155,6 +177,8 @@ def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
     checkpoint = dict(id=batch_id,generation=check['started_at'],ids=check['ids'],metadata_ids=check['metadata_ids'],
                       results={},alternative_results={},metadata={},errors={},requests=0,
                       planned_workers=sum(bool(queue) for queue in queues),workers=0,seconds=0,policy={})
+    if next_phase(check)=='FOCUS':
+        checkpoint['focus'] = {**check['focus'],'results':{}}
     guard = threading.Lock()
     worker_ids = set()
 
@@ -178,7 +202,7 @@ def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
                     result = routes.metadata_evidence(record,client,today) if record else {'status':'RESOLVED'}
                     section = 'metadata'
                 else:
-                    section = 'results' if phase=='PRIMARY' else 'alternative_results'
+                    section = {'PRIMARY':'results','ALTERNATIVE':'alternative_results','FOCUS':'focus'}[phase]
                     row = rows.get(key)
                     previous = check['results'].get(key,{})
                     if row and phase=='ALTERNATIVE':
@@ -194,7 +218,10 @@ def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
                 if result and (result.get('test_evidence') is None or
                                any(t['result']!='CRAWL_DELAY' for t in result['test_evidence'])):
                     with guard:
-                        checkpoint[section][key] = result
+                        if section=='focus':
+                            checkpoint['focus']['results'][key] = result
+                        else:
+                            checkpoint[section][key] = result
                         save()
             except Exception as exc:
                 # The unfinished task remains in the next plan.
@@ -244,6 +271,19 @@ def merge(state, patch):
                 row = {'status':'RESOLVED'}
             check[section][key] = row
             counts[section] += 1
+    scoped = patch.get('focus')
+    if scoped:
+        previous = check.get('focus')
+        if not previous or previous['id']!=scoped['id']:
+            if previous:
+                if any(sid not in previous['results'] for sid in previous['ids']):
+                    raise ValueError('AUDIT_FOCUS_CHANGED')
+                check.setdefault('focus_history',[]).append(previous)
+            check['focus'] = {**scoped,'results':{}}
+        for key,row in scoped['results'].items():
+            if key not in check['focus']['results']:
+                check['focus']['results'][key] = row
+                counts['focus'] += 1
     if all(sid in check['results'] for sid in check['ids']) and 'alternative_ids' not in check:
         check['alternative_ids'] = [sid for sid in check['ids'] if check['results'][sid]['current_status'] not in FINAL]
     # Promote only tested, independent reserve channels. Existing IDs and
@@ -268,14 +308,16 @@ def merge(state, patch):
     if phase=='COMPLETE':
         check['fast_completed_at'] = moment.isoformat()
         check['completed_at'] = check['fast_completed_at']
+        check.setdefault('initial_fast_completed_at',check['fast_completed_at'])
     else:
         check.pop('completed_at',None)
-    for key, stamp in (('deferred_domains','until'),('robots_cache','checked'),('last_requests','checked')):
+        check.pop('fast_completed_at',None)
+    for key, stamp in (('deferred_domains','until'),('robots_cache','checked'),('last_requests','checked'),('observed_redirects','checked')):
         cache = state.setdefault(key,{})
         for host, row in patch['policy'].get(key,{}).items():
             if row[stamp]>cache.get(host,{}).get(stamp,0):
                 cache[host]=row
-        cutoff = moment.timestamp()-(21600 if stamp=='checked' else 0)
+        cutoff = moment.timestamp()-(1800 if key=='observed_redirects' else 21600 if stamp=='checked' else 0)
         state[key] = {host:row for host,row in cache.items() if row[stamp]>cutoff}
     return True
 
@@ -285,6 +327,10 @@ def effective(check):
     for sid, row in check.get('alternative_results',{}).items():
         if row.get('current_status') in SUCCESS:
             results[sid]=row
+    for focused in [*check.get('focus_history',[]),check.get('focus',{})]:
+        for sid,row in focused.get('results',{}).items():
+            if row.get('current_status') in SUCCESS:
+                results[sid]=row
     return results
 
 
@@ -295,11 +341,12 @@ def main():
     parser.add_argument('patch',type=Path)
     parser.add_argument('--batch-id',default='')
     parser.add_argument('--requested',action='store_true')
+    parser.add_argument('--focus')
     parser.add_argument('--seconds',type=int,default=600)
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     if args.command=='collect':
-        result = collect(state,args.patch,args.batch_id,args.seconds,requested=args.requested)
+        result = collect(state,args.patch,args.batch_id,args.seconds,requested=args.requested,focus=args.focus)
         if result:
             print(json.dumps({k:result[k] for k in ('workers','seconds','requests','errors')} |
                              {k:len(result[k]) for k in ('results','alternative_results','metadata')}),flush=True)

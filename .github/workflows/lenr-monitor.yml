@@ -108,6 +108,15 @@ jobs:
         env:
           SOURCE_ID: ${{ inputs.source }}
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
+      - name: Import committed editorial approvals and bound normal-mode evidence checks
+        if: inputs.verify_only != true && (github.event_name == 'push' || github.event.schedule == '47 5 * * *')
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ "$CRON" != '47 5 * * *' ]] || args+=(--check-evidence)
+          python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
       - name: Save accumulated results
         id: save
         if: always() && steps.restore.outcome == 'success'
