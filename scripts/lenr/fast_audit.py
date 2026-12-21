@@ -270,12 +270,12 @@ def merge(state, patch):
         check['completed_at'] = check['fast_completed_at']
     else:
         check.pop('completed_at',None)
-    for key, stamp in (('deferred_domains','until'),('robots_cache','checked')):
+    for key, stamp in (('deferred_domains','until'),('robots_cache','checked'),('last_requests','checked')):
         cache = state.setdefault(key,{})
         for host, row in patch['policy'].get(key,{}).items():
             if row[stamp]>cache.get(host,{}).get(stamp,0):
                 cache[host]=row
-        cutoff = moment.timestamp()-(21600 if key=='robots_cache' else 0)
+        cutoff = moment.timestamp()-(21600 if stamp=='checked' else 0)
         state[key] = {host:row for host,row in cache.items() if row[stamp]>cutoff}
     return True
 

@@ -93,7 +93,8 @@ class Client:
             raise FetchError(self.cooldown_codes.get(host,'HTTP_429'))
         delay = self.robots.get(origin)
         gap = max(1, delay.crawl_delay('387NewsLENR') or delay.crawl_delay('*') or 0) if delay else 1
-        wait = gap - (time.monotonic() - self.last.get(host,0))
+        previous = self.last.get(host)
+        wait = gap - (time.monotonic() - previous) if previous is not None else 0
         if wait > 8:
             self.cooldowns[host] = time.monotonic()+wait
             self.cooldown_codes[host] = 'CRAWL_DELAY'
@@ -168,6 +169,12 @@ class Client:
         raise FetchError('REDIRECT_LIMIT')
 
     def restore_policy(self, state):
+        timestamp = time.time()
+        clock = time.monotonic()
+        for host, row in state.get('last_requests',{}).items():
+            age = timestamp-row['checked']
+            if 0<=age<21600:
+                self.last[host]=clock-age
         for origin, cached in state.get('robots_cache',{}).items():
             if not isinstance(cached,dict) or not 0 <= time.time()-cached['checked'] < 6*3600:
                 continue
@@ -184,6 +191,10 @@ class Client:
                 self.cooldown_codes[host]=row['reason']
 
     def save_policy(self, state):
+        timestamp = time.time()
+        clock = time.monotonic()
+        state['last_requests'] = {host:dict(checked=timestamp+at-clock)
+                                  for host,at in self.last.items() if clock-at<21600}
         state['robots_cache']={
             origin: dict(checked=self.robots_checked[origin],rules=str(rules))
             for origin,rules in self.robots.items()

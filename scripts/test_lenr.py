@@ -511,3 +511,30 @@ class FastAuditTests(unittest.TestCase):
         self.assertEqual(result['results']['x'],first)
         self.assertEqual(result['alternative_results']['x'],second)
         self.assertEqual(result['workers'],1)
+
+    def test_long_crawl_delay_preserves_real_previous_request_across_runner_boots(self):
+        from scripts.lenr import network
+        from unittest.mock import patch
+        origin='https://example.org'
+        client=network.Client()
+        rules=network.RobotFileParser()
+        rules.parse(['User-agent: *','Crawl-delay: 600','Allow: /'])
+        client.robots[origin]=rules
+        with patch.object(network.time,'monotonic',return_value=5), \
+                patch.object(network.time,'time',return_value=1000), \
+                patch.object(network.socket,'getaddrinfo',return_value=[(0,0,0,'',('1.1.1.1',443))]), \
+                patch.object(network.http.client,'HTTPSConnection') as transport:
+            response=transport.return_value.getresponse.return_value
+            response.status=404
+            response.getheaders.return_value=[]
+            self.assertEqual(client._request(origin+'/',{})[0],404)
+            saved={}
+            client.save_policy(saved)
+        resumed=network.Client()
+        resumed.robots[origin]=rules
+        with patch.object(network.time,'monotonic',return_value=7), \
+                patch.object(network.time,'time',return_value=1100), \
+                patch.object(network.socket,'getaddrinfo',return_value=[(0,0,0,'',('1.1.1.1',443))]):
+            resumed.restore_policy(saved)
+            with self.assertRaisesRegex(network.FetchError,'CRAWL_DELAY'):
+                resumed._request(origin+'/',{})
