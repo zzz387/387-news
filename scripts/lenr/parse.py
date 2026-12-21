@@ -114,6 +114,11 @@ def empty_collection(body, method):
         if isinstance(obj,list):
             return not obj
         if isinstance(obj,dict):
+            if str(obj.get('version','')).startswith('https://jsonfeed.org/version/'):
+                return obj.get('items')==[]
+            hits = obj.get('hits')
+            if isinstance(hits,dict) and hits.get('hits')==[]:
+                return hits.get('total')==0
             message=obj.get('message')
             if isinstance(message,dict) and message.get('items')==[]:
                 return message.get('total-results')==0
@@ -148,6 +153,21 @@ def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):
         obj = json.loads(body)
+        if isinstance(obj,dict) and str(obj.get('version','')).startswith('https://jsonfeed.org/version/'):
+            items = obj.get('items')
+            if not isinstance(items,list):
+                return [],[], 'API'
+            return [record(item.get('title'),urljoin(base,item['url']),item.get('date_published'),
+                           item.get('summary') or item.get('content_text') or item.get('content_html'),
+                           guid=item.get('id')) for item in items
+                    if isinstance(item,dict) and isinstance(item.get('url'),str)], [], 'API'
+        if urlsplit(base).hostname=='zenodo.org' and isinstance(obj,dict):
+            hits = obj.get('hits')
+            if isinstance(hits,dict) and isinstance(hits.get('hits'),list):
+                return [record(hit['metadata'].get('title'),'https://zenodo.org/records/'+str(hit['id']),
+                               hit['metadata'].get('publication_date'),hit['metadata'].get('description'),
+                               doi=hit['metadata'].get('doi')) for hit in hits['hits'] if isinstance(hit,dict)
+                        and str(hit.get('id','')).isdigit() and isinstance(hit.get('metadata'),dict)], [], 'API'
         rows = obj if isinstance(obj,list) else (
             obj.get('message',{}).get('items',[]) if isinstance(obj.get('message'),dict) else
             obj.get('resultList',{}).get('result',[]) or obj.get('results',[]) or obj.get('data',[]))
@@ -171,6 +191,8 @@ def parse(body, base, content_type, *, historical=False):
             elif not stamp and isinstance(published,str):
                 stamp = published
             loc = r.get('URL') or r.get('link') or r.get('url') or r.get('id')
+            if urlsplit(base).hostname in ('www.osti.gov','osti.gov') and str(r.get('osti_id','')).isdigit():
+                loc = 'https://www.osti.gov/biblio/'+str(r['osti_id'])
             doi = r.get('DOI') or r.get('doi')
             if isinstance(doi,str):
                 doi=re.sub(r'^https?://(?:dx\.)?doi.org/', '', doi.strip(),flags=re.I)
@@ -204,7 +226,7 @@ def parse(body, base, content_type, *, historical=False):
             title = r.get('title') or r.get('display_name')
             if not title and isinstance(r.get('titles'),list) and r['titles'] and isinstance(r['titles'][0],dict):
                 title = r['titles'][0].get('title')
-            description=r.get('excerpt') or r.get('abstract') or r.get('abstractText')
+            description=r.get('excerpt') or r.get('abstract') or r.get('abstractText') or r.get('description')
             if not description and isinstance(r.get('descriptions'),list):
                 description=next((x.get('description') for x in r['descriptions'] if isinstance(x,dict) and x.get('descriptionType')=='Abstract'),'')
             if not description and isinstance(r.get('abstract_inverted_index'),dict):
@@ -265,8 +287,11 @@ def parse(body, base, content_type, *, historical=False):
                 if key=='link' and n.get('rel','alternate')!='alternate':
                     continue
                 fields.setdefault(key,n.get('href') or ''.join(n.itertext()))
-            out.append(record(fields.get('title'),urljoin(base,fields.get('link','')),
-                         fields.get('published') or fields.get('pubDate') or fields.get('date'),
+            location = urljoin(base,fields.get('link',''))
+            if urlsplit(base).hostname=='export.arxiv.org' and location.startswith('http://arxiv.org/abs/'):
+                location='https://'+location[len('http://'):]
+            out.append(record(fields.get('title'),location,
+                         fields.get('published') or fields.get('pubDate') or fields.get('publicationDate') or fields.get('date'),
                          fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id')))
         return out,[],'RSS'
     doc = Document()
@@ -285,7 +310,7 @@ def parse(body, base, content_type, *, historical=False):
                 loc = n.get('url') or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
-    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','DC.Date.dateSubmitted','pubdate','publish-date') if k in doc.meta),None)
+    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','dc.date.issued','DC.Date.dateSubmitted','dc.date','pubdate','publish-date') if k in doc.meta),None)
     if not out and stamp:
         out.append(record(doc.meta.get('citation_title') or doc.meta.get('DC.Title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
                           stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))

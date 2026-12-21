@@ -1,0 +1,149 @@
+name: 387 News — LENR Source Recovery 2
+
+on:
+  workflow_dispatch:
+    inputs:
+      followup:
+        description: Bounded continuation dispatched by the preceding batch
+        type: boolean
+        default: false
+  schedule:
+    - cron: '24 8,16 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 387-news-lenr-recovery-v2
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      state: ${{ steps.plan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/recovery-state.json"
+          python -m scripts.lenr.recovery_pipeline plan "$RUNNER_TEMP/recovery-state.json" "$RUNNER_TEMP/recovery-plan.json" > "$RUNNER_TEMP/shards.json"
+          echo "shards=$(cat "$RUNNER_TEMP/shards.json")" >> "$GITHUB_OUTPUT"
+          echo "state=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.shards != '[]'
+        with:
+          name: recovery-plan
+          path: ${{ runner.temp }}/recovery-plan.json
+          retention-days: 2
+
+  scan:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards || '[]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-plan
+          path: ${{ runner.temp }}
+      - env:
+          STATE: ${{ needs.plan.outputs.state }}
+          SHARD: ${{ matrix.shard }}
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          git_retry git fetch --no-tags --depth=1 origin "$STATE"
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/recovery-state.json"
+          python -m scripts.lenr.recovery_pipeline scan "$RUNNER_TEMP/recovery-state.json" "$RUNNER_TEMP/recovery-plan.json" \
+            --index "$SHARD" --batch "$GITHUB_RUN_ID-$SHARD" --output "$RUNNER_TEMP/patch.json"
+      - name: Check for partial findings
+        id: findings
+        if: always()
+        run: |
+          if test -s "$RUNNER_TEMP/patch.json"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.findings.outputs.ready == 'true'
+        with:
+          name: recovery-findings-${{ matrix.shard }}
+          path: ${{ runner.temp }}/patch.json
+          retention-days: 7
+
+  save:
+    needs: scan
+    if: always() && (needs.scan.result == 'success' || needs.scan.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    concurrency:
+      group: 387-news-lenr-collection
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    outputs:
+      saved: ${{ steps.save.outputs.saved }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: recovery-findings-*
+          path: ${{ runner.temp }}/recovery-findings
+      - id: save
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          for attempt in 1 2 3; do
+            git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+            work="$RUNNER_TEMP/recovery-data-$attempt"
+            git worktree add --detach "$work" FETCH_HEAD
+            python -m scripts.lenr.recovery_pipeline merge "$work/state.json" "$RUNNER_TEMP/recovery-findings"
+            git -C "$work" add state.json
+            if git -C "$work" diff --cached --quiet; then exit 0; fi
+            git -C "$work" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save parallel LENR source recovery findings'
+            git fetch "$work" HEAD
+            if git_retry git push origin FETCH_HEAD:refs/heads/lenr-data; then
+              echo 'saved=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          exit 1
+
+  continue:
+    needs: save
+    if: needs.save.outputs.saved == 'true' && inputs.followup != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh workflow run lenr-recovery-v2.yml --repo "$GITHUB_REPOSITORY" --ref main -f followup=true
+
+  publish:
+    needs: [plan, save]
+    if: always() && inputs.followup == true && needs.plan.result == 'success' && vars.NEWS_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f publish_only=true
