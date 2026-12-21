@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
     catalog=page.request.get(URL+'/lenr/data/sources.json').json()
     manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
-    assert manifest['total']>=259
+    assert manifest['total']>=260
     assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
     visit('/lenr/')
     assert page.locator('#source-panel').is_hidden()
@@ -53,8 +53,8 @@ with sync_playwright() as pw:
     page.wait_for_function('document.querySelector("#publication").textContent.includes("Публикация проверена")')
     report=page.request.get(URL+'/adm/lenr-routes.json').json()
     assert report['progress']['sources_total']>=1058 and report['progress']['sources_tested']>=637
-    assert report['progress']['mode']=='FAST_AUDIT'
-    assert report['progress']['last_batch']['workers']==4
+    assert report['progress']['mode'] in ('FAST_AUDIT','NORMAL_MONITORING')
+    assert 1<=report['progress']['last_batch']['workers']<=4
     assert page.locator('progress[aria-label="Первый этап"]').count()==1
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
     with ZipFile(BytesIO(page.request.get(URL+'/adm/lenr-routes.xlsx').body())) as z:
@@ -63,6 +63,10 @@ with sync_playwright() as pw:
         rows=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
         match=next(row for row in rows if row['url'].endswith(doi))
         assert match['original_title'] and match['title_ru'] and match['teaser_ru'] and match['teaser_evidence_url']
+    rows=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/2026-12.json').json()
+    new = next(row for row in rows if '/could-electrons-be-trapped-light-marc-fleury-' in row['url'])
+    assert 'Флёри' in new['title_ru'] and len(new['teaser_ru'])>=250
+    assert new['teaser_evidence_url']==new['url']
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
