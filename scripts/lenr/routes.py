@@ -34,6 +34,8 @@ def seed(data, state):
         rows[sid] = dict(source_name=source['name'], canonical_domain=domain,
                          alternative_domains=sorted({sources.host(x) for x in source.get('historic_site_aliases', [])
                                                      if sources.host(x) and sources.host(x)!=domain}),
+                         official_domains=sorted({host for value in (source.get('endpoint'),source.get('news_url'))
+                                                  if (host:=sources.host(value))}),
                          source_type=source.get('source_type') or source.get('category'),
                          priority=source.get('priority') or 'P3', stage=source.get('stage'),
                          relevant_topics=source.get('specialization') or source.get('filter_query'),
@@ -121,7 +123,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
             valid = [item for item in found if candidate(item,today)]
             canonical = row.get('canonical_domain')
             if canonical and method_for(end)=='DIRECT':
-                verified_domains = {canonical,*row.get('alternative_domains',[])}
+                verified_domains = {canonical,*row.get('alternative_domains',[]),*row.get('official_domains',[])}
                 valid = [item for item in valid if sources.host(item['url']) in verified_domains]
             related = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,source)]
             tests.append(dict(endpoint=safe,final_url=sources.safe_url(end),adapter=adapter,http=http,dated=len(valid),relevant=len(related),
