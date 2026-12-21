@@ -26,9 +26,8 @@ jobs:
           from urllib.parse import urljoin,urlsplit
           from xml.etree import ElementTree
           import re
-          targets={'HYL':'https://hylenr.com/spotlight','BE':'https://brillouinenergy.com/news',
-                   'BASIS':'https://basis-foundation.ru/news/contests','NTI':'https://nti.fund/about/news/',
-                   'JS':'https://api.jstage.jst.go.jp/searchapi/do?service=3&article=cold+fusion&count=5'}
+          targets={'BE':'https://brillouinenergy.com/news','BASIS':'https://basis-foundation.ru/news/contests',
+                   'NTI':'https://nti.fund/about/news/','NTI_ARTICLE':'https://nti.fund/about/news/?ELEMENT_ID=4502'}
           def inspect(pair):
               sid,url=pair
               public=network.Client()
@@ -48,6 +47,22 @@ jobs:
                   except ElementTree.ParseError:
                       return dict(id=sid,mime=mime,xml=False)
               soup=BeautifulSoup(routes.parse.decode(body,mime),'html.parser')
+              if sid=='BE':
+                  card=soup.select_one('.member-title a').find_parent(class_='member')
+                  return dict(id=sid,children=[(child.name,child.get('class'),child.get_text(' ',strip=True)[:220])
+                                               for child in card.find_all(recursive=False)])
+              if sid=='BASIS':
+                  selected=[]
+                  for a in soup.select('a[href]'):
+                      text=a.get_text(' ',strip=True)
+                      if len(text)>35 and re.search(r'конкурс|грант|Исследовани',text,re.I):
+                          selected.append((a['href'],text[:145],[(n.name,n.get('class'),n.get_text(' ',strip=True)[:190])
+                                                                  for n in list(a.parents)[:3]]))
+                  return dict(id=sid,examples=selected[:8])
+              if sid=='NTI_ARTICLE':
+                  return dict(id=sid,title=soup.title.get_text(' ',strip=True) if soup.title else None,
+                              sections=[(n.name,n.get('class'),n.get_text(' ',strip=True)[:150])
+                                        for n in soup.select('article, main, h1, .news-detail, .news-detail__text')[:10]])
               paths=[]
               for a in soup.select('a[href]'):
                   loc=urljoin(end,a['href'])
