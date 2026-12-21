@@ -20,8 +20,13 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          endpoint=state['route_audit']['metadata']['087c3ee679654ef38ba522fc']['teaser_evidence_url']
-          _,_,_,body=client.get(endpoint)
-          item=next(it for it in json.loads(body)['message']['items'] if it['DOI']=='10.31224/6438')
-          print(json.dumps({key:item.get(key) for key in ('publisher','institution','container-title','type','URL','resource')},ensure_ascii=False),flush=True)
+          proof=state['metadata_evidence']['ce9c19ece8c7040a0538f1df']
+          endpoint=proof['teaser_evidence_url']
+          _,_,records,_,_=routes.read(client,endpoint)
+          for record in records:
+              if record['url']==proof['canonical_url'] and record['title']==proof['original_title']:
+                  print(json.dumps(dict(date=record['date'],article=record['url'],description=record['description'][:450]),ensure_ascii=False),flush=True)
+                  break
+          else:
+              print('EDITORIAL_SOURCE_SAMPLE_NOT_PRESENT',flush=True)
           PY
