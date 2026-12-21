@@ -24,7 +24,7 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          ids=('087c3ee679654ef38ba522fc','5b89817cf68ba64bdd6214ad','7f85c1146c2661d3288cccc0','a6434563ad7392ed1e56d68c')
+          ids=('7f4ac86cfc0f0e5daeb24692','bc08a5397fdc2abba407613d','a1dba05cfac6fd880c74c915')
           for uid in ids:
               record=state['metadata_queue'].get(uid)
               proof=state['route_audit']['metadata'].get(uid)
@@ -33,7 +33,7 @@ jobs:
               try:
                   _,_,items,_,_=routes.read(client,proof['teaser_evidence_url'])
                   item=next(it for it in items if it['title']==proof['original_title'])
-                  print(json.dumps(dict(id=uid,doi=record['doi'],proof=proof,abstract_excerpt=item['description'][:720]),ensure_ascii=False),flush=True)
+                  print(json.dumps(dict(id=uid,doi=record.get('doi'),proof=proof,abstract_excerpt=item['description'][:720]),ensure_ascii=False),flush=True)
               except (network.FetchError,StopIteration,OSError,ValueError) as exc:
                   print(json.dumps(dict(id=uid,status=type(exc).__name__)),flush=True)
           PY
