@@ -77,7 +77,9 @@ def approved(state, directory=REVIEWS):
             raise ValueError(f'PUBLICATION_IDENTITY_MISMATCH {path.name}')
         if not 250<=len(row.get('description',''))<=500:
             raise ValueError(f'INVALID_TEASER_SIZE {path.name}')
-        entries.append(row)
+        provenance = ('country','language','discovery_source','discovery_sources','discovery_method',
+                      'discovery_endpoint','historical','origin','detected','alternatives')
+        entries.append({**{key:queued[key] for key in provenance if key in queued},**row})
         accepted.append((path.name,digest))
     changes = import_records.merge(state,entries) if entries else 0
     imported.update(accepted)

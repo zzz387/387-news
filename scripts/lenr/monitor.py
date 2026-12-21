@@ -191,6 +191,31 @@ def keys(item):
     return result
 
 
+def queue_for_review(state, item, identifier, pending_aliases, keys, today):
+    queue = state.setdefault('metadata_queue',{})
+    uid = next((pending_aliases[key] for key in keys if key in pending_aliases),identifier)
+    fields = ('source','date','url','title','doi','discovery_source','discovery_method',
+              'discovery_endpoint','country','language','relevance','tags','type','grant',
+              'funding_scope','deadline','status','historical','origin','detected')
+    record = queue.setdefault(uid,{'id':uid})
+    for key in fields:
+        if item.get(key) is not None:
+            record.setdefault(key,item[key])
+    record['discovery_sources'] = sorted(set(record.get('discovery_sources',())) | {item['source']})
+    if record['url']!=item['url']:
+        record['alternatives'] = sorted(set(record.get('alternatives',())) | {item['url']})
+    pending_aliases.update({key:uid for key in keys})
+    if (len(item.get('description',''))>=100 and item.get('teaser_evidence_url')
+            and item.get('teaser_evidence_type')):
+        proof = state.setdefault('metadata_evidence',{})
+        if proof.get(uid,{}).get('status')!='EVIDENCE_READY':
+            proof[uid] = dict(status='EVIDENCE_READY',canonical_url=item['url'],
+                              original_title=item.get('original_title') or item['title'],
+                              publication_date=item['date'],last_verified=today,
+                              teaser_evidence_type=item['teaser_evidence_type'],
+                              teaser_evidence_url=item['teaser_evidence_url'])
+
+
 def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False):
     active, first, retries = [], [], []
     for source in sources:
@@ -240,6 +265,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         client.restore_policy(state)
     memo = {}
     aliases = {k:i for i,row in state['items'].items() for k in keys(row)}
+    pending_aliases = {k:i for i,row in state.get('metadata_queue',{}).items() for k in keys(row)}
     counters = Counter()
     sources = source_rows(data)+state.setdefault('discovered',[])
     entities = json.loads((REGISTRY.parent/'entities.json').read_text())
@@ -402,7 +428,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 metrics['relevant'] += 1
                 tags = [label for label,pattern in TAGS.items() if re.search(pattern,item['title']+' '+item['description'],re.I)]
                 item.update(source=sid, discovery_source=sid, country=source.get('country_code'), language=source.get('languages'),
-                            detected=today, relevance=level or 'C',tags=tags,
+                            detected=today, origin='MONITORING', relevance=level or 'C',tags=tags,
                             type='Грантовый конкурс' if grant else 'Научная публикация' if item.get('doi') else 'Публикация источника',
                             entities=[e['name'] for e in entities if any(
                                 re.search(r'(?<!\w)'+re.escape(normal(name))+r'(?!\w)',normal(item['title']+' '+item['description']))
@@ -415,12 +441,6 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     item['funding_scope'] = 'LENR' if level in ('A','B') else 'RELATED'
                     item['status'] = 'завершён' if item.get('deadline') and item['deadline'][:10]<today else 'не установлено'
                 choices = keys(item)
-                if (not item.get('description') or sid in ('OA','CROSS','DC')) and not any(k in aliases for k in choices):
-                    uid=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
-                    state.setdefault('metadata_queue',{}).setdefault(uid,dict(id=uid,source=sid,date=item['date'],url=item['url'],title=item['title'],doi=item.get('doi'), discovery_source=sid,
-                                                                     discovery_method=item.get('discovery_method'),discovery_endpoint=item.get('discovery_endpoint')))
-                    metrics['pending'] += 1
-                    continue
                 existing = next((aliases[k] for k in choices if k in aliases),None)
                 if existing:
                     counters['duplicates']+=1
@@ -440,11 +460,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                             saved['description']=item['description']
                     continue
                 identifier=hashlib.sha256(choices[0].encode()).hexdigest()[:24]
-                state.get('metadata_queue',{}).pop(identifier,None)
-                state['items'][identifier]=dict(item,id=identifier)
-                aliases.update({k:identifier for k in choices})
-                counters['new']+=1
-                metrics['saved'] += 1
+                if any(key in pending_aliases for key in choices):
+                    counters['duplicates'] += 1
+                    metrics['duplicates'] += 1
+                else:
+                    metrics['pending'] += 1
+                queue_for_review(state,item,identifier,pending_aliases,choices,today)
                 host=urlsplit(item['url']).hostname
                 if (level and added<5 and len(state['discovered'])<500 and host in reference_hosts and host not in registered_hosts
                         and host not in {'github.com','youtube.com','t.me','doi.org','x.com','facebook.com'}):

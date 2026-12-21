@@ -60,9 +60,9 @@ def merge(state, entries):
         urls.discard(row['url'])
         result={**previous,**row,'id':identifier,'annotation':'RUSSIAN_ATTRIBUTED',
                 'title_language':'ru','alternatives':sorted(urls),
-                'detected':previous.get('detected',str(date.today())),
-                'origin':previous.get('origin','RETROSPECTIVE'),
-                'historical':True}
+                'detected':previous.get('detected',row.get('detected',str(date.today()))),
+                'origin':previous.get('origin',row.get('origin','RETROSPECTIVE')),
+                'historical':previous.get('historical',row.get('historical',True))}
         if previous and previous.get('description') and previous['description']!=row['description']:
             result.setdefault('original_description',previous['description'])
         if result==previous:

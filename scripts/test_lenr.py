@@ -11,7 +11,7 @@ from scripts.lenr import monitor, network, parse, publish
 
 RSS = b'''<rss><channel><item><title>Cold fusion replication report</title>
 <link>https://example.org/report?utm_source=x</link><pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
-<description>Independent replication of a reported result.</description></item></channel></rss>'''
+<description>Independent replication of a reported result. The authors describe the calorimetry controls and the measured uncertainty.</description></item></channel></rss>'''
 
 
 class Fixture:
@@ -70,10 +70,14 @@ class LenrTests(unittest.TestCase):
             now=datetime(2026,12,16,tzinfo=timezone.utc)
             first=monitor.collect(path,client,now)
             self.assertEqual(client.requests,1)
-            self.assertEqual(len(first['items']),1)
+            self.assertFalse(first['items'])
+            self.assertEqual(len(first['metadata_queue']),1)
+            uid,queued=next(iter(first['metadata_queue'].items()))
+            self.assertEqual(queued['discovery_sources'],['one','two'])
+            self.assertEqual(first['metadata_evidence'][uid]['status'],'EVIDENCE_READY')
             self.assertEqual(first['cycles'][-1]['duplicates'],1)
             second=monitor.collect(path,client,now)
-            self.assertEqual(first['items'],second['items'])
+            self.assertEqual(first['metadata_queue'],second['metadata_queue'])
             self.assertEqual(client.requests,1)
 
     def test_public_projection_and_packaging(self):
@@ -111,11 +115,12 @@ class LenrTests(unittest.TestCase):
             left,right=date(2025,1,1),date(2025,12,31)
             backfill.backfill(path,left,right,client=ArchiveClient(),group='fixture')
             state=json.loads(path.read_text())
-            self.assertEqual(next(iter(state['items'].values()))['date'][:10],'2025-12-14')
+            self.assertFalse(state['items'])
+            self.assertEqual(next(iter(state['metadata_queue'].values()))['date'][:10],'2025-12-14')
             self.assertEqual(state['backfill']['coverage']['2025']['fixture']['status'],'partial')
             backfill.backfill(path,left,right,client=ArchiveClient(),group='fixture')
             self.assertEqual(len(calls),1)
-            self.assertEqual(len(json.loads(path.read_text())['items']),1)
+            self.assertEqual(len(json.loads(path.read_text())['metadata_queue']),1)
 
     def test_long_archives_and_api_continuations(self):
         from scripts.lenr.backfill import next_pages
@@ -178,7 +183,7 @@ class LenrTests(unittest.TestCase):
         entries,_,_=parse.parse(body,'https://api.openalex.org/works','application/json')
         self.assertEqual([r['url'] for r in entries],['https://doi.org/10.1000/foo'])
         state={'items':{}}
-        backfill.process(entries[0],source,monitor.registry(),state,{},dict(relevant=0),'2026-12-17')
+        backfill.process(entries[0],source,monitor.registry(),state,{},{},dict(relevant=0),'2026-12-17')
         self.assertEqual(len(state['metadata_queue']),1)
         self.assertFalse(state['items'])
         article=dict(date='2025-03-01',title='Исследование',description='Описание опыта',
@@ -568,7 +573,7 @@ class FastAuditTests(unittest.TestCase):
                    title='Пример исследовательского материала',description='Утверждённое редактором описание. '*8,
                    date=day,teaser_evidence_type='PUBLISHER_METADATA',teaser_evidence_url=url,
                    tags=['Теоретические исследования'],relevance='A',type='Статья',annotation_origin='CODEX_GPT')
-        state=dict(items={},metadata_queue={'item':{'title':draft['original_title'],'url':url,'date':day}},
+        state=dict(items={},metadata_queue={'item':{'title':draft['original_title'],'url':url,'date':day,'origin':'MONITORING','historical':False}},
                    metadata_evidence={'item':dict(status='EVIDENCE_READY',canonical_url=url,
                     publication_date=day,original_title=draft['original_title'],teaser_evidence_url=url,
                     teaser_evidence_type='PUBLISHER_METADATA')})
@@ -581,7 +586,9 @@ class FastAuditTests(unittest.TestCase):
             path.write_text(json.dumps(draft))
             self.assertEqual(enrichment.approved(state,directory),(1,2))
             self.assertEqual(enrichment.approved(state,directory),(0,0))
-            self.assertEqual(len(state['items']),1)
+            item,=state['items'].values()
+            self.assertEqual(item['origin'],'MONITORING')
+            self.assertFalse(item['historical'])
 
     def test_pdf_ocr_requires_actual_scanned_text_and_matching_title(self):
         from scripts.lenr import routes
