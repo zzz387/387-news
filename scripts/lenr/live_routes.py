@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
     catalog=page.request.get(URL+'/lenr/data/sources.json').json()
     manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
-    assert manifest['total']>=257
+    assert manifest['total']>=259
     assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
     visit('/lenr/')
     assert page.locator('#source-panel').is_hidden()
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
     with ZipFile(BytesIO(page.request.get(URL+'/adm/lenr-routes.xlsx').body())) as z:
         assert 'Источники LENR' in z.read('xl/workbook.xml').decode()
-    for month,doi in [('2025-01','18172222'),('2026-02','18669383'),('2026-02','18672279'),('2026-07','20955035')]:
+    for month,doi in [('2025-01','18172222'),('2026-02','18669383'),('2026-02','18672279'),('2026-07','20955035'),('2026-07','s41467-026-74421-1'),('2026-12','/cold-fusions-next-frontier-engineering-the-nuclear-active-environment/')]:
         rows=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
         match=next(row for row in rows if row['url'].endswith(doi))
         assert match['original_title'] and match['title_ru'] and match['teaser_ru'] and match['teaser_evidence_url']
