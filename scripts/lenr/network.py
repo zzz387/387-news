@@ -72,8 +72,8 @@ class Client:
                 return status,meta,body
             wait=retry.delay(attempt,retry.retry_after(meta.get('retry-after','')))
             if status==429 or wait>8:
-                host=urlsplit(target).hostname
-                self.cooldowns[host] = time.monotonic()+max(wait,1)
+                host=urlsplit(target).hostname.removeprefix('www.')
+                self.cooldowns[host] = time.monotonic()+max(wait,60 if status==429 else 1)
                 self.cooldown_codes[host]='HTTP_'+str(status)
                 return status,meta,body
             if attempt:
@@ -88,18 +88,19 @@ class Client:
         if not addresses or any(not ipaddress.ip_address(a).is_global or ipaddress.ip_address(a).is_multicast for a in addresses):
             raise FetchError('NON_PUBLIC_ADDRESS')
         origin = p.scheme+'://'+p.netloc
-        if self.cooldowns.get(p.hostname,0) > time.monotonic():
-            raise FetchError(self.cooldown_codes.get(p.hostname,'HTTP_429'))
+        host = p.hostname.removeprefix('www.')
+        if self.cooldowns.get(host,0) > time.monotonic():
+            raise FetchError(self.cooldown_codes.get(host,'HTTP_429'))
         delay = self.robots.get(origin)
         gap = max(1, delay.crawl_delay('387NewsLENR') or delay.crawl_delay('*') or 0) if delay else 1
-        wait = gap - (time.monotonic() - self.last.get(origin,0))
+        wait = gap - (time.monotonic() - self.last.get(host,0))
         if wait > 8:
-            self.cooldowns[p.hostname] = time.monotonic()+wait
-            self.cooldown_codes[p.hostname] = 'CRAWL_DELAY'
+            self.cooldowns[host] = time.monotonic()+wait
+            self.cooldown_codes[host] = 'CRAWL_DELAY'
             raise FetchError('CRAWL_DELAY')
         if wait > 0:
             time.sleep(wait)
-        self.last[origin] = time.monotonic()
+        self.last[host] = time.monotonic()
         self.requests += 1
         def connect(_address, timeout, source_address):
             # All fallbacks use only the already verified DNS answers.
@@ -176,8 +177,10 @@ class Client:
             self.robots_checked[origin]=cached['checked']
         for host, row in state.get('deferred_domains',{}).items():
             remaining=row['until']-time.time()
-            if remaining>0:
-                self.cooldowns[host]=time.monotonic()+remaining
+            host = host.removeprefix('www.')
+            deadline = time.monotonic()+remaining
+            if remaining>0 and deadline>self.cooldowns.get(host,0):
+                self.cooldowns[host]=deadline
                 self.cooldown_codes[host]=row['reason']
 
     def save_policy(self, state):
@@ -197,7 +200,7 @@ class Client:
             delay = int(raw) if raw.isdigit() else (parsedate_to_datetime(raw)-datetime.now(timezone.utc)).total_seconds()
         except (ValueError,TypeError):
             delay = 60
-        host=urlsplit(target).hostname
+        host=urlsplit(target).hostname.removeprefix('www.')
         self.cooldowns[host] = time.monotonic()+max(60,delay)
         self.cooldown_codes[host] = 'HTTP_429'
         raise FetchError('HTTP_429')

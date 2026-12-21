@@ -194,6 +194,24 @@ def parse(body, base, content_type, *, historical=False):
         if local(root) in ('urlset','sitemapindex'):
             links=[n.text.strip() for n in root.iter() if local(n)=='loc' and n.text]
             return [],links if historical else links[:25],'SITEMAP'
+        if local(root)=='OAI-PMH':
+            records = []
+            for item in (node for node in root.iter() if local(node)=='record'):
+                metadata = next((node for node in item if local(node)=='metadata'),None)
+                if metadata is None:
+                    continue
+                fields = {}
+                for node in metadata.iter():
+                    if node.text and node.text.strip():
+                        fields.setdefault(local(node),[]).append(node.text.strip())
+                identifier = next((v for v in fields.get('identifier',[]) if v.startswith('https://')),None)
+                doi = next((v for v in fields.get('identifier',[]) if re.fullmatch(r'10\.\d{4,9}/\S+',v)),None)
+                if identifier or doi:
+                    records.append(record(next(iter(fields.get('title',[])),None),
+                                          identifier or 'https://doi.org/'+doi,
+                                          next(iter(fields.get('date',[])),None),
+                                          next(iter(fields.get('description',[])),None),doi=doi))
+            return records, [], 'API'
         out = []
         for item in (n for n in root.iter() if local(n) in ('item','entry')):
             fields = {}

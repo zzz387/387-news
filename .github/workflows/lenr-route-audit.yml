@@ -2,73 +2,113 @@ name: 387 News — LENR route audit
 
 on:
   workflow_dispatch:
-    inputs:
-      restart:
-        description: Start another full pass and replace the audit checkpoint
-        type: boolean
-        default: false
   schedule:
-    - cron: '1 * * * *'
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
 
 concurrency:
-  group: 387-news-lenr-collection
+  group: 387-news-lenr-fast-audit
   cancel-in-progress: false
 
 jobs:
-  audit:
+  scan:
     if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      contents: write
+    timeout-minutes: 17
+    outputs:
+      patch: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - name: Configure Git transport
-        run: git config --global http.version HTTP/1.1
+      - run: git config --global http.version HTTP/1.1
       - uses: actions/checkout@v4
-      - name: Read current public LENR checkpoint
-        id: restore
+      - name: Restore and qualify a bounded batch
+        timeout-minutes: 13
         env:
           REQUESTED: ${{ github.event_name == 'workflow_dispatch' }}
-          RESTART: ${{ inputs.restart }}
+          BATCH: ${{ github.run_id }}
         run: |
           set -euo pipefail
           source scripts/lenr/git-retry.sh
           git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
-          git worktree add --detach "$RUNNER_TEMP/lenr-route-state" FETCH_HEAD
-          STATE="$RUNNER_TEMP/lenr-route-state/state.json"
-          active="$(jq -r '.route_audit != null and .route_audit.completed_at == null' "$STATE")"
-          if [[ "$active" == true || "$RESTART" == true || "$REQUESTED" == true ]]; then
-            echo 'active=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Qualify the next bounded batch
-        if: steps.restore.outputs.active == 'true'
-        env:
-          RESTART: ${{ inputs.restart }}
-        run: |
-          set -euo pipefail
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
           args=()
-          [[ "$RESTART" != true ]] || args+=(--new)
-          python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --seconds 360 "${args[@]}"
-      - name: Preserve the audit checkpoint
-        if: always() && steps.restore.outputs.active == 'true'
+          [[ "$REQUESTED" != true ]] || args+=(--requested)
+          python -m scripts.lenr.fast_audit collect "$RUNNER_TEMP/lenr-state.json" "$RUNNER_TEMP/lenr-audit-patch.json" --batch-id "$BATCH" "${args[@]}"
+      - name: Check for completed tasks
+        id: checkpoint
+        if: always()
+        run: |
+          if [[ -s "$RUNNER_TEMP/lenr-audit-patch.json" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always() && steps.checkpoint.outputs.ready == 'true'
+        with:
+          name: lenr-audit-patch-${{ github.run_id }}
+          path: ${{ runner.temp }}/lenr-audit-patch.json
+          retention-days: 7
+          overwrite: true
+
+  save:
+    needs: scan
+    if: always() && needs.scan.outputs.patch != ''
+    concurrency:
+      group: 387-news-lenr-collection
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.save.outputs.publish }}
+    steps:
+      - run: git config --global http.version HTTP/1.1
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lenr-audit-patch-${{ github.run_id }}
+          path: ${{ runner.temp }}
+      - name: Merge results onto the current state
+        id: save
         run: |
           set -euo pipefail
           source scripts/lenr/git-retry.sh
-          state="$RUNNER_TEMP/lenr-route-state"
-          git -C "$state" add state.json
-          if git -C "$state" diff --cached --quiet; then exit 0; fi
-          git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Checkpoint LENR source route audit'
-          git fetch "$state" HEAD
-          git_retry git push origin FETCH_HEAD:refs/heads/lenr-data
-      - name: Export route diagnostics
-        if: steps.restore.outputs.active == 'true'
-        run: python -m scripts.lenr.routes "$RUNNER_TEMP/lenr-route-state/state.json" --export "$RUNNER_TEMP/lenr-route-export"
-      - uses: actions/upload-artifact@v4
-        if: steps.restore.outputs.active == 'true'
-        with:
-          name: lenr-route-audit
-          path: ${{ runner.temp }}/lenr-route-export/
-          retention-days: 7
+          state="$RUNNER_TEMP/lenr-audit-state"
+          for attempt in 1 2 3; do
+            git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
+            git worktree add --detach "$state" FETCH_HEAD
+            python -m scripts.lenr.fast_audit merge "$state/state.json" "$RUNNER_TEMP/lenr-audit-patch.json"
+            git -C "$state" add state.json
+            if git -C "$state" diff --cached --quiet; then exit 0; fi
+            git -C "$state" -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save parallel LENR route audit'
+            if git_retry git -C "$state" push origin HEAD:refs/heads/lenr-data; then
+              jq -c '.route_audit | {first:(.results|length),total:(.ids|length),second:(.alternative_results|length),last:.fast_batches[-1]}' "$state/state.json"
+              # Coalesce Pages updates to the first result and one batch per hour.
+              if [[ $(jq '.route_audit.fast_batches | length' "$state/state.json") == 1 || $(jq -r '.route_audit.fast_completed_at // ""' "$state/state.json") != "" || ${GITHUB_EVENT_NAME} == workflow_dispatch || $(date -u +%M) =~ ^[0-1] ]]; then
+                echo 'publish=true' >> "$GITHUB_OUTPUT"
+              fi
+              exit 0
+            fi
+            git worktree remove "$state"
+            sleep "$attempt"
+          done
+          exit 1
+
+  publish:
+    needs: save
+    if: needs.save.outputs.publish == 'true' && vars.NEWS_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Request the existing saved-state publication
+        run: |
+          set -euo pipefail
+          if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-monitor.yml/runs?branch=main&per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length') == 0 ]]; then
+            gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f publish_only=true
+          fi

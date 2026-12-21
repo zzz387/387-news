@@ -298,11 +298,28 @@ def progress(check):
 def export(root, state):
     rows = inventory(monitor.registry(),state)
     audit = state.get('route_audit')
-    for sid, result in (audit or {}).get('results',{}).items():
+    from .fast_audit import effective, next_phase
+    effective_routes = effective(audit or {})
+    for sid, result in effective_routes.items():
         if sid in rows:
             rows[sid].update(result)
+            alternative = audit.get('alternative_results',{}).get(sid)
+            if alternative:
+                rows[sid]['alternative_check'] = alternative
     root.mkdir(exist_ok=True,parents=True)
     report = dict(progress=progress(audit) if audit else None,sources=rows)
+    if audit and audit.get('fast_batches'):
+        last = audit['fast_batches'][-1]
+        totals = report['progress']
+        totals.update(mode='NORMAL_MONITORING' if audit.get('fast_completed_at') else 'FAST_AUDIT',
+                      phase=next_phase(audit),last_batch=last,
+                      alternatives_total=len(audit.get('alternative_ids',[])),
+                      alternatives_checked=len(audit.get('alternative_results',{})),
+                      routes_confirmed=sum(row['current_status'] in ('DIRECT','BIBLIOGRAPHIC')
+                                           for row in effective_routes.values()),
+                      errors=dict(Counter(t['result'] for row in (*audit['results'].values(),*audit.get('alternative_results',{}).values())
+                                          for t in row.get('test_evidence',[]) if t['result'] not in
+                                          ('RELEVANT_SAMPLE','DATED_METADATA'))))
     monitor.atomic(root/'lenr-routes.json',report)
     flattened = []
     fields = ['source_id'] + sorted(set().union(*(row.keys() for row in rows.values())))
