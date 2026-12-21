@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 from datetime import datetime, timedelta, timezone
 import json
+from math import ceil
 import os
 from pathlib import Path
 import re
@@ -351,8 +352,13 @@ def export(root, state):
         audited = [batch for batch in audit['fast_batches'][-4:] if batch.get('counts',{}).get('results')]
         first_per_batch = (sum(batch['counts']['results'] for batch in audited)/len(audited)) if audited else 0
         remaining = totals['sources_total']-totals['sources_accounted']
-        totals.update(by_status=dict(Counter(row['current_status'] for row in effective_routes.values())),
-                      forecast_first_minutes=round(15*remaining/first_per_batch) if first_per_batch and remaining else None,
+        from .enrichment import evidence_for
+        queue = state.get('metadata_queue',{})
+        focus = audit.get('focus',{})
+        totals.update(evidence_ready_pending=sum(evidence_for(state,uid).get('status')=='EVIDENCE_READY' for uid in queue),
+                      focus_total=len(focus.get('ids',[])),focus_checked=len(focus.get('results',{})),
+                      by_status=dict(Counter(row['current_status'] for row in effective_routes.values())),
+                      forecast_first_minutes=15*ceil(remaining/first_per_batch) if first_per_batch and remaining else None,
                       stalled=len(audit['fast_batches'])>=3 and not any(batch['progress'] for batch in audit['fast_batches'][-3:]),
                       mode='NORMAL_MONITORING' if audit.get('fast_completed_at') else 'FAST_AUDIT',
                       phase=next_phase(audit),last_batch=last,
