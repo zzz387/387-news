@@ -12,6 +12,7 @@ from urllib.robotparser import RobotFileParser
 from . import retry
 
 AGENT = '387NewsLENR/1.0 (+https://387.su/lenr/)'
+REDIRECT_TTL = 5400
 MIME = ('text/html', 'application/xhtml+xml', 'application/rss+xml', 'application/atom+xml',
         'application/xml', 'text/xml', 'application/json', 'text/plain')
 
@@ -50,8 +51,9 @@ def url(value, *, allow_http=False):
 
 
 class Client:
-    def __init__(self, *, allow_pdf=False):
+    def __init__(self, *, allow_pdf=False, max_crawl_wait=8):
         self.allow_pdf = allow_pdf
+        self.max_crawl_wait = max_crawl_wait
         self.robots = {}
         self.robots_checked = {}
         self.last = {}
@@ -96,7 +98,7 @@ class Client:
         gap = max(1, delay.crawl_delay('387NewsLENR') or delay.crawl_delay('*') or 0) if delay else 1
         previous = self.last.get(host)
         wait = gap - (time.monotonic() - previous) if previous is not None else 0
-        if wait > 8:
+        if wait > self.max_crawl_wait:
             self.cooldowns[host] = time.monotonic()+wait
             self.cooldown_codes[host] = 'CRAWL_DELAY'
             raise FetchError('CRAWL_DELAY')
@@ -138,7 +140,7 @@ class Client:
         target = url(target,allow_http=allow_http)
         original = target
         cached = self.observed_redirects.get(original)
-        if cached and 0<=time.time()-cached['checked']<1800 and not headers:
+        if cached and 0<=time.time()-cached['checked']<REDIRECT_TTL and not headers:
             target = url(cached['target'],allow_http=allow_http and original.startswith('http://'))
         for _ in range(4):
             origin = urlsplit(target).scheme+'://'+urlsplit(target).netloc
@@ -179,7 +181,7 @@ class Client:
         timestamp = time.time()
         clock = time.monotonic()
         self.observed_redirects = {source: row for source,row in state.get('observed_redirects',{}).items()
-                                   if 0<=timestamp-row['checked']<1800}
+                                   if 0<=timestamp-row['checked']<REDIRECT_TTL}
         for host, row in state.get('last_requests',{}).items():
             age = timestamp-row['checked']
             if 0<=age<21600:
@@ -203,7 +205,7 @@ class Client:
         timestamp = time.time()
         clock = time.monotonic()
         state['observed_redirects'] = {source:row for source,row in self.observed_redirects.items()
-                                       if 0<=timestamp-row['checked']<1800}
+                                       if 0<=timestamp-row['checked']<REDIRECT_TTL}
         state['last_requests'] = {host:dict(checked=timestamp+at-clock)
                                   for host,at in self.last.items() if clock-at<21600}
         state['robots_cache']={

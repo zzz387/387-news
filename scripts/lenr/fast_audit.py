@@ -28,7 +28,7 @@ def domain(url):
 class AuditClient(network.Client):
     """Serial transport on each host, shared policy and bounded GET memo across workers."""
     def __init__(self):
-        super().__init__(allow_pdf=True)
+        super().__init__(allow_pdf=True,max_crawl_wait=15)
         self.host_locks = defaultdict(threading.Lock)
         self.url_locks = defaultdict(threading.Lock)
         self.cache_lock = threading.Lock()
@@ -317,7 +317,7 @@ def merge(state, patch):
         for host, row in patch['policy'].get(key,{}).items():
             if row[stamp]>cache.get(host,{}).get(stamp,0):
                 cache[host]=row
-        cutoff = moment.timestamp()-(1800 if key=='observed_redirects' else 21600 if stamp=='checked' else 0)
+        cutoff = moment.timestamp()-(network.REDIRECT_TTL if key=='observed_redirects' else 21600 if stamp=='checked' else 0)
         state[key] = {host:row for host,row in cache.items() if row[stamp]>cutoff}
     return True
 
