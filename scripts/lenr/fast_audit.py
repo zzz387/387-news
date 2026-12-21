@@ -156,17 +156,19 @@ def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
                       results={},alternative_results={},metadata={},errors={},requests=0,
                       planned_workers=sum(bool(queue) for queue in queues),workers=0,seconds=0,policy={})
     guard = threading.Lock()
+    worker_ids = set()
 
     def save():
         checkpoint['requests'] = client.requests
         checkpoint['seconds'] = round(time.monotonic()-start,1)
         monitor.atomic(path,checkpoint)
 
-    def work(queue):
+    def work(index, queue):
         if not queue:
             return
         with guard:
-            checkpoint['workers'] += 1
+            worker_ids.add(index)
+            checkpoint['workers'] = len(worker_ids)
         for phase, key, _, _ in queue:
             if time.monotonic()>=deadline:
                 break
@@ -201,10 +203,22 @@ def collect(state, path, batch_id, seconds=600, workers=4, requested=False):
                     checkpoint['errors'][code] = checkpoint['errors'].get(code,0)+1
                     save()
 
+    def execute(plan):
+        checkpoint['planned_workers'] = max(checkpoint['planned_workers'],sum(bool(queue) for queue in plan))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for future in [pool.submit(work,index,queue) for index,queue in enumerate(plan)]:
+                future.result()
+
     save()
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for future in [pool.submit(work,queue) for queue in queues]:
-            future.result()
+    phase = next_phase(check)
+    execute(queues)
+    if phase=='PRIMARY' and deadline-time.monotonic()>=30:
+        combined = check['results'] | checkpoint['results']
+        if all(sid in combined for sid in check['ids']):
+            check['results'] = combined
+            check['metadata'].update(checkpoint['metadata'])
+            check['alternative_ids'] = [sid for sid in check['ids'] if combined[sid]['current_status'] not in FINAL]
+            execute(task_plan(check,rows,state.get('metadata_queue',{}),workers))
     client.save_policy(checkpoint['policy'])
     save()
     return checkpoint

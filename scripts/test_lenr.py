@@ -495,3 +495,19 @@ class FastAuditTests(unittest.TestCase):
             result=routes.audit_source('RESERVE:publisher.example',row,routes.monitor.registry(),{}, {}, None,'2026-12-21',float('inf'))
         self.assertIsNone(result['primary_route'])
         self.assertEqual(result['current_status'],'RESERVE_REDIRECT_REVIEW')
+
+    def test_primary_completion_uses_remaining_budget_for_alternatives(self):
+        from scripts.lenr import fast_audit
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        row=dict(canonical_domain='example.org',candidate_endpoints=['https://example.org/'],
+                 alternative_domains=['example.net'])
+        first=dict(current_status='ROUTE_UNCONFIRMED',test_evidence=[dict(endpoint='https://example.org/',result='HTTP_404')])
+        second=dict(current_status='DIRECT',test_evidence=[dict(endpoint='https://example.net/feed/',result='RELEVANT_SAMPLE')])
+        with TemporaryDirectory() as tmp, patch.object(fast_audit.routes,'inventory',return_value={'x':row}), \
+                patch.object(fast_audit.routes,'audit_source',side_effect=[first,second]):
+            result=fast_audit.collect({'metadata_queue':{}},Path(tmp)/'delta.json','two-phases',requested=True)
+        self.assertEqual(result['results']['x'],first)
+        self.assertEqual(result['alternative_results']['x'],second)
+        self.assertEqual(result['workers'],1)
