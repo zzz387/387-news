@@ -56,33 +56,3 @@ jobs:
           latest=$(jq -r '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"' "$RUNNER_TEMP/lenr-audit-runs.json")
           [[ $(($(date -u +%s)-$(date -u -d "$latest" +%s))) -ge 1800 ]] || exit 0
           gh workflow run lenr-route-audit.yml --repo "$GITHUB_REPOSITORY" --ref main
-
-  continue-fast-audit:
-    if: github.event.workflow_run.name == '387 News — LENR route audit' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.repository == 'zzz387/387-news'
-    runs-on: ubuntu-latest
-    timeout-minutes: 7
-    env:
-      GH_TOKEN: ${{ github.token }}
-      PREVIOUS_RUN: ${{ github.event.workflow_run.id }}
-      PREVIOUS_START: ${{ github.event.workflow_run.run_started_at }}
-    steps:
-      - name: Continue a progressing audit when the next cron run is missing
-        run: |
-          set -euo pipefail
-          api="repos/$GITHUB_REPOSITORY"
-          active() {
-            gh api -H 'Accept: application/vnd.github.raw+json' "$api/contents/state.json?ref=lenr-data" |
-              jq -e --arg run "$PREVIOUS_RUN" '.route_audit |
-                .fast_completed_at == null and .fast_batches[-1].id == $run and .fast_batches[-1].progress > 0' >/dev/null
-          }
-          idle() {
-            gh api "$api/actions/workflows/lenr-route-audit.yml/runs?branch=main&per_page=5" |
-              jq -e --arg run "$PREVIOUS_RUN" '.workflow_runs |
-                (.[0].id | tostring) == $run and all(.[]; .status == "completed")' >/dev/null
-          }
-          active && idle || exit 0
-          wait_seconds=$(($(date -u -d "$PREVIOUS_START" +%s)+900-$(date -u +%s)))
-          if (( wait_seconds > 300 )); then exit 0; fi
-          if (( wait_seconds > 0 )); then sleep "$wait_seconds"; fi
-          active && idle || exit 0
-          gh workflow run lenr-route-audit.yml --repo "$GITHUB_REPOSITORY" --ref main
