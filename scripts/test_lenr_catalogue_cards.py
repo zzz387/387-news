@@ -19,9 +19,11 @@ class CatalogueTests(unittest.TestCase):
         self.assertIn('research programme',rows[0]['description'])
 
     def test_nti_card_keeps_item_identity_and_date_from_listing(self):
-        raw = b'<div class="news-list"><a href="?ELEMENT_ID=42"><span>07.12.2026</span> An article</a></div>'
+        raw = b'''<div class="news-list"><a href="?ELEMENT_ID=42"><span>07.12.2026</span>
+            <div class="news-list__title"><a href="?ELEMENT_ID=42">An article</a></div></a></div>'''
         rows, links, _ = parse.parse(raw,'https://nti.fund/about/news/','text/html')
         self.assertEqual(rows[0]['date'],'2026-12-07')
+        self.assertEqual(rows[0]['title'],'An article')
         self.assertEqual(links,['https://nti.fund/about/news/?ELEMENT_ID=42'])
         self.assertFalse(rows[0]['description'])
 

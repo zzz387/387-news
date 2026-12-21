@@ -261,7 +261,7 @@
         "scope": "official",
         "identity": "nti.fund",
         "article_path": "/about/news/?$",
-        "parser": "nti-news-card-v1",
+        "parser": "nti-news-card-v2",
         "query_key": "ELEMENT_ID"
       }
     ],
