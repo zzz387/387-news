@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+from threading import Lock
 import re
 import time
 from urllib.parse import urljoin, urlsplit
@@ -30,6 +31,9 @@ def scope(item, recipe):
             re.fullmatch(r'/citations/\d+', urlsplit(item['url']).path))
     if kind == 'award':
         return recipe['identity'] in item.get('awards', ())
+    if kind == 'repository':
+        return sources.host(item['url'])==recipe['identity'] and bool(
+            re.fullmatch(recipe['article_path'],urlsplit(item['url']).path))
     if kind == 'platform':
         return sources.host(item['url']) == recipe['identity'] and '/article/' in urlsplit(item['url']).path
     return sources.host(item['url']) == recipe['identity'] and bool(
@@ -82,14 +86,14 @@ def confirm_activity(recipe, proof, client, today, deadline):
         test = dict(endpoint=control,http=http,dated=len(dates),
                     result='ACTIVE_CATALOGUE' if confirmed else 'RECENT_CATALOGUE_RECORD_UNCONFIRMED')
         return test, {**proof,'activity_endpoint':control,'activity_record_date':max(dates)} if confirmed else None
-    except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+    except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,routes.parse.XML.ParseError) as exc:
         return dict(endpoint=control,result=error_code(exc)),None
 
 
 def check_route(sid, recipe, raw, data, client, today, deadline):
     endpoint = recipe['endpoint']
     method = routes.method_for(endpoint)
-    if recipe['scope'] in ('award','platform','issn','ntrs'):
+    if recipe['scope'] in ('award','platform','issn','ntrs','repository'):
         method = 'BIBLIOGRAPHIC'
     tests = []
     adapter = None
@@ -98,6 +102,19 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
         final, http, records, children, adapter = routes.read(client, endpoint)
         if sources.host(final) != sources.host(endpoint):
             return [dict(endpoint=endpoint,final_url=sources.safe_url(final),result='OWNER_REDIRECT_REVIEW')], None
+        if recipe.get('discover_feed') and adapter=='HTML':
+            _, _, meta, body = client.get(final)
+            document = routes.parse.Document()
+            document.feed(routes.parse.decode(body,meta.get('content-type','')))
+            for href in document.feeds[:2]:
+                feed = sources.safe_url(urljoin(final,href))
+                if not feed or feed==endpoint or sources.host(feed)!=recipe['identity']:
+                    continue
+                attempt, proof = check_route(sid,{**recipe,'endpoint':feed,'discover_feed':False},
+                                             raw,data,client,today,deadline)
+                tests.extend(attempt)
+                if proof:
+                    return [dict(endpoint=endpoint,result='ADVERTISED_FEED',feed=feed),*tests],proof
         if recipe['scope']=='official':
             _, _, meta, body = client.get(final)
             links = official_links(body,final,meta.get('content-type',''),recipe) if adapter=='HTML' else []
@@ -108,7 +125,7 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
                     article, _, items, _, _ = routes.read(client,link)
                     records.extend(item for item in items if sources.host(article)==recipe['identity'])
                     tests.append(dict(endpoint=link,result='ARTICLE_METADATA' if items else 'NO_PUBLICATION_METADATA'))
-                except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+                except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,routes.parse.XML.ParseError) as exc:
                     tests.append(dict(endpoint=link,result=error_code(exc)))
                 if len(tests)>=3:
                     break
@@ -131,7 +148,7 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
                            dated=len(valid),relevant=len(relevant),with_description=len(samples),
                            result='RELEVANT_SAMPLE' if samples else 'TEASER_EVIDENCE_MISSING' if relevant
                            else 'NO_RELEVANT_SAMPLE' if valid else 'NO_PUBLICATION_METADATA'))
-    except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+    except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,routes.parse.XML.ParseError) as exc:
         tests.append(dict(endpoint=endpoint,result=error_code(exc)))
         return tests,None
     if not samples:
@@ -156,14 +173,14 @@ def error_code(exc):
     return str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__
 
 
-def run(path, *, seconds=150, limit=24, client=None, today=None):
+def run(path, *, seconds=150, limit=24, client=None, today=None, jobs=None, checkpoint=None):
     state = json.loads(path.read_text())
     if not state.get('route_audit',{}).get('initial_fast_completed_at'):
         raise ValueError('FAST_AUDIT_NOT_COMPLETED')
     today = today or datetime.now(timezone.utc).date().isoformat()
     data = monitor.registry()
     raw = {source['source_id']:source for source in monitor.source_rows(data)+state.get('discovered',[])}
-    jobs = selected(state,plans(),today,limit)
+    jobs = jobs if jobs is not None else selected(state,plans(),today,limit)
     if not jobs:
         print('SOURCE_RECOVERY_NO_PLANNED_CHECKS',flush=True)
         return
@@ -207,10 +224,11 @@ def run(path, *, seconds=150, limit=24, client=None, today=None):
             if tests:
                 yield sid, tests, verified
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(list,work(lane)) for lane in lanes if lane]
-        for future in futures:
-            for sid, tests, verified in future.result():
+    lock = Lock()
+
+    def consume(lane):
+        for sid, tests, verified in work(lane):
+            with lock:
                 old = checks.get(sid,{})
                 transient = all(test['result'] in ('TIMEOUT','TimeoutError','gaierror','HTTP_429',
                                                     'HTTP_503','CRAWL_DELAY') for test in tests)
@@ -223,10 +241,19 @@ def run(path, *, seconds=150, limit=24, client=None, today=None):
                     checks[sid]['route'] = dict(proof,current_status=proof['method'],
                         primary_route=proof,fallback_routes=verified[1:],last_test=today,last_success=today,
                         test_evidence=tests)
-                monitor.atomic(path,state)
+                if checkpoint is not None:
+                    checkpoint(sid,checks[sid],client.requests)
+                else:
+                    monitor.atomic(path,state)
+
+    with ThreadPoolExecutor(max_workers=4 if checkpoint is None else 2) as pool:
+        futures = [pool.submit(consume,lane) for lane in lanes if lane]
+        for future in futures:
+            future.result()
     client.save_policy(state)
     recovery['requests'] = recovery.get('requests',0)+client.requests
-    monitor.atomic(path,state)
+    if checkpoint is None:
+        monitor.atomic(path,state)
     print(json.dumps({'mode':'SOURCE_RECOVERY','batch':len(jobs),'checked':len(checks),
                       'confirmed':sum('route' in row for row in checks.values())}),flush=True)
 

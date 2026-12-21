@@ -93,7 +93,7 @@ jobs:
           fi
           python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
       - name: Qualify the next configured SOURCE_RECOVERY batch
-        if: inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true || github.event.schedule == '43 14 * * *'
+        if: inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true
         run: python -m scripts.lenr.source_recovery "$RUNNER_TEMP/lenr-state/state.json"
       - name: Continue the bounded archive pass
         if: github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'

@@ -1,0 +1,283 @@
+"""Plan bounded independent recovery batches and merge only their public findings."""
+import argparse
+from collections import Counter
+import csv
+from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit
+
+from . import fast_audit, monitor, network, routes, source_recovery as recovery, sources
+
+SHARDS = 4
+PER_SHARD = 10
+SECONDS = 85
+OPEN_ACCESS = {'HTTP_401','HTTP_403','ROBOTS_DENIED','ROBOTS_UNVERIFIED'}
+TRANSIENT = {'TIMEOUT','TimeoutError','gaierror','HTTP_429','HTTP_503','CRAWL_DELAY','DNS_ERROR'}
+
+
+def digest(row):
+    return sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()
+
+
+def inventory(state):
+    return routes.inventory(monitor.registry(),state)
+
+
+def attempts(state, sid):
+    audit = state.get('route_audit',{})
+    return [test for phase in ('results','alternative_results') for test in
+            audit.get(phase,{}).get(sid,{}).get('test_evidence',[])]+state.get(
+                'source_recovery',{}).get('checks',{}).get(sid,{}).get('attempts',[])
+
+
+def owned_catalogue(endpoint, host, shared):
+    return dict(endpoint=endpoint,scope='official',identity=host,
+                article_path=r'/(?:.+/)?(?:articles?|publications?|press(?:-releases)?|news|posts?|\d{4})/.+',
+                discover_feed=True,research_only=shared)
+
+
+def candidates(row, config, previous, prior_tasks, shared):
+    observed = {sources.safe_url(test['endpoint']) for test in previous if test.get('endpoint')}
+    exact = [entry for entry in config.get('routes',[])
+             if sources.safe_url(entry['endpoint']) not in observed or digest(entry) in prior_tasks]
+    host = row.get('canonical_domain')
+    if not host or row.get('duplicate_domain') or config.get('owner_action'):
+        return exact
+    for issn in row.get('issn',[]):
+        query = urlencode({'rows':20,'query.title':'low energy nuclear reactions cold fusion',
+                           'sort':'published','order':'desc'})
+        endpoint = f'https://api.crossref.org/journals/{issn}/works?{query}'
+        recipe = dict(endpoint=endpoint,scope='issn',identity=issn)
+        if sources.safe_url(endpoint) not in observed or digest(recipe) in prior_tasks:
+            exact.append(recipe)
+    for endpoint in row.get('candidate_endpoints',[]):
+        if not endpoint.startswith('https://') or sources.host(endpoint)!=host:
+            continue
+        path = urlsplit(endpoint).path
+        if path.lower().endswith(('.pdf','.jpg','.png','.zip')) or not routes.listing_endpoint(endpoint):
+            continue
+        prior = [item['result'] for item in previous
+                 if sources.safe_url(item.get('endpoint'))==endpoint]
+        if any(result in OPEN_ACCESS or result.startswith('ROBOTS_') for result in prior):
+            continue
+        exact.append(owned_catalogue(endpoint,host,shared))
+        if sum(bool(item.get('discover_feed')) for item in exact)>=2:
+            break
+    return list({digest(item):item for item in exact}.values())
+
+
+def queue(state, today):
+    found = recovery.effective(state)
+    live = state.get('sources',{})
+    checks = state.get('source_recovery',{}).get('checks',{})
+    finished = state.get('source_recovery',{}).get('v2',{}).get('tasks',{})
+    configured = recovery.plans()
+    entries = []
+    directory = inventory(state)
+    domains = Counter(row.get('canonical_domain') for sid,row in directory.items()
+                      if not sid.startswith('RESERVE:'))
+    for sid,row in directory.items():
+        if live.get(sid,{}).get('active') or found.get(sid,{}).get('current_status') in fast_audit.SUCCESS:
+            continue
+        config = configured.get(sid,{})
+        previous = attempts(state,sid)
+        prior_tasks = finished.get(sid,{})
+        host = row.get('canonical_domain')
+        shared = domains[host]>1 or host in {'github.com','youtube.com','medium.com','substack.com'}
+        recipes = candidates(row,config,previous,prior_tasks,shared)
+        pending = []
+        for recipe in recipes:
+            key = digest(recipe)
+            task = prior_tasks.get(key,{})
+            if not task or (task.get('status')=='TEMPORARY_FAILURE' and
+                            task.get('count',0)<4 and (task.get('next_check') or '')<=today):
+                pending.append((key,recipe,task.get('count',0)))
+        pending.sort(key=lambda task:task[2])
+        owner = config.get('owner_action')
+        status = ('READY' if pending else 'OWNER_ACTION' if owner else
+                  'RETRY_PENDING' if any(r.get('status')=='TEMPORARY_FAILURE' and r.get('count',0)<4
+                                         for r in prior_tasks.values()) else 'RESEARCH_REQUIRED')
+        entries.append(dict(id=sid,name=row['source_name'],priority=config.get('priority',row['priority']),
+                            status=status,task=pending[0] if pending else None,
+                            previous=digest(checks.get(sid,{})),owner_action=owner,
+                            manual=bool(config),attempted=len(prior_tasks),
+                            legacy_status=found.get(sid,{}).get('current_status','NOT_YET_TESTED')))
+    return sorted(entries,key=lambda row:(recovery.PRIORITY.get(row['priority'],3),
+                                         not row['manual'],row['attempted'],row['id']))
+
+
+def plan(state, today):
+    bins = [[] for _ in range(SHARDS)]
+    placements = {}
+    ready = [row for row in queue(state,today) if row['task']]
+    for row in ready:
+        host = sources.host(row['task'][1]['endpoint'])
+        if host not in placements:
+            placements[host] = min(range(SHARDS),key=lambda lane:len(bins[lane]))
+        lane = bins[placements[host]]
+        if len(lane)<PER_SHARD:
+            lane.append(row)
+    return {str(index):entries for index,entries in enumerate(bins) if entries}
+
+
+class WorkerClient(fast_audit.AuditClient):
+    """Keep simultaneous runners on distinct initial and redirect domains."""
+    def __init__(self, targets):
+        super().__init__()
+        self.targets = set(targets)
+
+    def request(self,target,headers):
+        if sources.host(target) not in self.targets:
+            raise network.FetchError('CROSS_DOMAIN_REVIEW')
+        return super().request(target,headers)
+
+
+def scan(path, entries, output, batch, today):
+    state = json.loads(path.read_text())
+    patch = dict(batch=batch,checked=today,results={},policy={},requests=0)
+    jobs = []
+    lookup = {}
+    for entry in entries:
+        sid = entry['id']
+        key, recipe, count = entry['task']
+        lookup[sid] = (key,count,entry['previous'])
+        jobs.append((sid,dict(routes=[recipe]),key))
+    client = WorkerClient(sources.host(config['routes'][0]['endpoint']) for _,config,_ in jobs)
+
+    def checkpoint(sid, row, requests):
+        key,count,previous = lookup[sid]
+        patch['results'][sid] = dict(key=key,count=count,previous=previous,check=row)
+        patch['requests'] = requests
+        monitor.atomic(output,patch)
+
+    recovery.run(path,jobs=jobs,seconds=SECONDS,today=today,client=client,checkpoint=checkpoint)
+    if patch['results']:
+        client.save_policy(patch['policy'])
+        patch['requests'] = client.requests
+        monitor.atomic(output,patch)
+
+
+def merge(state, patches):
+    if not patches:
+        return 0
+    current = state.setdefault('source_recovery',{})
+    checks = current.setdefault('checks',{})
+    phase = current.setdefault('v2',{})
+    completed = phase.setdefault('tasks',{})
+    runs = phase.setdefault('batches',{})
+    changes = 0
+    for patch in patches:
+        if patch['batch'] in runs:
+            continue
+        accepted = 0
+        for sid,result in patch['results'].items():
+            old = checks.get(sid,{})
+            if digest(old)!=result['previous'] or old.get('route'):
+                continue
+            row = result['check']
+            new_tests = row['attempts'][len(old.get('attempts',[])):] or row['attempts'][-1:]
+            codes = {entry['result'] for entry in new_tests}
+            retry = bool(codes) and codes <= TRANSIENT
+            next_check = (date.fromisoformat(patch['checked'])+
+                          timedelta(days=min(7,2**result['count']))).isoformat() if retry else None
+            completed.setdefault(sid,{})[result['key']] = dict(
+                status='VERIFIED' if row.get('route') else 'TEMPORARY_FAILURE' if retry else 'TESTED',
+                count=result['count']+1,checked=patch['checked'],next_check=next_check,
+                reason=sorted(codes))
+            checks[sid] = {**row,'next_check':next_check or row['next_check']}
+            if sid.startswith('RESERVE:') and row.get('route'):
+                host = sid.removeprefix('RESERVE:')
+                endpoint = row['route']['endpoint']
+                discovered = state.setdefault('discovered',[])
+                if sources.host(endpoint)==host and not any(entry['source_id']==sid for entry in discovered):
+                    discovered.append(dict(source_id=sid,name=host,url='https://'+host+'/',endpoint=endpoint,
+                        priority='P3',stage='QUALIFY',origin=row['route']['sample_material_url']))
+            accepted += 1
+        runs[patch['batch']] = dict(checked=patch['checked'],requests=patch['requests'],completed=accepted)
+        for key, stamp in (('deferred_domains','until'),('robots_cache','checked'),('last_requests','checked'),
+                           ('observed_redirects','checked')):
+            current_policy = state.setdefault(key,{})
+            for name,value in patch.get('policy',{}).get(key,{}).items():
+                if value[stamp]>current_policy.get(name,{}).get(stamp,0):
+                    current_policy[name] = value
+        changes += accepted
+    return changes
+
+
+def export(root,state,today):
+    waiting = {row['id']:row for row in queue(state,today)}
+    base = inventory(state)
+    found = recovery.effective(state)
+    live = state.get('sources',{})
+    checked = state.get('source_recovery',{}).get('checks',{})
+    rows = []
+    for sid, source in base.items():
+        pending = waiting.get(sid,{})
+        check = checked.get(sid,{})
+        saved = found.get(sid,{})
+        primary = saved.get('primary_route') or {}
+        routine = live.get(sid,{})
+        tests = attempts(state,sid)
+        tasks = state.get('source_recovery',{}).get('v2',{}).get('tasks',{}).get(sid,{})
+        next_dates = [row['next_check'] for row in tasks.values() if row.get('next_check')
+                      and row.get('count',0)<4]
+        task = pending.get('task')
+        rows.append(dict(source_id=sid,name=source['source_name'],priority=source['priority'],
+                         url=next(iter(source.get('candidate_endpoints',[])),None),
+                         status=pending.get('status','WORKING'),previous_status=saved.get('current_status'),
+                         endpoint=primary.get('endpoint') or routine.get('verified_endpoint'),
+                         alternatives=saved.get('fallback_routes',[]),
+                         adapter=primary.get('adapter') or routine.get('method'),
+                         tested=tests,reason=(tests[-1]['result'] if tests else None),
+                         next_method=task[1] if task else None,
+                         last_checked=check.get('checked') or routine.get('checked') or saved.get('last_test'),
+                         next_check=min(next_dates,default=None),
+                         sample=primary.get('sample_material_url') or saved.get('sample_material_url'),
+                         teaser_evidence=primary.get('teaser_evidence') or saved.get('teaser_evidence'),
+                         owner_action=pending.get('owner_action')))
+    monitor.atomic(root/'lenr-recovery-v2.json',rows)
+    fields = list(rows[0])
+    table = [fields]
+    for row in rows:
+        values = [json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for v in row.values()]
+        table.append(["'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for v in values])
+    with (root/'lenr-recovery-v2.csv').open('w',newline='',encoding='utf-8-sig') as file:
+        csv.writer(file).writerows(table)
+    sources.write_xlsx(root/'lenr-recovery-v2.xlsx',[[str(v)[:32700] if v is not None else '' for v in row] for row in table])
+    owners = [('ID','Название','Адрес','Действие владельца')]
+    owners.extend((r['source_id'],r['name'],r['url'],r['owner_action']) for r in rows if r['owner_action'])
+    sources.write_xlsx(root/'lenr-recovery-owner.xlsx',owners)
+    return Counter(row['status'] for row in rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command',choices=('plan','scan','merge'))
+    parser.add_argument('state',type=Path)
+    parser.add_argument('files',type=Path)
+    parser.add_argument('--index')
+    parser.add_argument('--output',type=Path)
+    parser.add_argument('--batch',default='')
+    args = parser.parse_args()
+    today = datetime.now(timezone.utc).date().isoformat()
+    state = json.loads(args.state.read_text())
+    if not state.get('route_audit',{}).get('initial_fast_completed_at'):
+        raise ValueError('FAST_AUDIT_NOT_COMPLETED')
+    if args.command=='plan':
+        lanes = plan(state,today)
+        monitor.atomic(args.files,lanes)
+        print(json.dumps(list(lanes)))
+    elif args.command=='scan':
+        entries = json.loads(args.files.read_text())[args.index]
+        scan(args.state,entries,args.output,args.batch,today)
+    else:
+        patches = [json.loads(p.read_text()) for p in sorted(args.files.glob('*/patch.json'))]
+        print(json.dumps({'accepted':merge(state,patches),'patches':len(patches)}))
+        if patches:
+            monitor.atomic(args.state,state)
+
+
+if __name__=='__main__':
+    main()
