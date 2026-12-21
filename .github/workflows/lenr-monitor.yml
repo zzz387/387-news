@@ -26,11 +26,11 @@ jobs:
           from urllib.parse import urljoin,urlsplit
           from xml.etree import ElementTree
           import re
-          proof=state['metadata_evidence']['2443ad8c7844d4e52126bbd5']
-          targets={'EDITORIAL':'https://api.datacite.org/dois/10.5281%2Fzenodo.23042442'}
+          proof=state['metadata_evidence']['61964ef670f5726e056b7878']
+          targets={'EDITORIAL':proof['teaser_evidence_url']}
           def inspect(pair):
               sid,url=pair
-              public=network.Client()
+              public=network.Client(max_crawl_wait=45)
               public.restore_policy(state)
               try:
                   end,http,headers,body=public.get(url)
@@ -38,12 +38,10 @@ jobs:
                   return dict(id=sid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
               mime=headers.get('content-type','')
               if sid=='EDITORIAL':
-                  item=json.loads(body)['data']['attributes']
-                  abstract=next((x['description'] for x in item.get('descriptions',[]) if
-                                 x['descriptionType']=='Abstract'),None)
-                  return dict(id=sid,status=http,doi=item['doi'],url=item['url'],titles=item['titles'],
-                              creator=item['creators'][0]['name'],types=item['types'],
-                              excerpt=routes.parse.plain(abstract)[:700] if abstract else None)
+                  rows,_,_=routes.parse.parse(body,end,mime)
+                  item=next((x for x in rows if x['url']==proof['canonical_url'] and
+                             x['title']==proof['original_title'] and x['date']==proof['publication_date']),None)
+                  return dict(id=sid,status=http,excerpt=item['description'][:650] if item else None)
               if sid=='JS':
                   try:
                       root=ElementTree.fromstring(body)
