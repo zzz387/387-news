@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
     catalog=page.request.get(URL+'/lenr/data/sources.json').json()
     manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
-    assert manifest['total']>=261
+    assert manifest['total']>=262
     assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
     visit('/lenr/')
     assert page.locator('#source-panel').is_hidden()
@@ -80,6 +80,9 @@ with sync_playwright() as pw:
     new = next(row for row in rows if '/could-electrons-be-trapped-light-marc-fleury-' in row['url'])
     assert 'Флёри' in new['title_ru'] and len(new['teaser_ru'])>=250
     assert new['teaser_evidence_url']==new['url']
+    february=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/2026-02.json').json()
+    preprint=next(row for row in february if row['url']=='https://doi.org/10.31224/6438')
+    assert 'экранирования' in preprint['title_ru'] and len(preprint['teaser_ru'])>=250
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
