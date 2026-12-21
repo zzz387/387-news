@@ -538,3 +538,82 @@ class FastAuditTests(unittest.TestCase):
             resumed.restore_policy(saved)
             with self.assertRaisesRegex(network.FetchError,'CRAWL_DELAY'):
                 resumed._request(origin+'/',{})
+
+    def test_scoped_audit_preserves_original_results(self):
+        from scripts.lenr import fast_audit
+        state={'route_audit':dict(started_at='original',ids=['JOURNAL'],metadata_ids=[],
+                                 results={'JOURNAL':{'current_status':'DIRECT','endpoint':'https://example.org/'}},
+                                 metadata={},alternative_ids=[],alternative_results={},requests=0,
+                                 fast_completed_at='2026-12-20T01:00:00+00:00')}
+        scope=fast_audit.focus_plan({'JOURNAL':{'priority':'P2','canonical_domain':'example.org'}},'P2','new')
+        prior=state['route_audit']['results'].copy()
+        patch=dict(id='new',generation='original',ids=['JOURNAL'],metadata_ids=[],results={},
+                   metadata={},alternative_results={},focus={**scope,'results':{'JOURNAL':{
+                       'current_status':'BIBLIOGRAPHIC','endpoint':'https://index.example/works'}}},
+                   requests=2,policy={},planned_workers=1,workers=1,errors={},seconds=1)
+        self.assertTrue(fast_audit.merge(state,patch))
+        check=state['route_audit']
+        self.assertEqual(check['results'],prior)
+        self.assertEqual(fast_audit.effective(check)['JOURNAL']['current_status'],'BIBLIOGRAPHIC')
+        self.assertEqual(fast_audit.next_phase(check),'COMPLETE')
+
+    def test_approved_teaser_requires_identity_and_evidence_and_is_idempotent(self):
+        from scripts.lenr import enrichment
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import json
+        url='https://example.org/material'
+        day='2025-01-05'
+        draft=dict(queue_id='item',source='NC',url=url,original_title='Cold fusion study',
+                   title='Пример исследовательского материала',description='Утверждённое редактором описание. '*8,
+                   date=day,teaser_evidence_type='PUBLISHER_METADATA',teaser_evidence_url=url,
+                   tags=['Теоретические исследования'],relevance='A',type='Статья',annotation_origin='CODEX_GPT')
+        state=dict(items={},metadata_queue={'item':{'title':draft['original_title'],'url':url,'date':day}},
+                   metadata_evidence={'item':dict(status='EVIDENCE_READY',canonical_url=url,
+                    publication_date=day,original_title=draft['original_title'],teaser_evidence_url=url,
+                    teaser_evidence_type='PUBLISHER_METADATA')})
+        with TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            path=directory/'approved.json'
+            path.write_text(json.dumps({**draft,'teaser_evidence_url':'https://unrelated.example/'}))
+            with self.assertRaisesRegex(ValueError,'EVIDENCE_MISMATCH'):
+                enrichment.approved(state,directory)
+            path.write_text(json.dumps(draft))
+            self.assertEqual(enrichment.approved(state,directory),(1,2))
+            self.assertEqual(enrichment.approved(state,directory),(0,0))
+            self.assertEqual(len(state['items']),1)
+
+    def test_pdf_ocr_requires_actual_scanned_text_and_matching_title(self):
+        from scripts.lenr import routes
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        text='An experimental source report\n\nAbstract\n'+('Measurement controls were described. '*5)
+        with patch.object(routes.subprocess,'run',return_value=SimpleNamespace(stdout=b'')), \
+                patch.object(routes,'bounded_ocr',return_value=text) as ocr:
+            self.assertIsNone(routes.pdf_evidence(b'%PDF-fixture','An experimental source report'))
+            ocr.assert_not_called()
+            self.assertEqual(routes.pdf_evidence(b'%PDF-fixture','An experimental source report',ocr=True),
+                             'OPEN_PDF_OCR_ABSTRACT')
+            self.assertIsNone(routes.pdf_evidence(b'%PDF-fixture','Unrelated report title',ocr=True))
+
+    def test_paced_redirect_resumes_at_observed_target_in_next_batch(self):
+        from scripts.lenr import network
+        from unittest.mock import patch
+        client=network.Client()
+        original='https://example.org/'
+        selected='https://www.example.org/notice'
+        rules=network.RobotFileParser()
+        rules.parse(['User-agent: *','Allow: /','Crawl-delay: 60'])
+        client.robots={'https://example.org':rules,'https://www.example.org':rules}
+        with patch.object(client,'request',side_effect=[
+            (302,{'location':selected},b''),network.FetchError('CRAWL_DELAY')
+        ]), self.assertRaisesRegex(network.FetchError,'CRAWL_DELAY'):
+            client.get(original)
+        saved={}
+        client.save_policy(saved)
+        resumed=network.Client()
+        resumed.restore_policy(saved)
+        resumed.robots['https://www.example.org']=rules
+        with patch.object(resumed,'request',return_value=(200,{},b'page')) as transport:
+            self.assertEqual(resumed.get(original)[0],selected)
+            transport.assert_called_once_with(selected,{})

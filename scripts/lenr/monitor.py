@@ -238,6 +238,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
+    from .fast_audit import effective
+    audited_routes = effective(state.get('route_audit',{}))
     selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial)
     if source_id:
         selected = [source for source in sources if source['source_id']==source_id]
@@ -256,11 +258,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             endpoints.insert(0,source['api_url'])
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
-        audit = state.get('route_audit',{})
-        route = audit.get('results',{}).get(sid,{})
-        alternate = audit.get('alternative_results',{}).get(sid,{})
-        if alternate.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
-            route = alternate
+        route = audited_routes.get(sid,{})
         if route.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
             endpoints[:0] = [entry['endpoint'] for entry in
                              [route['primary_route'],*route.get('fallback_routes',[])]]

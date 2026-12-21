@@ -292,6 +292,8 @@ def render(root, state):
                 ('Подтверждён постоянный маршрут', f"{100*totals['routes_confirmed']/max(1,total):.1f}%"),
                 ('Готовый русский тизер среди опубликованных', f"{ready} из {len(items)} · {100*ready/max(1,len(items)):.1f}%"),
                 ('Ожидают обогащения', len(state.get('metadata_queue',{}))),
+                ('Из них с подтверждённым основанием', totals['evidence_ready_pending']),
+                ('Целевая переквалификация', f"{totals['focus_checked']} из {totals['focus_total']}" if totals['focus_total'] else None),
                 ('Работали в последнем пакете', last['workers']),
                 ('Скорость пакета, заданий/мин', round(rate,1)),
                 ('Следующее окно UTC', '07, 22, 37, 52 минуты часа' if totals['mode']=='FAST_AUDIT' else 'Штатное расписание'),

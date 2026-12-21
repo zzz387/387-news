@@ -4,6 +4,8 @@ from collections import Counter
 import csv
 from datetime import datetime, timedelta, timezone
 import json
+from math import ceil
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -186,24 +188,46 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
     return result
 
 
-def pdf_evidence(body, title):
-    """Recognize a visible abstract on the first two pages, never infer from a title."""
-    if not body.startswith(b'%PDF-'):
-        return False
+def bounded_ocr(body):
+    """Render only page one from the already downloaded, validated PDF."""
     try:
-        # Poppler accepts bytes on stdin and returns bounded first-page text.
-        result = subprocess.run(['pdftotext','-f','1','-l','2','-enc','UTF-8','-','-'],
-                                input=body,capture_output=True,timeout=6,check=True)
+        page = subprocess.run(['pdftoppm','-f','1','-l','1','-scale-to','1600','-png','-singlefile'],
+                              input=body,capture_output=True,timeout=6,check=True)
+        if not page.stdout.startswith(b'\x89PNG') or len(page.stdout)>6_000_000:
+            return ''
+        text = subprocess.run(['tesseract','stdin','stdout','-l','eng'],
+                              input=page.stdout,capture_output=True,timeout=8,check=True,
+                              env={**os.environ,'OMP_THREAD_LIMIT':'1'})
     except (OSError,subprocess.SubprocessError):
-        return False
-    text = result.stdout[:100_000].decode('utf-8','replace')
+        return ''
+    return text.stdout[:100_000].decode('utf-8','replace')
+
+
+def abstract_matches(text, title):
     abstract = re.search(r'(?im)^\s*(?:abstract|аннотация)\s*[:.—-]?\s*(.{100,2000}?)(?=\n\s*\n|\Z)',
                          text,re.S)
     tokens = re.findall(r'\w+',monitor.normal(title))[:10]
     return bool(abstract and len(tokens)>=3 and ' '.join(tokens) in ' '.join(re.findall(r'\w+',monitor.normal(text))))
 
 
-def metadata_evidence(record, client, today):
+def pdf_evidence(body, title, *, ocr=False):
+    """Require a visible abstract and a title match before accepting a PDF."""
+    if not body.startswith(b'%PDF-'):
+        return None
+    try:
+        result = subprocess.run(['pdftotext','-f','1','-l','2','-enc','UTF-8','-','-'],
+                                input=body,capture_output=True,timeout=6,check=True)
+    except (OSError,subprocess.SubprocessError):
+        return None
+    text = result.stdout[:100_000].decode('utf-8','replace')
+    if abstract_matches(text,title):
+        return 'OPEN_PDF_ABSTRACT'
+    if ocr and not text.strip() and abstract_matches(bounded_ocr(body),title):
+        return 'OPEN_PDF_OCR_ABSTRACT'
+    return None
+
+
+def metadata_evidence(record, client, today, *, ocr=False):
     loc = record.get('url')
     doi = record.get('doi')
     providers = []
@@ -219,8 +243,12 @@ def metadata_evidence(record, client, today):
             end, _, headers, body = client.get(endpoint)
             mime = headers.get('content-type','')
             if mime.split(';')[0].lower()=='application/pdf':
-                if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today) and pdf_evidence(body, record['title']):
-                    return dict(teaser_evidence_type='OPEN_PDF_ABSTRACT',teaser_evidence_url=sources.safe_url(end),
+                if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today):
+                    basis = pdf_evidence(body,record['title'],ocr=ocr)
+                else:
+                    basis = None
+                if basis:
+                    return dict(teaser_evidence_type=basis,teaser_evidence_url=sources.safe_url(end),
                                 original_title=record['title'],publication_date=record['date'],
                                 canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY')
                 continue
@@ -324,8 +352,13 @@ def export(root, state):
         audited = [batch for batch in audit['fast_batches'][-4:] if batch.get('counts',{}).get('results')]
         first_per_batch = (sum(batch['counts']['results'] for batch in audited)/len(audited)) if audited else 0
         remaining = totals['sources_total']-totals['sources_accounted']
-        totals.update(by_status=dict(Counter(row['current_status'] for row in effective_routes.values())),
-                      forecast_first_minutes=round(15*remaining/first_per_batch) if first_per_batch and remaining else None,
+        from .enrichment import evidence_for
+        queue = state.get('metadata_queue',{})
+        focus = audit.get('focus',{})
+        totals.update(evidence_ready_pending=sum(evidence_for(state,uid).get('status')=='EVIDENCE_READY' for uid in queue),
+                      focus_total=len(focus.get('ids',[])),focus_checked=len(focus.get('results',{})),
+                      by_status=dict(Counter(row['current_status'] for row in effective_routes.values())),
+                      forecast_first_minutes=15*ceil(remaining/first_per_batch) if first_per_batch and remaining else None,
                       stalled=len(audit['fast_batches'])>=3 and not any(batch['progress'] for batch in audit['fast_batches'][-3:]),
                       mode='NORMAL_MONITORING' if audit.get('fast_completed_at') else 'FAST_AUDIT',
                       phase=next_phase(audit),last_batch=last,

@@ -2,6 +2,10 @@ name: 387 News — LENR route audit
 
 on:
   workflow_dispatch:
+    inputs:
+      source_group:
+        description: Optional existing source ID, domain, P1/P2/P3 or RESERVE to requalify
+        type: string
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -27,6 +31,7 @@ jobs:
         env:
           REQUESTED: ${{ github.event_name == 'workflow_dispatch' }}
           BATCH: ${{ github.run_id }}
+          FOCUS: ${{ inputs.source_group }}
         run: |
           set -euo pipefail
           source scripts/lenr/git-retry.sh
@@ -34,6 +39,7 @@ jobs:
           git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-state.json"
           args=()
           [[ "$REQUESTED" != true ]] || args+=(--requested)
+          [[ -z "$FOCUS" ]] || args+=(--focus "$FOCUS")
           python -m scripts.lenr.fast_audit collect "$RUNNER_TEMP/lenr-state.json" "$RUNNER_TEMP/lenr-audit-patch.json" --batch-id "$BATCH" "${args[@]}"
       - name: Check for completed tasks
         id: checkpoint
