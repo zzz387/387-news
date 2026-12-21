@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python -m pip install beautifulsoup4
       - run: |
           git fetch --no-tags --depth=1 origin refs/heads/lenr-data
           git show FETCH_HEAD:state.json > "$RUNNER_TEMP/queue.json"
@@ -20,8 +21,46 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          endpoint='https://www.osti.gov/api/v1/records?search=machine+learning&rows=25'
-          _,http,records,_,_=routes.read(client,endpoint)
-          dates=[item['date'] for item in records if item.get('date')]
-          print(json.dumps(dict(endpoint=endpoint,http=http,dated=len(dates),latest=max(dates,default=None))),flush=True)
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urljoin,urlsplit
+          from xml.etree import ElementTree
+          import re
+          targets={'HYL':'https://hylenr.com/spotlight','BE':'https://brillouinenergy.com/news',
+                   'BASIS':'https://basis-foundation.ru/news/contests','NTI':'https://nti.fund/about/news/',
+                   'JS':'https://api.jstage.jst.go.jp/searchapi/do?service=3&article=cold+fusion&count=5'}
+          def inspect(pair):
+              sid,url=pair
+              public=network.Client()
+              public.restore_policy(state)
+              try:
+                  end,http,headers,body=public.get(url)
+              except (OSError,network.FetchError) as exc:
+                  return dict(id=sid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
+              mime=headers.get('content-type','')
+              if sid=='JS':
+                  try:
+                      root=ElementTree.fromstring(body)
+                      local=lambda n:n.tag.rsplit('}',1)[-1]
+                      entry=next((x for x in root.iter() if local(x)=='entry'),None)
+                      return dict(id=sid,mime=mime,root=local(root),tags=[local(n) for n in list(root)[:15]],
+                                  parts=[(local(n),n.get('rel'),(n.text or '')[:100]) for n in list(entry)[:26]] if entry is not None else [])
+                  except ElementTree.ParseError:
+                      return dict(id=sid,mime=mime,xml=False)
+              soup=BeautifulSoup(routes.parse.decode(body,mime),'html.parser')
+              paths=[]
+              for a in soup.select('a[href]'):
+                  loc=urljoin(end,a['href'])
+                  if loc==end or not re.search(r'/news/[^/]+|spotlight|ELEMENT_ID=|\.pdf',loc,re.I):
+                      continue
+                  summary=[]
+                  for ancestor in list(a.parents)[:3]:
+                      summary.append((ancestor.name,ancestor.get('class'),ancestor.get_text(' ',strip=True)[:240]))
+                  paths.append((loc,a.get_text(' ',strip=True)[:100],summary))
+              return dict(id=sid,http=http,mime=mime,bytes=len(body),time=[str(v)[:190] for v in soup.select('time')[:4]],
+                          scripts=[(v.get('id'),v.get('type')) for v in soup.select('script[id],script[type]')[:9]],
+                          examples=paths[:12])
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for result in pool.map(inspect,targets.items()):
+                  print('STRUCTURE '+json.dumps(result,ensure_ascii=False),flush=True)
           PY
