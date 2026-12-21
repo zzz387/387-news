@@ -80,6 +80,19 @@ class LenrTests(unittest.TestCase):
             self.assertEqual(first['metadata_queue'],second['metadata_queue'])
             self.assertEqual(client.requests,1)
 
+    def test_renewable_audit_route_enables_previously_manual_source(self):
+        rows=[dict(source_id='one',name='Rated source',url='https://example.org/',stage='MANUAL')]
+        with tempfile.TemporaryDirectory() as temp,patch.object(monitor,'source_rows',return_value=rows):
+            path=Path(temp)/'state.json'
+            verified=dict(current_status='DIRECT',primary_route=dict(endpoint='https://example.org/feed'))
+            path.write_text(json.dumps(dict(items={},sources={},channels={},cycles=[],
+                route_audit=dict(results={'one':verified}))))
+            client=Fixture()
+            state=monitor.collect(path,client,datetime(2026,12,16,tzinfo=timezone.utc),source_id='one')
+            self.assertEqual(state['sources']['one']['verified_endpoint'],'https://example.org/feed')
+            self.assertTrue(state['sources']['one']['active'])
+            self.assertFalse(state['items'])
+
     def test_public_projection_and_packaging(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)/'root';root.mkdir()

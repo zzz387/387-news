@@ -1,0 +1,24 @@
+{
+  "queue_id": "cdc5ebcf74484fca4f73f6f6",
+  "source": "ZEN",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23933871",
+  "original_title": "Cold Fusion in Metal Hydrides: Mechanism Identification, Finite-Control Bounds, and Energy Closure",
+  "title": "Модель для различения причин роста выхода продуктов синтеза в гидридах металлов",
+  "description": "Препринт предлагает математическую модель для интерпретации выхода продуктов синтеза в гидридах металлов. Автор показывает, что рост зарегистрированного выхода может отражать изменение распределения дейтерия в материале, вероятности реакции или обоих факторов. Модель описывает, как различать эти объяснения при анализе экспериментов.",
+  "date": "2026-11-04",
+  "tags": [
+    "Теоретические исследования",
+    "Материалы и диагностика"
+  ],
+  "relevance": "A",
+  "type": "Препринт",
+  "language": "en",
+  "doi": "10.5281/zenodo.23933871",
+  "discovery_source": "OA",
+  "discovery_method": "BIBLIOGRAPHIC",
+  "teaser_evidence_type": "BIBLIOGRAPHIC_ABSTRACT",
+  "teaser_evidence_url": "https://api.datacite.org/dois?query=doi%3A10.5281%2Fzenodo.23933871",
+  "last_verified": "2026-12-21",
+  "confidence": "AUTHOR_ABSTRACT",
+  "annotation_origin": "CODEX_GPT"
+}

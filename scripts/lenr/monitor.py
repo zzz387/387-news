@@ -194,9 +194,10 @@ def keys(item):
 def queue_for_review(state, item, identifier, pending_aliases, keys, today):
     queue = state.setdefault('metadata_queue',{})
     uid = next((pending_aliases[key] for key in keys if key in pending_aliases),identifier)
-    fields = ('source','date','url','title','doi','discovery_source','discovery_method',
+    fields = ('source','date','url','title','original_title','doi','discovery_source','discovery_method',
               'discovery_endpoint','country','language','relevance','tags','type','grant',
-              'funding_scope','deadline','status','historical','origin','detected')
+              'funding_scope','funding_kind','amount','currency','ano','deadline','status',
+              'historical','origin','detected')
     record = queue.setdefault(uid,{'id':uid})
     for key in fields:
         if item.get(key) is not None:
@@ -231,7 +232,7 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
             first.append(source)
         elif checked < today and (status.get('retry') or '') <= today:
             retries.append(source)
-    priority = lambda row: (row.get('priority') not in ('P1', 'P2'), row.get('priority') != 'P1',
+    priority = lambda row: (not row.get('audited_channel'), row.get('priority') not in ('P1', 'P2'), row.get('priority') != 'P1',
                             not row.get('funding_channel'), row['source_id'])
     first.sort(key=priority)
     active.sort(key=lambda row: (statuses[row['source_id']].get('checked') or '', *priority(row)))
@@ -274,8 +275,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     registered_hosts = {urlsplit(s.get('url') or '').hostname for s in sources}
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
-    from .fast_audit import effective
-    audited_routes = effective(state.get('route_audit',{}))
+    from .fast_audit import SUCCESS, effective
+    audited_routes = {sid:route for sid,route in effective(state.get('route_audit',{})).items()
+                      if route.get('current_status') in SUCCESS and route.get('primary_route')}
+    sources = [{**source,'audited_channel':True,
+                'stage':'QUALIFY' if source.get('stage')=='MANUAL' else source.get('stage')}
+               if source['source_id'] in audited_routes else source for source in sources]
     selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial)
     if source_id:
         selected = [source for source in sources if source['source_id']==source_id]
@@ -294,8 +299,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             endpoints.insert(0,source['api_url'])
         if sid=='RSF':
             endpoints.insert(0,source['funding_endpoint'])
-        route = audited_routes.get(sid,{})
-        if route.get('current_status') in ('DIRECT','BIBLIOGRAPHIC'):
+        route = audited_routes.get(sid)
+        if route:
             endpoints[:0] = [entry['endpoint'] for entry in
                              [route['primary_route'],*route.get('fallback_routes',[])]]
         if status.get('verified_endpoint') and status.get('method') in ('API','RSS') and sid!='RSF':

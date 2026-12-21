@@ -191,7 +191,6 @@ def process(item, source, data, state, aliases, pending_aliases, report, today):
     mon.queue_for_review(state,item,identifier,pending_aliases,keys,today)
 
 
-
 def financing_record(item, url, data, body):
     """Match an issuer release against the separately curated funding register."""
     for entry in data['funding']:
@@ -207,7 +206,8 @@ def financing_record(item, url, data, body):
             continue
         # The registry is evidence for the stated amount; preserve attribution.
         label=format(amount,',').replace(',',' ')
-        item.update(title=f"{actor} объявила о частном раунде финансирования",
+        item.update(original_title=item['title'],
+                    title=f"{actor} объявила о частном раунде финансирования",
                     description=f"По сообщению {actor}, компания объявила о частном раунде финансирования на {label} {names[currency]}.",
                     funding_kind='Частный раунд',amount=amount,currency=currency,
                     annotation='RUSSIAN_ATTRIBUTED',ano='не применимо')
