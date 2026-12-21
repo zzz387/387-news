@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: Optional single source ID to verify without reopening other tasks
+        description: Optional comma-separated list of up to eight source IDs
         type: string
       followup:
         description: Bounded continuation dispatched by the preceding batch

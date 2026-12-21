@@ -1,9 +1,11 @@
 """Small normal-mode evidence batches and publication of reviewed annotations."""
 import argparse
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 import time
 
 from . import import_records, monitor, network, routes
@@ -19,6 +21,23 @@ def evidence_for(state, uid):
     if audit.get('status')=='EVIDENCE_READY':
         return audit
     return max((normal,audit),key=lambda row:row.get('last_verified',''))
+
+
+def queue_summary(state):
+    known = {key for article in state.get('items',{}).values() for key in monitor.keys(article)}
+    totals = Counter()
+    for uid, item in state.get('metadata_queue',{}).items():
+        if known.intersection(monitor.keys(item)):
+            totals['ALREADY_PUBLISHED'] += 1
+        elif evidence_for(state,uid).get('status')=='EVIDENCE_READY':
+            totals['EDITORIAL_REVIEW'] += 1
+        elif urlsplit(item['url']).path.lower().endswith('.pdf'):
+            totals['PDF_TEXT_OR_OCR'] += 1
+        elif item.get('doi'):
+            totals['ABSTRACT_LOOKUP'] += 1
+        else:
+            totals['ALTERNATIVE_EVIDENCE'] += 1
+    return totals
 
 
 def poll(state, *, client=None, seconds=45, limit=12, today=None):

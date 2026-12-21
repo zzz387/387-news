@@ -307,6 +307,16 @@ def render(root, state):
         recovery = source_recovery.reporting(root/'adm',state)
         from . import recovery_pipeline
         totals = recovery_pipeline.export(root/'adm',state,today)
+        from .enrichment import queue_summary
+        remaining_evidence = queue_summary(state)
+        body += '<h2>Очередь подготовки тизеров</h2>'
+        body += table(['Следующий шаг','Материалы'],[
+            (label,remaining_evidence.get(key,0)) for key,label in (
+                ('EDITORIAL_REVIEW','Редакционная проверка'),
+                ('ABSTRACT_LOOKUP','Поиск аннотации по DOI'),
+                ('PDF_TEXT_OR_OCR','Извлечение текста PDF или OCR'),
+                ('ALTERNATIVE_EVIDENCE','Поиск альтернативного источника'),
+                ('ALREADY_PUBLISHED','Совпадение с архивом'))])
         body += '<h2>SOURCE_RECOVERY 2.0</h2>'
         body += table(['Состояние очереди','Источники'],[
             (label,totals.get(key,0)) for key,label in (

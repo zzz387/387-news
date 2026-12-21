@@ -276,7 +276,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     reference_hosts = {r['host_group'] for r in data['reference_hosts']}
     added = 0
     from .fast_audit import SUCCESS
-    from .source_recovery import effective, official_links, scope
+    from .source_recovery import effective, nti_details, official_links, scope
     audited_routes = {sid:route for sid,route in effective(state).items()
                       if route.get('current_status') in SUCCESS and route.get('primary_route')}
     sources = [{**source,'audited_channel':True,
@@ -336,10 +336,12 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 if recipe:
                     if directory.host(end)!=directory.host(candidate):
                         continue
-                    if http==200 and kind=='HTML' and recipe['scope']=='official':
+                    if http==200 and kind=='HTML' and recipe['scope']=='official' and not recipe.get('parser'):
                         children = official_links(body,end,meta.get('content-type',''),recipe)
                         scoped.update((child,recipe) for child in children)
-                    rows = [item for item in rows if scope(item,recipe)]
+                    rows = [item.copy() for item in rows if scope(item,recipe)]
+                    if recipe.get('parser')=='nti-news-card-v1':
+                        nti_details(rows,client,data,source,clock+maximum_seconds)
                 metrics['parsed'] += len(rows)
                 valid = []
                 for item in rows:
@@ -368,6 +370,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     error='INVALID_DATE_OR_LINK'
                 if valid and (any(relevance(i,data,sid) for i in valid) or
                               any(grant_candidate(i,source) for i in valid) or scoped_catalogue
+                              or (recipe and recipe.get('parser') and kind=='HTML' and candidate==recipe['endpoint']
+                                  and any(item.get('catalogue_adapter')==recipe['parser'] for item in valid))
                               or status.get('active') and kind in ('RSS','API') and candidate==status.get('verified_endpoint')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),
@@ -377,8 +381,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                         item.update(discovery_method=kind,discovery_endpoint=evidence_url,
                                     original_title=item['title'],last_verified=today)
                         if item.get('description'):
+                            from_list = item.get('catalogue_adapter')=='brillouin-card-v1'
                             item.update(teaser_evidence_type={'RSS':'FEED_DESCRIPTION','API':'API_ABSTRACT'}.get(kind,'PUBLISHER_METADATA'),
-                                        teaser_evidence_url=evidence_url if kind in ('RSS','API') else item['url'])
+                                        teaser_evidence_url=evidence_url if from_list or kind in ('RSS','API') else item['url'])
                     found.extend(valid)
                     method = kind
                     verified_endpoint = candidate

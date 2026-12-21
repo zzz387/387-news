@@ -287,13 +287,20 @@ def parse(body, base, content_type, *, historical=False):
                 if key=='link' and n.get('rel','alternate')!='alternate':
                     continue
                 fields.setdefault(key,n.get('href') or ''.join(n.itertext()))
-            location = urljoin(base,fields.get('link',''))
+            jstage = urlsplit(base).hostname=='api.jstage.jst.go.jp'
+            location = urljoin(base,fields.get('link') or (fields.get('id','') if jstage else ''))
             if urlsplit(base).hostname=='export.arxiv.org' and location.startswith('http://arxiv.org/abs/'):
                 location='https://'+location[len('http://'):]
             out.append(record(fields.get('title'),location,
-                         fields.get('published') or fields.get('pubDate') or fields.get('publicationDate') or fields.get('date'),
-                         fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id')))
+                         fields.get('published') or fields.get('pubDate') or fields.get('publicationDate') or fields.get('date')
+                         or (fields.get('pubyear') if jstage else None),
+                         fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id'),
+                         **({'doi':fields.get('doi'),'catalogue_adapter':'jstage-search-atom-v1'} if jstage else {})))
         return out,[],'RSS'
+    from .catalogue_cards import reader
+    cards = reader(base,body,content_type)
+    if cards is not None:
+        return *cards,'HTML'
     doc = Document()
     doc.feed(decode(body,content_type))
     out = []

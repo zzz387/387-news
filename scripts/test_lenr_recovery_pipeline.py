@@ -17,6 +17,8 @@ class RecoveryPipelineTests(unittest.TestCase):
         with patch.object(pipeline,'inventory',return_value=rows),patch.object(
                 pipeline.recovery,'plans',return_value={'restricted':restricted}):
             lanes = pipeline.plan(state,'2026-12-21')
+            subset = pipeline.plan(state,'2026-12-21','1, 2')
+            self.assertEqual({row['id'] for entries in subset.values() for row in entries},{'1','2'})
             self.assertIn('OWNER_ACTION',{r['status'] for r in pipeline.queue(state,'2026-12-21')})
         union = set()
         for lane in lanes.values():
