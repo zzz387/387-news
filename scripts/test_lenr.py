@@ -93,6 +93,20 @@ class LenrTests(unittest.TestCase):
             self.assertTrue(state['sources']['one']['active'])
             self.assertFalse(state['items'])
 
+    def test_emergency_page_has_only_download_links_in_the_recovered_snapshot(self):
+        body = ('<a href="/adm/lenr-coverage.json">Coverage</a> · '
+                '<a href="/adm/lenr-recovery-v2.xlsx" download>Recovery</a> · '
+                '<a href="/lenr/">LENR</a>')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root/'adm').mkdir()
+            (root/'adm/lenr-coverage.json').touch()
+            result = publish.available_diagnostic_downloads(body,root)
+        self.assertIn('href="/adm/lenr-coverage.json"',result)
+        self.assertIn('href="/lenr/"',result)
+        self.assertIn('Recovery',result)
+        self.assertNotIn('lenr-recovery-v2.xlsx',result)
+
     def test_public_projection_and_packaging(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)/'root';root.mkdir()
