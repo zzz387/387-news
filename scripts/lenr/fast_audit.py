@@ -221,7 +221,7 @@ def merge(state, patch):
     if any(batch['id']==patch['id'] for batch in batches):
         return False
     check.setdefault('alternative_results',{})
-    changes = 0
+    counts = Counter()
     for section in ('results','metadata','alternative_results'):
         for key,row in patch[section].items():
             if key in check[section]:
@@ -229,7 +229,7 @@ def merge(state, patch):
             if section=='metadata' and key not in state.get('metadata_queue',{}):
                 row = {'status':'RESOLVED'}
             check[section][key] = row
-            changes += 1
+            counts[section] += 1
     if all(sid in check['results'] for sid in check['ids']) and 'alternative_ids' not in check:
         check['alternative_ids'] = [sid for sid in check['ids'] if check['results'][sid]['current_status'] not in FINAL]
     # Promote only tested, independent reserve channels. Existing IDs and
@@ -249,7 +249,7 @@ def merge(state, patch):
     check['requests'] += patch['requests']
     moment = now()
     batches.append({k:patch[k] for k in ('id','workers','planned_workers','seconds','requests','errors')}
-                   | {'progress':changes,'saved_at':moment.isoformat()})
+                   | {'progress':sum(counts.values()),'counts':dict(counts),'saved_at':moment.isoformat()})
     phase = next_phase(check)
     if phase=='COMPLETE':
         check['fast_completed_at'] = moment.isoformat()

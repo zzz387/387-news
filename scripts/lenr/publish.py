@@ -285,6 +285,8 @@ def render(root, state):
             body += table(['Показатель','Значение'],[
                 ('Режим', totals['mode']), ('Этап', totals['phase']),
                 ('Первый этап', f"{checked} из {total}"),
+                ('Оценка до окончания первого этапа, минут', totals['forecast_first_minutes']),
+                ('Контроль прогресса', 'Три пакета без результата · повтор по расписанию' if totals['stalled'] else 'Продолжается по контрольной точке'),
                 ('Второй этап', f"{totals['alternatives_checked']} из {totals['alternatives_total']}"),
                 ('Проверены по сети', f"{100*totals['sources_tested']/max(1,total):.1f}%"),
                 ('Подтверждён постоянный маршрут', f"{100*totals['routes_confirmed']/max(1,total):.1f}%"),

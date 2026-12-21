@@ -311,7 +311,13 @@ def export(root, state):
     if audit and audit.get('fast_batches'):
         last = audit['fast_batches'][-1]
         totals = report['progress']
-        totals.update(mode='NORMAL_MONITORING' if audit.get('fast_completed_at') else 'FAST_AUDIT',
+        audited = [batch for batch in audit['fast_batches'][-4:] if batch.get('counts',{}).get('results')]
+        first_per_batch = (sum(batch['counts']['results'] for batch in audited)/len(audited)) if audited else 0
+        remaining = totals['sources_total']-totals['sources_accounted']
+        totals.update(by_status=dict(Counter(row['current_status'] for row in effective_routes.values())),
+                      forecast_first_minutes=round(15*remaining/first_per_batch) if first_per_batch and remaining else None,
+                      stalled=len(audit['fast_batches'])>=3 and not any(batch['progress'] for batch in audit['fast_batches'][-3:]),
+                      mode='NORMAL_MONITORING' if audit.get('fast_completed_at') else 'FAST_AUDIT',
                       phase=next_phase(audit),last_batch=last,
                       alternatives_total=len(audit.get('alternative_ids',[])),
                       alternatives_checked=len(audit.get('alternative_results',{})),

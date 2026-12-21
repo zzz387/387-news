@@ -451,3 +451,24 @@ class FastAuditTests(unittest.TestCase):
             first.result(1)
             same.result(1)
         self.assertTrue(second.is_set())
+
+    def test_worker_failure_keeps_successful_checkpoint(self):
+        from scripts.lenr import fast_audit
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        rows={key:dict(canonical_domain=f'{key}.example',candidate_endpoints=[f'https://{key}.example/'])
+              for key in ('one','two','three','four')}
+        def audit(key,*args):
+            if key=='two':
+                raise ValueError('simulated parser failure')
+            return {'current_status':'DIRECT','test_evidence':[{'result':'RELEVANT_SAMPLE'}]}
+        with TemporaryDirectory() as tmp, patch.object(fast_audit.routes,'inventory',return_value=rows), \
+                patch.object(fast_audit.routes,'audit_source',side_effect=audit):
+            path=Path(tmp)/'partial.json'
+            outcome=fast_audit.collect({'metadata_queue':{}},path,'proof',requested=True)
+            self.assertEqual(outcome['workers'],4)
+            self.assertEqual(len(outcome['results']),3)
+            self.assertEqual(outcome['errors'],{'ValueError':1})
+            self.assertNotIn('two',outcome['results'])
+            self.assertTrue(path.is_file())
