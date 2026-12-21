@@ -34,6 +34,8 @@ def seed(data, state):
         rows[sid] = dict(source_name=source['name'], canonical_domain=domain,
                          alternative_domains=sorted({sources.host(x) for x in source.get('historic_site_aliases', [])
                                                      if sources.host(x) and sources.host(x)!=domain}),
+                         official_domains=sorted({host for value in (source.get('endpoint'),source.get('news_url'))
+                                                  if (host:=sources.host(value))}),
                          source_type=source.get('source_type') or source.get('category'),
                          priority=source.get('priority') or 'P3', stage=source.get('stage'),
                          relevant_topics=source.get('specialization') or source.get('filter_query'),
@@ -119,6 +121,10 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
         try:
             end, http, found, children, adapter = read(client,safe)
             valid = [item for item in found if candidate(item,today)]
+            canonical = row.get('canonical_domain')
+            if canonical and method_for(end)=='DIRECT':
+                verified_domains = {canonical,*row.get('alternative_domains',[]),*row.get('official_domains',[])}
+                valid = [item for item in valid if sources.host(item['url']) in verified_domains]
             related = [item for item in valid if monitor.relevance(item,data,sid) or monitor.grant_candidate(item,source)]
             tests.append(dict(endpoint=safe,final_url=sources.safe_url(end),adapter=adapter,http=http,dated=len(valid),relevant=len(related),
                               result='RELEVANT_SAMPLE' if related else 'DATED_METADATA' if valid else 'NO_PUBLICATION_METADATA'))
@@ -333,6 +339,37 @@ def progress(check):
                 completed_at=check.get('completed_at'))
 
 
+def review_task(row, result, followup):
+    status = result['current_status']
+    if status in ('DIRECT','BIBLIOGRAPHIC') or status in ('DUPLICATE_DOMAIN','REMOVED_FROM_REGISTRY'):
+        return None
+    deferred = ('TIMEOUT','TimeoutError','gaierror','HTTP_429','HTTP_503','CRAWL_DELAY','TLS_ERROR')
+    tests = followup.get('test_evidence') or result.get('test_evidence') or []
+    limited = status=='ACCESS_RESTRICTED' or any(test['result'].startswith(('ROBOTS_', 'HTTP_401','HTTP_403')) for test in tests)
+    schedule = 30
+    if limited:
+        note = 'Проверить условия доступа к указанному адресу. Для автоматического сбора нужен официально разрешённый RSS, API или согласие владельца источника.'
+    elif status=='NO_REGISTERED_URL':
+        note = 'Установить официальный адрес источника и документировать его связь с названием в реестре.'
+    elif status=='HISTORICAL_ONLY':
+        schedule = 90
+        note = 'Проверить дату последней записи на архивном адресе и наличие официального нового раздела.'
+    elif tests and all(test['result'] in deferred for test in tests):
+        schedule = 7
+        note = 'Повторить проверку в новом окне с учётом Retry-After и crawl delay.'
+    elif status=='MATERIAL_ONLY':
+        note = 'Проверить раздел публикаций первоисточника. Датированный отдельный материал найден, поток пока не подтверждён.'
+    else:
+        note = (followup.get('manual_task') or result.get('manual_task') or {}).get(
+            'instruction','Проверить официальный раздел публикаций, его новые записи и разрешённые каналы обновления.')
+    checked = followup.get('last_test') or result.get('last_test')
+    due = (datetime.fromisoformat(checked)+timedelta(days=schedule)).date().isoformat() if checked else None
+    loc = (followup.get('manual_task') or result.get('manual_task') or {}).get('url')
+    if not loc:
+        loc = next((v for v in row.get('candidate_endpoints',[]) if v),None)
+    return dict(url=loc,interval_days=schedule,next_review=due,instruction=note)
+
+
 def export(root, state):
     rows = inventory(monitor.registry(),state)
     audit = state.get('route_audit')
@@ -344,6 +381,11 @@ def export(root, state):
             alternative = audit.get('alternative_results',{}).get(sid)
             if alternative:
                 rows[sid]['alternative_check'] = alternative
+            reviewed = review_task(rows[sid],result,alternative or {})
+            if reviewed:
+                rows[sid]['manual_task'] = reviewed
+            rows[sid]['monitoring_mode'] = (result.get('adapter') if result['current_status']=='DIRECT'
+                                            and result.get('adapter') in ('RSS','API') else result['current_status'])
     root.mkdir(exist_ok=True,parents=True)
     report = dict(progress=progress(audit) if audit else None,sources=rows)
     if audit and audit.get('fast_batches'):

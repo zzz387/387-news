@@ -112,6 +112,14 @@ def normal(text):
 
 def relevance(item, data, sid=None):
     text = normal(item['title']+' '+item['description'])
+    path = urlsplit(item.get('url') or '').path.casefold()
+    if sid=='MC' and '/mike-mckubre-archive/' not in path and not any(
+            re.search(r'\b(?:mike|michael(?: c\.?)?) mckubre\b',author,re.I) for author in item.get('authors',[])):
+        return None
+    if sid=='ANT' and directory.host(item.get('url'))!='anthropoceneinstitute.com':
+        return None
+    if sid=='JMT' and not (re.search(r'/jcfmtg(?:-en)?/',path) or re.search(r'\bjcf[ -]?\d+',text)):
+        return None
     # The host publishes events for multiple independent conference series.
     if sid=='IWA' and not re.search(r'\biwahlm\b|workshop on anomalies in hydrogen[- ]loaded metals',text):
         return None
