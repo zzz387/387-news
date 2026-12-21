@@ -52,6 +52,17 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(recovery.effective(saved)['NAT']['current_status'],'BIBLIOGRAPHIC')
             self.assertEqual({key:saved[key] for key in original},original)
 
+    def test_activity_control_reuses_a_proved_older_subject_sample(self):
+        plan = dict(scope='issn',identity='1476-4687',
+                    endpoint='https://api.crossref.org/journals/1476-4687/works?rows=5',
+                    activity_endpoint='https://api.crossref.org/journals/1476-4687/works?rows=1')
+        old = dict(endpoint=plan['endpoint'],scope='issn',identity='1476-4687',adapter='API',
+                   method='BIBLIOGRAPHIC',sample_material_date='1989-01-01')
+        test, proof = recovery.confirm_activity(plan,old,Fixture('1476-4687'),'2026-12-21',float('inf'))
+        self.assertEqual(test['result'],'ACTIVE_CATALOGUE')
+        self.assertEqual(proof['sample_material_date'],'1989-01-01')
+        self.assertEqual(proof['activity_record_date'],'2026-12-16')
+
     def test_project_award_and_direct_publisher_scope_are_exact(self):
         self.assertFalse(recovery.scope({'awards':['19519740']},{'scope':'award','identity':'951974'}))
         official = {'scope':'official','identity':'example.org','article_path':r'/articles/[^/]+$'}
