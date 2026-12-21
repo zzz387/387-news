@@ -76,6 +76,11 @@
         "endpoint": "https://api.jstage.jst.go.jp/searchapi/do?service=3&keyword=%E5%B8%B8%E6%B8%A9%E6%A0%B8%E8%9E%8D%E5%90%88&count=25",
         "scope": "platform",
         "identity": "jstage.jst.go.jp"
+      },
+      {
+        "endpoint": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=cold+fusion&count=25",
+        "scope": "platform",
+        "identity": "jstage.jst.go.jp"
       }
     ],
     "next_step": "Проверить поля Atom API J-STAGE и переход на официальную страницу статьи."
@@ -323,5 +328,50 @@
     "routes": [],
     "next_step": "Все обращения к robots.txt дали HTTP 403. Установить разрешённый экспорт или официальный поисковый интерфейс отдельно от закрытого раздела форума.",
     "owner_action": "Запросить у владельца LENR Forum подтверждение доступа к официальному каналу или документированному API."
+  },
+  "ZEN": {
+    "priority": "P1",
+    "group": "Репозитории",
+    "routes": [
+      {
+        "endpoint": "https://zenodo.org/api/records?q=title%3A%28%22cold+fusion%22+OR+%22low+energy+nuclear+reactions%22%29&sort=mostrecent&size=20",
+        "scope": "repository",
+        "identity": "zenodo.org",
+        "article_path": "/(?:records?/\\d+|doi/10\\.5281/zenodo\\.\\d+)"
+      },
+      {
+        "endpoint": "https://api.datacite.org/dois?query=titles.title%3A%28%22cold+fusion%22+OR+%22low+energy+nuclear+reactions%22%29+AND+prefix%3A10.5281&page%5Bsize%5D=30&sort=-published",
+        "scope": "repository",
+        "identity": "zenodo.org",
+        "article_path": "/(?:records?/\\d+|doi/10\\.5281/zenodo\\.\\d+)"
+      }
+    ],
+    "next_step": "Сопоставить результаты с прямыми карточками или DOI Zenodo; сверить аннотацию."
+  },
+  "ARX": {
+    "priority": "P1",
+    "group": "Репозитории",
+    "routes": [
+      {
+        "endpoint": "https://export.arxiv.org/api/query?search_query=ti%3A%22lattice+confinement+fusion%22&max_results=20&sortBy=submittedDate",
+        "scope": "repository",
+        "identity": "arxiv.org",
+        "article_path": "/abs/[\\w./-]+"
+      }
+    ],
+    "next_step": "Проверить дату и наличие аннотации в официальной ленте arXiv."
+  },
+  "OSTI": {
+    "priority": "P1",
+    "group": "Репозитории",
+    "routes": [
+      {
+        "endpoint": "https://www.osti.gov/api/v1/records?search=lattice+confinement+fusion&rows=20",
+        "scope": "repository",
+        "identity": "osti.gov",
+        "article_path": "/biblio/\\d+"
+      }
+    ],
+    "next_step": "Проверить официальный идентификатор OSTI и дату публикации отчёта."
   }
 }
