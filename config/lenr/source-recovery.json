@@ -6,10 +6,11 @@
       {
         "endpoint": "https://ntrs.nasa.gov/api/citations/search?q=%22lattice+confinement+fusion%22&page.size=20",
         "scope": "ntrs",
-        "identity": "ntrs.nasa.gov"
+        "identity": "ntrs.nasa.gov",
+        "activity_endpoint": "https://ntrs.nasa.gov/api/citations/search?q=%22Artemis+II%22&page.size=25"
       }
     ],
-    "next_step": "Сверить поисковый ответ по идентификатору цитирования и датированным отчётам NASA."
+    "next_step": "Сверить датированную тематическую выборку с отдельным контролем свежих официальных записей NTRS. Отсутствие свежих тематических публикаций не означает остановку каталога."
   },
   "NASA": {
     "priority": "P1",

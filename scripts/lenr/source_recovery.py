@@ -66,6 +66,26 @@ def official_links(body, base, content_type, recipe):
                               and scope({'url':link},recipe)))
 
 
+def confirm_activity(recipe, proof, client, today, deadline):
+    """Distinguish a live catalogue with old topic hits from a historical archive."""
+    control = recipe.get('activity_endpoint')
+    if not control or not proof or time.monotonic()>=deadline:
+        return None, None
+    if sources.host(control)!=sources.host(proof['endpoint']) or recipe.get('research_only'):
+        raise ValueError('INVALID_SOURCE_ACTIVITY_CONTROL')
+    try:
+        final, http, records, _, adapter = routes.read(client,control)
+        cutoff = (date.fromisoformat(today)-timedelta(days=365)).isoformat()
+        dates = [item['date'] for item in records if routes.candidate(item,today) and scope(item,recipe)
+                 and item['date'][:10]>=cutoff[:min(10,len(item['date']))]]
+        confirmed = http==200 and adapter in ('RSS','API') and dates and sources.host(final)==sources.host(control)
+        test = dict(endpoint=control,http=http,dated=len(dates),
+                    result='ACTIVE_CATALOGUE' if confirmed else 'RECENT_CATALOGUE_RECORD_UNCONFIRMED')
+        return test, {**proof,'activity_endpoint':control,'activity_record_date':max(dates)} if confirmed else None
+    except (network.FetchError,OSError,ValueError,TypeError,routes.parse.XML.ParseError) as exc:
+        return dict(endpoint=control,result=error_code(exc)),None
+
+
 def check_route(sid, recipe, raw, data, client, today, deadline):
     endpoint = recipe['endpoint']
     method = routes.method_for(endpoint)
@@ -166,8 +186,22 @@ def run(path, *, seconds=150, limit=24, client=None, today=None):
             for recipe in config['routes']:
                 if time.monotonic()>=deadline:
                     break
-                attempt, proof = check_route(sid,recipe,raw.get(sid,{'source_id':sid}),data,client,today,deadline)
-                tests.extend(attempt)
+                previous = next((test['sample'] for test in reversed(checks.get(sid,{}).get('attempts',[]))
+                                 if test.get('endpoint')==recipe['endpoint'] and test.get('sample')
+                                 and test['sample'].get('adapter') in ('API','RSS')
+                                 and test['sample'].get('scope')==recipe['scope']
+                                 and test['sample'].get('identity')==recipe['identity']),None)
+                if previous and recipe.get('activity_endpoint'):
+                    test, proof = confirm_activity(recipe,previous,client,today,deadline)
+                    if test:
+                        tests.append(test)
+                else:
+                    attempt, proof = check_route(sid,recipe,raw.get(sid,{'source_id':sid}),data,client,today,deadline)
+                    tests.extend(attempt)
+                    if not proof and attempt and attempt[0].get('sample',{}).get('adapter') in ('API','RSS'):
+                        test, proof = confirm_activity(recipe,attempt[0]['sample'],client,today,deadline)
+                        if test:
+                            tests.append(test)
                 if proof:
                     verified.append(proof)
             if tests:
