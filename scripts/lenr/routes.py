@@ -144,7 +144,7 @@ def audit_source(sid, row, data, source, status, client, today, deadline):
                 queue = [(link,safe) for link in dict.fromkeys(same[:2])]+queue
         except network.FetchError as exc:
             tests.append(dict(endpoint=safe,result=str(exc)))
-        except (OSError,ValueError,TypeError,AttributeError,KeyError,IndexError,network.http.client.HTTPException) as exc:
+        except (OSError,ValueError,TypeError,AttributeError,KeyError,IndexError,parse.XML.ParseError,network.http.client.HTTPException) as exc:
             tests.append(dict(endpoint=safe,result=type(exc).__name__))
     result = dict(last_test=today,test_evidence=tests,primary_route=None,fallback_routes=[],
                   sample_material_url=None,sample_material_title=None,teaser_evidence=None,
@@ -215,7 +215,7 @@ def metadata_evidence(record, client, today):
                                 canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY')
                 continue
             rows, _, _ = parse.parse(body,end,mime)
-        except (network.FetchError,OSError,ValueError,TypeError,AttributeError,KeyError,network.http.client.HTTPException):
+        except (network.FetchError,OSError,ValueError,TypeError,AttributeError,KeyError,parse.XML.ParseError,network.http.client.HTTPException):
             continue
         for item in rows:
             same_doi = doi and (item.get('doi') or '').lower()==doi.lower()

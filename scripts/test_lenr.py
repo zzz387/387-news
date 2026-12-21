@@ -472,3 +472,14 @@ class FastAuditTests(unittest.TestCase):
             self.assertEqual(outcome['errors'],{'ValueError':1})
             self.assertNotIn('two',outcome['results'])
             self.assertTrue(path.is_file())
+
+    def test_metadata_survives_queue_reordering_and_metadata_only_batches(self):
+        from scripts.lenr import fast_audit
+        rows={'a':dict(canonical_domain='example.org',candidate_endpoints=['https://example.org/'])}
+        check=dict(ids=['a'],results={},alternative_results={},metadata_ids=['m'],metadata={})
+        metadata={'m':{'url':'https://example.org/material'}}
+        jobs=[job for lane in fast_audit.task_plan(check,rows,metadata,4) for job in lane]
+        self.assertEqual([(job[0],job[1]) for job in jobs],[('METADATA','m'),('PRIMARY','a')])
+        check['results']['a']={'current_status':'DIRECT'}
+        jobs=[job for lane in fast_audit.task_plan(check,rows,metadata,4) for job in lane]
+        self.assertEqual([(job[0],job[1]) for job in jobs],[('METADATA','m')])

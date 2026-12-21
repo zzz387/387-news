@@ -129,7 +129,7 @@ def task_plan(check, rows, metadata, workers):
     lanes = partition(jobs+meta_jobs,workers)
     for lane in lanes:
         source_jobs = [job for job in lane if job[0]!='METADATA']
-        queue_jobs = iter(job for job in lane if job[0]=='METADATA')
+        queue_jobs = iter([job for job in lane if job[0]=='METADATA'])
         lane.clear()
         for index, job in enumerate(source_jobs):
             if index%5==0 and (queued := next(queue_jobs,None)):
