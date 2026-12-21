@@ -369,9 +369,10 @@
         "endpoint": "https://www.osti.gov/api/v1/records?search=lattice+confinement+fusion&rows=20",
         "scope": "repository",
         "identity": "osti.gov",
-        "article_path": "/biblio/\\d+"
+        "article_path": "/biblio/\\d+",
+        "activity_endpoint": "https://www.osti.gov/api/v1/records?search=machine+learning&rows=25"
       }
     ],
-    "next_step": "Проверить официальный идентификатор OSTI и дату публикации отчёта."
+    "next_step": "Сверить тематический отчёт с отдельной проверкой свежих датированных карточек официального каталога OSTI."
   }
 }

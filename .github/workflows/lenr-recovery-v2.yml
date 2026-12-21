@@ -3,6 +3,9 @@ name: 387 News — LENR Source Recovery 2
 on:
   workflow_dispatch:
     inputs:
+      source:
+        description: Optional single source ID to verify without reopening other tasks
+        type: string
       followup:
         description: Bounded continuation dispatched by the preceding batch
         type: boolean
@@ -28,12 +31,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: plan
+        env:
+          TARGET_SOURCE: ${{ inputs.source }}
         run: |
           set -euo pipefail
           source scripts/lenr/git-retry.sh
           git_retry git fetch --no-tags --depth=1 origin refs/heads/lenr-data
           git show FETCH_HEAD:state.json > "$RUNNER_TEMP/recovery-state.json"
-          python -m scripts.lenr.recovery_pipeline plan "$RUNNER_TEMP/recovery-state.json" "$RUNNER_TEMP/recovery-plan.json" > "$RUNNER_TEMP/shards.json"
+          python -m scripts.lenr.recovery_pipeline plan "$RUNNER_TEMP/recovery-state.json" "$RUNNER_TEMP/recovery-plan.json" --only "$TARGET_SOURCE" > "$RUNNER_TEMP/shards.json"
           echo "shards=$(cat "$RUNNER_TEMP/shards.json")" >> "$GITHUB_OUTPUT"
           echo "state=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -124,7 +129,7 @@ jobs:
 
   continue:
     needs: save
-    if: needs.save.outputs.saved == 'true' && inputs.followup != true
+    if: needs.save.outputs.saved == 'true' && inputs.followup != true && inputs.source == ''
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -137,7 +142,7 @@ jobs:
 
   publish:
     needs: [plan, save]
-    if: always() && inputs.followup == true && needs.plan.result == 'success' && vars.NEWS_RELEASE_APPROVED == 'true'
+    if: always() && needs.plan.result == 'success' && vars.NEWS_RELEASE_APPROVED == 'true' && (inputs.followup == true || inputs.source != '' && needs.save.outputs.saved == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:

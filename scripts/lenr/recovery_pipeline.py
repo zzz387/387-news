@@ -40,8 +40,14 @@ def owned_catalogue(endpoint, host, shared):
 
 def candidates(row, config, previous, prior_tasks, shared):
     observed = {sources.safe_url(test['endpoint']) for test in previous if test.get('endpoint')}
-    exact = [entry for entry in config.get('routes',[])
-             if sources.safe_url(entry['endpoint']) not in observed or digest(entry) in prior_tasks]
+    exact = []
+    for entry in config.get('routes',[]):
+        activity = entry.get('activity_endpoint')
+        pending_control = activity and sources.safe_url(activity) not in observed and any(
+            sources.safe_url(test['endpoint'])==sources.safe_url(entry['endpoint'])
+            and test.get('sample',{}).get('adapter') in ('API','RSS') for test in previous if test.get('endpoint'))
+        if sources.safe_url(entry['endpoint']) not in observed or digest(entry) in prior_tasks or pending_control:
+            exact.append(entry)
     host = row.get('canonical_domain')
     if not host or row.get('duplicate_domain') or config.get('owner_action'):
         return exact
@@ -108,10 +114,10 @@ def queue(state, today):
                                          not row['manual'],row['attempted'],row['id']))
 
 
-def plan(state, today):
+def plan(state, today, only=None):
     bins = [[] for _ in range(SHARDS)]
     placements = {}
-    ready = [row for row in queue(state,today) if row['task']]
+    ready = [row for row in queue(state,today) if row['task'] and (only is None or row['id']==only)]
     for row in ready:
         host = sources.host(row['task'][1]['endpoint'])
         if host not in placements:
@@ -258,6 +264,7 @@ def main():
     parser.add_argument('state',type=Path)
     parser.add_argument('files',type=Path)
     parser.add_argument('--index')
+    parser.add_argument('--only')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--batch',default='')
     args = parser.parse_args()
@@ -266,7 +273,7 @@ def main():
     if not state.get('route_audit',{}).get('initial_fast_completed_at'):
         raise ValueError('FAST_AUDIT_NOT_COMPLETED')
     if args.command=='plan':
-        lanes = plan(state,today)
+        lanes = plan(state,today,args.only or None)
         monitor.atomic(args.files,lanes)
         print(json.dumps(list(lanes)))
     elif args.command=='scan':

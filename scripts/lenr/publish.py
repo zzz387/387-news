@@ -422,11 +422,22 @@ def restore_live(root):
         coverage=read('/adm/lenr-coverage.json')
         json.loads(coverage)
         (staging/'adm/lenr-coverage.json').write_text(coverage,encoding='utf-8')
+        # Optional diagnostic downloads may be absent from an emergency copy.
+        # Preserve their labels without a broken link that would stop newspaper packaging.
+        diagnostics_path = staging/'adm/index.html'
+        diagnostics_path.write_text(available_diagnostic_downloads(
+            diagnostics_path.read_text(encoding='utf-8'),staging),encoding='utf-8')
         if json.loads(read('/lenr/data/manifest.json'))!=manifest:
             raise ValueError('LENR_FALLBACK_SNAPSHOT_CHANGED')
         for section in ('lenr','adm'):
             shutil.copytree(staging/section,root/section,dirs_exist_ok=True)
     print('LENR_FALLBACK_VERIFIED',manifest['version'])
+
+
+def available_diagnostic_downloads(body, staging):
+    return re.sub(r'<a href="(/adm/lenr-[a-z0-9-]+\.(?:csv|xlsx|json))"[^>]*>([^<]*)</a>',
+                  lambda match: match[0] if (staging/match[1].lstrip('/')).is_file() else match[2],
+                  body)
 
 
 def main():
