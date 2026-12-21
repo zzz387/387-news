@@ -1,0 +1,25 @@
+{
+  "queue_id": "087c3ee679654ef38ba522fc",
+  "source": "H5E772471B0",
+  "url": "https://doi.org/10.31224/6438",
+  "original_title": "Enhancement of Electronic Screening and Coulomb Barrier Suppression in D-Pd LENR Systems through [Ir] and [Rh] Surface Engineering",
+  "title": "Модель электронного экранирования в системе дейтерия и палладия",
+  "description": "В препринте рассматривается электронное экранирование в системах из дейтерия и палладия. Предложена теоретическая модель многослойной поверхности с участием иридия и родия и обсуждается её возможное влияние на кулоновский барьер. Аннотация описывает работу как теоретическое обоснование и проект конструкции.",
+  "date": "2026-02-06",
+  "tags": [
+    "Теоретические исследования",
+    "Материалы и диагностика",
+    "Смежная физика"
+  ],
+  "relevance": "A",
+  "type": "Препринт",
+  "language": "en",
+  "doi": "10.31224/6438",
+  "discovery_source": "OA",
+  "discovery_method": "BIBLIOGRAPHIC",
+  "teaser_evidence_type": "BIBLIOGRAPHIC_ABSTRACT",
+  "teaser_evidence_url": "https://api.crossref.org/works?rows=5&filter=doi%3A10.31224%2F6438",
+  "last_verified": "2026-12-21",
+  "confidence": "AUTHOR_ABSTRACT",
+  "annotation_origin": "CODEX_GPT"
+}
