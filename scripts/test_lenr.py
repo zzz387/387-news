@@ -495,3 +495,46 @@ class FastAuditTests(unittest.TestCase):
             result=routes.audit_source('RESERVE:publisher.example',row,routes.monitor.registry(),{}, {}, None,'2026-12-21',float('inf'))
         self.assertIsNone(result['primary_route'])
         self.assertEqual(result['current_status'],'RESERVE_REDIRECT_REVIEW')
+
+    def test_primary_completion_uses_remaining_budget_for_alternatives(self):
+        from scripts.lenr import fast_audit
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        row=dict(canonical_domain='example.org',candidate_endpoints=['https://example.org/'],
+                 alternative_domains=['example.net'])
+        first=dict(current_status='ROUTE_UNCONFIRMED',test_evidence=[dict(endpoint='https://example.org/',result='HTTP_404')])
+        second=dict(current_status='DIRECT',test_evidence=[dict(endpoint='https://example.net/feed/',result='RELEVANT_SAMPLE')])
+        with TemporaryDirectory() as tmp, patch.object(fast_audit.routes,'inventory',return_value={'x':row}), \
+                patch.object(fast_audit.routes,'audit_source',side_effect=[first,second]):
+            result=fast_audit.collect({'metadata_queue':{}},Path(tmp)/'delta.json','two-phases',requested=True)
+        self.assertEqual(result['results']['x'],first)
+        self.assertEqual(result['alternative_results']['x'],second)
+        self.assertEqual(result['workers'],1)
+
+    def test_long_crawl_delay_preserves_real_previous_request_across_runner_boots(self):
+        from scripts.lenr import network
+        from unittest.mock import patch
+        origin='https://example.org'
+        client=network.Client()
+        rules=network.RobotFileParser()
+        rules.parse(['User-agent: *','Crawl-delay: 600','Allow: /'])
+        client.robots[origin]=rules
+        with patch.object(network.time,'monotonic',return_value=5), \
+                patch.object(network.time,'time',return_value=1000), \
+                patch.object(network.socket,'getaddrinfo',return_value=[(0,0,0,'',('1.1.1.1',443))]), \
+                patch.object(network.http.client,'HTTPSConnection') as transport:
+            response=transport.return_value.getresponse.return_value
+            response.status=404
+            response.getheaders.return_value=[]
+            self.assertEqual(client._request(origin+'/',{})[0],404)
+            saved={}
+            client.save_policy(saved)
+        resumed=network.Client()
+        resumed.robots[origin]=rules
+        with patch.object(network.time,'monotonic',return_value=7), \
+                patch.object(network.time,'time',return_value=1100), \
+                patch.object(network.socket,'getaddrinfo',return_value=[(0,0,0,'',('1.1.1.1',443))]):
+            resumed.restore_policy(saved)
+            with self.assertRaisesRegex(network.FetchError,'CRAWL_DELAY'):
+                resumed._request(origin+'/',{})
