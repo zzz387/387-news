@@ -93,6 +93,25 @@ class LenrTests(unittest.TestCase):
             self.assertTrue(state['sources']['one']['active'])
             self.assertFalse(state['items'])
 
+    def test_verified_osti_catalogue_can_have_no_new_topic_records(self):
+        endpoint='https://www.osti.gov/api/v1/records?search=example'
+        rows=[dict(source_id='OSTI',name='OSTI',url='https://www.osti.gov/',stage='MANUAL')]
+        proof=dict(endpoint=endpoint,scope='repository',identity='osti.gov',
+                   article_path=r'/biblio/\d+',adapter='API')
+        verified=dict(current_status='BIBLIOGRAPHIC',primary_route=proof)
+        body=json.dumps([dict(osti_id='12345',title='Unrelated paper',publication_date='2026-12-15')]).encode()
+        with tempfile.TemporaryDirectory() as temp,patch.object(monitor,'source_rows',return_value=rows):
+            path=Path(temp)/'state.json'
+            path.write_text(json.dumps(dict(items={},sources={},channels={},cycles=[],
+                route_audit=dict(results={'OSTI':verified}))))
+            client=Fixture()
+            with patch.object(client,'get',return_value=(endpoint,200,{'content-type':'application/json'},body)) as get:
+                state=monitor.collect(path,client,datetime(2026,12,16,tzinfo=timezone.utc),source_id='OSTI')
+            get.assert_called_once_with(endpoint,{'Accept':'application/json'})
+            self.assertEqual(state['sources']['OSTI']['code'],'NO_NEW_ITEMS')
+            self.assertTrue(state['sources']['OSTI']['active'])
+            self.assertFalse(state['items'])
+
     def test_emergency_page_has_only_download_links_in_the_recovered_snapshot(self):
         body = ('<a href="/adm/lenr-coverage.json">Coverage</a> · '
                 '<a href="/adm/lenr-recovery-v2.xlsx" download>Recovery</a> · '
