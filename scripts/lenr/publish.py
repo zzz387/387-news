@@ -305,6 +305,18 @@ def render(root, state):
             for ext in ('json','csv','xlsx')) + '</p>'
     if state.get('route_audit',{}).get('initial_fast_completed_at'):
         recovery = source_recovery.reporting(root/'adm',state)
+        from . import recovery_pipeline
+        totals = recovery_pipeline.export(root/'adm',state,today)
+        body += '<h2>SOURCE_RECOVERY 2.0</h2>'
+        body += table(['Состояние очереди','Источники'],[
+            (label,totals.get(key,0)) for key,label in (
+                ('WORKING','Работающие каналы'),('READY','Готовы к следующей проверке'),
+                ('RETRY_PENDING','Повтор после временного сбоя'),('RESEARCH_REQUIRED','Нужно исследование или адаптер'),
+                ('OWNER_ACTION','Нужно участие владельца'))])
+        body += ('<p><a href="/adm/lenr-recovery-v2.json" download>Реестр (JSON)</a> · '
+                 '<a href="/adm/lenr-recovery-v2.csv" download>Реестр (CSV)</a> · '
+                 '<a href="/adm/lenr-recovery-v2.xlsx" download>Реестр (XLSX)</a> · '
+                 '<a href="/adm/lenr-recovery-owner.xlsx" download>Действия владельца (XLSX)</a></p>')
         body += '<h2>Индивидуальное восстановление источников</h2>'
         body += table(['Показатель','Значение'],[
             ('Источник включён в реестр',recovery['total']),
