@@ -69,6 +69,8 @@ def historical_endpoints(source, start, end):
                     endpoints.append(secure)
             else:
                 loc = mon.channel_url(original, str(start))
+            if parse.is_europe_pmc(original):
+                loc = parse.europe_pmc_query(original,start,end)
             if urlsplit(loc).hostname == 'api.crossref.org':
                 loc = query(loc,rows=50,cursor='*',filter=f'from-pub-date:{start},until-pub-date:{end}')
             elif '/wp-json/wp/v2/posts' in loc or 'rest_route=' in loc:
@@ -87,6 +89,13 @@ def next_pages(loc,end,headers,body,method,count):
         candidate = urljoin(end,nxt[1])
         if urlsplit(candidate).hostname == host:
             return [candidate], False
+    if method=='API' and parse.is_europe_pmc(end):
+        obj = json.loads(body)
+        cursor = obj.get('nextCursorMark')
+        current = dict(parse_qsl(urlsplit(loc).query)).get('cursorMark')
+        if count and isinstance(cursor,str) and cursor and cursor!=current:
+            return [query(loc,cursorMark=cursor)],False
+        return [],isinstance(obj.get('hitCount'),int) and (count==0 or cursor==current)
     if method=='API' and host in ('api.openalex.org','api.datacite.org','ntrs.nasa.gov'):
         obj=json.loads(body)
         vals=dict(parse_qsl(urlsplit(loc).query))
@@ -332,6 +341,9 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                 memo[loc]=(final,headers,body,rows,children,method)
             final,headers,body,rows,children,method=memo[loc]
             following,complete=next_pages(loc,final,headers,body,method,len(rows))
+            if method=='API' and children:
+                following += [link for link in children if urlsplit(link).netloc==urlsplit(final).netloc]
+                complete = False
             if method in ('SITEMAP','HTML') and sid!='XLSX':
                 same=[u for u in children if urlsplit(u).hostname==urlsplit(final).hostname]
                 # Prioritize explicit archive pages in the requested year, RSS remains a partial view.

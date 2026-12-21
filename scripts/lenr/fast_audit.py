@@ -77,8 +77,16 @@ def alternative(row, previous):
         pending.extend(f'https://{alias}/{path}' for path in ('', 'news/', 'feed/', 'sitemap.xml'))
     for endpoint in row['candidate_endpoints']:
         parsed = urlsplit(endpoint)
+        if routes.parse.is_europe_pmc(endpoint):
+            pending.insert(0,routes.parse.europe_pmc_query(endpoint,str(now().year-1)+'-01-01'))
         if parsed.hostname:
             origin = f'https://{parsed.netloc}'
+            segments = parsed.path.strip('/').split('/')
+            if 'index.php' in segments:
+                index = segments.index('index.php')
+                if index+1<len(segments) and segments[index+1]:
+                    journal = '/'.join(segments[:index+2])
+                    pending.insert(0,origin+'/'+journal+'/oai?verb=ListRecords&metadataPrefix=oai_dc')
             pending.extend(origin+'/'+path for path in ('feed/', 'sitemap_index.xml', 'news/', 'wp-json/wp/v2/posts?per_page=20&_fields=date,link,title,excerpt'))
     pending = [endpoint for endpoint in dict.fromkeys(pending)
                if sources.safe_url(endpoint) not in observed]

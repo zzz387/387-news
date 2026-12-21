@@ -151,6 +151,8 @@ def channel_url(value, since):
     loc = network.url(value)
     p = urlsplit(loc)
     query = dict(parse_qsl(p.query))
+    if parse.is_europe_pmc(loc):
+        return parse.europe_pmc_query(loc,since)
     if p.hostname=='api.crossref.org':
         query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
         if p.path=='/works':
