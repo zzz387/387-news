@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   scan:
-    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/codex/lenr-fast-proof'
     runs-on: ubuntu-latest
     timeout-minutes: 17
     outputs:
@@ -96,19 +96,3 @@ jobs:
           done
           exit 1
 
-  publish:
-    needs: save
-    if: needs.save.outputs.publish == 'true' && vars.NEWS_RELEASE_APPROVED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    timeout-minutes: 3
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - name: Request the existing saved-state publication
-        run: |
-          set -euo pipefail
-          if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-monitor.yml/runs?branch=main&per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length') == 0 ]]; then
-            gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f publish_only=true
-          fi
