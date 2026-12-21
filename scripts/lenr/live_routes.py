@@ -61,6 +61,15 @@ with sync_playwright() as pw:
     assert 1<=report['progress']['last_batch']['workers']<=4
     assert page.locator('progress[aria-label="Первый этап"]').count()==1
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
+    assert page.get_by_role('heading',name='Индивидуальное восстановление источников').is_visible()
+    for name in ('problems','connected'):
+        rel=f'/adm/lenr-recovery-{name}.xlsx'
+        assert page.locator(f'a[href="{rel}"]').count()==1
+        response=page.request.get(URL+rel)
+        assert response.ok
+        with ZipFile(BytesIO(response.body())) as workbook:
+            assert workbook.testzip() is None
+            assert b'<row>' in workbook.read('xl/worksheets/sheet1.xml')
     with ZipFile(BytesIO(page.request.get(URL+'/adm/lenr-routes.xlsx').body())) as z:
         assert 'Источники LENR' in z.read('xl/workbook.xml').decode()
     for month,doi in [('2025-01','18172222'),('2026-02','18669383'),('2026-02','18672279'),('2026-07','20955035'),('2026-07','s41467-026-74421-1'),('2026-11','23933871'),('2026-12','/cold-fusions-next-frontier-engineering-the-nuclear-active-environment/')]:
