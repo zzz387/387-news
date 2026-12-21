@@ -661,3 +661,13 @@ class OpenCatalogueTests(unittest.TestCase):
         with patch.object(routes,'read',return_value=(rss,200,[material],[],'RSS')):
             result=routes.audit_source('ANT',row,data,{}, {}, None,'2026-12-21',float('inf'))
         self.assertEqual(result['current_status'],'ROUTE_UNCONFIRMED')
+
+    def test_restricted_route_has_official_review_task(self):
+        from scripts.lenr import routes
+        row=dict(candidate_endpoints=['https://example.org/news/'])
+        proof=dict(current_status='ACCESS_RESTRICTED',last_test='2026-12-21',
+                   test_evidence=[dict(result='ROBOTS_DENIED')])
+        task=routes.review_task(row,proof,{})
+        self.assertEqual(task['url'],'https://example.org/news/')
+        self.assertEqual(task['next_review'],'2027-01-20')
+        self.assertIn('согласие владельца',task['instruction'])
