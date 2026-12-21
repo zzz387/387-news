@@ -80,7 +80,8 @@ def method_for(endpoint):
 def read(client, loc):
     # The daily client validates robots, every redirect, DNS and MIME.
     target = monitor.channel_url(loc, '2025-01-01') if loc.startswith('http://') else loc
-    end, status, headers, body = client.get(target)
+    accept = network.accept_headers(target)
+    end, status, headers, body = client.get(target,accept) if accept else client.get(target)
     content_type = headers.get('content-type','')
     if content_type.split(';')[0].lower()=='application/pdf':
         return end, status, [], [], 'PDF'

@@ -167,7 +167,7 @@ def channel_url(value, since):
             if 'query.title' not in query:
                 query.setdefault('query.bibliographic','low energy nuclear reactions cold fusion')
     if p.hostname=='api.crossref.org' and p.path.startswith('/journals/'):
-        query.update(rows='50',select='title,DOI,author,published,abstract')
+        query.update(rows='50',select='title,DOI,author,published,abstract,ISSN')
     if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
         query.update(after=since+'T00:00:00',per_page='100',orderby='date',order='desc')
     return urlunsplit(p._replace(query=urlencode(query)))
@@ -326,7 +326,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 seen.add(loc)
                 old = state['channels'].get(loc,{})
                 if loc not in memo:
-                    hdr = {h:old[k] for h,k in (('If-None-Match','etag'),('If-Modified-Since','last_modified')) if old.get(k)}
+                    hdr = network.accept_headers(loc)
+                    hdr.update({h:old[k] for h,k in (('If-None-Match','etag'),('If-Modified-Since','last_modified')) if old.get(k)})
                     end,http,meta,body = client.get(loc,hdr)
                     parsed = parse.parse(body,end,meta.get('content-type','')) if http==200 else ([],[],old.get('method'))
                     memo[loc] = (end,http,meta,body,parsed)
@@ -353,9 +354,11 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     rscf_sample.extend(item for item in valid if directory.host(item['url'])=='rscf.ru')
                 if valid:
                     error='NO_RELEVANT_SAMPLE'
+                scoped_catalogue = (recipe and candidate==recipe.get('endpoint') and kind==recipe.get('adapter')
+                                    and kind in ('API','RSS'))
                 if not rows and kind in ('RSS','API'):
-                    if (http==200 and status.get('active') and candidate==status.get('verified_endpoint')
-                            and kind==status.get('method') and parse.empty_collection(body,kind)):
+                    if (http==200 and (scoped_catalogue or status.get('active') and candidate==status.get('verified_endpoint')
+                            and kind==status.get('method')) and parse.empty_collection(body,kind)):
                         method = kind
                         verified_endpoint = candidate
                         remember_channel(status,candidate,today,result='VERIFIED_EMPTY_WINDOW',method=kind,endpoint=end,records=0)
@@ -364,7 +367,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
                 if valid and (any(relevance(i,data,sid) for i in valid) or
-                              any(grant_candidate(i,source) for i in valid)
+                              any(grant_candidate(i,source) for i in valid) or scoped_catalogue
                               or status.get('active') and kind in ('RSS','API') and candidate==status.get('verified_endpoint')):
                     state['channels'][loc] = {'end':end,'method':kind,'etag':meta.get('etag'),
                                               'last_modified':meta.get('last-modified'),

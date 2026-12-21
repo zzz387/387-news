@@ -50,6 +50,13 @@ def url(value, *, allow_http=False):
         raise FetchError('UNSAFE_URL') from None
 
 
+def accept_headers(target):
+    host = urlsplit(target)
+    if host.hostname in ('www.osti.gov','osti.gov') and host.path.startswith('/api/v1/records'):
+        return {'Accept':'application/json'}
+    return {}
+
+
 class Client:
     def __init__(self, *, allow_pdf=False, max_crawl_wait=8):
         self.allow_pdf = allow_pdf
