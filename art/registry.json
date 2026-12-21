@@ -16786,6 +16786,30 @@
       "width": 480,
       "height": 478,
       "added_at": "2026-12-20T09:31:04.899345+00:00"
+    },
+    "55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:166703",
+      "title": "The Suburbs: Stock Raiser and Captain",
+      "artist": "Paul Gavarni (French, 1804–1866)",
+      "year": "probably 1859–1860",
+      "source_url": "https://clevelandart.org/art/2008.411",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "The Suburbs: Stock Raiser and Captain watercolor (mixed with white gouache in places) over graphite, heightened with white gouache The subject here-a man who raises livestock and happens to be a captain as well-is one in a long line of Parisian characters that Gavarni chronicled in his career. This sheet once belonged to the collection of the artist's watercolors made for the important Parisian publisher Pierre-Jules Hetzel. Composed of about 200 sheets executed mostly in 1859-60, Hetzel's collection was a rare ensemble of the artist's best work in the medium. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-21/watercolor",
+      "id": "55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57",
+      "path": "assets/art/watercolor/55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57.webp",
+      "sha256": "3cd108b805de7c8fdfbdf64910111070ebb9043fb628bccbf7684d0bd28cfac4",
+      "original_sha256": "e22cbad1f8d6cd515be8263704fb55308021d408329e88f33b3c7905e3f9a047",
+      "visual_hash": "1825450218373344561",
+      "perceptual_neighbours": [],
+      "width": 362,
+      "height": 480,
+      "added_at": "2026-12-21T07:55:04.537476+00:00"
     }
   },
   "sets": {
@@ -64248,6 +64272,155 @@
           "api.artic.edu"
         ]
       }
+    },
+    "da6f3079eba7c7f2295465151d853af6079b1c49a81e7c7db6b8c4ba5305cac9": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-21T07:54:35.579585+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 41,
+        "smk/abstract": 23,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-21T13:54:29.093545+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 41,
+          "smk/abstract": 23,
+          "aic": 17
+        },
+        "retry_after": "2026-12-21T13:54:29.093545+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "5fc1e7cf320a5209cb96749b3204b2ec7e33c9f1bf15142ca20fc52a4d9443f5": {
+      "genre": "Линогравюра",
+      "at": "2026-12-21T07:54:42.881499+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 39,
+        "smk/linocut": 23
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-21T13:54:29.093545+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 39,
+          "smk/linocut": 23
+        },
+        "retry_after": "2026-12-21T13:54:29.093545+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "507e3245f727763c2b2af8674a1d6148960937bef48e379e6ad9d9147e8a8dc8": {
+      "genre": "Натурализм",
+      "at": "2026-12-21T07:54:50.243516+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 25,
+        "aic": 17,
+        "cleveland": 39
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-21T13:54:29.093545+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 25,
+          "aic": 17,
+          "cleveland": 39
+        },
+        "retry_after": "2026-12-21T13:54:29.093545+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "d1792868859924d2457cc1cf07beb8d50fc636d7a2a4dff520c3a2a40a29063c": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-21T07:54:57.597831+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 19,
+        "cleveland": 33
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-21T13:54:29.093545+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 19,
+          "cleveland": 33
+        },
+        "retry_after": "2026-12-21T13:54:29.093545+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "d33d48918e9d207b689c4f3406364c1758f8b8bd8619c9ebb9c02ed859c353c4": {
+      "genre": "Акварель",
+      "at": "2026-12-21T07:55:14.114619+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:120838",
+        "cma:130600",
+        "cma:166703"
+      ],
+      "added": [
+        "55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-21T08:24:29.093545+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-21T08:24:29.093545+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -65606,6 +65779,10 @@
     "2026-12-20/oil": {
       "artwork_id": "603bcbf25e60ffd0eb440e67f26ac9557528fc6a3e5e448f06f1d3f9d58d4c15",
       "completed_at": "2026-12-20T09:31:04.899345+00:00"
+    },
+    "2026-12-21/watercolor": {
+      "artwork_id": "55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57",
+      "completed_at": "2026-12-21T07:55:04.537476+00:00"
     }
   }
 }
