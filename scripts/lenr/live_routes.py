@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
     catalog=page.request.get(URL+'/lenr/data/sources.json').json()
     manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
-    assert manifest['total']>=260
+    assert manifest['total']>=261
     assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
     visit('/lenr/')
     assert page.locator('#source-panel').is_hidden()
@@ -53,13 +53,17 @@ with sync_playwright() as pw:
     page.wait_for_function('document.querySelector("#publication").textContent.includes("Публикация проверена")')
     report=page.request.get(URL+'/adm/lenr-routes.json').json()
     assert report['progress']['sources_total']>=1058 and report['progress']['sources_tested']>=637
-    assert report['progress']['mode'] in ('FAST_AUDIT','NORMAL_MONITORING')
+    assert report['progress']['mode']=='NORMAL_MONITORING'
+    assert report['progress']['phase']=='COMPLETE'
+    assert report['progress']['sources_accounted']==report['progress']['sources_total']
+    assert report['progress']['alternatives_checked']==report['progress']['alternatives_total']
+    assert 'NORMAL_MONITORING' in page.locator('body').inner_text()
     assert 1<=report['progress']['last_batch']['workers']<=4
     assert page.locator('progress[aria-label="Первый этап"]').count()==1
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
     with ZipFile(BytesIO(page.request.get(URL+'/adm/lenr-routes.xlsx').body())) as z:
         assert 'Источники LENR' in z.read('xl/workbook.xml').decode()
-    for month,doi in [('2025-01','18172222'),('2026-02','18669383'),('2026-02','18672279'),('2026-07','20955035'),('2026-07','s41467-026-74421-1'),('2026-12','/cold-fusions-next-frontier-engineering-the-nuclear-active-environment/')]:
+    for month,doi in [('2025-01','18172222'),('2026-02','18669383'),('2026-02','18672279'),('2026-07','20955035'),('2026-07','s41467-026-74421-1'),('2026-11','23933871'),('2026-12','/cold-fusions-next-frontier-engineering-the-nuclear-active-environment/')]:
         rows=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
         match=next(row for row in rows if row['url'].endswith(doi))
         assert match['original_title'] and match['title_ru'] and match['teaser_ru'] and match['teaser_evidence_url']
@@ -74,6 +78,6 @@ with sync_playwright() as pw:
     visit('/lenr/?q=ниобий')
     page.wait_for_selector('article')
     assert not errors,errors
-    print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed',route_progress=report['progress'])))
+    print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed',route_progress={k:v for k,v in report['progress'].items() if k not in ('errors','by_status')})))
     browser.close()
 
