@@ -63,8 +63,10 @@ with sync_playwright() as pw:
     assert page.request.get(URL+'/adm/lenr-routes.csv').ok
     assert page.get_by_role('heading',name='Индивидуальное восстановление источников').is_visible()
     assert page.get_by_role('heading',name='SOURCE_RECOVERY 2.0').is_visible()
+    assert page.get_by_role('heading',name='Очередь подготовки тизеров').is_visible()
     directory=page.request.get(URL+'/adm/lenr-recovery-v2.json').json()
     assert len(directory)>=1058 and len({row['source_id'] for row in directory})==len(directory)
+    assert all(isinstance(row.get('active_in_daily'),bool) for row in directory)
     assert page.request.get(URL+'/adm/lenr-recovery-v2.csv').ok
     for book in ('v2','owner'):
         response=page.request.get(URL+f'/adm/lenr-recovery-{book}.xlsx')
