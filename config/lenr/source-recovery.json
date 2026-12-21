@@ -80,7 +80,8 @@
       {
         "endpoint": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=cold+fusion&count=25",
         "scope": "platform",
-        "identity": "jstage.jst.go.jp"
+        "identity": "jstage.jst.go.jp",
+        "parser": "jstage-search-atom-v1"
       }
     ],
     "next_step": "Проверить поля Atom API J-STAGE и переход на официальную страницу статьи."
@@ -89,6 +90,13 @@
     "priority": "P1",
     "group": "Разработчики",
     "routes": [
+      {
+        "endpoint": "https://brillouinenergy.com/news",
+        "scope": "official",
+        "identity": "brillouinenergy.com",
+        "article_path": "/wp-content/uploads/\\d{4}/\\d{2}/[^/]+\\.pdf$",
+        "parser": "brillouin-card-v1"
+      },
       {
         "endpoint": "https://brillouinenergy.com/news",
         "scope": "official",
@@ -252,7 +260,9 @@
         "endpoint": "https://nti.fund/about/news/",
         "scope": "official",
         "identity": "nti.fund",
-        "article_path": "/about/news/|/support/"
+        "article_path": "/about/news/?$",
+        "parser": "nti-news-card-v1",
+        "query_key": "ELEMENT_ID"
       }
     ],
     "next_step": "Сверить новости конкурсов с официальной документацией и датами."

@@ -9,9 +9,9 @@ from pathlib import Path
 from threading import Lock
 import re
 import time
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
-from . import fast_audit, monitor, network, routes, sources
+from . import catalogue_cards, fast_audit, monitor, network, routes, sources
 
 CONFIG = monitor.REGISTRY.parent/'source-recovery.json'
 PRIORITY = {'P1': 0, 'P2': 1, 'P3': 2}
@@ -36,8 +36,11 @@ def scope(item, recipe):
             re.fullmatch(recipe['article_path'],urlsplit(item['url']).path))
     if kind == 'platform':
         return sources.host(item['url']) == recipe['identity'] and '/article/' in urlsplit(item['url']).path
-    return sources.host(item['url']) == recipe['identity'] and bool(
-        re.search(recipe['article_path'], urlsplit(item['url']).path))
+    page = urlsplit(item['url'])
+    query = recipe.get('query_key')
+    return (sources.host(item['url']) == recipe['identity']
+            and bool(re.search(recipe['article_path'],page.path))
+            and (not query or bool(re.fullmatch(r'\d+',parse_qs(page.query).get(query,[''])[0]))))
 
 
 def selected(state, recipe_by_id, today, limit):
@@ -90,6 +93,21 @@ def confirm_activity(recipe, proof, client, today, deadline):
         return dict(endpoint=control,result=error_code(exc)),None
 
 
+def nti_details(records, client, data, source, deadline):
+    candidates = [i for i in records if i.get('catalogue_adapter')==catalogue_cards.NTI]
+    candidates.sort(key=lambda i:not (monitor.relevance(i,data,source['source_id']) or
+                                      monitor.grant_candidate(i,source)))
+    for item in candidates[:3]:
+        if time.monotonic()>=deadline:
+            break
+        try:
+            end, status, headers, body = client.get(item['url'])
+            if status==200 and sources.safe_url(end)==sources.safe_url(item['url']):
+                item['description'] = catalogue_cards.detail_description(end,body,headers.get('content-type',''))
+        except (network.FetchError,OSError):
+            continue
+
+
 def check_route(sid, recipe, raw, data, client, today, deadline):
     endpoint = recipe['endpoint']
     method = routes.method_for(endpoint)
@@ -115,7 +133,10 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
                 tests.extend(attempt)
                 if proof:
                     return [dict(endpoint=endpoint,result='ADVERTISED_FEED',feed=feed),*tests],proof
-        if recipe['scope']=='official':
+        parser = recipe.get('parser')
+        if parser==catalogue_cards.NTI:
+            nti_details(records,client,data,raw,deadline)
+        if recipe['scope']=='official' and not parser:
             _, _, meta, body = client.get(final)
             links = official_links(body,final,meta.get('content-type',''),recipe) if adapter=='HTML' else []
             for link in links:
@@ -145,11 +166,12 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
                 except (network.FetchError,OSError) as exc:
                     tests.append(dict(endpoint=pdf['url'],result=error_code(exc)))
         tests.insert(0,dict(endpoint=endpoint,final_url=sources.safe_url(final),http=http,
+                           parser=parser,adapter=adapter,parsed=len(records),links_seen=len(children),
                            dated=len(valid),relevant=len(relevant),with_description=len(samples),
                            result='RELEVANT_SAMPLE' if samples else 'TEASER_EVIDENCE_MISSING' if relevant
                            else 'NO_RELEVANT_SAMPLE' if valid else 'NO_PUBLICATION_METADATA'))
     except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,routes.parse.XML.ParseError) as exc:
-        tests.append(dict(endpoint=endpoint,result=error_code(exc)))
+        tests.append(dict(endpoint=endpoint,parser=recipe.get('parser'),result=error_code(exc)))
         return tests,None
     if not samples:
         return tests,None
@@ -160,12 +182,24 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
     sample = max(recent or samples,key=lambda item:item['date'])
     proof = dict(endpoint=endpoint,adapter=adapter,method=method,scope=recipe['scope'],
                  identity=recipe['identity'],article_path=recipe.get('article_path'),
+                 parser=recipe.get('parser'),query_key=recipe.get('query_key'),
                  sample_material_url=sources.safe_url(sample['url']),
                  sample_material_title=sample['title'],sample_material_date=sample['date'],
                  teaser_evidence=sample.get('evidence','SOURCE_DESCRIPTION'))
     tests[0]['sample'] = proof
     if not recent or not recurring or recipe.get('research_only'):
         return tests,None
+    if recipe.get('parser')==catalogue_cards.BRILLOUIN:
+        try:
+            document, status, headers, body = client.get(sample['url'])
+            if (status!=200 or not scope({'url':document},recipe) or not body.startswith(b'%PDF-')
+                    or headers.get('content-type','').split(';')[0]!='application/pdf'):
+                tests.append(dict(endpoint=sample['url'],result='PDF_NOT_CONFIRMED'))
+                return tests,None
+            tests.append(dict(endpoint=sample['url'],result='OFFICIAL_PDF_VERIFIED',http=status))
+        except (network.FetchError,OSError) as exc:
+            tests.append(dict(endpoint=sample['url'],result=error_code(exc)))
+            return tests,None
     return tests,proof
 
 

@@ -46,7 +46,10 @@ def candidates(row, config, previous, prior_tasks, shared):
         pending_control = activity and sources.safe_url(activity) not in observed and any(
             sources.safe_url(test['endpoint'])==sources.safe_url(entry['endpoint'])
             and test.get('sample',{}).get('adapter') in ('API','RSS') for test in previous if test.get('endpoint'))
-        if sources.safe_url(entry['endpoint']) not in observed or digest(entry) in prior_tasks or pending_control:
+        revised_parser = entry.get('parser') and not any(
+            sources.safe_url(test.get('endpoint'))==sources.safe_url(entry['endpoint'])
+            and test.get('parser')==entry['parser'] for test in previous)
+        if sources.safe_url(entry['endpoint']) not in observed or digest(entry) in prior_tasks or pending_control or revised_parser:
             exact.append(entry)
     host = row.get('canonical_domain')
     if not host or row.get('duplicate_domain') or config.get('owner_action'):
@@ -230,13 +233,19 @@ def export(root,state,today):
         next_dates = [row['next_check'] for row in tasks.values() if row.get('next_check')
                       and row.get('count',0)<4]
         task = pending.get('task')
+        evidence = next((test for test in reversed(tests) if 'http' in test),{})
         rows.append(dict(source_id=sid,name=source['source_name'],priority=source['priority'],
                          url=next(iter(source.get('candidate_endpoints',[])),None),
                          status=pending.get('status','WORKING'),previous_status=saved.get('current_status'),
                          endpoint=primary.get('endpoint') or routine.get('verified_endpoint'),
                          alternatives=saved.get('fallback_routes',[]),
                          adapter=primary.get('adapter') or routine.get('method'),
-                         tested=tests,reason=(tests[-1]['result'] if tests else None),
+                         active_in_daily=bool(routine.get('active')),daily_status=routine.get('code'),
+                         qualified=bool(primary),latest_http=evidence.get('http'),
+                         parser=primary.get('parser') or evidence.get('parser'),
+                         parsed_records=evidence.get('parsed'),dated_records=evidence.get('dated'),
+                         related_records=evidence.get('relevant'),records_with_description=evidence.get('with_description'),
+                         tested=tests,reason=(evidence or (tests[-1] if tests else {})).get('result'),
                          next_method=task[1] if task else None,
                          last_checked=check.get('checked') or routine.get('checked') or saved.get('last_test'),
                          next_check=min(next_dates,default=None),
