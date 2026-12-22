@@ -70,9 +70,16 @@ def selected(state, recipe_by_id, today, limit):
 def official_links(body, base, content_type, recipe):
     document = routes.parse.Document()
     document.feed(routes.parse.decode(body,content_type))
-    links = (urljoin(base,v) for v in document.links)
-    return list(dict.fromkeys(link for link in links if link != base and sources.safe_url(link)
-                              and scope({'url':link},recipe)))
+    base_url = sources.safe_url(base)
+    links = {}
+    for href in document.links:
+        try:
+            link = sources.safe_url(urljoin(base,href))
+        except ValueError:
+            continue
+        if link and link!=base_url and scope({'url':link},recipe):
+            links[link] = None
+    return list(links)
 
 
 def confirm_activity(recipe, proof, client, today, deadline):
