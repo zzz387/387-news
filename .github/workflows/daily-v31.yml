@@ -6,7 +6,7 @@ on:
     branches: [main, codex/editorial-policy-v41]
     paths: ['scripts/**', 'config/**', 'assets/**', 'docs/editorial-policy-v4.1.md', '.github/workflows/daily-v31.yml']
   pull_request:
-    paths: ['scripts/**', 'config/**', 'assets/**', 'docs/editorial-policy-v4.1.md', '.github/workflows/daily-v31.yml']
+    paths: ['scripts/**', 'config/**', 'assets/**', 'docs/editorial-policy-v4.1.md', '.github/workflows/daily-v31.yml', '.github/workflows/lenr-watchdog.yml']
   schedule:
     # Every cron wakes the same state-driven controller. UTC = Moscow minus 3h.
     - cron: '17 9,11,13,15,17,19,21,22 * * *'

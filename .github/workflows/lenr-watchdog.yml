@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '49 * * * *'
   workflow_run:
-    workflows: ['387 News — LENR collection', '387 News — LENR route audit']
+    workflows: ['387 News — LENR collection', '387 News — LENR route audit', '387 News — LENR Source Recovery 2']
     types: [completed]
     branches: [main]
 permissions:
@@ -56,3 +56,22 @@ jobs:
           latest=$(jq -r '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"' "$RUNNER_TEMP/lenr-audit-runs.json")
           [[ $(($(date -u +%s)-$(date -u -d "$latest" +%s))) -ge 1800 ]] || exit 0
           gh workflow run lenr-route-audit.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Recover a missed scheduled source recovery batch
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          day=$(date -u -d "@$now" +%F)
+          for hour in 16 08; do
+            start=$(date -u -d "$day ${hour}:24:00 UTC" +%s)
+            # Give scheduled runs an hour, and rescue each slot only before the next one.
+            if (( now < start + 3600 || now >= start + 28800 )); then continue; fi
+            since=$(date -u -d "@$start" +%FT%TZ)
+            runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-recovery-v2.yml/runs" \
+              -f branch=main -f "created=>=$since" -F per_page=20)
+            [[ $(jq '.total_count' <<< "$runs") == 0 ]] || exit 0
+            active=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-recovery-v2.yml/runs" \
+              -f branch=main -F per_page=10 --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            [[ "$active" == 0 ]] || exit 0
+            gh workflow run lenr-recovery-v2.yml --repo "$GITHUB_REPOSITORY" --ref main
+            break
+          done
