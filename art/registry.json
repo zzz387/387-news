@@ -16810,6 +16810,30 @@
       "width": 362,
       "height": 480,
       "added_at": "2026-12-21T07:55:04.537476+00:00"
+    },
+    "f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:132938",
+      "title": "Trompe l'Oeil Still Life",
+      "artist": "Jacobus Cornelis Meyer (Dutch, active 1700s)",
+      "year": "c. 1754",
+      "source_url": "https://clevelandart.org/art/1955.376",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Trompe l'Oeil Still Life pen and ink, point of brush and black ink wash, watercolor and gouache Understood in the 1700s as a delightful, intellectual game, trompe l’oeil paintings and drawings such as this one were devised to “trick the eye” as the French term suggests. Toeing the line between realism and deception, the details of these compositions expose them as elaborate illusions. Here, Jacobus Cornelis Meyer’s image invites the viewer to uncover the trick. While the print depicted at center alludes to a well-known Dutch comedy revolving around hidden identity, the open curtain and fictional tears and creases in the papers encourage the viewer to physically reach out and break the illusion. ['Netherlands'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-22/watercolor",
+      "id": "f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7",
+      "path": "assets/art/watercolor/f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7.webp",
+      "sha256": "9d59d5279cd059c6974031f6c7062e1557455ecdba9180368dff4bcf5449a526",
+      "original_sha256": "b938ca0dc29ac31d81e670a0bfd2164eb039fa8b3b776c178c9eb43d4f0ee3f5",
+      "visual_hash": "8318007217099792243",
+      "perceptual_neighbours": [],
+      "width": 357,
+      "height": 480,
+      "added_at": "2026-12-22T09:49:03.954706+00:00"
     }
   },
   "sets": {
@@ -65975,6 +65999,156 @@
           "api.artic.edu"
         ]
       }
+    },
+    "bc5a0c60129558e59301ec17f6968c03a20ea610d6a666a04d712671d568274a": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-22T09:48:32.086467+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 45,
+        "smk/abstract": 27,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-22T15:48:25.502217+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 45,
+          "smk/abstract": 27,
+          "aic": 17
+        },
+        "retry_after": "2026-12-22T15:48:25.502217+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c85de83470eacf3c17bcfe47416f19f5b6ad89ed300880df509ccb428ec4c6db": {
+      "genre": "Линогравюра",
+      "at": "2026-12-22T09:48:39.667715+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 43,
+        "smk/linocut": 27
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-22T15:48:25.502217+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 43,
+          "smk/linocut": 27
+        },
+        "retry_after": "2026-12-22T15:48:25.502217+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "bd5d8800a37235333b42bcddf607094137f2cb53182de59c8337ebddba113d68": {
+      "genre": "Натурализм",
+      "at": "2026-12-22T09:48:47.271245+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 29,
+        "aic": 17,
+        "cleveland": 43
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-22T15:48:25.502217+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 29,
+          "aic": 17,
+          "cleveland": 43
+        },
+        "retry_after": "2026-12-22T15:48:25.502217+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "3fcca02ca834a08d357bf65323b6a21edc8377c192b82176df990f90e8d5296d": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-22T09:48:54.884226+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 23,
+        "cleveland": 37
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-22T15:48:25.502217+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 23,
+          "cleveland": 37
+        },
+        "retry_after": "2026-12-22T15:48:25.502217+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "33f2cd46ed503a165d2f2a154807f86571d3dd31aa57409d16ec63f657c8ab2c": {
+      "genre": "Акварель",
+      "at": "2026-12-22T09:49:14.073974+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:132938",
+        "cma:151019",
+        "cma:151226",
+        "cma:154394"
+      ],
+      "added": [
+        "f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-22T10:18:25.502217+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-22T10:18:25.502217+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -67372,6 +67546,10 @@
     "2026-12-21/watercolor": {
       "artwork_id": "55badc2a201c51c485dfeefe4aacb808e762c7beb54ce930525696169c7b8a57",
       "completed_at": "2026-12-21T07:55:04.537476+00:00"
+    },
+    "2026-12-22/watercolor": {
+      "artwork_id": "f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7",
+      "completed_at": "2026-12-22T09:49:03.954706+00:00"
     }
   }
 }
