@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from scripts.lenr import discovery, monitor, parse, recovery_pipeline as pipeline
+from scripts.lenr import backfill, discovery, monitor, parse, recovery_pipeline as pipeline
 
 
 class RecoveryPipelineTests(unittest.TestCase):
@@ -105,6 +105,22 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertEqual(rows[0]['awards'],['951974'])
         self.assertEqual(rows[0]['projects'],[graph_id])
         self.assertTrue(pipeline.recovery.scope(rows[0],dict(scope='openaire_project',identity=graph_id)))
+
+    def test_archive_reopens_failed_year_once_with_verified_route(self):
+        old_url = 'https://cleanhme.eu/?feed=rss2'
+        new_url = 'https://api.openaire.eu/search/publications?projectID=951974'
+        job = dict(source='CHME',year='2025',left='2025-01-01',right='2025-12-31',
+                   queue=[],seen_urls=[old_url],finished=True)
+        batch = dict(jobs={'2025/CHME':job},coverage={'2025':{'CHME':{'errors':3}}})
+        ids = {'CHME':{'stage':'QUALIFY','source_id':'CHME'}}
+        recovered = {'CHME':{'endpoint':new_url}}
+        backfill.reconcile(batch,ids,recovered)
+        self.assertIn('fromDateAccepted=2025-01-01',job['queue'][0])
+        self.assertEqual(job['seen_urls'],[old_url])
+        self.assertFalse(job['finished'])
+        job['seen_urls'].append(job['queue'].pop())
+        backfill.reconcile(batch,ids,recovered)
+        self.assertEqual(job['queue'],[])
 
 
 if __name__ == '__main__':

@@ -136,6 +136,7 @@ def queue(state, today):
         entries.append(dict(id=sid,name=row['source_name'],priority=config.get('priority',row['priority']),
                             status=status,task=pending[0] if pending else None,
                             previous=digest(checks.get(sid,{})),owner_action=owner,
+                            recover_active_failure=bool(config.get('recover_active_failure') and routine.get('failures')),
                             manual=bool(config),attempted=len(prior_tasks),
                             legacy_status=found.get(sid,{}).get('current_status','NOT_YET_TESTED')))
     return sorted(entries,key=lambda row:(recovery.PRIORITY.get(row['priority'],3),
@@ -179,13 +180,13 @@ def scan(path, entries, output, batch, today):
     for entry in entries:
         sid = entry['id']
         key, recipe, count = entry['task']
-        lookup[sid] = (key,count,entry['previous'])
+        lookup[sid] = (key,count,entry['previous'],entry.get('recover_active_failure',False))
         jobs.append((sid,dict(routes=[recipe]),key))
     client = WorkerClient(sources.host(config['routes'][0]['endpoint']) for _,config,_ in jobs)
 
     def checkpoint(sid, row, requests):
-        key,count,previous = lookup[sid]
-        patch['results'][sid] = dict(key=key,count=count,previous=previous,check=row)
+        key,count,previous,repair = lookup[sid]
+        patch['results'][sid] = dict(key=key,count=count,previous=previous,check=row,repair=repair)
         patch['requests'] = requests
         monitor.atomic(output,patch)
 
@@ -211,7 +212,9 @@ def merge(state, patches):
         accepted = 0
         for sid,result in patch['results'].items():
             old = checks.get(sid,{})
-            if digest(old)!=result['previous'] or old.get('route'):
+            old_route = old.get('route')
+            repairing = result.get('repair') and state.get('sources',{}).get(sid,{}).get('failures')
+            if digest(old)!=result['previous'] or old_route and not repairing:
                 continue
             row = result['check']
             new_tests = row['attempts'][len(old.get('attempts',[])):] or row['attempts'][-1:]
@@ -223,7 +226,19 @@ def merge(state, patches):
                 status='VERIFIED' if row.get('route') else 'TEMPORARY_FAILURE' if retry else 'TESTED',
                 count=result['count']+1,checked=patch['checked'],next_check=next_check,
                 reason=sorted(codes))
-            checks[sid] = {**row,'next_check':next_check or row['next_check']}
+            saved = {**row,'next_check':next_check or row['next_check']}
+            if old_route:
+                new_route = row.get('route')
+                if new_route:
+                    old_candidates = [old_route['primary_route'],*old_route.get('fallback_routes',[])]
+                    new_candidates = [new_route['primary_route'],*new_route.get('fallback_routes',[])]
+                    for recipe in old_candidates:
+                        if all(recipe['endpoint']!=candidate['endpoint'] for candidate in new_candidates):
+                            new_candidates.append(recipe)
+                    saved['route'] = {**new_route,'fallback_routes':new_candidates[1:]}
+                else:
+                    saved['route'] = old_route
+            checks[sid] = saved
             if sid.startswith('RESERVE:') and row.get('route'):
                 host = sid.removeprefix('RESERVE:')
                 endpoint = row['route']['endpoint']

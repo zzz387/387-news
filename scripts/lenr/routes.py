@@ -61,7 +61,8 @@ def inventory(data, state):
                 row['candidate_endpoints'] + manual.get('candidate_endpoints', [])))
     known = {}
     for sid,row in rows.items():
-        known.setdefault(row['canonical_domain'],[]).append(sid)
+        if not sid.startswith('RESERVE:'):
+            known.setdefault(row['canonical_domain'],[]).append(sid)
     for reserve in data['reference_hosts']:
         domain = reserve['host_group']
         link = sources.safe_url(reserve.get('example_url'))
