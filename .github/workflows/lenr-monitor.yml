@@ -22,66 +22,54 @@ jobs:
           git show FETCH_HEAD:state.json > "$RUNNER_TEMP/queue.json"
           cd current-collector
           python - "$RUNNER_TEMP/queue.json" <<'PY'
-          import json,sys
-          from scripts.lenr import network,routes
-          state=json.load(open(sys.argv[1]))
-          client=network.Client()
-          client.restore_policy(state)
+          import json,sys,time
           from concurrent.futures import ThreadPoolExecutor
-          from urllib.parse import urlencode
-          from scripts.lenr import parse,sources
+          from scripts.lenr import monitor,network,routes,sources
+          from bs4 import BeautifulSoup
+          state=json.load(open(sys.argv[1]))
+          data=monitor.registry()
           targets={
-              "CHME_OPENAIRE":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
-              "CHME_RECENT":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-12-22&toDateAccepted=2026-12-22",
+              "CHME_OPENAIRE":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-12-22&toDateAccepted=2026-12-22",
+              "CHME_CORDIS":"https://cordis.europa.eu/project/id/951974/results",
+              "BASIS":"https://basis-foundation.ru/news/contests",
+              "TOH":"https://www.tohoku.ac.jp/en/news/index.html",
           }
-          def inspect(pair, client):
+          def inspect(pair):
               key,url=pair
-              try:
-                  final,status,meta,body=client.get(url)
-                  mime=meta.get("content-type","")
-                  rows,children,kind=parse.parse(body,final,mime)
-                  out=dict(id=key,http=status,mode=kind,records=len(rows),
-                           samples=[(x.get("date"),x.get("title","")[:130],len(x.get("description","")),
-                                     x.get("awards"),sources.safe_url(x.get("url"))) for x in rows[:4]])
-                  if kind=="HTML":
-                      doc=parse.Document()
-                      doc.feed(parse.decode(body,mime))
-                      terms=("publication","download","openaire","zenodo","crossref","api","repository","rss")
-                      out["links"]=[(label[:100],sources.safe_url(link) or link[:200]) for link,label in doc.labels
-                                    if any(term in (link+" "+label).lower() for term in terms)][:12]
-                      out["feeds"]=doc.feeds[:5]
-                      out["anchor_feeds"]=[(label[:100],link[:250]) for link,label in doc.labels if any(t in (link+" "+label).lower() for t in ("rss","atom","xml"))][:12]
-                  elif "json" in mime:
-                      obj=json.loads(body)
-                      if isinstance(obj,dict):
-                          out["keys"]=list(obj)[:12]
-                          if key.startswith("CHME_"):
-                              result=obj.get("response",{}).get("results",{}).get("result",[])
-                              out["result_count"]=len(result) if isinstance(result,list) else int(bool(result))
-                              out["shape"]=list(result[0].get("metadata",{})) if isinstance(result,list) and result else []
-                              entities=[row.get("metadata",{}).get("oaf:entity",{}).get("oaf:result",{}) for row in result]
-                              def compact(e):
-                                  relations=(e.get("rels") or {}).get("rel",[])
-                                  relations=relations if isinstance(relations,list) else [relations]
-                                  project=[r for r in relations if isinstance(r,dict)
-                                           and ("951974" in str(r) or r.get("to",{}).get("@type")=="project")]
-                                  return dict(title=e.get("title"),date=e.get("dateofacceptance"),
-                                              relevantdate=e.get("relevantdate"),pid=e.get("pid"),
-                                              project=project[:1],description=str(e.get("description",""))[:280])
-                              out["shape"]=[compact(e) for e in entities if "2026-" in str(e.get("dateofacceptance"))][:2]
-                              if entities and not out["shape"]:
-                                  out["shape"]=[compact(entities[0])]
-                  return out
-              except (network.FetchError,OSError,ValueError,TypeError) as exc:
-                  return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
-          groups={}
-          for key,url in targets.items():
-              groups.setdefault(sources.host(url),[]).append((key,url))
-          def probe(group):
               client=network.Client(max_crawl_wait=12)
               client.restore_policy(state)
-              for pair in group:
-                  print(json.dumps(inspect(pair,client),ensure_ascii=False),flush=True)
+              try:
+                  final,status,meta,body=client.get(url)
+                  if key=="CHME_OPENAIRE":
+                      response=json.loads(body).get("response",{})
+                      result=response.get("results",{}).get("result",[])
+                      if isinstance(result,dict):
+                          result=[result]
+                      details=[]
+                      for row in result[:2]:
+                          e=row.get("metadata",{}).get("oaf:entity",{}).get("oaf:result",{})
+                          relations=e.get("rels",{}).get("rel",[])
+                          if isinstance(relations,dict):
+                              relations=[relations]
+                          details.append(dict(projects=[r for r in relations if isinstance(r,dict)
+                                                      and r.get("to",{}).get("@type")=="project"][:2],
+                                              description=routes.parse.plain(e.get("description",{}).get("$",""))[:1350],
+                                              doi=e.get("pid")))
+                      return dict(id=key,http=status,header=response.get("header",{}).get("total"),results=details)
+                  soup=BeautifulSoup(routes.parse.decode(body,meta.get("content-type","")),'html.parser')
+                  if key=="CHME_CORDIS":
+                      return dict(id=key,http=status,article="ycnn-yqbx" in str(soup).casefold(),
+                                  authored_results=len(soup.select("a[href*='doi.org']")))
+                  return dict(id=key,http=status,
+                              generator=[(n.get("name"),n.get("content")) for n in soup.select("meta[name='generator']")],
+                              feeds=[(n.get("href"),n.get("type")) for n in soup.select("link[type*='xml']")],
+                              evidence=[(t.get("datetime"),t.get_text(" ",strip=True)[:85]) for t in soup.select("time")[:5]],
+                              headings=[(a.get("href"),a.get_text(" ",strip=True)[:150],
+                                         a.parent.get("class"),a.parent.parent.get("class")) for a in soup.select("main a[href], article a[href]")
+                                         if len(a.get_text(" ",strip=True))>35][:8])
+              except (network.FetchError,OSError,ValueError,TypeError) as exc:
+                  return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(probe,groups.values()))
+              for row in pool.map(inspect,targets.items()):
+                  print(json.dumps(row,ensure_ascii=False),flush=True)
           PY
