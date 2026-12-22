@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-22",
+  "number": 59,
+  "policy_version": "4.4",
+  "article_count": 10,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "945cb8003c70f5d05a615776e6c94082f833bc4ded0d2fa0649415ecfbb62398",
+      "markdown": "f6f7990eef47672b38488ba20e067291430c271d3d2f1f84eca9763f66552690"
+    },
+    "feature-02": {
+      "html": "660d5505f234ebc4bacb9df99d738f1e1fcc5d113e42461be5314c280cc8fc1a",
+      "markdown": "440f2196b7149f52fc28fe0e73f2bc5d61735a376af323a5cde801de40d881ea"
+    },
+    "feature-03": {
+      "html": "3e27cffd2af8c796e08082757da98d23aeb7704548f343ee74affb72fc2d0feb",
+      "markdown": "fffdbc677b6582b3958437ee5cf4ed95e807e54f01b38527ed457af5991dbda2"
+    },
+    "feature-04": {
+      "html": "b1a144dfb629637e8f3af6f39e07d537d775c23d0f01c442533bc907356e3cc3",
+      "markdown": "24c99c5aed5985d24b58d4b44a6f6e4687e1f2df086068cffd981285881f062f"
+    },
+    "feature-05": {
+      "html": "d879c76753209dc6419c5a2b9e715ebf8984ecc608bfe4c40d03cd6f8593bf5d",
+      "markdown": "9733cbb76a4487dd96a014911491f94638e7393176eed4f82bfca77343ba9410"
+    },
+    "feature-06": {
+      "html": "0f03fdd60b6c392278f0f360668a89186aa42679638e43f7c145f5a8ce90eddb",
+      "markdown": "49dd2a945561e960192300cfbdaa965d4baf6cd832ba9d226ac2542d0277f487"
+    },
+    "feature-07": {
+      "html": "fcf0b148b3a161f38916eab7921d24c1ced02d43c584cd0ee46c6b44c724a4ac",
+      "markdown": "51b66dcf3f72756c8666ff4c0b3d49b59ca7db0b35b93adc4bee7a579897183b"
+    },
+    "feature-08": {
+      "html": "a16993fbc2a3a2b9c65d0bef9966ec971a0b0bd2a328082006f2b60005c61df5",
+      "markdown": "0bbce216a8d8b74a93b2a84add10ade57f2c45ff3cfd642ace229424414eb6c5"
+    },
+    "feature-09": {
+      "html": "04be6ac9b63f4ab13b831e441fde6adcfbefdc04ce2569bd97b3a13218335c6d",
+      "markdown": "da4212e83ffcf3f27f4305d960b46a9b18f34253de13d767a0db52f0c5f2b0e6"
+    },
+    "feature-10": {
+      "html": "df7387c79c3d192446b1804d9d7470d9290d52f97d8bea70c7605ca852b5d613",
+      "markdown": "65472d6309d68e7fcec1d0d6e9bce3498f33b4f83c47067be0055aac5df4a067"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-22T06:00:20.401181+03:00",
+  "release_not_before": "2026-12-22T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 10,
+    "light_notes": 8,
+    "released_at": "2026-12-22T06:00:00.000189+03:00",
+    "release_not_before": "2026-12-22T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 10,
+    "topics": {
+      "family": 3,
+      "health": 0,
+      "sport": 1
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 1
+    },
+    "total_topic_deficit": 3,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 10,
+    "ready": 0,
+    "missing": 10,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "f53e02aadc22b666dac563f2e77ed445a956e9e81e0a5e9df2da17c44ae3074d",
+        "date": "2026-12-22",
+        "article_id": "2e74d1730917b56743c76e95b7e425f5b07775f3c2359c6ed7ab1382fb27002c",
+        "text_hash": "9d670dd39d2d54ebf5d0d89f78a5c26d8afef7cdb64799bc9db9ff6b9f5384cd",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d1b056e47b90855f75a238f6424f44c046c4825e8ed8f75454e34dbd881c1b19",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "9711f42781e261481dd054429f8c389c55c6765375938cb1e840a272338990d3",
+        "date": "2026-12-22",
+        "article_id": "e004664ff8b42b613b904bfae50aa9c7fff107a75ad11d751895b0d79ee0816f",
+        "text_hash": "65bc21ab3d0ca012facead72cb68ee6ca0a087106186b98c64b695172d26b3bb",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "84c078de9fd362f68a2d75d4f42cb36bc12e24641c23fb8a6fe722bfa30b1467",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "ecc193a60c65702faf2411babefceb4196a95f85682d1bf46b1c2b57a2e8396f",
+        "date": "2026-12-22",
+        "article_id": "6dc0c44714db8134188e75506b0c9314e7888f3da0fa855aa5d1ad91621daf01",
+        "text_hash": "a7f7c2301409dd81433dc839f9aecd836ff773902450211a6f1f39db8fabab4f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d946f63d6bfb33f942331d680d900ae5ae3e9907f4631bb688d1c17369032eb0",
+        "genre": "Романтизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "f05f0329c6e7d89566bb5d59808c99c1b1009db7e400c2180fda06e35364dffc",
+        "date": "2026-12-22",
+        "article_id": "f6590eb5ad0f1d0af77bc8532fea22180d1bebe3dbcf3e149398ea659b2e0d38",
+        "text_hash": "766cc5ffffaa7b7d53fa8090a7148e81cd7a514b78ca1e2a2275d543a748d6e5",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7241859073604e0cc996b585da40b397cf692ae3ee6fecf5de5aeb9c45b105b3",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "866032ba5dee7946028e9c87e4f632d45bb5909d714c9f26411339e8ec150e23",
+        "date": "2026-12-22",
+        "article_id": "c84d7dd0d4e91b651b59a00824723f012ebbc573576cf2d85bb4558e06e03c31",
+        "text_hash": "49f70a7275b80fa96110fcc0981ef87c6cb109106b787b560617dce5a91e57bb",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "616dc755cde60d14efdd05ccc49009f7e7b2b88b69f3f9eda5045ce79af82f84",
+        "genre": "Романтизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "9b5e34ff4436dd52bbb3e36a6e4ba829f22388f7be48794e91c792de4aa2a069",
+        "date": "2026-12-22",
+        "article_id": "467bb6f94a838d82f677728ebb11205f51bf9f86223d2323cb1d7e06b15869b1",
+        "text_hash": "06b47d7d62feba210c8e5beed61b7e3926821a836a86df3e08665de10c2f04f3",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c23a47315905d5846bf7888c434a70431aecaf432ba84b1e619d4266f6f94199",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "3842bf38a4e7604e09f63f8942ebb8d0c7be4d99b2c3f2df2de86d350f200460",
+        "date": "2026-12-22",
+        "article_id": "24b84060f4ea2d5082100c743f9e9516c16f6b620cd9eee24743fc7b62146f6b",
+        "text_hash": "7746efea316021d2c0a147182743af13ebcf7bc51520f54cdbc4e3dc89b54eb7",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4d9a2639730e488bfdf9efee39629005270b1a00494e776a1f87151130a104f4",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "a3d636096bbc5347504365415630d9d5df3cbf1a618aa27cd7382449e4f66be0",
+        "date": "2026-12-22",
+        "article_id": "f62c260c414f610c33b763f765cc0f80bc78954e24a662ff727115f1cd1a4b37",
+        "text_hash": "7a5aff09b21ae961390f0ddb55fa0e6332daf3f3873c2a390dbcf8b5a4c99a7a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9f32343eb5abdb9812e0fd45c0a0d99715c87da87847b3ca2b7aa8b2978cd04a",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "50d865bd0cccd1ea7f087308a1daeff424d5a7f42938bfe636c56117c7e608f0",
+        "date": "2026-12-22",
+        "article_id": "373096e69a611ba6d04510b10a8de251bf6cf76d7f06f4a8d8b3375eace56142",
+        "text_hash": "dc60b69e7d651ded62fd036fa2267f3182366cbd37e6f84dfaee4e069b6ef46a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7f0bb50348e25eb0b5a373d11f02088eb66935441ac1bcd7c9d0c07063b5897f",
+        "genre": "Футуризм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      },
+      {
+        "key": "75408c9d7a2f41a7542e7c57b2a0d8c886eeae0872269df08ca6c02f48c34fa5",
+        "date": "2026-12-22",
+        "article_id": "470361bcd04e7dddcc628ce985d2bc6fbd1e0d1d07a85f7da3e9d20c164a1146",
+        "text_hash": "ba0219cad74bcc88827fb7d953fc9ef4587f2be998e531365c69cccef96bfd42",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "adbca04d1f2e1422d74c51c815978aa8fb1f93137b916a1ee47f3d2477a31612",
+        "genre": "Футуризм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-10"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "source_report",
+      "title": "Отказ британских вузов от найма сотрудников нефтегазовыми компаниями",
+      "text": "Десятки британских университетов исключили компании, занимающиеся добычей ископаемого топлива, из числа участников ярмарок вакансий. Студенческие кампании добились того, что учебные заведения также сворачивают финансовые инвестиции в эту отрасль.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/uk-students-are-pushing-fossil-fuel-recruitment-off-campus/",
+        "title": "UK students are pushing fossil fuel recruitment off campus",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-18T00:00:51-08:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Влияние шрифтов на автомобильные интерфейсы",
+      "text": "Инженеры из Университета Центральной Флориды провели исследование, показавшее, что выбор шрифта для автомобильных дисплеев существенно влияет на скорость реакции водителей. Использование определенных шрифтов может заметно увеличить количество ошибок при чтении текста с экрана.",
+      "source": {
+        "url": "https://nautil.us/in-car-font-choice-can-affect-response-time-1287774/",
+        "title": "In-Car Font Choice Can Affect Response Time",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-20T15:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Развитие цифровых инструментов для прихожан в Нигерии",
+      "text": "Местный молодежный лидер из города Порт-Харкорт создал приложение VerseTap, позволяющее пользователям записывать заметки и изучать стихи во время проповедей. За последние шесть месяцев пользователи создали 6300 заметок в этом сервисе.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/use-of-bible-apps-surges-in-parts-of-africa/",
+        "title": "Use of Bible Apps Surges in Parts of Africa - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-18T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Интересные факты о создании фильма «Отпуск по обмену»",
+      "text": "Популярная рождественская романтическая комедия режиссера Нэнси Майерс вышла в прокат в декабре 2006 года. Знаменитый английский коттедж из фильма был построен с нуля всего за две недели специально для съемок.",
+      "source": {
+        "url": "https://www.mentalfloss.com/holidays/christmas/the-holiday-movie-facts?utm_source=RSS",
+        "title": "17 Cozy Facts About 'The Holiday'",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-19T21:00:01Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Экологическое восстановление острова в Новой Зеландии",
+      "text": "Спустя десятилетия после высадки сотен тысяч саженцев на небольшом новозеландском острове Тиритири-Матанги местный ландшафт полностью преобразился. Восстановленный лесной покров создал благоприятные условия для возвращения и размножения редких видов птиц.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/tiritiri-matangi-new-zealand-reforestation",
+        "title": "280,000 trees were planted on a small island in New Zealand – 40 years later it's unrecognisable",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-10T03:45:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Рост интереса к Рождеству в Вифлееме",
+      "text": "В Вифлееме проходит иммерсивная выставка «Рождественская встреча», знакомящая посетителей с евангельскими сюжетами. Мероприятие привлекает тысячи людей, включая местных мусульман и школьников.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/bethlehem-christmas-nativity-encounter-jerusalem/",
+        "title": "Nativity Exhibit in Bethlehem Draws Thousands, Including Local Muslims - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-17T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Углеродный вклад антарктического криля",
+      "text": "Ученые установили, что фекальные пеллеты антарктического криля способны удерживать 20 миллионов метрических тонн углекислого газа за сезон. Этот вид ракообразных является важнейшим звеном пищевой цепи Южного океана.",
+      "source": {
+        "url": "https://news.mongabay.com/podcast/2026/12/could-antarctica-one-day-sue-polluters-activists-are-laying-the-legal-groundwork/",
+        "title": "Transcript",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-12-15T19:00:41+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Оползень в провинции Уанкавелика",
+      "text": "В перуанском округе Ассьенсьон 16 декабря 2026 года произошел масштабный оползень. Природное явление было вызвано проливными дождями и затронуло пригород Потокчи.",
+      "source": {
+        "url": "https://eos.org/thelandslideblog/potocchi-landslide-1",
+        "title": "The 16 December 2026 landslide at Potocchi in Peru",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-18T15:09:34+00:00"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "b59559f535d23df998b63e0a3dcc6b5f61465c07fb9eaeb92f981482c1cd364b",
+  "overview_hash": "0caec63542175a2a04db973e79e666626b7a33e6bb7a8af55a7e8f2e8a5df652",
+  "markdown_hash": "c7921ae9cad55276c9f0525fd1615e37d52890ffc3d20cedb85f0bd39442028e"
+}
