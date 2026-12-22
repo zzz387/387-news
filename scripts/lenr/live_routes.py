@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
     catalog=page.request.get(URL+'/lenr/data/sources.json').json()
     manifest=page.request.get(URL+'/lenr/data/manifest.json').json()
-    assert manifest['total']>=263
+    assert manifest['total']>=264
     assert len({r['source_id'] for r in manifest['entries']} - {r['id'] for r in catalog['sources']})==0
     visit('/lenr/')
     assert page.locator('#source-panel').is_hidden()
@@ -67,6 +67,9 @@ with sync_playwright() as pw:
     directory=page.request.get(URL+'/adm/lenr-recovery-v2.json').json()
     assert len(directory)>=1058 and len({row['source_id'] for row in directory})==len(directory)
     assert all(isinstance(row.get('active_in_daily'),bool) for row in directory)
+    for source_id, parser in (('BE','brillouin-card-v1'),('FUND-NTI','nti-news-card-v2')):
+        channel=next(row for row in directory if row['source_id']==source_id)
+        assert channel['qualified'] and channel['active_in_daily'] and channel['parser']==parser
     assert page.request.get(URL+'/adm/lenr-recovery-v2.csv').ok
     for book in ('v2','owner'):
         response=page.request.get(URL+f'/adm/lenr-recovery-{book}.xlsx')
@@ -96,6 +99,8 @@ with sync_playwright() as pw:
     february=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/2026-02.json').json()
     preprint=next(row for row in february if row['url']=='https://doi.org/10.31224/6438')
     assert 'экранирования' in preprint['title_ru'] and len(preprint['teaser_ru'])>=250
+    review=next(row for row in february if 'book-review-the-pico-physics-revolution' in row['url'])
+    assert 'Бреши' in review['title_ru'] and len(review['teaser_ru'])>=250
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
