@@ -70,6 +70,17 @@ with sync_playwright() as pw:
     for source_id, parser in (('BE','brillouin-card-v1'),('FUND-NTI','nti-news-card-v2')):
         channel=next(row for row in directory if row['source_id']==source_id)
         assert channel['qualified'] and channel['active_in_daily'] and channel['parser']==parser
+    chme=next(row for row in directory if row['source_id']=='CHME')
+    cross=next(row for row in directory if row['source_id']=='CROSS')
+    assert chme['qualified'] and chme['active_in_daily'] and chme['parser']=='openaire-publications-v1'
+    assert chme['endpoint'].startswith('https://api.openaire.eu/')
+    assert sum(row.get('inventory_group')=='RESERVE' for row in directory)==372
+    assert all(row.get('matched_source_ids') for row in directory if row['status']=='REGISTRY_ALIAS')
+    visit('/')
+    assert 'LENR' not in page.locator('header').inner_text()
+    print(json.dumps(dict(CROSS=cross['daily_status'],CHME=chme['daily_status'],
+                          CHME_route=chme['endpoint'],published=manifest['total'],
+                          coverage=sum(row['qualified'] for row in directory))))
     assert page.request.get(URL+'/adm/lenr-recovery-v2.csv').ok
     for book in ('v2','owner'):
         response=page.request.get(URL+f'/adm/lenr-recovery-{book}.xlsx')
