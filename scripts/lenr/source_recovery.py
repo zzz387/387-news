@@ -31,6 +31,8 @@ def scope(item, recipe):
             re.fullmatch(r'/citations/\d+', urlsplit(item['url']).path))
     if kind == 'award':
         return recipe['identity'] in item.get('awards', ())
+    if kind == 'openaire_project':
+        return recipe['identity'] in item.get('projects', ())
     if kind == 'repository':
         return sources.host(item['url'])==recipe['identity'] and bool(
             re.fullmatch(recipe['article_path'],urlsplit(item['url']).path))
@@ -111,7 +113,7 @@ def nti_details(records, client, data, source, deadline):
 def check_route(sid, recipe, raw, data, client, today, deadline):
     endpoint = recipe['endpoint']
     method = routes.method_for(endpoint)
-    if recipe['scope'] in ('award','platform','issn','ntrs','repository'):
+    if recipe['scope'] in ('award','platform','issn','ntrs','repository','openaire_project'):
         method = 'BIBLIOGRAPHIC'
     tests = []
     adapter = None
@@ -205,6 +207,7 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
     proof = dict(endpoint=endpoint,adapter=adapter,method=method,scope=recipe['scope'],
                  identity=recipe['identity'],article_path=recipe.get('article_path'),
                  parser=recipe.get('parser'),query_key=recipe.get('query_key'),
+                 identity_evidence=recipe.get('identity_evidence'),
                  sample_material_url=sources.safe_url(sample['url']),
                  sample_material_title=sample['title'],sample_material_date=sample['date'],
                  teaser_evidence=sample.get('evidence','SOURCE_DESCRIPTION'))

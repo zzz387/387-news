@@ -18,7 +18,7 @@ CONFIG = monitor.REGISTRY.parent / 'source-routes.json'
 FIELDS = ('rss_url', 'api_url', 'news_url', 'funding_endpoint', 'monitor_url',
           'endpoint', 'sitemap_url', 'archive_url', 'fallback_url', 'url')
 BIBLIOGRAPHIC = {'api.crossref.org', 'api.openalex.org', 'api.datacite.org',
-                 'www.ebi.ac.uk', 'export.arxiv.org', 'ntrs.nasa.gov'}
+                 'www.ebi.ac.uk', 'export.arxiv.org', 'ntrs.nasa.gov', 'api.openaire.eu'}
 
 
 def seed(data, state):

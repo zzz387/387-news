@@ -128,6 +128,9 @@ def relevance(item, data, sid=None):
     if re.search(r'epoxidized natural rubber|lady macbeth|superheavy (?:elements|nuclei)|lenr/pedot',text) and not re.search(
             r'low.energy nuclear reactions?|condensed matter nuclear|lattice confinement fusion',text):
         return None
+    if re.search(r'\bdeuter\w+ fusion at thermal energ(?:y|ies)\b',text) and re.search(
+            r'\b(?:palladium|deuterated metals?|metal (?:foil|lattice|target)s?)\b',text):
+        return 'B'
     if sid in ('JCMNS','JCF','JMT','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
         if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
             return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'

@@ -85,13 +85,16 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertNotIn('query.bibliographic',target)
 
     def test_openaire_attribution_requires_project_relation(self):
+        graph_id = 'corda__h2020::0768604c0c7f1562e30292d6fce7e42b'
         item = {'title':{'$':'Published article'},
                 'pid':{'@classid':'doi','$':'10.1234/abc'},
                 'relevantdate':{'@classid':'issued','$':'2025-02-01'},
                 'dateofacceptance':{'$':'2025-02-03'},
                 'description':{'$':'<p>Publisher abstract.</p>'},
                 'rels':{'rel':[{'to':{'@type':'organization'},'code':{'$':'123456'}},
-                               {'to':{'@type':'project'},'code':{'$':'951974'}}]}}
+                               {'to':{'@type':'project'},'code':{'$':'951974'}},
+                               {'@inferred':False,'to':{'@type':'project','@class':'isProducedBy','$':graph_id}},
+                               {'@inferred':True,'to':{'@type':'project','@class':'isProducedBy','$':'corda__h2020::'+'a'*32}}]}}
         payload = {'response':{'results':{'result':{
             'metadata':{'oaf:entity':{'oaf:result':item}}}}}}
         rows,_,kind = parse.parse(json.dumps(payload).encode(),
@@ -100,6 +103,8 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertEqual(rows[0]['url'],'https://doi.org/10.1234/abc')
         self.assertEqual(rows[0]['date'],'2025-02-01')
         self.assertEqual(rows[0]['awards'],['951974'])
+        self.assertEqual(rows[0]['projects'],[graph_id])
+        self.assertTrue(pipeline.recovery.scope(rows[0],dict(scope='openaire_project',identity=graph_id)))
 
 
 if __name__ == '__main__':

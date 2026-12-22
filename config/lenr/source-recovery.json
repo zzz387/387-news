@@ -49,8 +49,9 @@
     "routes": [
       {
         "endpoint": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
-        "scope": "award",
-        "identity": "951974",
+        "scope": "openaire_project",
+        "identity": "corda__h2020::0768604c0c7f1562e30292d6fce7e42b",
+        "identity_evidence": "https://api.openaire.eu/search/projects?grantID=951974&format=json",
         "parser": "openaire-publications-v1"
       },
       {

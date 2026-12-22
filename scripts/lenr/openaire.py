@@ -24,7 +24,8 @@ def window(endpoint, start, end):
 
 def envelope(payload):
     response = payload.get('response',{})
-    return response.get('results',{}).get('result'), field(response.get('header',{}),'total')
+    total = next(iter(objects(response.get('header',{}).get('total'))),{}).get('$')
+    return response.get('results',{}).get('result'),str(total) if isinstance(total,(int,str)) else None
 
 
 def records(payload, record):
@@ -40,12 +41,18 @@ def records(payload, record):
         urls = [field(instance,'url') for instance in objects(publication.get('children',{}).get('instance'))]
         url = 'https://doi.org/'+doi if doi else next((url for url in urls if url and url.startswith('https://')),None)
         awards = []
+        projects = []
         for relation in objects(publication.get('rels',{}).get('rel')):
             target = relation.get('to',{})
             code = field(relation,'code')
             if target.get('@type')=='project' and code and re.fullmatch(r'\d{5,12}',code):
                 awards.append(code)
+            graph_id = target.get('$','')
+            if (target.get('@type')=='project' and target.get('@class')=='isProducedBy' and
+                    relation.get('@inferred') is False and
+                    re.fullmatch(r'[a-z0-9_]+::[a-f0-9]{32}',graph_id)):
+                projects.append(graph_id)
         if url:
             rows.append(record(field(publication,'title'),url,issued or field(publication,'dateofacceptance'),
-                               field(publication,'description'),doi=doi,awards=awards))
+                               field(publication,'description'),doi=doi,awards=awards,projects=projects))
     return rows
