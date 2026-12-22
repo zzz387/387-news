@@ -27,9 +27,7 @@ jobs:
           from scripts.lenr import monitor,network,parse,sources
           state=json.load(open(sys.argv[1]))
           targets={
-              "CHME_EMPTY_WINDOW":monitor.channel_url(
-                  "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
-                  "2026-12-15","2026-12-22"),
+              "CHME_PUBLISHER":"https://api.openaire.eu/search/publications?doi=10.1103/ycnn-yqbx&format=json&size=1",
           }
           def inspect(pair):
               key,url=pair
@@ -38,11 +36,16 @@ jobs:
               try:
                   final,status,meta,body=client.get(url)
                   response=json.loads(body).get("response",{})
-                  header=response.get("header",{})
-                  rows,_,kind=parse.parse(body,final,meta.get("content-type",""))
-                  return dict(id=key,http=status,mode=kind,total=header.get("total"),
-                              result_kind=type(response.get("results")).__name__,
-                              accepted_empty=parse.empty_collection(body,kind),records=len(rows))
+                  result=((response.get("results") or {}).get("result") or [])
+                  if isinstance(result,dict):
+                      result=[result]
+                  record=(result[0].get("metadata",{}).get("oaf:entity",{}).get("oaf:result",{}) if result else {})
+                  instances=record.get("children",{}).get("instance",[])
+                  if isinstance(instances,dict):
+                      instances=[instances]
+                  return dict(id=key,http=status,publisher=record.get("publisher"),journal=record.get("journal"),
+                              date=record.get("relevantdate"),doi=record.get("pid"),
+                              instances=[(x.get("hostedby"),x.get("url")) for x in instances[:5]])
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=2) as pool:
