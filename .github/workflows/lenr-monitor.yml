@@ -22,22 +22,32 @@ jobs:
           git show FETCH_HEAD:state.json > "$RUNNER_TEMP/queue.json"
           cd current-collector
           python - "$RUNNER_TEMP/queue.json" <<'PY'
-          import json,sys,time
+          import json,sys
           from concurrent.futures import ThreadPoolExecutor
-          from scripts.lenr import monitor,network,recovery_pipeline,source_recovery
+          from scripts.lenr import monitor,network,parse,sources
           state=json.load(open(sys.argv[1]))
-          data=monitor.registry()
-          raw={r["source_id"]:r for r in monitor.source_rows(data)}
-          wanted={"CHME","IKAR","TOH","FUND-BASIS"}
-          entries=[r for r in recovery_pipeline.queue(state,"2026-12-22") if r["id"] in wanted and r["task"]]
-          def inspect(entry):
-              sid=entry["id"]
+          targets={
+              "APS":"https://doi.org/10.1103/ycnn-yqbx",
+              "CROSS_DAILY":monitor.channel_url(state["sources"]["CROSS"]["verified_endpoint"],"2026-12-15","2026-12-22"),
+          }
+          def inspect(pair):
+              key,url=pair
               client=network.Client(max_crawl_wait=12)
               client.restore_policy(state)
-              tests,proof=source_recovery.check_route(sid,entry["task"][1],raw[sid],data,client,
-                                                       "2026-12-22",time.monotonic()+35)
-              return dict(id=sid,tests=tests,proof=proof)
-          with ThreadPoolExecutor(max_workers=4) as pool:
-              for row in pool.map(inspect,entries):
+              try:
+                  final,status,meta,body=client.get(url)
+                  rows,_,kind=parse.parse(body,final,meta.get("content-type",""))
+                  doc=parse.Document()
+                  if kind=="HTML":
+                      doc.feed(parse.decode(body,meta.get("content-type","")))
+                  return dict(id=key,http=status,url=sources.safe_url(final),mode=kind,bytes=len(body),
+                              date_range=sorted({r["date"] for r in rows if r.get("date")})[:12],
+                              metadata={k:v for k,v in doc.meta.items() if k in
+                                        ("citation_journal_title","citation_title","citation_publication_date","citation_doi")},
+                              records=len(rows))
+              except (network.FetchError,OSError,ValueError,TypeError) as exc:
+                  return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              for row in pool.map(inspect,targets.items()):
                   print(json.dumps(row,ensure_ascii=False),flush=True)
           PY
