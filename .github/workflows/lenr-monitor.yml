@@ -38,10 +38,8 @@ jobs:
               "CHME_ZENODO":"https://zenodo.org/api/records?"+urlencode({"q":'grants.id:"951974"',"size":10}),
               "NIMS":"https://www.nims.go.jp/eng/news/",
           }
-          def inspect(pair):
+          def inspect(pair, client):
               key,url=pair
-              client=network.Client(max_crawl_wait=12)
-              client.restore_policy(state)
               try:
                   final,status,meta,body=client.get(url)
                   mime=meta.get("content-type","")
@@ -65,9 +63,16 @@ jobs:
                               out["result_count"]=len(result) if isinstance(result,list) else int(bool(result))
                               out["shape"]=list(result[0].get("metadata",{})) if isinstance(result,list) and result else []
                   return out
-              except (OSError,ValueError,TypeError) as exc:
+              except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
+          groups={}
+          for key,url in targets.items():
+              groups.setdefault(sources.host(url),[]).append((key,url))
+          def probe(group):
+              client=network.Client(max_crawl_wait=12)
+              client.restore_policy(state)
+              for pair in group:
+                  print(json.dumps(inspect(pair,client),ensure_ascii=False),flush=True)
           with ThreadPoolExecutor(max_workers=4) as pool:
-              for row in pool.map(inspect,targets.items()):
-                  print(json.dumps(row,ensure_ascii=False),flush=True)
+              list(pool.map(probe,groups.values()))
           PY
