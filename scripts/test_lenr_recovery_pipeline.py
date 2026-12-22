@@ -112,6 +112,15 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertEqual(parse.parse(body,endpoint,'application/json'),([],[],'API'))
         self.assertTrue(parse.empty_collection(body,'API'))
 
+    def test_following_official_listing_links_does_not_refetch_fragments(self):
+        body = b'''<a href="#content">Skip</a><a href="?utm_source=nav#news">News</a>
+                  <a href="/news/article#top">Article</a><a href="/news/article?utm_medium=nav">Read</a>
+                  <a href="https://elsewhere.example/news/item">Unrelated</a>'''
+        base = 'https://example.org/news/index.html'
+        recipe = dict(scope='official',identity='example.org',article_path=r'^/news/.+')
+        self.assertEqual(pipeline.recovery.official_links(body,base,'text/html',recipe),
+                         ['https://example.org/news/article'])
+
     def test_archive_reopens_failed_year_once_with_verified_route(self):
         old_url = 'https://cleanhme.eu/?feed=rss2'
         new_url = 'https://api.openaire.eu/search/publications?projectID=951974'

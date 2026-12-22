@@ -1,0 +1,23 @@
+{
+  "queue_id": "108e207fb9c21c3ea82b0e5e",
+  "source": "PRRESEARCH",
+  "discovery_source": "CHME",
+  "url": "https://doi.org/10.1103/ycnn-yqbx",
+  "original_title": "Spontaneous nuclear fusion",
+  "title": "Эксперимент по синтезу дейтерия при тепловых энергиях",
+  "description": "Авторы сообщают, что в подземной лаборатории зарегистрировали протоны, которые они связывают с реакциями между ядрами дейтерия в палладии. По их интерпретации, наблюдения согласуются с синтезом дейтерия при тепловых энергиях. При этом эксперимент не подтвердил предсказанный резонанс вблизи порога реакции.",
+  "date": "2026-10-19",
+  "doi": "10.1103/ycnn-yqbx",
+  "tags": ["Экспериментальные исследования", "Научные публикации", "Смежная физика"],
+  "relevance": "B",
+  "type": "Научная публикация",
+  "country": "US",
+  "language": "en",
+  "discovery_method": "BIBLIOGRAPHIC",
+  "discovery_endpoint": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-12-22&toDateAccepted=2026-12-22",
+  "teaser_evidence_type": "BIBLIOGRAPHIC_ABSTRACT",
+  "teaser_evidence_url": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-12-22&toDateAccepted=2026-12-22",
+  "last_verified": "2026-12-22",
+  "confidence": "BIBLIOGRAPHIC_ABSTRACT",
+  "annotation_origin": "CODEX_GPT"
+}
