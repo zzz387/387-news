@@ -7,11 +7,13 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as XML
 
+from . import openaire
 
 class Document(HTMLParser):
     def __init__(self):
         super().__init__()
         self.meta, self.scripts, self.feeds, self.links = {}, [], [], []
+        self.advertised = []
         self.script = False
         self.next = None
         self.anchor = None
@@ -25,12 +27,21 @@ class Document(HTMLParser):
         if tag == 'meta' and a.get('content'):
             self.meta[a.get('property', a.get('name',''))] = a['content']
         if tag == 'link' and a.get('href'):
-            if a.get('rel') == 'next':
+            rel = (a.get('rel') or '').lower().split()
+            mime = (a.get('type') or '').split(';',1)[0].strip().lower()
+            if 'next' in rel:
                 self.next = a['href']
-            if a.get('rel') == 'canonical':
+            if 'canonical' in rel:
                 self.meta['canonical'] = a['href']
-            if a.get('type') in ('application/rss+xml','application/atom+xml'):
+            if mime in ('application/rss+xml','application/atom+xml'):
                 self.feeds.append(a['href'])
+                self.advertised.append(('RSS',a['href']))
+            elif 'alternate' in rel and mime=='application/feed+json':
+                self.advertised.append(('JSON_FEED',a['href']))
+            elif 'https://api.w.org/' in rel:
+                self.advertised.append(('WORDPRESS',a['href']))
+            elif 'sitemap' in rel:
+                self.advertised.append(('SITEMAP',a['href']))
         if tag == 'a' and a.get('href'):
             if 'next' in (a.get('rel') or '').split() or 'next' in (a.get('class') or '').split():
                 self.next = a['href']
@@ -114,6 +125,9 @@ def empty_collection(body, method):
         if isinstance(obj,list):
             return not obj
         if isinstance(obj,dict):
+            if isinstance(obj.get('response'),dict):
+                results,total = openaire.envelope(obj)
+                return total=='0' and not results
             if str(obj.get('version','')).startswith('https://jsonfeed.org/version/'):
                 return obj.get('items')==[]
             hits = obj.get('hits')
@@ -153,6 +167,8 @@ def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):
         obj = json.loads(body)
+        if urlsplit(base).hostname==openaire.HOST and isinstance(obj,dict):
+            return openaire.records(obj,record), [], 'API'
         if isinstance(obj,dict) and str(obj.get('version','')).startswith('https://jsonfeed.org/version/'):
             items = obj.get('items')
             if not isinstance(items,list):
@@ -310,11 +326,22 @@ def parse(body, base, content_type, *, historical=False):
         except ValueError:
             continue
         nodes = obj if isinstance(obj,list) else obj.get('@graph',[obj]) if isinstance(obj,dict) else []
-        for n in nodes:
+        if not isinstance(nodes,list):
+            continue
+        # Listing pages often use ItemList with nested publication entities.
+        entries = [entry.get('item',entry) for node in nodes if isinstance(node,dict)
+                   and isinstance(node.get('itemListElement'),list)
+                   for entry in node['itemListElement'][:50] if isinstance(entry,dict)]
+        for n,listed in [*((node,False) for node in nodes),*((node,True) for node in entries)]:
             if not isinstance(n,dict):
                 continue
             if (n.get('headline') or n.get('name')) and (n.get('datePublished') or n.get('validThrough') or n.get('applicationDeadline')):
-                loc = n.get('url') or doc.meta.get('canonical') or base
+                loc = n.get('url') or n.get('mainEntityOfPage')
+                if isinstance(loc,dict):
+                    loc = loc.get('@id')
+                if listed and not isinstance(loc,str):
+                    continue
+                loc = loc or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
     stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','dc.date.issued','DC.Date.dateSubmitted','dc.date','pubdate','publish-date') if k in doc.meta),None)

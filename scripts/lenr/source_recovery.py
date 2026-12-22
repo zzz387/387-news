@@ -11,7 +11,7 @@ import re
 import time
 from urllib.parse import parse_qs, urljoin, urlsplit
 
-from . import catalogue_cards, fast_audit, monitor, network, routes, sources
+from . import catalogue_cards, discovery, fast_audit, monitor, network, routes, sources
 
 CONFIG = monitor.REGISTRY.parent/'source-recovery.json'
 PRIORITY = {'P1': 0, 'P2': 1, 'P3': 2}
@@ -31,6 +31,8 @@ def scope(item, recipe):
             re.fullmatch(r'/citations/\d+', urlsplit(item['url']).path))
     if kind == 'award':
         return recipe['identity'] in item.get('awards', ())
+    if kind == 'openaire_project':
+        return recipe['identity'] in item.get('projects', ())
     if kind == 'repository':
         return sources.host(item['url'])==recipe['identity'] and bool(
             re.fullmatch(recipe['article_path'],urlsplit(item['url']).path))
@@ -111,16 +113,32 @@ def nti_details(records, client, data, source, deadline):
 def check_route(sid, recipe, raw, data, client, today, deadline):
     endpoint = recipe['endpoint']
     method = routes.method_for(endpoint)
-    if recipe['scope'] in ('award','platform','issn','ntrs','repository'):
+    if recipe['scope'] in ('award','platform','issn','ntrs','repository','openaire_project'):
         method = 'BIBLIOGRAPHIC'
     tests = []
     adapter = None
     samples = []
     try:
-        final, http, records, children, adapter = routes.read(client, endpoint)
+        fetched = routes.fetch(client,endpoint) if recipe.get('discovery_version') else None
+        final, http, records, children, adapter = (routes.read(client,endpoint,fetched=fetched)
+                                                  if fetched else routes.read(client,endpoint))
         if sources.host(final) != sources.host(endpoint):
             return [dict(endpoint=endpoint,final_url=sources.safe_url(final),result='OWNER_REDIRECT_REVIEW')], None
-        if recipe.get('discover_feed') and adapter=='HTML':
+        discovered, platform = [], None
+        if fetched and adapter=='HTML':
+            _, _, meta, body = fetched
+            p = urlsplit(final)
+            origin = f'{p.scheme}://{p.netloc}'
+            rules = getattr(client,'robots',{}).get(origin)
+            sitemaps = network.public_sitemaps(rules,origin) if rules else ()
+            discovered, platform = discovery.observations(body,final,meta.get('content-type',''),
+                                                         recipe['identity'],sitemaps)
+        elif fetched and adapter=='SITEMAP':
+            discovered = [dict(endpoint=link,kind='SITEMAP') for link in children
+                          if sources.safe_url(link) and sources.host(link)==recipe['identity'] and
+                          re.search(r'(?:news|post|article|publication).*\.xml$',
+                                    urlsplit(link).path,re.I)][:6]
+        if not fetched and recipe.get('discover_feed') and adapter=='HTML':
             _, _, meta, body = client.get(final)
             document = routes.parse.Document()
             document.feed(routes.parse.decode(body,meta.get('content-type','')))
@@ -137,11 +155,14 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
         if parser==catalogue_cards.NTI:
             nti_details(records,client,data,raw,deadline)
         if recipe['scope']=='official' and not parser:
-            _, _, meta, body = client.get(final)
-            links = official_links(body,final,meta.get('content-type',''),recipe) if adapter=='HTML' else []
+            if adapter=='HTML':
+                _, _, meta, body = fetched or client.get(final)
+                links = official_links(body,final,meta.get('content-type',''),recipe)
+            else:
+                links = []
             for link in links:
                 if time.monotonic()>=deadline:
-                    continue
+                    break
                 try:
                     article, _, items, _, _ = routes.read(client,link)
                     records.extend(item for item in items if sources.host(article)==recipe['identity'])
@@ -167,11 +188,14 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
                     tests.append(dict(endpoint=pdf['url'],result=error_code(exc)))
         tests.insert(0,dict(endpoint=endpoint,final_url=sources.safe_url(final),http=http,
                            parser=parser,adapter=adapter,parsed=len(records),links_seen=len(children),
+                           discovery_version=recipe.get('discovery_version'), discovered=discovered,
+                           platform=platform, discovered_from=recipe.get('discovered_from'),
                            dated=len(valid),relevant=len(relevant),with_description=len(samples),
                            result='RELEVANT_SAMPLE' if samples else 'TEASER_EVIDENCE_MISSING' if relevant
                            else 'NO_RELEVANT_SAMPLE' if valid else 'NO_PUBLICATION_METADATA'))
     except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,routes.parse.XML.ParseError) as exc:
-        tests.append(dict(endpoint=endpoint,parser=recipe.get('parser'),result=error_code(exc)))
+        tests.append(dict(endpoint=endpoint,parser=recipe.get('parser'),
+                          discovery_version=recipe.get('discovery_version'),result=error_code(exc)))
         return tests,None
     if not samples:
         return tests,None
@@ -183,6 +207,7 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
     proof = dict(endpoint=endpoint,adapter=adapter,method=method,scope=recipe['scope'],
                  identity=recipe['identity'],article_path=recipe.get('article_path'),
                  parser=recipe.get('parser'),query_key=recipe.get('query_key'),
+                 identity_evidence=recipe.get('identity_evidence'),
                  sample_material_url=sources.safe_url(sample['url']),
                  sample_material_title=sample['title'],sample_material_date=sample['date'],
                  teaser_evidence=sample.get('evidence','SOURCE_DESCRIPTION'))

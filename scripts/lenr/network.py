@@ -57,6 +57,18 @@ def accept_headers(target):
     return {}
 
 
+def public_sitemaps(rules, origin):
+    maps = []
+    for link in (rules.site_maps() or [])[:8]:
+        try:
+            target = url(link)
+        except FetchError:
+            continue
+        if urlsplit(target).netloc==urlsplit(origin).netloc:
+            maps.append(target)
+    return maps
+
+
 class Client:
     def __init__(self, *, allow_pdf=False, max_crawl_wait=8):
         self.allow_pdf = allow_pdf
@@ -197,7 +209,7 @@ class Client:
             if not isinstance(cached,dict) or not 0 <= time.time()-cached['checked'] < 6*3600:
                 continue
             rules=RobotFileParser()
-            rules.parse(cached['rules'].splitlines())
+            rules.parse(cached['rules'].splitlines()+['Sitemap: '+link for link in cached.get('sitemaps',[])])
             self.robots[origin]=rules
             self.robots_checked[origin]=cached['checked']
         for host, row in state.get('deferred_domains',{}).items():
@@ -216,7 +228,8 @@ class Client:
         state['last_requests'] = {host:dict(checked=timestamp+at-clock)
                                   for host,at in self.last.items() if clock-at<21600}
         state['robots_cache']={
-            origin: dict(checked=self.robots_checked[origin],rules=str(rules))
+            origin: dict(checked=self.robots_checked[origin],rules=str(rules),
+                         sitemaps=public_sitemaps(rules,origin))
             for origin,rules in self.robots.items()
             if origin in self.robots_checked and len(str(rules))<=48_000
         }

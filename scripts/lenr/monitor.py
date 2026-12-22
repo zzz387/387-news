@@ -128,6 +128,9 @@ def relevance(item, data, sid=None):
     if re.search(r'epoxidized natural rubber|lady macbeth|superheavy (?:elements|nuclei)|lenr/pedot',text) and not re.search(
             r'low.energy nuclear reactions?|condensed matter nuclear|lattice confinement fusion',text):
         return None
+    if re.search(r'\bdeuter\w+ fusion at thermal energ(?:y|ies)\b',text) and re.search(
+            r'\b(?:palladium|deuterated metals?|metal (?:foil|lattice|target)s?)\b',text):
+        return 'B'
     if sid in ('JCMNS','JCF','JMT','ISCMNS','NEWS','ENG8','CP','IKAR','CANR'):
         if re.search(r'\b(?:iccf|iwahlm|jcf|cmns)[- ]?\d+|deuter|hydrogen|energicell|\bqhe\b|трансмутац|водород|anomalous heat',text):
             return 'C' if 'lenr' not in text and 'cold fusion' not in text else 'A'
@@ -151,7 +154,7 @@ def relevance(item, data, sid=None):
     return None
 
 
-def channel_url(value, since):
+def channel_url(value, since, until=None):
     # Legacy registries often record an HTTP address for a site that now serves HTTPS.
     # Upgrade only the scheme. Both the upgraded address and all redirects are validated.
     if value.startswith('http://'):
@@ -161,13 +164,19 @@ def channel_url(value, since):
     query = dict(parse_qsl(p.query))
     if parse.is_europe_pmc(loc):
         return parse.europe_pmc_query(loc,since)
+    if p.hostname==parse.openaire.HOST:
+        return parse.openaire.window(loc,since,until or datetime.now(timezone.utc).date())
     if p.hostname=='api.crossref.org':
-        query.update(rows='100',filter='from-pub-date:'+since,sort='published',order='desc')
+        filters = [item for item in query.get('filter','').split(',')
+                   if item and not item.startswith(('from-pub-date:', 'until-pub-date:'))]
+        filters += ['from-pub-date:'+since, 'until-pub-date:'+(until or datetime.now(timezone.utc).date().isoformat())]
+        fields = 'title,DOI,URL,published,abstract,ISSN'
+        if any(item.startswith('award.') for item in filters):
+            fields += ',funder'
+        query.update(rows='20',filter=','.join(filters),sort='published',order='desc',select=fields)
         if p.path=='/works':
-            if 'query.title' not in query:
+            if not any(key.startswith('query.') for key in query) and len(filters)==2:
                 query.setdefault('query.bibliographic','low energy nuclear reactions cold fusion')
-    if p.hostname=='api.crossref.org' and p.path.startswith('/journals/'):
-        query.update(rows='50',select='title,DOI,author,published,abstract,ISSN')
     if '/wp-json/wp/v2/posts' in p.path or query.get('rest_route')=='/wp/v2/posts':
         query.update(after=since+'T00:00:00',per_page='100',orderby='date',order='desc')
     return urlunsplit(p._replace(query=urlencode(query)))
@@ -321,7 +330,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             candidate,depth = queue.pop(0)
             error = 'NO_PUBLICATION_METADATA'
             try:
-                loc = channel_url(candidate,floor)
+                loc = channel_url(candidate,floor,today)
                 if loc in seen:
                     continue
                 seen.add(loc)

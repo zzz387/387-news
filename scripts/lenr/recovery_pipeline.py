@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
-from . import fast_audit, monitor, network, routes, source_recovery as recovery, sources
+from . import discovery, fast_audit, monitor, network, routes, source_recovery as recovery, sources
 
 SHARDS = 4
 PER_SHARD = 10
@@ -54,6 +54,18 @@ def candidates(row, config, previous, prior_tasks, shared):
     host = row.get('canonical_domain')
     if not host or row.get('duplicate_domain') or config.get('owner_action'):
         return exact
+    for test in previous:
+        for link in test.get('discovered',[]):
+            endpoint = sources.safe_url(link.get('endpoint'))
+            if not endpoint or sources.host(endpoint)!=host:
+                continue
+            recipe = owned_catalogue(endpoint,host,shared)
+            recipe.update(discovery_version=discovery.VERSION,discovered_from=test['endpoint'],
+                          discovery_kind=link['kind'])
+            if link['kind'] in ('RSS','JSON_FEED','WORDPRESS','OAI_PMH'):
+                recipe['article_path'] = r'^/.+'
+            if endpoint not in observed or digest(recipe) in prior_tasks:
+                exact.append(recipe)
     for issn in row.get('issn',[]):
         query = urlencode({'rows':20,'query.title':'low energy nuclear reactions cold fusion',
                            'sort':'published','order':'desc'})
@@ -61,20 +73,30 @@ def candidates(row, config, previous, prior_tasks, shared):
         recipe = dict(endpoint=endpoint,scope='issn',identity=issn)
         if sources.safe_url(endpoint) not in observed or digest(recipe) in prior_tasks:
             exact.append(recipe)
+    probes = []
     for endpoint in row.get('candidate_endpoints',[]):
         if not endpoint.startswith('https://') or sources.host(endpoint)!=host:
             continue
         path = urlsplit(endpoint).path
         if path.lower().endswith(('.pdf','.jpg','.png','.zip')) or not routes.listing_endpoint(endpoint):
             continue
-        prior = [item['result'] for item in previous
-                 if sources.safe_url(item.get('endpoint'))==endpoint]
-        if any(result in OPEN_ACCESS or result.startswith('ROBOTS_') for result in prior):
+        prior = [item for item in previous if sources.safe_url(item.get('endpoint'))==endpoint]
+        if any(item['result'] in OPEN_ACCESS or item['result'].startswith('ROBOTS_') for item in prior):
             continue
-        exact.append(owned_catalogue(endpoint,host,shared))
-        if sum(bool(item.get('discover_feed')) for item in exact)>=2:
+        old_recipe = owned_catalogue(endpoint,host,shared)
+        if digest(old_recipe) in prior_tasks and prior_tasks[digest(old_recipe)]['status']=='TEMPORARY_FAILURE':
+            probes.append(old_recipe)
+        elif not prior or any(item['result']=='NO_PUBLICATION_METADATA' for item in prior):
+            recipe = {**old_recipe,'discovery_version':discovery.VERSION}
+            revised = not any(item.get('discovery_version')==discovery.VERSION for item in prior)
+            if revised or digest(recipe) in prior_tasks:
+                probes.append(recipe)
+        if len(probes)>=2:
             break
-    return list({digest(item):item for item in exact}.values())
+    unique = {}
+    for recipe in exact+probes:
+        unique.setdefault(recipe['endpoint'],recipe)
+    return list(unique.values())
 
 
 def queue(state, today):
@@ -88,9 +110,11 @@ def queue(state, today):
     domains = Counter(row.get('canonical_domain') for sid,row in directory.items()
                       if not sid.startswith('RESERVE:'))
     for sid,row in directory.items():
-        if live.get(sid,{}).get('active') or found.get(sid,{}).get('current_status') in fast_audit.SUCCESS:
-            continue
         config = configured.get(sid,{})
+        routine = live.get(sid,{})
+        if (routine.get('active') or found.get(sid,{}).get('current_status') in fast_audit.SUCCESS) and not (
+                config.get('recover_active_failure') and routine.get('failures')):
+            continue
         previous = attempts(state,sid)
         prior_tasks = finished.get(sid,{})
         host = row.get('canonical_domain')
@@ -106,11 +130,13 @@ def queue(state, today):
         pending.sort(key=lambda task:task[2])
         owner = config.get('owner_action')
         status = ('READY' if pending else 'OWNER_ACTION' if owner else
+                  'REGISTRY_ALIAS' if row.get('matched_source_ids') else
                   'RETRY_PENDING' if any(r.get('status')=='TEMPORARY_FAILURE' and r.get('count',0)<4
                                          for r in prior_tasks.values()) else 'RESEARCH_REQUIRED')
         entries.append(dict(id=sid,name=row['source_name'],priority=config.get('priority',row['priority']),
                             status=status,task=pending[0] if pending else None,
                             previous=digest(checks.get(sid,{})),owner_action=owner,
+                            recover_active_failure=bool(config.get('recover_active_failure') and routine.get('failures')),
                             manual=bool(config),attempted=len(prior_tasks),
                             legacy_status=found.get(sid,{}).get('current_status','NOT_YET_TESTED')))
     return sorted(entries,key=lambda row:(recovery.PRIORITY.get(row['priority'],3),
@@ -154,13 +180,13 @@ def scan(path, entries, output, batch, today):
     for entry in entries:
         sid = entry['id']
         key, recipe, count = entry['task']
-        lookup[sid] = (key,count,entry['previous'])
+        lookup[sid] = (key,count,entry['previous'],entry.get('recover_active_failure',False))
         jobs.append((sid,dict(routes=[recipe]),key))
     client = WorkerClient(sources.host(config['routes'][0]['endpoint']) for _,config,_ in jobs)
 
     def checkpoint(sid, row, requests):
-        key,count,previous = lookup[sid]
-        patch['results'][sid] = dict(key=key,count=count,previous=previous,check=row)
+        key,count,previous,repair = lookup[sid]
+        patch['results'][sid] = dict(key=key,count=count,previous=previous,check=row,repair=repair)
         patch['requests'] = requests
         monitor.atomic(output,patch)
 
@@ -186,7 +212,9 @@ def merge(state, patches):
         accepted = 0
         for sid,result in patch['results'].items():
             old = checks.get(sid,{})
-            if digest(old)!=result['previous'] or old.get('route'):
+            old_route = old.get('route')
+            repairing = result.get('repair') and state.get('sources',{}).get(sid,{}).get('failures')
+            if digest(old)!=result['previous'] or old_route and not repairing:
                 continue
             row = result['check']
             new_tests = row['attempts'][len(old.get('attempts',[])):] or row['attempts'][-1:]
@@ -198,7 +226,19 @@ def merge(state, patches):
                 status='VERIFIED' if row.get('route') else 'TEMPORARY_FAILURE' if retry else 'TESTED',
                 count=result['count']+1,checked=patch['checked'],next_check=next_check,
                 reason=sorted(codes))
-            checks[sid] = {**row,'next_check':next_check or row['next_check']}
+            saved = {**row,'next_check':next_check or row['next_check']}
+            if old_route:
+                new_route = row.get('route')
+                if new_route:
+                    old_candidates = [old_route['primary_route'],*old_route.get('fallback_routes',[])]
+                    new_candidates = [new_route['primary_route'],*new_route.get('fallback_routes',[])]
+                    for recipe in old_candidates:
+                        if all(recipe['endpoint']!=candidate['endpoint'] for candidate in new_candidates):
+                            new_candidates.append(recipe)
+                    saved['route'] = {**new_route,'fallback_routes':new_candidates[1:]}
+                else:
+                    saved['route'] = old_route
+            checks[sid] = saved
             if sid.startswith('RESERVE:') and row.get('route'):
                 host = sid.removeprefix('RESERVE:')
                 endpoint = row['route']['endpoint']
@@ -237,6 +277,8 @@ def export(root,state,today):
                       and row.get('count',0)<4]
         task = pending.get('task')
         evidence = next((test for test in reversed(tests) if 'http' in test),{})
+        platform = next((test['platform'] for test in reversed(tests) if test.get('platform')),None)
+        advertised = [link for test in tests for link in test.get('discovered',[])]
         rows.append(dict(source_id=sid,name=source['source_name'],priority=source['priority'],
                          url=next(iter(source.get('candidate_endpoints',[])),None),
                          status=pending.get('status','WORKING'),previous_status=saved.get('current_status'),
@@ -244,7 +286,10 @@ def export(root,state,today):
                          alternatives=saved.get('fallback_routes',[]),
                          adapter=primary.get('adapter') or routine.get('method'),
                          active_in_daily=bool(routine.get('active')),daily_status=routine.get('code'),
-                         qualified=bool(primary),latest_http=evidence.get('http'),
+                         qualified=bool(primary),latest_http=evidence.get('http'),platform=platform,
+                         inventory_group='RESERVE' if sid.startswith('RESERVE:') else 'MAIN',
+                         matched_source_ids=source.get('matched_source_ids',[]),
+                         reference_types=source.get('reference_types',{}),advertised_routes=advertised,
                          parser=primary.get('parser') or evidence.get('parser'),
                          parsed_records=evidence.get('parsed'),dated_records=evidence.get('dated'),
                          related_records=evidence.get('relevant'),records_with_description=evidence.get('with_description'),
@@ -264,8 +309,10 @@ def export(root,state,today):
     with (root/'lenr-recovery-v2.csv').open('w',newline='',encoding='utf-8-sig') as file:
         csv.writer(file).writerows(table)
     sources.write_xlsx(root/'lenr-recovery-v2.xlsx',[[str(v)[:32700] if v is not None else '' for v in row] for row in table])
-    owners = [('ID','Название','Адрес','Действие владельца')]
-    owners.extend((r['source_id'],r['name'],r['url'],r['owner_action']) for r in rows if r['owner_action'])
+    owners = [('ID','Название','Адрес','Причина','Действие владельца','Ожидаемый результат')]
+    owners.extend((r['source_id'],r['name'],r['url'],r['reason'],r['owner_action'],
+                   'Проверка разрешённого канала по датированной публикации и основе тизера')
+                  for r in rows if r['owner_action'])
     sources.write_xlsx(root/'lenr-recovery-owner.xlsx',owners)
     return Counter(row['status'] for row in rows)
 
