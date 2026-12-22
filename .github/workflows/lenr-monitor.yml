@@ -32,8 +32,7 @@ jobs:
           from scripts.lenr import parse,sources
           targets={
               "CHME_OPENAIRE":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
-              "NIMS":"https://www.nims.go.jp/eng/siteinfo/rss-feed.html",
-              "JSTAGE_ARTICLE":"https://www.jstage.jst.go.jp/article/jspf1958/62/5/62_5_398/_article",
+              "CHME_RECENT":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-12-22&toDateAccepted=2026-12-22",
           }
           def inspect(pair, client):
               key,url=pair
@@ -56,23 +55,22 @@ jobs:
                       obj=json.loads(body)
                       if isinstance(obj,dict):
                           out["keys"]=list(obj)[:12]
-                          if key=="CHME_OPENAIRE":
+                          if key.startswith("CHME_"):
                               result=obj.get("response",{}).get("results",{}).get("result",[])
                               out["result_count"]=len(result) if isinstance(result,list) else int(bool(result))
                               out["shape"]=list(result[0].get("metadata",{})) if isinstance(result,list) and result else []
                               entities=[row.get("metadata",{}).get("oaf:entity",{}).get("oaf:result",{}) for row in result]
-                              if entities:
-                                  e=entities[0]
-                                  out["entity_keys"]=list(e)
-                                  out["shape"]={k:e.get(k) for k in ("title","dateofacceptance","pid","children")}
-                                  out["relations"]=[{k:v.get(k) for k in ("code","title","funding","websiteurl")} for v in
-                                      e.get("rels",{}).get("rel",[]) if isinstance(v,dict) and v.get("code")][:4]
-                                  out["abstract_lens"]=[len(str(row.get("description",""))) for row in entities]
-                                  out["dates"]=[row.get("dateofacceptance") for row in entities]
-                                  out["relation_keys"]=list((e.get("rels") or {}).keys())
-                              if len(str(out.get("shape")))>3500:
-                                  out["shape"]=str(out["shape"])[:3500]
-
+                              def compact(e):
+                                  relations=(e.get("rels") or {}).get("rel",[])
+                                  relations=relations if isinstance(relations,list) else [relations]
+                                  project=[r for r in relations if isinstance(r,dict)
+                                           and ("951974" in str(r) or "project" in str(r.get("to",{})))]
+                                  return dict(title=e.get("title"),date=e.get("dateofacceptance"),
+                                              relevantdate=e.get("relevantdate"),pid=e.get("pid"),
+                                              project=project[:1],description=str(e.get("description",""))[:280])
+                              out["shape"]=[compact(e) for e in entities if "2026-" in str(e.get("dateofacceptance"))][:2]
+                              if entities and not out["shape"]:
+                                  out["shape"]=[compact(entities[0])]
                   return out
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
