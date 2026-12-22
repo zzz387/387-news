@@ -23,9 +23,11 @@ def window(endpoint, start, end):
 
 
 def envelope(payload):
-    response = payload.get('response',{})
-    total = next(iter(objects(response.get('header',{}).get('total'))),{}).get('$')
-    return response.get('results',{}).get('result'),str(total) if isinstance(total,(int,str)) else None
+    response = payload.get('response') or {}
+    header = response.get('header') or {}
+    results = response.get('results') or {}
+    total = next(iter(objects(header.get('total'))),{}).get('$')
+    return results.get('result'),str(total) if isinstance(total,(int,str)) else None
 
 
 def records(payload, record):

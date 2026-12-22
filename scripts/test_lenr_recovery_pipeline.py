@@ -106,6 +106,12 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertEqual(rows[0]['projects'],[graph_id])
         self.assertTrue(pipeline.recovery.scope(rows[0],dict(scope='openaire_project',identity=graph_id)))
 
+    def test_openaire_valid_empty_window_has_null_results(self):
+        body = b'{"response":{"header":{"total":{"$":0}},"results":null}}'
+        endpoint = 'https://api.openaire.eu/search/publications?projectID=951974'
+        self.assertEqual(parse.parse(body,endpoint,'application/json'),([],[],'API'))
+        self.assertTrue(parse.empty_collection(body,'API'))
+
     def test_archive_reopens_failed_year_once_with_verified_route(self):
         old_url = 'https://cleanhme.eu/?feed=rss2'
         new_url = 'https://api.openaire.eu/search/publications?projectID=951974'
