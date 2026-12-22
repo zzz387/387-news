@@ -31,12 +31,9 @@ jobs:
           from urllib.parse import urlencode
           from scripts.lenr import parse,sources
           targets={
-              "CROSS":"https://api.crossref.org/works?"+urlencode({"rows":20,"filter":"from-pub-date:2026-12-15,until-pub-date:2026-12-22","select":"title,DOI,URL,published,abstract,ISSN","query.title":"lattice confinement fusion"}),
-              "CHME_CROSS":"https://api.crossref.org/works?"+urlencode({"rows":12,"filter":"award.number:951974","select":"title,DOI,URL,published,abstract,funder"}),
-              "CHME_CORDIS":"https://cordis.europa.eu/project/id/951974/results",
               "CHME_OPENAIRE":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
-              "CHME_ZENODO":"https://zenodo.org/api/records?"+urlencode({"q":'grants.id:"951974"',"size":10}),
-              "NIMS":"https://www.nims.go.jp/eng/news/",
+              "NIMS":"https://www.nims.go.jp/eng/siteinfo/rss-feed.html",
+              "JSTAGE_ARTICLE":"https://www.jstage.jst.go.jp/article/jspf1958/62/5/62_5_398/_article",
           }
           def inspect(pair, client):
               key,url=pair
@@ -54,6 +51,7 @@ jobs:
                       out["links"]=[(label[:100],sources.safe_url(link) or link[:200]) for link,label in doc.labels
                                     if any(term in (link+" "+label).lower() for term in terms)][:12]
                       out["feeds"]=doc.feeds[:5]
+                      out["anchor_feeds"]=[(label[:100],link[:250]) for link,label in doc.labels if any(t in (link+" "+label).lower() for t in ("rss","atom","xml"))][:12]
                   elif "json" in mime:
                       obj=json.loads(body)
                       if isinstance(obj,dict):
@@ -62,6 +60,19 @@ jobs:
                               result=obj.get("response",{}).get("results",{}).get("result",[])
                               out["result_count"]=len(result) if isinstance(result,list) else int(bool(result))
                               out["shape"]=list(result[0].get("metadata",{})) if isinstance(result,list) and result else []
+                              entities=[row.get("metadata",{}).get("oaf:entity",{}).get("oaf:result",{}) for row in result]
+                              if entities:
+                                  e=entities[0]
+                                  out["entity_keys"]=list(e)
+                                  out["shape"]={k:e.get(k) for k in ("title","dateofacceptance","pid","children")}
+                                  out["relations"]=[{k:v.get(k) for k in ("code","title","funding","websiteurl")} for v in
+                                      e.get("rels",{}).get("rel",[]) if isinstance(v,dict) and v.get("code")][:4]
+                                  out["abstract_lens"]=[len(str(row.get("description",""))) for row in entities]
+                                  out["dates"]=[row.get("dateofacceptance") for row in entities]
+                                  out["relation_keys"]=list((e.get("rels") or {}).keys())
+                              if len(str(out.get("shape")))>3500:
+                                  out["shape"]=str(out["shape"])[:3500]
+
                   return out
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
