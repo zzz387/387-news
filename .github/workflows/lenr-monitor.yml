@@ -27,77 +27,47 @@ jobs:
           state=json.load(open(sys.argv[1]))
           client=network.Client()
           client.restore_policy(state)
-          from bs4 import BeautifulSoup
           from concurrent.futures import ThreadPoolExecutor
-          from urllib.parse import urljoin,urlsplit
-          from xml.etree import ElementTree
-          import re
-          proof=state['metadata_evidence']['61964ef670f5726e056b7878']
-          targets={'NTI_DIAG':'https://nti.fund/about/news/'}
+          from urllib.parse import urlencode
+          from scripts.lenr import parse,sources
+          targets={
+              "CROSS":"https://api.crossref.org/works?"+urlencode({"rows":20,"filter":"from-pub-date:2026-12-15,until-pub-date:2026-12-22","select":"title,DOI,URL,published,abstract,ISSN","query.title":"lattice confinement fusion"}),
+              "CHME_CROSS":"https://api.crossref.org/works?"+urlencode({"rows":12,"filter":"award.number:951974","select":"title,DOI,URL,published,abstract,funder"}),
+              "CHME_CORDIS":"https://cordis.europa.eu/project/id/951974/results",
+              "CHME_OPENAIRE":"https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
+              "CHME_ZENODO":"https://zenodo.org/api/records?"+urlencode({"q":'grants.id:"951974"',"size":10}),
+              "NIMS":"https://www.nims.go.jp/eng/news/",
+          }
           def inspect(pair):
-              sid,url=pair
-              public=network.Client(max_crawl_wait=45)
-              public.restore_policy(state)
+              key,url=pair
+              client=network.Client(max_crawl_wait=12)
+              client.restore_policy(state)
               try:
-                  end,http,headers,body=public.get(url)
-              except (OSError,network.FetchError) as exc:
-                  return dict(id=sid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
-              mime=headers.get('content-type','')
-              if sid=='NTI_DIAG':
-                  from scripts.lenr import catalogue_cards
-                  markup=routes.parse.decode(body,mime)
-                  parser=catalogue_cards.Blocks({'news-list'})
-                  parser.feed(markup)
-                  examples=[[(href,catalogue_cards.words(parts)[:160]) for href,parts in box['links']]
-                            for box in parser.blocks[:3]]
-                  soup=BeautifulSoup(markup,'html.parser')
-                  date_card=next((x for x in soup.select('.news-list') if x.select_one('a[href]')),None)
-                  return dict(id=sid,blocks=len(parser.blocks),examples=examples,
-                              snippet=str(date_card)[:1600] if date_card else None)
-              if sid=='EDITORIAL':
-                  rows,_,_=routes.parse.parse(body,end,mime)
-                  item=next((x for x in rows if x['url']==proof['canonical_url'] and
-                             x['title']==proof['original_title'] and x['date']==proof['publication_date']),None)
-                  return dict(id=sid,status=http,excerpt=item['description'][:650] if item else None)
-              if sid=='JS':
-                  try:
-                      root=ElementTree.fromstring(body)
-                      local=lambda n:n.tag.rsplit('}',1)[-1]
-                      entry=next((x for x in root.iter() if local(x)=='entry'),None)
-                      return dict(id=sid,mime=mime,root=local(root),tags=[local(n) for n in list(root)[:15]],
-                                  parts=[(local(n),n.get('rel'),(n.text or '')[:100]) for n in list(entry)[:26]] if entry is not None else [])
-                  except ElementTree.ParseError:
-                      return dict(id=sid,mime=mime,xml=False)
-              soup=BeautifulSoup(routes.parse.decode(body,mime),'html.parser')
-              if sid=='BE':
-                  card=soup.select_one('.member-title a').find_parent(class_='member')
-                  return dict(id=sid,children=[(child.name,child.get('class'),child.get_text(' ',strip=True)[:220])
-                                               for child in card.find_all(recursive=False)])
-              if sid=='BASIS':
-                  selected=[]
-                  for a in soup.select('a[href]'):
-                      text=a.get_text(' ',strip=True)
-                      if len(text)>35 and re.search(r'конкурс|грант|Исследовани',text,re.I):
-                          selected.append((a['href'],text[:145],[(n.name,n.get('class'),n.get_text(' ',strip=True)[:190])
-                                                                  for n in list(a.parents)[:3]]))
-                  return dict(id=sid,examples=selected[:8])
-              if sid=='NTI_ARTICLE':
-                  return dict(id=sid,title=soup.title.get_text(' ',strip=True) if soup.title else None,
-                              sections=[(n.name,n.get('class'),n.get_text(' ',strip=True)[:150])
-                                        for n in soup.select('article, main, h1, .news-detail, .news-detail__text')[:10]])
-              paths=[]
-              for a in soup.select('a[href]'):
-                  loc=urljoin(end,a['href'])
-                  if loc==end or not re.search(r'/news/[^/]+|spotlight|ELEMENT_ID=|\.pdf',loc,re.I):
-                      continue
-                  summary=[]
-                  for ancestor in list(a.parents)[:3]:
-                      summary.append((ancestor.name,ancestor.get('class'),ancestor.get_text(' ',strip=True)[:240]))
-                  paths.append((loc,a.get_text(' ',strip=True)[:100],summary))
-              return dict(id=sid,http=http,mime=mime,bytes=len(body),time=[str(v)[:190] for v in soup.select('time')[:4]],
-                          scripts=[(v.get('id'),v.get('type')) for v in soup.select('script[id],script[type]')[:9]],
-                          examples=paths[:12])
+                  final,status,meta,body=client.get(url)
+                  mime=meta.get("content-type","")
+                  rows,children,kind=parse.parse(body,final,mime)
+                  out=dict(id=key,http=status,mode=kind,records=len(rows),
+                           samples=[(x.get("date"),x.get("title","")[:130],len(x.get("description","")),
+                                     x.get("awards"),sources.safe_url(x.get("url"))) for x in rows[:4]])
+                  if kind=="HTML":
+                      doc=parse.Document()
+                      doc.feed(parse.decode(body,mime))
+                      terms=("publication","download","openaire","zenodo","crossref","api","repository","rss")
+                      out["links"]=[(label[:100],sources.safe_url(link) or link[:200]) for link,label in doc.labels
+                                    if any(term in (link+" "+label).lower() for term in terms)][:12]
+                      out["feeds"]=doc.feeds[:5]
+                  elif "json" in mime:
+                      obj=json.loads(body)
+                      if isinstance(obj,dict):
+                          out["keys"]=list(obj)[:12]
+                          if key=="CHME_OPENAIRE":
+                              result=obj.get("response",{}).get("results",{}).get("result",[])
+                              out["result_count"]=len(result) if isinstance(result,list) else int(bool(result))
+                              out["shape"]=list(result[0].get("metadata",{})) if isinstance(result,list) and result else []
+                  return out
+              except (OSError,ValueError,TypeError) as exc:
+                  return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
-              for result in pool.map(inspect,targets.items()):
-                  print('STRUCTURE '+json.dumps(result,ensure_ascii=False),flush=True)
+              for row in pool.map(inspect,targets.items()):
+                  print(json.dumps(row,ensure_ascii=False),flush=True)
           PY
