@@ -76,8 +76,6 @@ with sync_playwright() as pw:
     assert chme['endpoint'].startswith('https://api.openaire.eu/')
     assert sum(row.get('inventory_group')=='RESERVE' for row in directory)==372
     assert all(row.get('matched_source_ids') for row in directory if row['status']=='REGISTRY_ALIAS')
-    visit('/')
-    assert 'LENR' not in page.locator('header').inner_text()
     print(json.dumps(dict(CROSS=cross['daily_status'],CHME=chme['daily_status'],
                           CHME_route=chme['endpoint'],published=manifest['total'],
                           coverage=sum(row['qualified'] for row in directory))))
@@ -127,6 +125,8 @@ with sync_playwright() as pw:
     page.set_viewport_size(dict(width=1440,height=900))
     visit('/lenr/?q=ниобий')
     page.wait_for_selector('article')
+    visit('/')
+    assert 'LENR' not in page.locator('header').inner_text()
     assert not errors,errors
     print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed',route_progress={k:v for k,v in report['progress'].items() if k not in ('errors','by_status')})))
     browser.close()
