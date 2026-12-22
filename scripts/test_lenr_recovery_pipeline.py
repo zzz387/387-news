@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from scripts.lenr import parse, recovery_pipeline as pipeline
+from scripts.lenr import discovery, monitor, parse, recovery_pipeline as pipeline
 
 
 class RecoveryPipelineTests(unittest.TestCase):
@@ -56,6 +56,50 @@ class RecoveryPipelineTests(unittest.TestCase):
                   'description':'An author abstract','doi':'10.5281/zenodo.222'}}]}}
         rows,_,_ = parse.parse(json.dumps(zenodo).encode(),'https://zenodo.org/api/records','application/json')
         self.assertEqual(rows[0]['url'],'https://zenodo.org/records/222')
+
+    def test_advertised_routes_keep_owner_and_discovery_proof(self):
+        body = b'''<link rel="alternate" type="application/feed+json" href="/news/feed.json">
+          <link rel="https://api.w.org/" href="/wp-json/">
+          <link rel="alternate" type="application/rss+xml" href="https://other.example/feed">
+          <link rel="alternate" type="application/rss+xml" href="/private?token=hidden">
+          <a href="/news/">News</a><a href="/repository/oai">OAI-PMH</a>'''
+        base = 'https://example.org/'
+        links,platform = discovery.observations(body,base,'text/html','example.org')
+        self.assertEqual(platform,'wordpress')
+        self.assertEqual([link['kind'] for link in links],['JSON_FEED','WORDPRESS','CATALOGUE','OAI_PMH'])
+        self.assertIn('metadataPrefix=oai_dc',links[-1]['endpoint'])
+        recipes = pipeline.candidates(
+            dict(canonical_domain='example.org',candidate_endpoints=[base]),{},
+            [dict(endpoint=base,result='NO_PUBLICATION_METADATA',discovered=links,
+                  discovery_version=discovery.VERSION)],{},False)
+        self.assertEqual([recipe['endpoint'] for recipe in recipes],[link['endpoint'] for link in links])
+        self.assertTrue(all(recipe['discovered_from']==base for recipe in recipes))
+
+    def test_crossref_window_preserves_award_and_caps_payload(self):
+        target = monitor.channel_url(
+            'https://api.crossref.org/works?rows=1000&filter=award.number:951974',
+            '2026-12-15','2026-12-22')
+        self.assertIn('rows=20',target)
+        self.assertIn('award.number%3A951974',target)
+        self.assertIn('until-pub-date%3A2026-12-22',target)
+        self.assertNotIn('query.bibliographic',target)
+
+    def test_openaire_attribution_requires_project_relation(self):
+        item = {'title':{'$':'Published article'},
+                'pid':{'@classid':'doi','$':'10.1234/abc'},
+                'relevantdate':{'@classid':'issued','$':'2025-02-01'},
+                'dateofacceptance':{'$':'2025-02-03'},
+                'description':{'$':'<p>Publisher abstract.</p>'},
+                'rels':{'rel':[{'to':{'@type':'organization'},'code':{'$':'123456'}},
+                               {'to':{'@type':'project'},'code':{'$':'951974'}}]}}
+        payload = {'response':{'results':{'result':{
+            'metadata':{'oaf:entity':{'oaf:result':item}}}}}}
+        rows,_,kind = parse.parse(json.dumps(payload).encode(),
+                                  'https://api.openaire.eu/search/publications?projectID=951974','application/json')
+        self.assertEqual(kind,'API')
+        self.assertEqual(rows[0]['url'],'https://doi.org/10.1234/abc')
+        self.assertEqual(rows[0]['date'],'2025-02-01')
+        self.assertEqual(rows[0]['awards'],['951974'])
 
 
 if __name__ == '__main__':

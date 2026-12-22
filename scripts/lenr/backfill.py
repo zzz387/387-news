@@ -68,11 +68,11 @@ def historical_endpoints(source, start, end):
                 if secure not in endpoints:
                     endpoints.append(secure)
             else:
-                loc = mon.channel_url(original, str(start))
+                loc = mon.channel_url(original,str(start),str(end))
             if parse.is_europe_pmc(original):
                 loc = parse.europe_pmc_query(original,start,end)
             if urlsplit(loc).hostname == 'api.crossref.org':
-                loc = query(loc,rows=50,cursor='*',filter=f'from-pub-date:{start},until-pub-date:{end}')
+                loc = query(loc,cursor='*')
             elif '/wp-json/wp/v2/posts' in loc or 'rest_route=' in loc:
                 loc = query(loc,before=str(end)+'T23:59:59',per_page=50,page=1)
         except network.FetchError:
@@ -89,6 +89,13 @@ def next_pages(loc,end,headers,body,method,count):
         candidate = urljoin(end,nxt[1])
         if urlsplit(candidate).hostname == host:
             return [candidate], False
+    if method=='API' and host==parse.openaire.HOST:
+        _,total = parse.openaire.envelope(json.loads(body))
+        page = int(dict(parse_qsl(urlsplit(loc).query)).get('page',1))
+        size = int(dict(parse_qsl(urlsplit(loc).query)).get('size',10))
+        if total and total.isdigit():
+            return ([query(loc,page=page+1)],False) if page*size<int(total) else ([],True)
+        return [],False
     if method=='API' and parse.is_europe_pmc(end):
         obj = json.loads(body)
         cursor = obj.get('nextCursorMark')
@@ -238,7 +245,7 @@ def reconcile_job(job, report, source):
         report['reason']=job['reason']
 
 
-def reconcile(batch, ids):
+def reconcile(batch, ids, recovered=None):
     for job in batch['jobs'].values():
         sid=job['source']
         if sid not in ids:
@@ -246,6 +253,16 @@ def reconcile(batch, ids):
                 job.update(status='superseded',finished=True,reason='SOURCE_ID_MERGED')
             continue
         source=ids[sid]
+        recipe = (recovered or {}).get(sid)
+        if recipe and not job.get('recovered_endpoint'):
+            endpoint = mon.channel_url(recipe['endpoint'],job['left'],job['right'])
+            if urlsplit(endpoint).hostname=='api.crossref.org':
+                endpoint = query(endpoint,cursor='*')
+            job['recovered_endpoint'] = endpoint
+            if endpoint not in job['seen_urls']:
+                job['queue'] = list(dict.fromkeys([endpoint,*job['queue']]))
+                job.pop('finished',None)
+                job.pop('retry',None)
         if not job.get('finished') and not job['queue'] and not job['seen_urls'] and sid!='XLSX':
             job['queue']=historical_endpoints(source,date.fromisoformat(job['left']),date.fromisoformat(job['right']))
         report=batch['coverage'].setdefault(job['year'],{}).setdefault(sid,{})
@@ -258,7 +275,13 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     data=mon.registry()
     state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
     directory.canonicalize(state,directory.publisher_registry()[1])
+    from .source_recovery import scope
+    recovered = {sid:checked['route']['primary_route']
+                 for sid,checked in state.get('source_recovery',{}).get('checks',{}).items()
+                 if checked.get('route',{}).get('primary_route',{}).get('scope')}
     sources=initial_sources(data)+state.get('discovered',[])
+    sources=[{**row,'stage':'QUALIFY'} if row['source_id'] in recovered and row.get('stage')=='MANUAL'
+             else row for row in sources]
     eligible_ids={s['source_id'] for s in sources if s.get('stage') in mon.DUE}
     if group:
         sources=[r for r in sources if r.get('country_code')==group or r.get('stage')==group or r['source_id']==group]
@@ -302,7 +325,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
             ids['XLSX']={'source_id':'XLSX'}
             jobs.setdefault(key,{'source':'XLSX','year':str(year),'left':str(left),'right':str(right),
                                  'queue':[x['url'] for x in leads if x['archive_year']==str(year)] + [r['evidence_url'] for r in data['funding'] if str(r.get('date','')).startswith(str(year)) and r.get('type')=='Частный раунд'],'seen_urls':[]})
-    reconcile(batch,ids)
+    reconcile(batch,ids,recovered)
     memo={}
     touched=0
     by_host={urlsplit(s.get('url') or '').hostname:s for s in sources if not s['source_id'].startswith('RESERVE:')}
@@ -338,6 +361,11 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                     memo.pop(next(iter(memo)))
                 memo[loc]=(final,headers,body,rows,children,method)
             final,headers,body,rows,children,method=memo[loc]
+            verified = recovered.get(sid) if job.get('recovered_endpoint') and (
+                urlsplit(loc)._replace(query='',fragment='')==
+                urlsplit(job['recovered_endpoint'])._replace(query='',fragment='')) else None
+            if verified and directory.host(final)!=directory.host(loc):
+                raise network.FetchError('OWNER_REDIRECT_REVIEW')
             following,complete=next_pages(loc,final,headers,body,method,len(rows))
             if method=='API' and children:
                 following += [link for link in children if urlsplit(link).netloc==urlsplit(final).netloc]
@@ -361,6 +389,8 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
             if rows:
                 report['valid_pages']=report.get('valid_pages',0)+1
             for candidate in rows:
+                if verified and not scope(candidate,verified):
+                    continue
                 item=dict(candidate)
                 if final.startswith('http://') and item.get('url')==final:
                     item['verified_http']=True

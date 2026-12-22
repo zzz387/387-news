@@ -45,7 +45,14 @@
   "CHME": {
     "priority": "P1",
     "group": "Проекты",
+    "recover_active_failure": true,
     "routes": [
+      {
+        "endpoint": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10",
+        "scope": "award",
+        "identity": "951974",
+        "parser": "openaire-publications-v1"
+      },
       {
         "endpoint": "https://api.crossref.org/works?rows=25&filter=award.number%3A951974",
         "scope": "award",
@@ -53,7 +60,7 @@
         "research_only": true
       }
     ],
-    "next_step": "Сопоставить DOI с грантом 951974 и официальным результатом проекта, сохранив издателя статьи."
+    "next_step": "Сопоставить явную связь OpenAIRE или Crossref с грантом 951974 и сохранить DOI и издателя."
   },
   "CORD": {
     "priority": "P1",

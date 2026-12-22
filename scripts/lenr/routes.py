@@ -59,16 +59,18 @@ def inventory(data, state):
                 row[key] = manual.get(key, row[key])
             row['candidate_endpoints'] = list(dict.fromkeys(
                 row['candidate_endpoints'] + manual.get('candidate_endpoints', [])))
-    known = {row['canonical_domain'] for row in rows.values()}
+    known = {}
+    for sid,row in rows.items():
+        known.setdefault(row['canonical_domain'],[]).append(sid)
     for reserve in data['reference_hosts']:
         domain = reserve['host_group']
-        matched = sources.host(reserve.get('url')) in known or domain in known
         link = sources.safe_url(reserve.get('example_url'))
         loc = sources.safe_url(reserve.get('url'))
+        matched = sorted(set(known.get(domain,[])+known.get(sources.host(loc) or '',[])))
         rows['RESERVE:'+domain] = dict(source_name=domain, canonical_domain=domain,
                                       priority='P3', stage='RESERVE',
                                       candidate_endpoints=[x for x in (loc, link) if x],
-                                      duplicate_domain=matched, reference_url=link,
+                                      duplicate_domain=bool(matched), matched_source_ids=matched, reference_url=link,
                                       reference_types=reserve.get('link_types',{}))
     return rows
 
@@ -77,11 +79,15 @@ def method_for(endpoint):
     return 'BIBLIOGRAPHIC' if urlsplit(endpoint).hostname in BIBLIOGRAPHIC else 'DIRECT'
 
 
-def read(client, loc):
+def fetch(client, loc):
     # The daily client validates robots, every redirect, DNS and MIME.
     target = monitor.channel_url(loc, '2025-01-01') if loc.startswith('http://') else loc
     accept = network.accept_headers(target)
-    end, status, headers, body = client.get(target,accept) if accept else client.get(target)
+    return client.get(target,accept) if accept else client.get(target)
+
+
+def read(client, loc, *, fetched=None):
+    end, status, headers, body = fetched if fetched is not None else fetch(client,loc)
     content_type = headers.get('content-type','')
     if content_type.split(';')[0].lower()=='application/pdf':
         return end, status, [], [], 'PDF'
