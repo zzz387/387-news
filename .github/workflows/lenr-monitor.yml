@@ -13,7 +13,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: 394aa2958cd0ff9835941d2079bdcaa893ce2047
           path: current-collector
           persist-credentials: false
       - run: python -m pip install beautifulsoup4
@@ -24,48 +24,20 @@ jobs:
           python - "$RUNNER_TEMP/queue.json" <<'PY'
           import json,sys,time
           from concurrent.futures import ThreadPoolExecutor
-          from scripts.lenr import monitor,network,routes,sources
-          from bs4 import BeautifulSoup
+          from scripts.lenr import monitor,network,recovery_pipeline,source_recovery
           state=json.load(open(sys.argv[1]))
           data=monitor.registry()
-          targets={
-              "CHME_PROJECT":"https://api.openaire.eu/search/projects?grantID=951974&format=json&size=5",
-              "TOH_ARTICLE":"https://www.tohoku.ac.jp/en/news/university_news/tohoku_university_and_tsinghua_university_announce_collaborative_research_fund_for_2027.html",
-          }
-          def inspect(pair):
-              key,url=pair
+          raw={r["source_id"]:r for r in monitor.source_rows(data)}
+          wanted={"CHME","IKAR","TOH","FUND-BASIS"}
+          entries=[r for r in recovery_pipeline.queue(state,"2026-12-22") if r["id"] in wanted and r["task"]]
+          def inspect(entry):
+              sid=entry["id"]
               client=network.Client(max_crawl_wait=12)
               client.restore_policy(state)
-              try:
-                  final,status,meta,body=client.get(url)
-                  if key=="CHME_PROJECT":
-                      response=json.loads(body).get("response",{})
-                      result=response.get("results",{}).get("result",[])
-                      if isinstance(result,dict):
-                          result=[result]
-                      details=[]
-                      for row in result[:5]:
-                          e=row.get("metadata",{}).get("oaf:entity",{}).get("oaf:project",{})
-                          details.append(dict(title=e.get("title"),code=e.get("code"),acronym=e.get("acronym"),
-                                              originalId=e.get("originalId"),identifier=row.get("header",{}).get("dri:objIdentifier")))
-                      return dict(id=key,http=status,header=response.get("header",{}).get("total"),results=details)
-                  rows,_,kind=routes.parse.parse(body,final,meta.get("content-type",""))
-                  if rows:
-                      return dict(id=key,http=status,method=kind,sample=[(r["title"],r["date"],len(r["description"])) for r in rows[:3]])
-                  soup=BeautifulSoup(routes.parse.decode(body,meta.get("content-type","")),'html.parser')
-                  if key=="CHME_CORDIS":
-                      return dict(id=key,http=status,article="ycnn-yqbx" in str(soup).casefold(),
-                                  authored_results=len(soup.select("a[href*='doi.org']")))
-                  return dict(id=key,http=status,
-                              generator=[(n.get("name"),n.get("content")) for n in soup.select("meta[name='generator']")],
-                              feeds=[(n.get("href"),n.get("type")) for n in soup.select("link[type*='xml']")],
-                              evidence=[(t.get("datetime"),t.get_text(" ",strip=True)[:85]) for t in soup.select("time")[:5]],
-                              headings=[(a.get("href"),a.get_text(" ",strip=True)[:150],
-                                         a.parent.get("class"),a.parent.parent.get("class")) for a in soup.select("main a[href], article a[href]")
-                                         if len(a.get_text(" ",strip=True))>35][:8])
-              except (network.FetchError,OSError,ValueError,TypeError) as exc:
-                  return dict(id=key,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
+              tests,proof=source_recovery.check_route(sid,entry["task"][1],raw[sid],data,client,
+                                                       "2026-12-22",time.monotonic()+35)
+              return dict(id=sid,tests=tests,proof=proof)
           with ThreadPoolExecutor(max_workers=4) as pool:
-              for row in pool.map(inspect,targets.items()):
+              for row in pool.map(inspect,entries):
                   print(json.dumps(row,ensure_ascii=False),flush=True)
           PY
