@@ -64,7 +64,7 @@ jobs:
                                   relations=(e.get("rels") or {}).get("rel",[])
                                   relations=relations if isinstance(relations,list) else [relations]
                                   project=[r for r in relations if isinstance(r,dict)
-                                           and ("951974" in str(r) or "project" in str(r.get("to",{})))]
+                                           and ("951974" in str(r) or r.get("to",{}).get("@type")=="project")]
                                   return dict(title=e.get("title"),date=e.get("dateofacceptance"),
                                               relevantdate=e.get("relevantdate"),pid=e.get("pid"),
                                               project=project[:1],description=str(e.get("description",""))[:280])
