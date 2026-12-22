@@ -112,6 +112,15 @@ with sync_playwright() as pw:
     assert 'экранирования' in preprint['title_ru'] and len(preprint['teaser_ru'])>=250
     review=next(row for row in february if 'book-review-the-pico-physics-revolution' in row['url'])
     assert 'Бреши' in review['title_ru'] and len(review['teaser_ru'])>=250
+    october=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/2026-10.json').json()
+    recovered=[row for row in october if row['url']=='https://doi.org/10.1103/ycnn-yqbx']
+    assert len(recovered)==1 and manifest['total']>=265
+    article=recovered[0]
+    assert article['original_title']=='Spontaneous nuclear fusion'
+    assert article['title_ru']=='Эксперимент по синтезу дейтерия при тепловых энергиях'
+    assert len(article['teaser_ru'])>=250
+    assert article['source_id']=='PRRESEARCH' and article['teaser_evidence_url'].startswith('https://api.openaire.eu/')
+    assert next(row for row in catalog['sources'] if row['id']=='PRRESEARCH')['name']=='Physical Review Research'
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
