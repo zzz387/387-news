@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-23",
+  "number": 60,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "02e66cd80c42ceddee30b89668df5087dc8f9e03b6608dad0e0053adb65c047d",
+      "markdown": "e490213f849929dc19ce77bc53441fa8528257b0b17985f9f1df35180b59e876"
+    },
+    "feature-02": {
+      "html": "51f1a8c6812e772fe58c192ef2c5f23358f9bb972cb0ffdc90132dda8df46bcc",
+      "markdown": "5d71443dd4e74f9e4312b87e16e3c6fce0193f2aa7eeabccaf0665bc19dcf4c4"
+    },
+    "feature-03": {
+      "html": "394ba1c3a5184d2338bcbb70cb8475febe3d863e75c782416e07ce277b5a9641",
+      "markdown": "074459fe4ac486d8c9a6be96f3a5c72b52a91c63278aa3276e0fcb49544288a8"
+    },
+    "feature-04": {
+      "html": "f9cb791f2cae60f419ff3766316d8a2ed4e2ff7c7d21901b6d01abc507f8a6e7",
+      "markdown": "d12f24e446f1db20bcc96fc507590192ab4b3f609eea29687fb148d238f220b7"
+    },
+    "feature-05": {
+      "html": "2e3f7ce7013f071ac18970d75d288f8b822e4cc5f11ffa3c13dbe885ce420eeb",
+      "markdown": "134b1bab1bfbc0c36248f65092a4907ac9e7e0b5b69834c85ae2680c7bbeaba1"
+    },
+    "feature-06": {
+      "html": "7a8aa943d5bde64110477d5571d2ac92a07a354bcbf3bee558a7dffd7170b569",
+      "markdown": "3982aae8050bb3a87af8d62b9f68306869657945c16e906ca8914fed13c62979"
+    },
+    "feature-07": {
+      "html": "a021a10a3bd63697bdb7ceb5ab4dc8e9dff6fbfd08538eadded6e2ecb79985c9",
+      "markdown": "78473aa903f4af0510718f8596583d5a09f9198a995d6dcf13c02370b7897c53"
+    },
+    "feature-08": {
+      "html": "038c2f69fe3429c763bf52752e62027a788c1c7c9c44607e8b3415bed0a211bb",
+      "markdown": "989450ab63e0cbaabde1d25868c99c3537c79df5308aa6b6ebc07804bbb2cd26"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-23T06:00:18.462192+03:00",
+  "release_not_before": "2026-12-23T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 8,
+    "released_at": "2026-12-23T06:00:00.000183+03:00",
+    "release_not_before": "2026-12-23T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 1,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 5,
+    "light_notes": 8,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "ca1e97f56a4035a4211339605f3903702e8e2767f216c28039c9427201cd9aee",
+        "date": "2026-12-23",
+        "article_id": "f8ea6864f8374a722164ba7f43e5a94dfe7623b3a37028b8c41289081cb729a1",
+        "text_hash": "c42e0d45f4ac96b74456a91fbcc89e739d3f0edc378af918b6cf8b4f4a896bf5",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "0aba81d3d7b4497584afbb754ce71ed32d361b2e1634a25066a2eeb62cd77657",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "b45dc714660f8ef50f89cc810397816d13b359cd211b4565b49f99d6bc66e345",
+        "date": "2026-12-23",
+        "article_id": "0ee7deaf54b17cab330892476f7afbd5a41eddea32c35f4106b249477eba593a",
+        "text_hash": "e2485dbc2ad7375b099d2f5c2e193c7344bc15efb1721b1d19f4e45b91f2c3e5",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "aff38bef733c62ed398e07875f7090e242185b801f0d468b4f42da5f7541bc07",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "dc665eda817b7890a788b67595a2b0fd82b7dbb92daaba036de918cba4d78404",
+        "date": "2026-12-23",
+        "article_id": "9c83a492a0a87cf8331fc7748cb4a5f0079dedd7bd7cb19d4b0cd8d72bbdd83e",
+        "text_hash": "f1a138362408578d9e642ec2886fddc19dd086d5d11c3dfd5bca749dd49ad19f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "f722005bad8d61595a4827f048b3ba556efc38e987b0f938db8c630142659ed4",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "97415a5dff9d83a37b7d8555a93fdf24489e59e6662edcb538d40758dfe6483c",
+        "date": "2026-12-23",
+        "article_id": "37237e21a98b6f4272f4105f2a6c4a3d9d1c10384186d315e175248aaf52a871",
+        "text_hash": "13d24ac5635e2223a5991edf745f0424cb8ae7a52feb0c224fd22c54d21a1681",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "af67f6d0183a67345d3b7d25cd9ed37af96b709263bf58f09f29c33f34ca3e28",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "4476494f87bec066e580fe562ca28ae026573b179515f26a733a3bf015e03323",
+        "date": "2026-12-23",
+        "article_id": "abafda626f38bf4fa86f093985d8f1eb699d92fc9052b0ca9db78f65065d32c4",
+        "text_hash": "dbe55b1415ccf6713be24c3966f54ce6d4afa8c854e92cd760ffcbf72ffe7b59",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "42807b6eb82ae099fd9c68e4973b785e47870b569f23e832c55d890f52365e9e",
+        "genre": "Символизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "8a90c01d5f928e3141653f9eff6fe25c65b8464c1664db72c3d265d3e36c388b",
+        "date": "2026-12-23",
+        "article_id": "810e675f468f827764cb381d0b46dea3fb8fb5e5275023f7cafa889c6c721dc7",
+        "text_hash": "5d23023cdfa296608583b24291d1d90bf41fa6630362d761bc24f1f28d26175b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "09aeaebbd91c9e65dde5834686f3b631149c806f6f20d01a15b0e12e0ea37096",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "292149ac72759a697c93718edbcd10c446f41fb4e33a27a65611dbc49bd2bbd5",
+        "date": "2026-12-23",
+        "article_id": "6ad3a009e11038e1a5c8dff6802f3d507d8b5df9593b86403b14c993c37faa13",
+        "text_hash": "c8f8e39181ea497d6e9b83ea20bada2fbb8319d2567c9a153035c3e45d55288a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "40f91980f22db6456d2c512203877b68244edd0fe9e679b34590c9de4f12e00f",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "a030f19f1516a02dcd4c37714cf693993fa819bc55af9a24b95f8c399f86f321",
+        "date": "2026-12-23",
+        "article_id": "65215492f6325f46d56cc17e66c9fe7497199851941853b9786f3a0edb45e682",
+        "text_hash": "c56e59542ec2a75e4c9a7fc0c7b3b14e7df27dd6193f511dc64a00e5cfde1798",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "afb328118413fe71fb0641a412c37a6b1748fd5392cc731fe7518ae74689a14a",
+        "genre": "Символизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Ученые изучили деформацию морского льда",
+      "text": "Исследователи провели лабораторные эксперименты с образцами морского льда, добытыми в Антарктиде на шельфовом леднике Эймери. Оказалось, что соленый лед деформируется легче, чем обычный, особенно при температурах, близких к точке плавления.",
+      "source": {
+        "url": "https://eos.org/research-spotlights/the-salty-depths-of-ice-shelves-may-creep-a-bit-faster-than-we-thought",
+        "title": "The Salty Depths of Ice Shelves May Creep a Bit Faster Than We Thought - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-21T13:59:34+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Особенности работы коптильни Big Green Egg",
+      "text": "Керамическая коптильня Big Green Egg пользуется популярностью благодаря своей способности удерживать тепло. Она способна разогреваться до 750 градусов по Фаренгейту при использовании в качестве гриля, а при копчении позволяет поддерживать температуру от 225 до 300 градусов.",
+      "source": {
+        "url": "https://www.popularmechanics.com/home/food-drink/a28801317/bbq-smokers-and-grills/",
+        "title": "The 8 Best Smokers to Cook Low and Slow",
+        "publisher": "Popular Mechanics",
+        "language": "en",
+        "published": "2019-08-30T20:25:25Z"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Шумные дроны Амазона",
+      "text": "Жители городов США столкнулись с проблемой сильного шума от новых грузовых дронов компании Amazon. Устройства, доставляющие посылки, создают звук, напоминающий газонокосилку.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+        "title": "The six worst technologies of 2026",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-21T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Гибель ребенка в утробе",
+      "text": "Профессор Кори Уилсон пережил личную утрату, когда 5 февраля 2025 года его третий сын, Джулиан Дэвид, скончался до рождения. Этот опыт заставил его переосмыслить важность эмоциональной открытости отцов.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/fathers-who-dont-grieve-raise-sons-who-cant-grieve/",
+        "title": "Fathers Who Don't Grieve Raise Sons Who Can't Grieve - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-21T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Обнаружено скопление первых звезд Вселенной",
+      "text": "Исследователи изучили облако газа под названием Hebe, расположенное на огромном удалении от Земли. Анализ данных телескопа Webb показал, что объект состоит из водорода и гелия без примесей тяжелых элементов, а его излучение соответствует активности звезд первого поколения, возникших спустя 440 миллионов лет после Большого взрыва.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
+        "title": "We may have spotted a cluster of the Universe's first stars",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-21T16:54:31+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Период «пика проснувшихся»",
+      "text": "В 2022 году в социальных сетях, в частности в Twitter, развернулись активные дискуссии вокруг идеологических течений, которые стали называть «пиком проснувшихся». Эти события позже стали предметом культурного и политического анализа.",
+      "source": {
+        "url": "https://firstthings.com/awakenings-and-abominations/",
+        "title": "Awakenings and Abominations",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-10T10:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Будущее инфраструктуры АЗС",
+      "text": "Согласно исследованию, опубликованному в Communications Earth & Environment, города могут значительно сократить количество функционирующих заправочных станций по мере роста популярности электромобилей. В некоторых городах Альберты, Канада, инфраструктуру можно сократить на 94% без существенного ущерба для водителей бензиновых автомобилей.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
+        "title": "The EV transition is coming. What happens to gas stations?",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-10T06:00:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Появление теории эмотивизма",
+      "text": "В 1936 году Альфред Айер в своей работе «Язык, истина и логика» сформулировал основы философской теории эмотивизма. Согласно этому подходу, моральные суждения выражают отношение говорящего к объекту, а не описывают объективные факты.",
+      "source": {
+        "url": "https://philosophynow.org/issues/177/AI_Art_Has_A_Problem_But_Its_Not_What_You_Think",
+        "title": "AI Art Has A Problem, But It’s Not What You Think",
+        "publisher": "philosophynow.org",
+        "language": "en",
+        "published": "2026-12-08"
+      }
+    }
+  ],
+  "light_count": 8,
+  "homepage_hash": "907d32344e5cc9f31a0f6f3761360b8ef1352b4db8d64202ad03eb977e6fa787",
+  "overview_hash": "9200a5d3ac713756dfd96bce6fdc00928da6b4ae76ddc95b52ddae82c5fd5d19",
+  "markdown_hash": "2fc751ae63d78b1362136c964af5ce28b81f2942282e4ac80cc989cf6b10238d"
+}
