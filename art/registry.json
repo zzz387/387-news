@@ -16834,6 +16834,30 @@
       "width": 357,
       "height": 480,
       "added_at": "2026-12-22T09:49:03.954706+00:00"
+    },
+    "996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:74609",
+      "title": "Women in an Interior",
+      "artist": "Paul Delaroche (French, 1797–1856)",
+      "year": "c. 1825–35",
+      "source_url": "https://clevelandart.org/art/2018.1062",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Women in an Interior watercolor, gouache and graphite on wove paper This drawing relates to Paul Delaroche’s interest in scenes from English history. Rejecting the lofty subjects promoted by the French Academy, including ancient history, mythology, and the bible, Delaroche appealed to popular taste with comparatively contemporary images. Here, a group of women in attire probably dating from around the 17th century gather around a fireplace within a lavishly decorated domestic setting. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-23/watercolor",
+      "id": "996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc",
+      "path": "assets/art/watercolor/996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc.webp",
+      "sha256": "8e9cb37596978ceeae88afd0fe567fc260f1fba8d702f3adf2444c9c4657f400",
+      "original_sha256": "b2201a906346aaa06e06c1747a602a14c7b42c4329c0db2dcfc787c1d4a41f53",
+      "visual_hash": "7236278877764535043",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 350,
+      "added_at": "2026-12-23T11:40:25.317060+00:00"
     }
   },
   "sets": {
@@ -67631,6 +67655,158 @@
           "api.artic.edu"
         ]
       }
+    },
+    "d033587ada306c3e000e2682c970a3854a76434868da14028ae75de574a6de35": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-23T11:39:18.616911+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 49,
+        "smk/abstract": 29,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-23T17:39:01.512544+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 49,
+          "smk/abstract": 29,
+          "aic": 17
+        },
+        "retry_after": "2026-12-23T17:39:01.512544+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "49e97a6426af959e778f1cb280589e540c32fe4d5c8d38251e981831f62ebded": {
+      "genre": "Линогравюра",
+      "at": "2026-12-23T11:39:37.612248+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 47,
+        "smk/linocut": 29
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-23T17:39:01.512544+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 47,
+          "smk/linocut": 29
+        },
+        "retry_after": "2026-12-23T17:39:01.512544+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "9f87d12eac403944a4ed562ff4928be0d1ba5168f5b784439d1c453d80e0e474": {
+      "genre": "Натурализм",
+      "at": "2026-12-23T11:39:56.639073+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 31,
+        "aic": 17,
+        "cleveland": 47
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-23T17:39:01.512544+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 31,
+          "aic": 17,
+          "cleveland": 47
+        },
+        "retry_after": "2026-12-23T17:39:01.512544+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "1ff7f1aa07deb5f37222cb9c8acc98fd873a143161d093d8badd2ce1797b9974": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-23T11:40:15.755724+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 25,
+        "cleveland": 41
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-23T17:39:01.512544+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 25,
+          "cleveland": 41
+        },
+        "retry_after": "2026-12-23T17:39:01.512544+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "541aeaea37a7d811b750cdffa9e025072f66c7b434d8c579cdc83b40c47491c4": {
+      "genre": "Акварель",
+      "at": "2026-12-23T11:40:35.294845+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:121286",
+        "cma:74609"
+      ],
+      "added": [
+        "996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-23T12:09:01.512544+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-23T12:09:01.512544+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -69057,6 +69233,10 @@
     "2026-12-22/watercolor": {
       "artwork_id": "f13cf7e379e72eb2f283c7c443633ceff7c3d6c9f1244e343dfac9c6384665e7",
       "completed_at": "2026-12-22T09:49:03.954706+00:00"
+    },
+    "2026-12-23/watercolor": {
+      "artwork_id": "996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc",
+      "completed_at": "2026-12-23T11:40:25.317060+00:00"
     }
   }
 }
