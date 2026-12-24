@@ -16858,6 +16858,30 @@
       "width": 480,
       "height": 350,
       "added_at": "2026-12-23T11:40:25.317060+00:00"
+    },
+    "8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:128875",
+      "title": "Moroccans in the Countryside",
+      "artist": "Eugène Delacroix (French, 1798–1863)",
+      "year": "1832",
+      "source_url": "https://clevelandart.org/art/1951.484",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Moroccans in the Countryside watercolor over graphite  ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-24/watercolor",
+      "id": "8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb",
+      "path": "assets/art/watercolor/8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb.webp",
+      "sha256": "d6f65e27f0f48b29c8e93d15212fcf4f1603e10db409de76b593126168e11502",
+      "original_sha256": "d3f451a0d829b914a91bc2ec694d752cd67f3afa26a1ee42deb424c2e88fef0e",
+      "visual_hash": "3988866666269202801",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 332,
+      "added_at": "2026-12-24T12:36:28.614630+00:00"
     }
   },
   "sets": {
@@ -69188,6 +69212,155 @@
           "openaccess-api.clevelandart.org"
         ]
       }
+    },
+    "97282059a8386a05231307223b028ee30fa40102c408dfba44942f7f077c9851": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-24T12:36:05.572556+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 51,
+        "smk/abstract": 31,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-24T18:35:58.881877+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 51,
+          "smk/abstract": 31,
+          "aic": 17
+        },
+        "retry_after": "2026-12-24T18:35:58.881877+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "162b84320f28756dce97d741fa6e5a50af694107196baa1d8036e94246e9b48c": {
+      "genre": "Линогравюра",
+      "at": "2026-12-24T12:36:11.465988+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 49,
+        "smk/linocut": 31
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-24T18:35:58.881877+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 49,
+          "smk/linocut": 31
+        },
+        "retry_after": "2026-12-24T18:35:58.881877+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "b16064360b2ca80ec86a23b3fcb25e837b574965ef051937be056ca9d117e9dd": {
+      "genre": "Натурализм",
+      "at": "2026-12-24T12:36:17.280522+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 33,
+        "aic": 17,
+        "cleveland": 49
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-24T18:35:58.881877+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 33,
+          "aic": 17,
+          "cleveland": 49
+        },
+        "retry_after": "2026-12-24T18:35:58.881877+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "a08c93dda63c056e51efe6ffbaea51529e8c38d7b394dac70fd4e428c43031e0": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-24T12:36:23.192488+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 27,
+        "cleveland": 43
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-24T18:35:58.881877+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 27,
+          "cleveland": 43
+        },
+        "retry_after": "2026-12-24T18:35:58.881877+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "f7e4517bd322c7aa013de41a95773366677f99a732f1aab949c954224c66e3aa": {
+      "genre": "Акварель",
+      "at": "2026-12-24T12:36:35.036881+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:128875",
+        "cma:160115",
+        "cma:160119"
+      ],
+      "added": [
+        "8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-24T13:05:58.881877+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-24T13:05:58.881877+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -70643,6 +70816,10 @@
     "2026-12-23/watercolor": {
       "artwork_id": "996c671f61fc02e2a031b11e1501f78cae919bb76bfe1abebd969bc31988e4cc",
       "completed_at": "2026-12-23T11:40:25.317060+00:00"
+    },
+    "2026-12-24/watercolor": {
+      "artwork_id": "8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb",
+      "completed_at": "2026-12-24T12:36:28.614630+00:00"
     }
   }
 }
