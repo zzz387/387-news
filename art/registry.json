@@ -70985,6 +70985,145 @@
           "api.artic.edu"
         ]
       }
+    },
+    "34bd4af6606fe028dd7d99c50e95af6eddf8bdc1ad98710995e20f5d7cb9920a": {
+      "genre": "Импрессионизм",
+      "at": "2026-12-25T17:21:34.940706+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 6,
+        "smk/impressionism": 9,
+        "cleveland": 59
+      },
+      "checked_ids": [
+        "aic:68365",
+        "aic:73054",
+        "aic:87467"
+      ],
+      "added": [],
+      "code": "HTTP_403",
+      "retry_after": "2026-12-25T23:20:44.896732+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Impressionism",
+        "pages": {
+          "aic": 6,
+          "smk/impressionism": 9,
+          "cleveland": 59
+        },
+        "retry_after": "2026-12-25T23:20:44.896732+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "0690f7a1ac6ce3c7df4f0e28eab538aef3b69ed614d58277be3a86392332d1d0": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-25T17:21:42.614255+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 55,
+        "smk/abstract": 33,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "NO_ADMISSIBLE_MATCHES",
+      "retry_after": "2026-12-25T23:20:44.896732+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 55,
+          "smk/abstract": 33,
+          "aic": 17
+        },
+        "retry_after": "2026-12-25T23:20:44.896732+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "17d97b7fce9a627494c64bda65358d9e89fd27417558afb54231e6f263d875e5": {
+      "genre": "Линогравюра",
+      "at": "2026-12-25T17:21:50.370689+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 53,
+        "smk/linocut": 33
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "NO_ADMISSIBLE_MATCHES",
+      "retry_after": "2026-12-25T23:20:44.896732+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 53,
+          "smk/linocut": 33
+        },
+        "retry_after": "2026-12-25T23:20:44.896732+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "d8b614f6f5e0ee18f7c7b89d73699fdd678943928aef8b415e3369000bc8f4fa": {
+      "genre": "Натурализм",
+      "at": "2026-12-25T17:21:58.095126+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 35,
+        "aic": 17,
+        "cleveland": 53
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "NO_ADMISSIBLE_MATCHES",
+      "retry_after": "2026-12-25T23:20:44.896732+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 35,
+          "aic": 17,
+          "cleveland": 53
+        },
+        "retry_after": "2026-12-25T23:20:44.896732+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
+    },
+    "7cdbe22aa9be5e3ebd4d5a3bd6ccd18b7bef1768b6be1ae164baf106b0ca16b9": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-25T17:22:06.158370+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 29,
+        "cleveland": 47
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "NO_ADMISSIBLE_MATCHES",
+      "retry_after": "2026-12-25T23:20:44.896732+00:00",
+      "source_failures": [],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 29,
+          "cleveland": 47
+        },
+        "retry_after": "2026-12-25T23:20:44.896732+00:00",
+        "blocked_hosts": [
+          "www.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
