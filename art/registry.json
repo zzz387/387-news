@@ -16882,6 +16882,30 @@
       "width": 480,
       "height": 332,
       "added_at": "2026-12-24T12:36:28.614630+00:00"
+    },
+    "57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:157083",
+      "title": "Cliffs by the Sea at Cézembre, Brittany",
+      "artist": "Eugène Isabey (French, 1803–1886)",
+      "year": "c. 1830",
+      "source_url": "https://clevelandart.org/art/1993.218",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Cliffs by the Sea at Cézembre, Brittany watercolor and gouache with black chalk Eugène Isabey was primarily known for his watercolors and paintings of marine and beach scenes. As a young artist, he met and befriended Eugène Delacroix and Richard Parkes Bonington and traveled with them to England in 1825 where he was able to study the work of J. M. W. Turner and the English watercolorists. Isabey was one of the first French painters to work en plein air, or directly from nature. He proved to be an important French landscapist whose life spanned almost the entire 19th century. He contributed illustrations to the <em>Voyage pittoresques et romantiques </em>and became a sought-after watercolorist and painter of historical landscapes. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-25/watercolor",
+      "id": "57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2",
+      "path": "assets/art/watercolor/57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2.webp",
+      "sha256": "14dd76280b8bbacdf5ef885fa52b019e5db75a6b2fe03bf1b674b313f4a93374",
+      "original_sha256": "c2214e1d94872a0b0c073affb0072d7337b79bd0277b0e24991838bfca81755c",
+      "visual_hash": "4066807173371229564",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 353,
+      "added_at": "2026-12-25T10:31:39.544306+00:00"
     }
   },
   "sets": {
@@ -70297,6 +70321,161 @@
           "api.artic.edu"
         ]
       }
+    },
+    "e27bb558c481d3db9254ee821adc09a0529cb56c30e755011c420501978c6f56": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-25T10:30:37.221567+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 53,
+        "smk/abstract": 31,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-25T16:30:20.145182+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 53,
+          "smk/abstract": 31,
+          "aic": 17
+        },
+        "retry_after": "2026-12-25T16:30:20.145182+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "0f27ca13b197aa6ee5dc06bf30c784d022f5d5c843b5478e18e5fc9c306b3f58": {
+      "genre": "Линогравюра",
+      "at": "2026-12-25T10:30:55.567928+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 51,
+        "smk/linocut": 31
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-25T16:30:20.145182+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 51,
+          "smk/linocut": 31
+        },
+        "retry_after": "2026-12-25T16:30:20.145182+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "24f5a46de2299219a5e5af930c11c407928c7529e7c1ffc2eac13347914009dc": {
+      "genre": "Натурализм",
+      "at": "2026-12-25T10:31:13.911577+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 33,
+        "aic": 17,
+        "cleveland": 51
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-25T16:30:20.145182+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 33,
+          "aic": 17,
+          "cleveland": 51
+        },
+        "retry_after": "2026-12-25T16:30:20.145182+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "8c00a6822315f805f9a5e5345326c0740c103edd810946a4c111943700d2691c": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-25T10:31:32.268524+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 27,
+        "cleveland": 45
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2026-12-25T16:30:20.145182+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 27,
+          "cleveland": 45
+        },
+        "retry_after": "2026-12-25T16:30:20.145182+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "684d762053fb69ab841393f1049840e12cee804527e29759e824a9c269d840ad": {
+      "genre": "Акварель",
+      "at": "2026-12-25T10:31:48.215019+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:103820",
+        "cma:112860",
+        "cma:154393",
+        "cma:157083",
+        "cma:443834"
+      ],
+      "added": [
+        "57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-25T11:00:20.145182+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-25T11:00:20.145182+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -71781,6 +71960,10 @@
     "2026-12-24/watercolor": {
       "artwork_id": "8b1bd969bd5f8130bffd27ae6ae241988e9043a0a89945ab9dc5376f2e50eacb",
       "completed_at": "2026-12-24T12:36:28.614630+00:00"
+    },
+    "2026-12-25/watercolor": {
+      "artwork_id": "57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2",
+      "completed_at": "2026-12-25T10:31:39.544306+00:00"
     }
   }
 }
