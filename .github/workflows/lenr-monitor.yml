@@ -26,18 +26,8 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
-          from scripts.lenr import enrichment,monitor
-          from urllib.parse import urlsplit
-          targets={}
-          wanted={}
-          for uid,item in state['metadata_queue'].items():
-              proof=enrichment.evidence_for(state,uid)
-              loc=proof.get('teaser_evidence_url','')
-              if proof.get('status')=='EVIDENCE_READY' and urlsplit(loc).hostname=='api.openalex.org':
-                  wanted.setdefault(loc,[]).append(item)
-          for n,(loc,items) in enumerate(sorted(wanted.items(),key=lambda kv:-len(kv[1]))[:2]):
-              targets[f'OPENALEX_{n}']=loc
-          targets['10.1016/j.physletb.2025.139816']='https://api.crossref.org/works?rows=1&filter=doi%3A10.1016%2Fj.physletb.2025.139816'
+          targets={'physics':'https://api.openalex.org/works/https://doi.org/10.1016/j.physletb.2025.139816',
+                   'rsf':'https://rscf.ru/news/found/rnf-obyavlyaet-tri-konkursa-grantov-dlya-molodykh-uchenykh/'}
           def inspect(pair):
               uid,url=pair
               client=network.Client(max_crawl_wait=50)
@@ -49,15 +39,21 @@ jobs:
               try:
                   final,status,meta,body=client.get(url)
                   mime=meta.get('content-type','')
-                  rows,_,kind=parse.parse(body,final,mime)
-                  expected={key:i['id'] for i in wanted.get(url,[]) for key in monitor.keys(i)}
-                  filtered=[]
-                  for item in rows:
-                      key=next((k for k in monitor.keys(item) if k in expected),'')
-                      if (key or uid.startswith('10.')) and len(item['description'])>=110:
-                          filtered.append(dict(id=expected.get(key,uid),title=item['title'],date=item['date'],
-                                               url=item['url'],doi=item.get('doi'),description=item['description'][:430]))
-                  return dict(id=uid,parsed=len(rows),records=filtered[:14])
+                  if uid=='physics':
+                      obj=json.loads(body)
+                      index=obj.get('abstract_inverted_index') or {}
+                      words=sorted((p,k) for k,positions in index.items() for p in positions)
+                      return dict(id=uid,title=obj.get('title'),date=obj.get('publication_date'),
+                                  doi=obj.get('doi'),journal=((obj.get('primary_location') or {}).get('source') or {}).get('display_name'),
+                                  abstract=' '.join(k for _,k in words)[:1050])
+                  from bs4 import BeautifulSoup
+                  doc=BeautifulSoup(parse.decode(body,meta.get('content-type','')),'html.parser')
+                  hit=[]
+                  for elem in doc.select('main p, main li, article p, article li, .news-detail p, .news-detail li'):
+                      line=elem.get_text(' ',strip=True)
+                      if any(v in line.casefold() for v in ('физик','прием','приём','конкурс','заявок','млн')):
+                          hit.append(line[:380])
+                  return dict(id=uid,details=list(dict.fromkeys(hit))[:14])
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=1) as pool:
