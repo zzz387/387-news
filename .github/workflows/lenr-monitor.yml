@@ -6,8 +6,13 @@ on:
     - cron: '43 14 * * *'
     - cron: '13 6,8,10,12,16,18,20 * * *'
     - cron: '31 7,9,11,13,15,17,19 * * *'
+    - cron: '11 0,2,4,22 * * *'
   workflow_dispatch:
     inputs:
+      enrichment_only:
+        description: Review the editorial queue and publish approved records
+        type: boolean
+        default: false
       verify_only:
         description: Verify the saved snapshot through HTTPS without deployment
         type: boolean
@@ -80,7 +85,7 @@ jobs:
             git -C "$state" init
           fi
       - name: Collect daily public metadata
-        if: inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
+        if: inputs.enrichment_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
         env:
           AUDIT: ${{ inputs.audit }}
           CRON: ${{ github.event.schedule }}
@@ -93,10 +98,10 @@ jobs:
           fi
           python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
       - name: Qualify the next configured SOURCE_RECOVERY batch
-        if: inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true
+        if: inputs.enrichment_only != true && inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true
         run: python -m scripts.lenr.source_recovery "$RUNNER_TEMP/lenr-state/state.json"
       - name: Continue the bounded archive pass
-        if: github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
+        if: inputs.enrichment_only != true && (github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *')
         env:
           FROM_DATE: ${{ inputs.start }}
           TO_DATE: ${{ inputs.end }}
@@ -111,18 +116,21 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then budget=1800; fi
           python -m scripts.lenr.backfill "$RUNNER_TEMP/lenr-state/state.json" --seconds "$budget" "${args[@]}"
       - name: Requalify selected source
-        if: inputs.source != '' && !inputs.verify_only && !inputs.publish_only
+        if: inputs.enrichment_only != true && inputs.source != '' && !inputs.verify_only && !inputs.publish_only
         env:
           SOURCE_ID: ${{ inputs.source }}
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
       - name: Import committed editorial approvals and bound normal-mode evidence checks
-        if: inputs.verify_only != true && (github.event_name == 'push' || github.event.schedule == '47 5 * * *')
+        if: inputs.verify_only != true && inputs.publish_only != true && github.event.schedule != '13 6,8,10,12,16,18,20 * * *'
         env:
-          CRON: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
+          ENRICHMENT_ONLY: ${{ inputs.enrichment_only }}
         run: |
           set -euo pipefail
           args=()
-          [[ "$CRON" != '47 5 * * *' ]] || args+=(--check-evidence)
+          if [[ "$EVENT" == schedule || "$ENRICHMENT_ONLY" == true ]]; then
+            args+=(--check-evidence)
+          fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
       - name: Save accumulated results
         id: save

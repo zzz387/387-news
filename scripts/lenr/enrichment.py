@@ -5,10 +5,11 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 import time
 
-from . import import_records, monitor, network, routes
+from . import import_records, monitor, network, routes, sources
 
 REVIEWS = monitor.REGISTRY.parent/'reviewed'
 
@@ -40,7 +41,7 @@ def queue_summary(state):
     return totals
 
 
-def poll(state, *, client=None, seconds=45, limit=12, today=None):
+def poll(state, *, client=None, seconds=180, limit=36, today=None):
     if state.get('route_audit') and not state['route_audit'].get('fast_completed_at'):
         return 0
     today = today or datetime.now(timezone.utc).date()
@@ -67,14 +68,85 @@ def poll(state, *, client=None, seconds=45, limit=12, today=None):
     return checked
 
 
-def approved(state, directory=REVIEWS):
+def automatic(state, *, limit=36):
+    """Approve a narrow bibliographic format from verified Russian publisher metadata."""
+    data = monitor.registry()
+    directory = {row['source_id']:row for row in monitor.source_rows(data)+state.get('discovered',[])}
+    queue = state.get('metadata_queue',{})
+    ready = sorted((uid for uid in queue if evidence_for(state,uid).get('status')=='EVIDENCE_READY'),
+                   key=lambda uid:(queue[uid].get('detected') or '',uid))
+    newest = max(1,limit*3//4)
+    ready = list(dict.fromkeys([*reversed(ready[-newest:]),*ready]))
+    known = {key for row in state.get('items',{}).values() for key in monitor.keys(row)}
+    exceptions = {}
+    accepted = 0
+    for uid in ready:
+        item = queue.get(uid)
+        if not item:
+            continue
+        proof = evidence_for(state,uid)
+        source = directory.get(item.get('source'),{})
+        title = item.get('original_title') or item.get('title','')
+        url = sources.safe_url(item.get('url'))
+        if not isinstance(title,str) or not isinstance(item.get('title'),str) or not url:
+            exceptions[uid] = 'REVIEW_INVALID_RECORD'
+            continue
+        if known.intersection(monitor.keys(item)):
+            exceptions[uid] = 'EXISTING_PUBLICATION_MATCH'
+            continue
+        if (not url or sources.safe_url(proof.get('canonical_url'))!=url or
+                proof.get('original_title')!=title or not isinstance(item.get('date'),str) or
+                proof.get('publication_date')!=item.get('date')):
+            exceptions[uid] = 'VERIFY_PUBLICATION_IDENTITY'
+            continue
+        if len(re.findall('[а-яё]',title,re.I))<12 or len(re.findall('[а-яё]',title,re.I))<=len(re.findall('[a-z]',title,re.I)):
+            exceptions[uid] = 'RUSSIAN_EDITORIAL_COPY_REQUIRED'
+            continue
+        if (item.get('grant') or not sources.host(source.get('url')) or
+                sources.host(source.get('url'))!=sources.host(url) or
+                proof.get('teaser_evidence_type')!='PUBLISHER_METADATA' or
+                sources.safe_url(proof.get('teaser_evidence_url'))!=url):
+            exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
+            continue
+        level = monitor.relevance({**item,'title':title,'description':''},data,item['source'])
+        if level not in ('A','B'):
+            exceptions[uid] = 'REVIEW_TOPIC'
+            continue
+        if accepted>=limit:
+            continue
+        tags = [label for label,pattern in monitor.TAGS.items() if re.search(pattern,title,re.I)]
+        if not tags:
+            exceptions[uid] = 'REVIEW_CLASSIFICATION'
+            continue
+        description = (f'Публикация источника «{source["name"]}» от {item["date"][:10]}. '
+                       f'По заголовку материал относится к рубрикам «{", ".join(tags)}». '
+                       'По ссылке доступны сведения издателя о публикации.')
+        row = {**item,'original_title':title,'title':title,'description':description,'url':url,
+               'type':item.get('type') or 'Публикация источника','tags':tags,'relevance':level,
+               'teaser_evidence_type':proof['teaser_evidence_type'],'teaser_evidence_url':url,
+               'last_verified':proof.get('last_verified'),'annotation_origin':'BIBLIOGRAPHIC_RU'}
+        try:
+            import_records.merge(state,[row],clean_queue=False)
+        except (ValueError,TypeError,KeyError,network.FetchError):
+            exceptions[uid] = 'REVIEW_INVALID_RECORD'
+            continue
+        known.update(monitor.keys(row))
+        del queue[uid]
+        accepted += 1
+    changed = exceptions!=state.get('editorial_exceptions',{})
+    if changed:
+        state['editorial_exceptions'] = exceptions
+    return accepted,changed
+
+
+def approved(state, directory=REVIEWS, *, paths=None):
     """Import only a reviewed commit with identity and evidence matching the queue."""
     imported = state.setdefault('reviewed_annotations',{})
     source_ids = {row['source_id'] for row in monitor.source_rows(monitor.registry())+state.get('discovered',[])}
     accepted = []
     entries = []
     pending = state.get('metadata_queue',{})
-    for path in sorted(directory.glob('*.json')):
+    for path in sorted(directory.glob('*.json') if paths is None else paths):
         raw = path.read_bytes()
         digest = sha256(raw).hexdigest()
         if path.name in imported:
@@ -105,18 +177,36 @@ def approved(state, directory=REVIEWS):
     return len(accepted),changes
 
 
+def import_approvals(state, directory=REVIEWS):
+    """Keep a stale or malformed committed approval from stopping the batch."""
+    counts = Counter()
+    errors = {}
+    for path in sorted(directory.glob('*.json')):
+        try:
+            received,changes = approved(state,paths=[path])
+        except (ValueError,TypeError,KeyError,AttributeError,OSError,network.FetchError) as exc:
+            errors[path.name] = type(exc).__name__
+            continue
+        counts.update(received=received,changes=changes)
+    changed = errors!=state.get('editorial_approval_errors',{})
+    if changed:
+        state['editorial_approval_errors'] = errors
+    return counts['received'],counts['changes'],changed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('state',type=Path)
     parser.add_argument('--check-evidence',action='store_true')
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
-    received,changes = approved(state)
+    received,changes,approval_errors_changed = import_approvals(state)
     checked = poll(state) if args.check_evidence else 0
-    if received or checked:
+    automatic_count,exceptions_changed = automatic(state)
+    if received or checked or automatic_count or exceptions_changed or approval_errors_changed:
         state['updated_at'] = datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)
-    print(json.dumps(dict(approved=received,changes=changes,evidence_checked=checked,
+    print(json.dumps(dict(approved=received,automatic=automatic_count,changes=changes,evidence_checked=checked,
                           pending=len(state.get('metadata_queue',{})))),flush=True)
 
 
