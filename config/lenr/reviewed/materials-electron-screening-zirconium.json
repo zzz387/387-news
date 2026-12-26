@@ -1,0 +1,22 @@
+{
+  "queue_id": "a17a4924a9895b945319a826",
+  "source": "MATERIALSMDPI",
+  "url": "https://doi.org/10.3390/ma18061331",
+  "original_title": "Electron Screening in Deuteron–Deuteron Reactions on a Zr Target with Oxygen and Carbon Contamination",
+  "title": "В Materials изучили электронное экранирование в цирконии с примесями",
+  "description": "Авторы статьи в Materials исследовали, как примеси в цирконии влияют на электронное экранирование в реакциях между ядрами дейтерия. По их оценке, в изученных образцах углерод и кислород влияли на измеренную энергию экранирования в противоположных направлениях. Авторы связывают эффект с составом и состоянием металлической мишени.",
+  "date": "2025-03-18",
+  "tags": [
+    "Экспериментальные исследования",
+    "Материалы и диагностика",
+    "Смежная физика"
+  ],
+  "type": "Научная публикация",
+  "relevance": "B",
+  "doi": "10.3390/ma18061331",
+  "discovery_source": "CHME",
+  "teaser_evidence_type": "API_ABSTRACT",
+  "teaser_evidence_url": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-01-01&toDateAccepted=2025-12-31",
+  "last_verified": "2026-12-26",
+  "annotation_origin": "CODEX_GPT"
+}

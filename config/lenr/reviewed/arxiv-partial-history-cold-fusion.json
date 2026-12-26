@@ -1,0 +1,21 @@
+{
+  "queue_id": "d1fdd581dea2b2df42107ca7",
+  "source": "ARX",
+  "url": "https://doi.org/10.48550/arxiv.2601.09996",
+  "original_title": "Gatekeeping: a Partial History of Cold Fusion",
+  "title": "Споры о холодном синтезе и научное признание: взгляд автора препринта",
+  "description": "Автор препринта рассматривает историю холодного синтеза как пример того, как научное сообщество решает, каким результатам доверять. Он описывает реакцию на заявление Флейшмана и Понса в 1989 году, преимущественно неудачные попытки воспроизведения и более позднее возобновление финансирования исследований в США и Европе.",
+  "date": "2026-01-15",
+  "tags": [
+    "Аналитика и дискуссии",
+    "Воспроизводимость"
+  ],
+  "type": "Препринт",
+  "relevance": "A",
+  "doi": "10.48550/arxiv.2601.09996",
+  "discovery_source": "OA",
+  "teaser_evidence_type": "API_ABSTRACT",
+  "teaser_evidence_url": "https://api.openalex.org/works?filter=from_publication_date%3A2026-01-01%2Cto_publication_date%3A2026-12-17%2Ctitle.search%3Acold+fusion&per_page=50&cursor=%2A",
+  "last_verified": "2026-12-26",
+  "annotation_origin": "CODEX_GPT"
+}
