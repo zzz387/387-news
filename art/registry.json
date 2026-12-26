@@ -16906,6 +16906,30 @@
       "width": 480,
       "height": 353,
       "added_at": "2026-12-25T10:31:39.544306+00:00"
+    },
+    "ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:109042",
+      "title": "Art Lovers",
+      "artist": "Honoré Daumier (French, 1808–1879)",
+      "year": "c. 1863",
+      "source_url": "https://clevelandart.org/art/1927.208",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Art Lovers Gray and black wash, charcoal, and graphite, with watercolor, on cream laid paper Honoré Daumier was known for his witty depictions of contemporary Parisian types, including the art collectors seen in this drawing. The sheet belongs to a series in which the artist depicted these connoisseurs in the process of closely studying works of art. Although here, the men's focus seems sincere, in many works Daumier caricatured his subjects' greediness, smugness, or obliviousness. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-26/watercolor",
+      "id": "ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99",
+      "path": "assets/art/watercolor/ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99.webp",
+      "sha256": "bc6d0261895194faf23b5497be22f12a1840013c4f61b3edf6e239e2397f3633",
+      "original_sha256": "1b9b31148006ee579abc78ba6d8559f1d4e5ee8b17eb60b77bc6a56c270ebe04",
+      "visual_hash": "5507460732353793073",
+      "perceptual_neighbours": [],
+      "width": 356,
+      "height": 480,
+      "added_at": "2026-12-26T10:07:41.733197+00:00"
     }
   },
   "sets": {
@@ -71951,6 +71975,153 @@
           "api.artic.edu"
         ]
       }
+    },
+    "b566e1d79fa75811c9c9d253c0bfc8e292937bf2e7c936b1332689b01ac1a27b": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-26T10:07:09.656991+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 57,
+        "smk/abstract": 35,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-26T16:07:02.873438+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 57,
+          "smk/abstract": 35,
+          "aic": 17
+        },
+        "retry_after": "2026-12-26T16:07:02.873438+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "6cc0e7ba1bac5b0bec2fff613d56b5e3b6d9fbfa0311e8c9b7051fb9709b9543": {
+      "genre": "Линогравюра",
+      "at": "2026-12-26T10:07:17.753283+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 55,
+        "smk/linocut": 35
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-26T16:07:02.873438+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 55,
+          "smk/linocut": 35
+        },
+        "retry_after": "2026-12-26T16:07:02.873438+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "7d9edaf94c6b875d7ab0055d4f36244a016e39ffbd9ed6840aab924727756b6d": {
+      "genre": "Натурализм",
+      "at": "2026-12-26T10:07:25.743591+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 37,
+        "aic": 17,
+        "cleveland": 55
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-26T16:07:02.873438+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 37,
+          "aic": 17,
+          "cleveland": 55
+        },
+        "retry_after": "2026-12-26T16:07:02.873438+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "579eb03974660cfcb3fa59a859d18552ba8cc3eb302c801886106c9c7f7559f4": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-26T10:07:33.818704+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 31,
+        "cleveland": 49
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-26T16:07:02.873438+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 31,
+          "cleveland": 49
+        },
+        "retry_after": "2026-12-26T16:07:02.873438+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "7bea04d4c145157887948b8bd6c47d64d653e98931e3245a9b8fd4f3692b1dbd": {
+      "genre": "Акварель",
+      "at": "2026-12-26T10:07:52.054744+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:109042"
+      ],
+      "added": [
+        "ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-26T10:37:02.873438+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-26T10:37:02.873438+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -73459,6 +73630,10 @@
     "2026-12-25/watercolor": {
       "artwork_id": "57b3b4f0c402d86cef1e8924ee331a80b364eaa5c6373a7e87853f9e1934c0d2",
       "completed_at": "2026-12-25T10:31:39.544306+00:00"
+    },
+    "2026-12-26/watercolor": {
+      "artwork_id": "ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99",
+      "completed_at": "2026-12-26T10:07:41.733197+00:00"
     }
   }
 }
