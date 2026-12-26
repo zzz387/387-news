@@ -121,6 +121,8 @@ with sync_playwright() as pw:
     assert next(row for row in catalog['sources'] if row['id']=='PRRESEARCH')['name']=='Physical Review Research'
     for month,url,source in (
         ('2026-08','https://ntrs.nasa.gov/citations/20260007648','NTRS'),
+        ('2026-01','https://doi.org/10.48550/arxiv.2601.09996','ARX'),
+        ('2025-03','https://doi.org/10.3390/ma18061331','MATERIALSMDPI'),
         ('2026-12','https://www.altsci.net/does-ball-lightning-reveal-a-new-type-of-fusion-energy/','H68EC128D4E'),
     ):
         articles=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
