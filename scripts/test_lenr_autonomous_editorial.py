@@ -1,5 +1,6 @@
+from datetime import date
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -7,6 +8,22 @@ from scripts.lenr import enrichment, monitor
 
 
 class AutonomousEditorialTests(unittest.TestCase):
+    def test_evidence_retry_backs_off_and_keeps_recent_checks(self):
+        state = {'metadata_queue':{'first':{'detected':'2026-12-25'},'retry':{}},
+                 'metadata_evidence':{
+                     'retry':{'status':'WAITING_FOR_EVIDENCE','last_verified':'2026-12-25','attempts':1}},
+                 'route_audit':{'fast_completed_at':'2026-12-21','metadata':{
+                     'first':{'status':'WAITING_FOR_EVIDENCE','last_verified':'2026-12-24'}}}}
+        today = date(2026,12,26)
+        client = Mock()
+        with patch.object(enrichment.routes,'metadata_evidence',return_value={
+            'status':'WAITING_FOR_EVIDENCE','last_verified':today.isoformat(),
+        }) as lookup:
+            self.assertEqual(enrichment.poll(state,today=today,client=client),1)
+            self.assertEqual(enrichment.poll(state,today=today,client=client),0)
+        lookup.assert_called_once_with(state['metadata_queue']['first'],client,'2026-12-26',ocr=True)
+        self.assertEqual(state['metadata_evidence']['first']['attempts'],1)
+
     def test_bad_approval_does_not_block_next_file(self):
         state = {}
         with TemporaryDirectory() as root:

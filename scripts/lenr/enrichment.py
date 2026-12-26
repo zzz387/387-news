@@ -45,13 +45,15 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
     if state.get('route_audit') and not state['route_audit'].get('fast_completed_at'):
         return 0
     today = today or datetime.now(timezone.utc).date()
-    cutoff = (today-timedelta(days=7)).isoformat()
     queue = state.get('metadata_queue',{})
+    outcomes = state.get('metadata_evidence',{})
     pending = []
     for uid in queue:
         previous = evidence_for(state,uid)
+        attempts = outcomes.get(uid,{}).get('attempts',0)
+        cutoff = (today-timedelta(days=2**attempts if attempts<3 else 7)).isoformat()
         if previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
-            pending.append((previous.get('last_verified',''),uid))
+            pending.append((previous.get('last_verified',''),queue[uid].get('detected') or '',uid))
     if not pending:
         return 0
     client = client or network.Client(allow_pdf=True)
@@ -59,10 +61,16 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
     deadline = time.monotonic()+seconds
     checked = 0
     outcomes = state.setdefault('metadata_evidence',{})
-    for _,uid in sorted(pending)[:limit]:
+    # Reserve part of the batch for recent arrivals while the oldest checks still advance.
+    recent = max(1,limit//4)
+    ordered = list(dict.fromkeys([*sorted(pending,key=lambda task:task[1],reverse=True)[:recent],
+                                 *sorted(pending)]))
+    for _,_,uid in ordered[:limit]:
         if time.monotonic()>=deadline:
             break
-        outcomes[uid] = routes.metadata_evidence(queue[uid],client,today.isoformat(),ocr=True)
+        attempts = outcomes.get(uid,{}).get('attempts',0)+1
+        outcomes[uid] = {**routes.metadata_evidence(queue[uid],client,today.isoformat(),ocr=True),
+                         'attempts':attempts}
         checked += 1
     client.save_policy(state)
     return checked

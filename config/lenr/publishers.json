@@ -10,6 +10,14 @@
   },
   "publishers": [
     [
+      "MATERIALSMDPI",
+      "Materials (MDPI)",
+      "Materials",
+      "https://www.mdpi.com/journal/materials",
+      "CH",
+      "Научные журналы"
+    ],
+    [
       "PRRESEARCH",
       "Physical Review Research",
       "Physical Review Research",
