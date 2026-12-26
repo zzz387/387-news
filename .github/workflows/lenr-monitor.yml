@@ -26,8 +26,13 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
-          targets={'JCMNS_ISSUES':'https://jcmns.org/issues',
-                   'JCMNS_DOAJ':'https://doaj.org/api/search/articles/issn%3A2227-3123?pageSize=10'}
+          targets={
+              'fd964d7cd4be6f53d2089459':None,
+              'a6434563ad7392ed1e56d68c':None,
+              '5b89817cf68ba64bdd6214ad':'https://api.datacite.org/dois/10.5281/zenodo.19456404',
+              'c74ad849ab61e002ed20e2a8':None,
+              '0babca54aa0be637817decea':None,
+          }
           def inspect(pair):
               uid,url=pair
               client=network.Client(max_crawl_wait=50)
@@ -39,14 +44,19 @@ jobs:
               try:
                   final,status,meta,body=client.get(url)
                   mime=meta.get('content-type','')
-                  records,links,kind=parse.parse(body,final,mime)
-                  doc=parse.Document()
-                  if kind=='HTML':
-                      doc.feed(parse.decode(body,mime))
-                  candidates=[(label[:95],loc[:175]) for loc,label in doc.labels
-                              if any(w in (loc+' '+label).lower() for w in ('volume','issue','article','2026'))]
-                  return dict(id=uid,http=status,kind=kind,parsed=len(records),links=candidates[:8],
-                              feed_links=doc.feeds[:4],reported_total=json.loads(body).get('total') if 'json' in mime else None)
+                  if 'json' in mime:
+                      meta_row=json.loads(body).get('data',{}).get('attributes',{})
+                      return dict(id=uid,doi=meta_row.get('doi'),publisher=meta_row.get('publisher'),
+                                  titles=meta_row.get('titles'),dates=meta_row.get('dates'),
+                                  abstracts=[parse.plain(x.get('description'))[:900] for x in
+                                             meta_row.get('descriptions',[]) if x.get('descriptionType')=='Abstract'][:1])
+                  records,_,kind=parse.parse(body,final,mime)
+                  from bs4 import BeautifulSoup
+                  doc=BeautifulSoup(parse.decode(body,mime),'html.parser')
+                  excerpts=[x.get_text(' ',strip=True)[:900] for x in doc.select(
+                      '.item.abstract, #articleAbstract, .abstract, .entry-content p')]
+                  return dict(id=uid,url=sources.safe_url(final),records=records[:1],
+                              abstract=[x for x in excerpts if len(x)>90][:2])
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
