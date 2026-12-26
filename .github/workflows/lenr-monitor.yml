@@ -26,8 +26,7 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
-          targets={'physics':'https://api.openalex.org/works/https://doi.org/10.1016/j.physletb.2025.139816',
-                   'rsf':'https://rscf.ru/news/found/rnf-obyavlyaet-tri-konkursa-grantov-dlya-molodykh-uchenykh/'}
+          targets={'physics':'https://api.crossref.org/works/10.1016/j.physletb.2025.139816'}
           def inspect(pair):
               uid,url=pair
               client=network.Client(max_crawl_wait=50)
@@ -39,21 +38,9 @@ jobs:
               try:
                   final,status,meta,body=client.get(url)
                   mime=meta.get('content-type','')
-                  if uid=='physics':
-                      obj=json.loads(body)
-                      index=obj.get('abstract_inverted_index') or {}
-                      words=sorted((p,k) for k,positions in index.items() for p in positions)
-                      return dict(id=uid,title=obj.get('title'),date=obj.get('publication_date'),
-                                  doi=obj.get('doi'),journal=((obj.get('primary_location') or {}).get('source') or {}).get('display_name'),
-                                  abstract=' '.join(k for _,k in words)[:1050])
-                  from bs4 import BeautifulSoup
-                  doc=BeautifulSoup(parse.decode(body,meta.get('content-type','')),'html.parser')
-                  hit=[]
-                  for elem in doc.select('main p, main li, article p, article li, .news-detail p, .news-detail li'):
-                      line=elem.get_text(' ',strip=True)
-                      if any(v in line.casefold() for v in ('физик','прием','приём','конкурс','заявок','млн')):
-                          hit.append(line[:380])
-                  return dict(id=uid,details=list(dict.fromkeys(hit))[:14])
+                  obj=json.loads(body).get('message',{})
+                  return dict(id=uid,title=obj.get('title'),doi=obj.get('DOI'),journal=obj.get('container-title'),
+                              dates={key:obj.get(key) for key in ('issued','published','published-print','published-online')})
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=1) as pool:
