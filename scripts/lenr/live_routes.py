@@ -119,6 +119,17 @@ with sync_playwright() as pw:
     assert len(article['teaser_ru'])>=250
     assert article['source_id']=='PRRESEARCH' and article['teaser_evidence_url'].startswith('https://api.openaire.eu/')
     assert next(row for row in catalog['sources'] if row['id']=='PRRESEARCH')['name']=='Physical Review Research'
+    for month,url,source in (
+        ('2026-08','https://ntrs.nasa.gov/citations/20260007648','NTRS'),
+        ('2026-12','https://www.altsci.net/does-ball-lightning-reveal-a-new-type-of-fusion-energy/','H68EC128D4E'),
+    ):
+        articles=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
+        matches=[row for row in articles if row['url']==url]
+        assert len(matches)==1,(month,url,len(matches))
+        assert matches[0]['source_id']==source and matches[0]['original_title']
+        assert 250<=len(matches[0]['teaser_ru'])<=500
+    visit('/adm/')
+    assert page.get_by_role('columnheader',name='Причина редакционной проверки').is_visible()
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
