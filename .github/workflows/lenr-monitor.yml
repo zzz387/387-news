@@ -26,9 +26,7 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
-          targets={'d1fdd581dea2b2df42107ca7':'https://arxiv.org/abs/2601.09996',
-                   'fd964d7cd4be6f53d2089459':None,
-                   'a17a4924a9895b945319a826':None}
+          targets={'DC_SMALL':'https://api.datacite.org/dois?query=titles.title%3ALENR&page%5Bsize%5D=20&sort=-published'}
           def inspect(pair):
               uid,url=pair
               client=network.Client(max_crawl_wait=50)
@@ -39,12 +37,9 @@ jobs:
                   return dict(id=uid,error='NOT_IN_QUEUE')
               try:
                   final,status,meta,body=client.get(url)
-                  records,_,_=parse.parse(body,final,meta.get('content-type',''))
-                  doc=parse.Document()
-                  doc.feed(parse.decode(body,meta.get('content-type','')))
-                  keys=('citation_title','citation_date','citation_publication_date','description','og:description','citation_doi')
-                  return dict(id=uid,url=sources.safe_url(final),records=records[:2],
-                              published_meta={k:doc.meta[k][:1200] for k in keys if k in doc.meta})
+                  records,_,kind=parse.parse(body,final,meta.get('content-type',''))
+                  return dict(id=uid,http=status,kind=kind,bytes=len(body),parsed=len(records),
+                              valid=sum(bool(r.get('date') and r.get('title') and r.get('url')) for r in records))
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
