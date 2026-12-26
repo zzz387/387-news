@@ -27,11 +27,11 @@ jobs:
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
           targets={'d1fdd581dea2b2df42107ca7':'https://arxiv.org/abs/2601.09996',
-                   'f5cc257e9a2848553daea13b':None,'06fc5571f9a40b4a88e49c09':None,
-                   'b0214937d1a9128e712f5ea4':None}
+                   'fd964d7cd4be6f53d2089459':None,
+                   'a17a4924a9895b945319a826':None}
           def inspect(pair):
               uid,url=pair
-              client=network.Client(max_crawl_wait=12)
+              client=network.Client(max_crawl_wait=50)
               client.restore_policy(state)
               item=state['metadata_queue'].get(uid,{})
               url=url or item.get('url')
