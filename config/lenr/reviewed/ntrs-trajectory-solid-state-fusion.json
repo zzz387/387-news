@@ -1,0 +1,19 @@
+{
+  "queue_id": "b0214937d1a9128e712f5ea4",
+  "source": "NTRS",
+  "url": "https://ntrs.nasa.gov/citations/20260007648",
+  "original_title": "The Trajectory of Recent Solid State Fusion Results",
+  "title": "Обзор NASA и Google Research по исследованиям синтеза в твёрдых телах",
+  "description": "В докладе, размещённом в NTRS, прослеживается история исследований низкоэнергетических ядерных реакций, которые поддерживали NASA и Google Research. Авторы сопоставляют программы двух организаций и указывают, какие журнальные работы появились по их итогам. Доклад даёт обзор публикаций и направлений исследований.",
+  "date": "2026-08-24T04:00:00+00:00",
+  "tags": [
+    "Научные публикации",
+    "Аналитика и дискуссии"
+  ],
+  "type": "Научная публикация",
+  "relevance": "B",
+  "teaser_evidence_type": "API_ABSTRACT",
+  "teaser_evidence_url": "https://ntrs.nasa.gov/api/citations/search?q=%22lattice+confinement+fusion%22&page.size=20&page.from=20",
+  "last_verified": "2026-12-26",
+  "annotation_origin": "CODEX_GPT"
+}

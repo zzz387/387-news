@@ -317,6 +317,17 @@ def render(root, state):
                 ('PDF_TEXT_OR_OCR','Извлечение текста PDF или OCR'),
                 ('ALTERNATIVE_EVIDENCE','Поиск альтернативного источника'),
                 ('ALREADY_PUBLISHED','Совпадение с архивом'))])
+        reasons = Counter(state.get('editorial_exceptions',{}).values())
+        if reasons:
+            body += table(['Причина редакционной проверки','Материалы'],[
+                (label,reasons[key]) for key,label in (
+                    ('EXISTING_PUBLICATION_MATCH','Совпадение с опубликованной записью'),
+                    ('VERIFY_PUBLICATION_IDENTITY','Проверить дату, заголовок или прямую ссылку'),
+                    ('RUSSIAN_EDITORIAL_COPY_REQUIRED','Подготовить русский заголовок и аннотацию'),
+                    ('REVIEW_SOURCE_AND_ABSTRACT','Проверить первоисточник и аннотацию'),
+                    ('REVIEW_TOPIC','Уточнить тематическую связь'),
+                    ('REVIEW_CLASSIFICATION','Уточнить рубрику'),
+                    ('REVIEW_INVALID_RECORD','Исправить метаданные')) if reasons[key]])
         body += '<h2>SOURCE_RECOVERY 2.0</h2>'
         body += table(['Состояние очереди','Источники'],[
             (label,totals.get(key,0)) for key,label in (

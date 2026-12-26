@@ -12,7 +12,7 @@ def validate(record):
     required = ('original_title','title','description','date','source','url','type','relevance','annotation_origin')
     if any(not isinstance(record.get(k),str) or not record[k].strip() for k in required):
         raise ValueError('INCOMPLETE_PUBLICATION')
-    if record['annotation_origin']!='CODEX_GPT' or not all(re.search('[а-яА-Я]',record[k]) for k in ('title','description')):
+    if record['annotation_origin'] not in ('CODEX_GPT','BIBLIOGRAPHIC_RU') or not all(re.search('[а-яА-ЯёЁ]',record[k]) for k in ('title','description')):
         raise ValueError('INVALID_ANNOTATION')
     if not record.get('tags') or record['relevance'] not in ('A','B','C'):
         raise ValueError('MISSING_CLASSIFICATION')
@@ -42,7 +42,7 @@ def validate(record):
         raise ValueError('INVALID_DOI')
 
 
-def merge(state, entries):
+def merge(state, entries, *, clean_queue=True):
     aliases={key:i for i,row in state['items'].items() for key in monitor.keys(row)}
     changes=0
     for incoming in entries:
@@ -72,10 +72,11 @@ def merge(state, entries):
         aliases.update({k:identifier for k in monitor.keys(result)})
         changes+=1
     # A primary DOI and the imported URL can differ from a pending catalogue URL.
-    for uid,record in list(state.get('metadata_queue',{}).items()):
-        if any(key in aliases for key in monitor.keys(record)):
-            del state['metadata_queue'][uid]
-            changes+=1
+    if clean_queue:
+        for uid,record in list(state.get('metadata_queue',{}).items()):
+            if any(key in aliases for key in monitor.keys(record)):
+                del state['metadata_queue'][uid]
+                changes+=1
     return changes
 
 
