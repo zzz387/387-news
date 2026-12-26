@@ -8,6 +8,15 @@ from scripts.lenr import enrichment, monitor
 
 
 class AutonomousEditorialTests(unittest.TestCase):
+    def test_only_exact_verified_zenodo_identifier_can_reconcile_urls(self):
+        doi = '10.5281/zenodo.18070951'
+        resolver = 'https://doi.org/'+doi
+        self.assertTrue(enrichment.matching_location(resolver,'https://zenodo.org/doi/'+doi,doi))
+        self.assertTrue(enrichment.matching_location(resolver,'https://zenodo.org/records/18070951',doi))
+        self.assertFalse(enrichment.matching_location(resolver,'https://zenodo.org/records/18070952',doi))
+        self.assertFalse(enrichment.matching_location(resolver,'https://example.org/doi/'+doi,doi))
+        self.assertFalse(enrichment.matching_location(resolver,'https://zenodo.org/records/18070951',None))
+
     def test_evidence_retry_backs_off_and_keeps_recent_checks(self):
         state = {'metadata_queue':{'first':{'detected':'2026-12-25'},'retry':{}},
                  'metadata_evidence':{

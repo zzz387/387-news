@@ -24,6 +24,26 @@ def evidence_for(state, uid):
     return max((normal,audit),key=lambda row:row.get('last_verified',''))
 
 
+def matching_location(queued, verified, doi):
+    a,b = sources.safe_url(queued),sources.safe_url(verified)
+    if not a or not b:
+        return False
+    if a==b:
+        return True
+    identifier = doi.lower() if isinstance(doi,str) else ''
+    match = re.fullmatch(r'10\.5281/zenodo\.(\d+)',identifier)
+    if not match:
+        return False
+    allowed = {
+        ('doi.org','/'+identifier),
+        ('zenodo.org','/doi/'+identifier),
+        ('zenodo.org','/record/'+match[1]),
+        ('zenodo.org','/records/'+match[1]),
+    }
+    return all(loc.startswith('https://') and
+               (sources.host(loc),urlsplit(loc).path.rstrip('/').lower()) in allowed for loc in (a,b))
+
+
 def queue_summary(state):
     known = {key for article in state.get('items',{}).values() for key in monitor.keys(article)}
     totals = Counter()
@@ -102,7 +122,7 @@ def automatic(state, *, limit=36):
         if known.intersection(monitor.keys(item)):
             exceptions[uid] = 'EXISTING_PUBLICATION_MATCH'
             continue
-        if (not url or sources.safe_url(proof.get('canonical_url'))!=url or
+        if (not matching_location(url,proof.get('canonical_url'),item.get('doi')) or
                 proof.get('original_title')!=title or not isinstance(item.get('date'),str) or
                 proof.get('publication_date')!=item.get('date')):
             exceptions[uid] = 'VERIFY_PUBLICATION_IDENTITY'
