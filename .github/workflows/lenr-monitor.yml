@@ -27,11 +27,10 @@ jobs:
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
           targets={
+              'c74ad849ab61e002ed20e2a8':'https://api.openaire.eu/search/publications?doi=10.1016/j.physletb.2025.139816&format=json&size=1',
+              '5b89817cf68ba64bdd6214ad':'https://zenodo.org/records/19456404',
+              '2959698e738b609efbbf9b95':'https://zenodo.org/records/24189891',
               'fd964d7cd4be6f53d2089459':None,
-              'a6434563ad7392ed1e56d68c':None,
-              '5b89817cf68ba64bdd6214ad':'https://api.datacite.org/dois/10.5281/zenodo.19456404',
-              'c74ad849ab61e002ed20e2a8':None,
-              '0babca54aa0be637817decea':None,
           }
           def inspect(pair):
               uid,url=pair
@@ -45,18 +44,18 @@ jobs:
                   final,status,meta,body=client.get(url)
                   mime=meta.get('content-type','')
                   if 'json' in mime:
-                      meta_row=json.loads(body).get('data',{}).get('attributes',{})
-                      return dict(id=uid,doi=meta_row.get('doi'),publisher=meta_row.get('publisher'),
-                                  titles=meta_row.get('titles'),dates=meta_row.get('dates'),
-                                  abstracts=[parse.plain(x.get('description'))[:900] for x in
-                                             meta_row.get('descriptions',[]) if x.get('descriptionType')=='Abstract'][:1])
+                      from scripts.lenr import openaire
+                      records=openaire.records(json.loads(body),parse.record)
+                      return dict(id=uid,records=records[:1])
                   records,_,kind=parse.parse(body,final,mime)
                   from bs4 import BeautifulSoup
                   doc=BeautifulSoup(parse.decode(body,mime),'html.parser')
                   excerpts=[x.get_text(' ',strip=True)[:900] for x in doc.select(
-                      '.item.abstract, #articleAbstract, .abstract, .entry-content p')]
+                      '.item.abstract, #articleAbstract, .abstract, .entry-content p, .record-description')]
                   return dict(id=uid,url=sources.safe_url(final),records=records[:1],
-                              abstract=[x for x in excerpts if len(x)>90][:2])
+                              abstract=[x for x in excerpts if len(x)>90][:2],
+                              journal=(doc.find('meta',attrs={'name':'citation_journal_title'}) or {}).get('content'),
+                              description=(doc.find('meta',property='og:description') or {}).get('content','')[:900])
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
