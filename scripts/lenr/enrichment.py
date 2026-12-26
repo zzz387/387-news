@@ -139,14 +139,14 @@ def automatic(state, *, limit=36):
     return accepted,changed
 
 
-def approved(state, directory=REVIEWS):
+def approved(state, directory=REVIEWS, *, paths=None):
     """Import only a reviewed commit with identity and evidence matching the queue."""
     imported = state.setdefault('reviewed_annotations',{})
     source_ids = {row['source_id'] for row in monitor.source_rows(monitor.registry())+state.get('discovered',[])}
     accepted = []
     entries = []
     pending = state.get('metadata_queue',{})
-    for path in sorted(directory.glob('*.json')):
+    for path in sorted(directory.glob('*.json') if paths is None else paths):
         raw = path.read_bytes()
         digest = sha256(raw).hexdigest()
         if path.name in imported:
@@ -177,16 +177,33 @@ def approved(state, directory=REVIEWS):
     return len(accepted),changes
 
 
+def import_approvals(state, directory=REVIEWS):
+    """Keep a stale or malformed committed approval from stopping the batch."""
+    counts = Counter()
+    errors = {}
+    for path in sorted(directory.glob('*.json')):
+        try:
+            received,changes = approved(state,paths=[path])
+        except (ValueError,TypeError,KeyError,AttributeError,OSError,network.FetchError) as exc:
+            errors[path.name] = type(exc).__name__
+            continue
+        counts.update(received=received,changes=changes)
+    changed = errors!=state.get('editorial_approval_errors',{})
+    if changed:
+        state['editorial_approval_errors'] = errors
+    return counts['received'],counts['changes'],changed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('state',type=Path)
     parser.add_argument('--check-evidence',action='store_true')
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
-    received,changes = approved(state)
+    received,changes,approval_errors_changed = import_approvals(state)
     checked = poll(state) if args.check_evidence else 0
     automatic_count,exceptions_changed = automatic(state)
-    if received or checked or automatic_count or exceptions_changed:
+    if received or checked or automatic_count or exceptions_changed or approval_errors_changed:
         state['updated_at'] = datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)
     print(json.dumps(dict(approved=received,automatic=automatic_count,changes=changes,evidence_checked=checked,

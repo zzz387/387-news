@@ -1,10 +1,22 @@
 import unittest
 from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from scripts.lenr import enrichment, monitor
 
 
 class AutonomousEditorialTests(unittest.TestCase):
+    def test_bad_approval_does_not_block_next_file(self):
+        state = {}
+        with TemporaryDirectory() as root:
+            path = Path(root)
+            (path/'first.json').touch()
+            (path/'second.json').touch()
+            with patch.object(enrichment,'approved',side_effect=[ValueError(),(1,2)]):
+                self.assertEqual(enrichment.import_approvals(state,path),(1,2,True))
+        self.assertEqual(state['editorial_approval_errors'],{'first.json':'ValueError'})
+
     def test_primary_russian_record_is_idempotent_and_exceptions_survive(self):
         url = 'https://example.org/news/lenr'
         title = 'Экспериментальные исследования LENR'
