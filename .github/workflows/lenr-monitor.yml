@@ -26,7 +26,8 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from scripts.lenr import network,parse,sources
           state=json.load(open(sys.argv[1]))
-          targets={'DC_SMALL':'https://api.datacite.org/dois?query=titles.title%3ALENR&page%5Bsize%5D=20&sort=-published'}
+          targets={'JCMNS_ISSUES':'https://jcmns.org/issues',
+                   'JCMNS_DOAJ':'https://doaj.org/api/search/articles/issn%3A2227-3123?pageSize=10'}
           def inspect(pair):
               uid,url=pair
               client=network.Client(max_crawl_wait=50)
@@ -37,9 +38,15 @@ jobs:
                   return dict(id=uid,error='NOT_IN_QUEUE')
               try:
                   final,status,meta,body=client.get(url)
-                  records,_,kind=parse.parse(body,final,meta.get('content-type',''))
-                  return dict(id=uid,http=status,kind=kind,bytes=len(body),parsed=len(records),
-                              valid=sum(bool(r.get('date') and r.get('title') and r.get('url')) for r in records))
+                  mime=meta.get('content-type','')
+                  records,links,kind=parse.parse(body,final,mime)
+                  doc=parse.Document()
+                  if kind=='HTML':
+                      doc.feed(parse.decode(body,mime))
+                  candidates=[(label[:95],loc[:175]) for loc,label in doc.labels
+                              if any(w in (loc+' '+label).lower() for w in ('volume','issue','article','2026'))]
+                  return dict(id=uid,http=status,kind=kind,parsed=len(records),links=candidates[:8],
+                              feed_links=doc.feeds[:4],reported_total=json.loads(body).get('total') if 'json' in mime else None)
               except (network.FetchError,OSError,ValueError,TypeError) as exc:
                   return dict(id=uid,error=str(exc) if isinstance(exc,network.FetchError) else type(exc).__name__)
           with ThreadPoolExecutor(max_workers=4) as pool:
