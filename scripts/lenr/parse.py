@@ -178,6 +178,10 @@ def parse(body, base, content_type, *, historical=False):
                            guid=item.get('id')) for item in items
                     if isinstance(item,dict) and isinstance(item.get('url'),str)], [], 'API'
         if urlsplit(base).hostname=='zenodo.org' and isinstance(obj,dict):
+            if str(obj.get('id','')).isdigit() and isinstance(obj.get('metadata'),dict):
+                meta = obj['metadata']
+                return [record(meta.get('title'),'https://zenodo.org/records/'+str(obj['id']),
+                               meta.get('publication_date'),meta.get('description'),doi=meta.get('doi'))], [], 'API'
             hits = obj.get('hits')
             if isinstance(hits,dict) and isinstance(hits.get('hits'),list):
                 return [record(hit['metadata'].get('title'),'https://zenodo.org/records/'+str(hit['id']),
@@ -187,6 +191,11 @@ def parse(body, base, content_type, *, historical=False):
         rows = obj if isinstance(obj,list) else (
             obj.get('message',{}).get('items',[]) if isinstance(obj.get('message'),dict) else
             obj.get('resultList',{}).get('result',[]) or obj.get('results',[]) or obj.get('data',[]))
+        if isinstance(obj,dict) and urlsplit(base).hostname=='api.datacite.org' and isinstance(rows,dict):
+            rows = [rows]
+        if (isinstance(obj,dict) and urlsplit(base).hostname=='api.crossref.org'
+                and obj.get('message-type')=='work' and isinstance(obj.get('message'),dict)):
+            rows = [obj['message']]
         out = []
         for raw in rows if isinstance(rows,list) else []:
             if not isinstance(raw,dict):

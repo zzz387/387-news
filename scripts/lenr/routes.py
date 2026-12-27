@@ -259,10 +259,13 @@ def metadata_evidence(record, client, today, *, ocr=False):
     doi = record.get('doi')
     providers = []
     if isinstance(doi,str) and monitor.DOI.fullmatch(doi):
-        if doi.startswith('10.5281/zenodo.'):
-            providers.append(('https://api.datacite.org/dois?query='+quote('doi:'+doi), 'BIBLIOGRAPHIC_ABSTRACT'))
+        zenodo_id = re.fullmatch(r'10\.5281/zenodo\.(\d+)',doi,re.I)
+        if zenodo_id:
+            providers.append(('https://api.datacite.org/dois/'+quote(doi,safe=''), 'BIBLIOGRAPHIC_ABSTRACT'))
+            providers.append(('https://zenodo.org/api/records/'+zenodo_id[1], 'BIBLIOGRAPHIC_ABSTRACT'))
         else:
-            providers.append(('https://api.crossref.org/works?rows=5&filter=doi:'+quote(doi), 'BIBLIOGRAPHIC_ABSTRACT'))
+            providers.append(('https://api.crossref.org/works/'+quote(doi,safe=''), 'BIBLIOGRAPHIC_ABSTRACT'))
+            providers.append(('https://api.datacite.org/dois/'+quote(doi,safe=''), 'BIBLIOGRAPHIC_ABSTRACT'))
     if sources.safe_url(loc):
         providers.append((loc,'PUBLISHER_METADATA'))
     for endpoint, evidence_type in providers:
@@ -286,7 +289,8 @@ def metadata_evidence(record, client, today, *, ocr=False):
         for item in rows:
             same_doi = doi and (item.get('doi') or '').lower()==doi.lower()
             same_title = monitor.normal(item['title']) == monitor.normal(record['title'])
-            match = same_title and (same_doi or not (doi and item.get('doi')))
+            match = same_title and (same_doi if evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else
+                                    (same_doi or not (doi and item.get('doi'))))
             if candidate(item,today) and match and len(item.get('description',''))>=100:
                 return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),
                             original_title=item['title'],publication_date=item['date'],

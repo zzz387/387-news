@@ -307,7 +307,7 @@ def render(root, state):
         recovery = source_recovery.reporting(root/'adm',state)
         from . import recovery_pipeline
         totals = recovery_pipeline.export(root/'adm',state,today)
-        from .enrichment import queue_summary
+        from .enrichment import evidence_for, queue_summary
         remaining_evidence = queue_summary(state)
         body += '<h2>Очередь подготовки тизеров</h2>'
         body += table(['Следующий шаг','Материалы'],[
@@ -318,10 +318,30 @@ def render(root, state):
                 ('ALTERNATIVE_EVIDENCE','Поиск альтернативного источника'),
                 ('ALREADY_PUBLISHED','Совпадение с архивом'))])
         gemini = state.get('editorial_gemini',{})
+        from . import editorial_policy
+        evidence_ready = sum(1 for uid in state.get('metadata_queue',{})
+                             if evidence_for(state,uid).get('status')=='EVIDENCE_READY')
+        categories = Counter(item.get('editorial_category') for item in items)
+        holds = state.get('editorial_withheld',{})
+        body += '<h2>Редакционная политика LENR</h2>'
+        body += table(['Показатель','Значение'],[
+            ('Версия политики',editorial_policy.VERSION),
+            ('Сохранено в базе',len(items)),
+            ('Есть проверенные метаданные',evidence_ready),
+            ('Ожидают подтверждения сведений',len(state.get('metadata_queue',{}))-evidence_ready),
+            ('Материалов с тегом «Гипотезы»',sum(editorial_policy.HYPOTHESES in row.get('tags',[]) for row in items)),
+            ('Пересмотрено тематических решений',sum(bool(row.get('policy_version')) for row in holds.values())),
+            ('Восстановлено и опубликовано',sum(row.get('decision')=='PUBLISHED' for row in holds.values())),
+            *[(category,categories[category]) for category in 'ABCDE'],
+            ('Категория ещё не присвоена',categories[None]),
+        ])
+
         body += table(['Способ редакционной обработки','Значение'],[
             ('Без ИИ',sum(row.get('editorial_method')=='non_ai' and row.get('ai_used') is False for row in items)),
             ('Gemini · опубликовано',sum(row.get('editorial_method')=='gemini' for row in items)),
-            ('Отправлено на дополнительную редакционную проверку',len(state.get('editorial_withheld',{}))),
+            ('Способ обработки не установлен',sum(not row.get('editorial_method') for row in items)),
+            ('Шаблонные заголовки',sum(editorial_policy.original_headline(row) for row in items)),
+            ('Отправлено на дополнительную редакционную проверку',sum(row.get('decision')!='PUBLISHED' for row in holds.values())),
             ('Gemini · учтённые запросы LENR',gemini.get('requests',0)),
             ('Gemini · модель',gemini.get('model','Нет производственных данных')),
             ('Gemini · последний результат',gemini.get('status','Нет производственных данных')),

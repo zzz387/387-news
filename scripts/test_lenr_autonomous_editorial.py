@@ -83,7 +83,7 @@ class AutonomousEditorialTests(unittest.TestCase):
             self.assertEqual(enrichment.automatic(state),(1,True))
             self.assertEqual(enrichment.automatic(state),(0,False))
         self.assertIn('bad',state['metadata_queue'])
-        self.assertEqual(state['editorial_exceptions']['bad'],'EXISTING_PUBLICATION_MATCH')
+        self.assertEqual(state['editorial_exceptions']['bad'],'VERIFY_PUBLICATION_IDENTITY')
         self.assertEqual(len(state['items']),1)
 
     def test_even_verified_funding_requires_editorial_review(self):

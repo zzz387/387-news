@@ -63,7 +63,7 @@
     return;
   }
   const facets = {year:'Год',month:'Месяц',source:'Источники',country:'Страны',tags:'Темы',type:'Типы материалов',
-                  entities:'Организации',researchers:'Исследователи',relevance:'Релевантность'};
+                  entities:'Организации',researchers:'Исследователи',relevance:'Релевантность',editorial_category:'Категория LENR'};
   const withoutAI = row => row.editorial_method==='non_ai' && row.ai_used===false;
   const values = (row, key) => {
     if (key==='year') return [row.date.slice(0,4)];
@@ -130,7 +130,7 @@
     const item=node('article');
     const date=node('time',row.date.slice(0,10));
     date.dateTime=row.date;
-    item.append(date,node('p',[row.source,row.country,row.type,...(row.tags || [])].filter(Boolean).join(' · ')));
+    item.append(date,node('p',[row.source,row.country,row.type,row.scientific_status,...(row.tags || [])].filter(Boolean).join(' · ')));
     item.append(node('h2',row.title_ru || row.title));
     if (grants) {
       const remaining=days(row);

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from scripts import news
-from . import enrichment, import_records, monitor, network, sources
+from . import editorial_policy, enrichment, import_records, monitor, network, sources
 
 MODEL = re.compile(r'gemini-[0-9.]+-flash(?:-lite)?')
 TEXT_FIELDS = ('queue_id','title_ru','description_ru','editorial_reason')
@@ -200,9 +200,18 @@ def consume(state, bundle):
         result = validated(response,selected)
         if not result:
             continue
+        category, _ = editorial_policy.classify(selected['original_title'],selected['excerpt'])
+        if category not in ('A','B','C','D'):
+            continue
+        tags = [tag for tag in result['tags'] if tag!=editorial_policy.HYPOTHESES]
+        if editorial_policy.hypothesis(category,selected['original_title'],selected['excerpt']):
+            tags.append(editorial_policy.HYPOTHESES)
+        if not tags:
+            tags.append('Научные публикации')
         entry = dict(row,original_title=selected['original_title'],title=result['title_ru'],
                      description=result['description_ru'],type=result['publication_type'],
-                     relevance=result['relevance'],tags=result['tags'],annotation_origin='GEMINI',
+                     relevance=result['relevance'],tags=tags,annotation_origin='GEMINI',
+                     editorial_category=category,editorial_policy_version=editorial_policy.VERSION,
                      editorial_method='gemini',editorial_provider='gemini',editorial_model=model,
                      translation_method='gemini',annotation_method='gemini',ai_used=True,
                      editorial_processed_at=timestamp,teaser_evidence_type=selected['evidence_type'],
