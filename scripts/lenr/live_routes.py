@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-from urllib.parse import urlsplit
+from urllib.parse import urlencode,urlsplit
 from zipfile import ZipFile
 from io import BytesIO
 import json,shutil
@@ -134,8 +134,26 @@ with sync_playwright() as pw:
         assert matches[0]['source_id']==source and matches[0]['original_title']
         minimum=120 if source=='ZEN' else 250
         assert minimum<=len(matches[0]['teaser_ru'])<=500
+    deterministic = [row for row in manifest['entries']
+                     if row.get('editorial_method')=='non_ai' and row.get('ai_used') is False]
+    for width in (390,1440):
+        page.set_viewport_size(dict(width=width,height=900))
+        if deterministic:
+            wanted=deterministic[0]
+            args=urlencode([('tags','Без ИИ'),('source_id',wanted['source_id']),('year',wanted['date'][:4])])
+            visit('/lenr/?'+args)
+            page.wait_for_selector('#results article')
+            card=page.locator('#results article').first
+            assert card.locator('a').count()==1
+            badge=card.locator('details').get_by_text('Без ИИ',exact=False)
+            assert not badge.is_visible()
+            card.locator('summary').click()
+            assert badge.is_visible()
+        else:
+            assert 'Без ИИ' not in manifest['entries'][0].get('tags',[])
     visit('/adm/')
     assert page.get_by_role('columnheader',name='Причина редакционной проверки').is_visible()
+    assert page.get_by_role('columnheader',name='Способ редакционной обработки').is_visible()
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
@@ -145,6 +163,6 @@ with sync_playwright() as pw:
     visit('/')
     assert 'LENR' not in page.locator('header').inner_text()
     assert not errors,errors
-    print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed',route_progress={k:v for k,v in report['progress'].items() if k not in ('errors','by_status')})))
+    print(json.dumps(dict(version=manifest['version'],rows=manifest['total'],non_ai=len(deterministic),sources=len(catalog['sources']),reserve=len(catalog['reserve']),period_links=count,browser='passed',route_progress={k:v for k,v in report['progress'].items() if k not in ('errors','by_status')})))
     browser.close()
 
