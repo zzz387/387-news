@@ -35,7 +35,7 @@ def classify(title, excerpt):
     """Classify a verified abstract separately from a title or a catalogue snippet."""
     title = normalize('NFKC', title)
     excerpt = normalize('NFKC', excerpt or '')
-    if RESTRICTED.search(title) or INCIDENTAL.search(title):
+    if RESTRICTED.search(title):
         return 'E', 'TOPIC_OUTSIDE_EDITORIAL_SCOPE'
     if not excerpt:
         return None, 'TOPIC_EVIDENCE_NEEDED'
@@ -43,6 +43,12 @@ def classify(title, excerpt):
     physical_content = PHYSICS.search(excerpt)
     direct = PRIMARY.search(excerpt) and physical_content
     related = RELATED.search(excerpt) and physical_content
+    if INCIDENTAL.search(title):
+        # A proposed application may still contain LENR research. Demand
+        # independently described nuclear physics in the source evidence.
+        if not (direct and len({term.lower() for term in PHYSICS.findall(excerpt)})>=2):
+            return 'E', 'LENR_MENTION_WITHOUT_DESCRIBED_NUCLEAR_RESEARCH'
+        return 'D', 'INTERDISCIPLINARY_LENR_HYPOTHESIS'
     # A title can establish the connection when the abstract independently
     # describes a physical mechanism or system rather than repeating the label.
     if not (direct or related or (title_connection and physical_content)):

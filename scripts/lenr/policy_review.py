@@ -56,9 +56,12 @@ def recover(state, histories):
         history_rows.update(previous.get('metadata_queue',{}))
         history_rows.update(previous.get('items',{}))
     by_title = defaultdict(list)
-    for proof in (*state.get('route_audit',{}).get('metadata',{}).values(),*evidence.values()):
-        if proof.get('original_title'):
-            by_title[proof['original_title']].append(proof)
+    for snapshot in [state,*histories]:
+        for proofs in (snapshot.get('route_audit',{}).get('metadata',{}),snapshot.get('metadata_evidence',{})):
+            for proof in proofs.values():
+                title = proof.get('original_title')
+                if title and not policy.RESTRICTED.search(title):
+                    by_title[title].append(proof)
     for uid,hold in state.get('editorial_withheld',{}).items():
         if hold.get('policy_version')==policy.VERSION:
             continue
@@ -86,7 +89,7 @@ def recover(state, histories):
             hold.update(decision='EDITORIAL_REVIEW',justification=hold['reason'])
         elif category=='E':
             hold.update(decision='EXCLUDED',review_required=False)
-        elif category or hold['reason']=='EDITORIAL_REVIEW':
+        elif category or hold['reason'] in THEMATIC:
             queue[uid] = dict(row,id=uid,title=meta['original_title'],
                               editorial_review_from=uid,detected=row.get('detected') or meta['date'])
             if proof:

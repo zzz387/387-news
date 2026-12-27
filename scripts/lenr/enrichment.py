@@ -338,6 +338,14 @@ def automatic(state, *, limit=36):
                             category=category,justification=reason,review_required=False)
         del queue[uid]
         accepted += 1
+    for uid,reason in exceptions.items():
+        if reason in ('REVIEW_TOPIC','EDITORIAL_HOLD'):
+            continue
+        current = queue[uid]
+        proof = evidence_for(state,uid)
+        category, _ = editorial_policy.classify(current.get('original_title') or current['title'],
+                                                proof.get('editorial_excerpt'))
+        decisions_changed |= decision(state,uid,current,proof,category,reason,'EDITORIAL_REVIEW')
     changed = exceptions!=state.get('editorial_exceptions',{})
     if changed:
         state['editorial_exceptions'] = exceptions
