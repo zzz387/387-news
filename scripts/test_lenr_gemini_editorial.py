@@ -126,7 +126,7 @@ class EditorialBatchTests(unittest.TestCase):
                 self.assertEqual(enrichment.automatic(self.state),(1,False))
             article, = self.state['items'].values()
             self.assertFalse(article['ai_used'])
-            self.assertEqual(article['translation_method'],'bibliographic_template')
+            self.assertEqual(article['translation_method'],'original_language')
             self.assertIn('cold fusion',article['original_title'])
             self.assertFalse(any('Материал по теме' in key for key in monitor.keys(article)))
 

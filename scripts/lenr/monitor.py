@@ -41,6 +41,7 @@ TAGS = {
     'Холодная трансмутация':r'transmut|трансмутац',
     'Смежная физика':r'lattice|screening|экранирован',
     'Аналитика и дискуссии':r'review|critique|discussion|дискусс|обзор',
+    'Гипотезы':r'(?!)',  # Assigned only by editorial policy using verified evidence.
     'Организации и исследователи':r'laboratory|university|лаборатор|университет',
 }
 GRANT = re.compile(r'call for (?:proposals|applications)|funding opportunit|грантовый конкурс|конкурс.{0,30}(?:грант|проект|исследован)|при[её]м заявок',re.I)
@@ -114,7 +115,7 @@ def relevance(item, data, sid=None):
     title = normal(item.get('original_title') or item['title'])
     # An LENR phrase in a title does not make work on unrelated computing
     # or a general polemic a source on nuclear research.
-    if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|primitive worldview|warp propulsion|livestock microbial fuel cell',title):
+    if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b',title):
         return None
     if 'quantum processor' in title and 'lenr power source' in title:
         return None
@@ -158,7 +159,9 @@ def relevance(item, data, sid=None):
                     if term in ('CANR','LANR','CMNS','ХЯС','ХТЯ','ТНЛТ') and not re.search(r'nuclear|fusion|research|ядер|синтез|трансмутац',text):
                         continue
                     return level
-    return None
+    from .editorial_policy import classify
+    category, _ = classify(title,item['description'])
+    return 'B' if category in {'B','C','D'} else category if category=='A' else None
 
 
 def channel_url(value, since, until=None):

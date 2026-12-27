@@ -12,7 +12,7 @@ def validate(record):
     required = ('original_title','title','description','date','source','url','type','relevance','annotation_origin')
     if any(not isinstance(record.get(k),str) or not record[k].strip() for k in required):
         raise ValueError('INCOMPLETE_PUBLICATION')
-    if record['annotation_origin'] not in ('CODEX_GPT','BIBLIOGRAPHIC_RU','GEMINI') or not all(re.search('[а-яА-ЯёЁ]',record[k]) for k in ('title','description')):
+    if record['annotation_origin'] not in ('CODEX_GPT','BIBLIOGRAPHIC_RU','GEMINI') or not re.search('[а-яА-ЯёЁ]',record['description']):
         raise ValueError('INVALID_ANNOTATION')
     if not record.get('tags') or record['relevance'] not in ('A','B','C'):
         raise ValueError('MISSING_CLASSIFICATION')
@@ -32,7 +32,12 @@ def validate(record):
         archive.stamp(record['deadline'])
     record['publication_date_precision']={4:'year',7:'month',10:'day'}.get(len(when),'time')
     record['url']=network.url(record['url'],allow_http=record.get('verified_http') is True)
-    record['title_ru']=record['title']
+    original = record.get('translation_method')=='original_language'
+    if original and record['title']!=record['original_title']:
+        raise ValueError('TITLE_ORIGINAL_MISMATCH')
+    if not original and not re.search('[а-яА-ЯёЁ]',record['title']):
+        raise ValueError('INVALID_ANNOTATION')
+    record['title_ru']=None if original else record['title']
     record['teaser_ru']=record['description']
     for field in ('discovery_endpoint','teaser_evidence_url'):
         if record.get(field):
@@ -60,7 +65,7 @@ def merge(state, entries, *, clean_queue=True, strong_identity=False):
             urls.add(previous['url'])
         urls.discard(row['url'])
         result={**previous,**row,'id':identifier,'annotation':'RUSSIAN_ATTRIBUTED',
-                'title_language':'ru','alternatives':sorted(urls),
+                'title_language':(row.get('language') or 'und' if row.get('translation_method')=='original_language' else 'ru'),'alternatives':sorted(urls),
                 'detected':previous.get('detected',row.get('detected',str(date.today()))),
                 'origin':previous.get('origin',row.get('origin','RETROSPECTIVE')),
                 'historical':previous.get('historical',row.get('historical',True))}
