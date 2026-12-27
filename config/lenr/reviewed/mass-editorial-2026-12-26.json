@@ -1,0 +1,66 @@
+[
+  {
+    "queue_id": "fd964d7cd4be6f53d2089459",
+    "source": "PSTJ",
+    "url": "https://prespacetime.com/index.php/pst/article/view/2039",
+    "original_title": "A New Experiment Demonstrating the Occurrence of Low Energy Nuclear Reactions",
+    "title": "Обсуждение эксперимента группы Университета Тохоку по LENR",
+    "description": "В Prespacetime Journal обсуждаются результаты, о которых сообщила исследовательская группа Университета Тохоку. Автор статьи рассматривает наблюдения тепловыделения и вопросы интерпретации состава образцов. Он также описывает, как эти наблюдения можно сопоставить с ранее предложенной теоретической моделью.",
+    "date": "2025-07-21",
+    "tags": [
+      "Экспериментальные исследования",
+      "Аналитика и дискуссии"
+    ],
+    "type": "Научная публикация",
+    "relevance": "A",
+    "discovery_source": "OA",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.openalex.org/works?filter=from_publication_date%3A2025-01-01%2Cto_publication_date%3A2025-12-31%2Ctitle.search%3Alow+energy+nuclear+reactions&per_page=50&cursor=%2A",
+    "last_verified": "2026-12-26",
+    "annotation_origin": "CODEX_GPT",
+    "verification_run": "https://github.com/zzz387/387-news/actions/runs/51984495520"
+  },
+  {
+    "queue_id": "5b89817cf68ba64bdd6214ad",
+    "source": "ZEN",
+    "url": "https://doi.org/10.5281/zenodo.19456404",
+    "original_title": "New perspective on cold fusion reactions: A microscopic description",
+    "title": "Данные к рисункам работы о микроскопическом описании холодного синтеза",
+    "description": "В Zenodo размещён набор данных для рисунков работы о микроскопическом описании реакций холодного синтеза. Запись показывает, где найти материалы к иллюстрациям. Описание набора не содержит самостоятельного изложения результатов исследования.",
+    "date": "2026-04-07",
+    "tags": [
+      "Научные публикации"
+    ],
+    "type": "Набор данных",
+    "relevance": "A",
+    "discovery_source": "OA",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.openalex.org/works?filter=from_publication_date%3A2026-01-01%2Cto_publication_date%3A2026-12-17%2Ctitle.search%3Acold+fusion&per_page=50&cursor=%2A",
+    "last_verified": "2026-12-26",
+    "annotation_origin": "CODEX_GPT",
+    "verification_run": "https://github.com/zzz387/387-news/actions/runs/51984703493",
+    "doi": "10.5281/zenodo.19456404"
+  },
+  {
+    "queue_id": "c74ad849ab61e002ed20e2a8",
+    "source": "PHYSLETB",
+    "url": "https://doi.org/10.1016/j.physletb.2025.139816",
+    "original_title": "Electron screening in lithium-induced nuclear reactions",
+    "title": "Электронное экранирование в реакциях с участием лития",
+    "description": "Авторы статьи в Physics Letters B сравнили проявления электронного экранирования в нескольких ядерных реакциях с участием лития. В части измерений они сообщили об эффекте выше оценки, полученной по использованной модели. В одном из исследованных каналов усиления обнаружить не удалось.",
+    "date": "2025-09-01",
+    "tags": [
+      "Экспериментальные исследования",
+      "Смежная физика"
+    ],
+    "type": "Научная публикация",
+    "relevance": "B",
+    "doi": "10.1016/j.physletb.2025.139816",
+    "discovery_source": "CHME",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.openaire.eu/search/publications?projectID=951974&format=json&size=10&fromDateAccepted=2025-01-01&toDateAccepted=2025-12-31",
+    "last_verified": "2026-12-26",
+    "annotation_origin": "CODEX_GPT",
+    "verification_run": "https://github.com/zzz387/387-news/actions/runs/51985242761"
+  }
+]

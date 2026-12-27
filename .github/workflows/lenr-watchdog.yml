@@ -75,3 +75,31 @@ jobs:
             gh workflow run lenr-recovery-v2.yml --repo "$GITHUB_REPOSITORY" --ref main
             break
           done
+      - name: Resume overdue editorial work
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/lenr-audit-state.json"
+          now=$(date -u +%s)
+          jq -e --argjson now "$now" '
+            . as $s |
+            ($s.route_audit == null or $s.route_audit.fast_completed_at != null) and
+            any(($s.metadata_queue // {} | keys[]); . as $id |
+              ($s.metadata_evidence[$id] // {}) as $normal |
+              ($s.route_audit.metadata[$id] // {}) as $audit |
+              if $normal.status == "EVIDENCE_READY" or $audit.status == "EVIDENCE_READY" then
+                $s.editorial_exceptions[$id] == null
+              else
+                ([ $normal.last_verified, $audit.last_verified ] | map(. // "") | max) as $last |
+                ($normal.attempts // 0) as $attempts |
+                ([1,2,4,7][([$attempts,3] | min)]) as $days |
+                $last <= ($now-$days*86400 | strftime("%Y-%m-%d"))
+              end)
+          ' "$state" >/dev/null || exit 0
+          since=$(date -u -d "@$((now-7200))" +%FT%TZ)
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-monitor.yml/runs" \
+            -f branch=main -F per_page=20 > "$RUNNER_TEMP/lenr-editorial-runs.json"
+          jq -e --arg since "$since" '
+            all(.workflow_runs[]; .status == "completed" and
+                (.display_title != "LENR editorial cycle" or .created_at < $since))
+          ' "$RUNNER_TEMP/lenr-editorial-runs.json" >/dev/null || exit 0
+          gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f enrichment_only=true

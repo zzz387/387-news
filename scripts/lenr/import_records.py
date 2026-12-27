@@ -42,14 +42,15 @@ def validate(record):
         raise ValueError('INVALID_DOI')
 
 
-def merge(state, entries, *, clean_queue=True):
+def merge(state, entries, *, clean_queue=True, strong_identity=False):
     aliases={key:i for i,row in state['items'].items() for key in monitor.keys(row)}
     changes=0
     for incoming in entries:
         row=dict(incoming)
         validate(row)
         keys=monitor.keys(row)
-        existing={aliases[k] for k in keys if k in aliases}
+        existing={aliases[k] for k in keys if k in aliases and
+                  (not strong_identity or not k.startswith('title:'))}
         if len(existing)>1:
             raise ValueError('CONFLICTING_IDENTIFIERS')
         identifier=next(iter(existing),hashlib.sha256(keys[0].encode()).hexdigest()[:24])

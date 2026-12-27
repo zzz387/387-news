@@ -227,7 +227,7 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
 
 
 def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False):
-    active, first, retries = [], [], []
+    active, activation, first, retries = [], [], [], []
     for source in sources:
         status = statuses.get(source['source_id'], {})
         checked = status.get('checked') or ''
@@ -237,6 +237,8 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
             continue
         if status.get('active'):
             active.append(source)
+        elif source.get('audited_channel') and checked<today and (status.get('retry') or '')<=today:
+            activation.append(source)
         elif not checked:
             first.append(source)
         elif checked < today and (status.get('retry') or '') <= today:
@@ -244,6 +246,7 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
     priority = lambda row: (not row.get('audited_channel'), row.get('priority') not in ('P1', 'P2'), row.get('priority') != 'P1',
                             not row.get('funding_channel'), row['source_id'])
     first.sort(key=priority)
+    activation.sort(key=priority)
     active.sort(key=lambda row: (statuses[row['source_id']].get('checked') or '', *priority(row)))
     retries.sort(key=lambda row: (statuses[row['source_id']].get('checked') or '', *priority(row)))
     # Reserve slots for rechecks without displacing all waiting new candidates.
@@ -253,7 +256,7 @@ def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=Fal
             mixed.append(first[index])
         if index < min(len(retries),retry_limit):
             mixed.append(retries[index])
-    return active + mixed
+    return active + activation[:retry_limit] + mixed
 
 
 def remember_channel(status, candidate, today, **details):
@@ -294,8 +297,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                if source['source_id'] in audited_routes else source for source in sources]
     selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial)
     if source_id:
-        selected = [source for source in sources if source['source_id']==source_id]
-        if not selected or selected[0].get('stage') not in DUE:
+        requested = {name.strip() for name in source_id.split(',') if name.strip()}
+        selected = [source for source in sources if source['source_id'] in requested and source.get('stage') in DUE]
+        if not 1<=len(requested)<=8 or {source['source_id'] for source in selected}!=requested:
             raise ValueError('SOURCE_NOT_ELIGIBLE_FOR_AUTOMATIC_QUALIFICATION')
     for source in selected:
         if time.monotonic()-clock>maximum_seconds:

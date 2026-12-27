@@ -37,11 +37,33 @@ class AutonomousEditorialTests(unittest.TestCase):
         state = {}
         with TemporaryDirectory() as root:
             path = Path(root)
-            (path/'first.json').touch()
-            (path/'second.json').touch()
+            (path/'first.json').write_text('[{},{}]')
             with patch.object(enrichment,'approved',side_effect=[ValueError(),(1,2)]):
                 self.assertEqual(enrichment.import_approvals(state,path),(1,2,True))
-        self.assertEqual(state['editorial_approval_errors'],{'first.json':'ValueError'})
+        self.assertEqual(state['editorial_approval_errors'],{'first.json:1':'ValueError'})
+
+    def test_exact_duplicate_preserves_history_and_verified_date(self):
+        doi = '10.5281/zenodo.18070951'
+        title = 'Cold fusion bibliography'
+        url = 'https://doi.org/'+doi
+        item = dict(title=title,url=url,doi=doi,date='2025',source='DC')
+        other = dict(item,url='https://zenodo.org/record/18070951',source='OA',date='2025-01-03')
+        state = dict(metadata_queue={'a':item,'b':other},
+                     metadata_evidence={'a':dict(status='EVIDENCE_READY',canonical_url=url,
+                                                original_title=title,publication_date='2025-01-03')})
+        self.assertEqual(enrichment.reconcile_queue(state,'2026-12-26'),
+                         {'dates_refined':1,'duplicates_consolidated':1})
+        self.assertEqual(state['metadata_queue']['a']['date'],'2025-01-03')
+        self.assertEqual(state['editorial_duplicates']['b']['record'],other)
+        self.assertEqual(state['metadata_queue']['a']['discovery_sources'],['DC','OA'])
+        self.assertEqual(enrichment.reconcile_queue(state,'2026-12-26'),{})
+
+    def test_confirmed_route_has_a_bounded_activation_slot(self):
+        rows = [dict(source_id=sid,stage='QUALIFY',audited_channel=sid=='verified')
+                for sid in ('new','verified','active')]
+        status = {'active':{'active':True},'verified':{'retry':'2026-12-26'}}
+        self.assertEqual([r['source_id'] for r in monitor.rotation(rows,status,'2026-12-26',1,1)],
+                         ['active','verified','new'])
 
     def test_primary_russian_record_is_idempotent_and_exceptions_survive(self):
         url = 'https://example.org/news/lenr'

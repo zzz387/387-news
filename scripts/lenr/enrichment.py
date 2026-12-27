@@ -1,7 +1,7 @@
 """Small normal-mode evidence batches and publication of reviewed annotations."""
 import argparse
-from collections import Counter
-from datetime import datetime, timedelta, timezone
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -42,6 +42,58 @@ def matching_location(queued, verified, doi):
     }
     return all(loc.startswith('https://') and
                (sources.host(loc),urlsplit(loc).path.rstrip('/').lower()) in allowed for loc in (a,b))
+
+
+def reconcile_queue(state, today):
+    """Consolidate exact DOI matches and fill coarse dates from matching evidence."""
+    groups = defaultdict(list)
+    queue = state.get('metadata_queue',{})
+    counts = Counter()
+    for uid,item in queue.items():
+        doi = str(item.get('doi') or '').strip().casefold()
+        if not monitor.DOI.fullmatch(doi):
+            continue
+        groups[doi].append(uid)
+        proof = evidence_for(state,uid)
+        previous = item.get('date') or ''
+        verified = proof.get('publication_date') or ''
+        if (proof.get('status')=='EVIDENCE_READY' and len(previous) in (4,7)
+                and re.fullmatch(r'\d{4}-\d{2}-\d{2}',verified)
+                and verified.startswith(previous+'-') and verified<=today
+                and proof.get('original_title')==(item.get('original_title') or item.get('title'))
+                and matching_location(item.get('url'),proof.get('canonical_url'),doi)):
+            try:
+                date.fromisoformat(verified)
+            except ValueError:
+                continue
+            item['queued_date_original'] = previous
+            item['date'] = verified
+            counts['dates_refined'] += 1
+    for uids in groups.values():
+        if len(uids)<2:
+            continue
+        items = [queue[uid] for uid in uids]
+        titles = {monitor.normal(item.get('original_title') or item['title']) for item in items}
+        dates = [item['date'][:10] for item in items]
+        precise = max(dates,key=len)
+        if len(titles)!=1 or not all(precise.startswith(stamp) for stamp in dates):
+            continue
+        preferred = max(uids,key=lambda uid:(
+            evidence_for(state,uid).get('status')=='EVIDENCE_READY',
+            evidence_for(state,uid).get('publication_date')==queue[uid]['date'],
+            len(queue[uid]['date'][:10])))
+        retained = queue[preferred]
+        for uid in uids:
+            if uid==preferred:
+                continue
+            removed = queue.pop(uid)
+            alternatives = {removed['url'],*removed.get('alternatives',[]),*retained.get('alternatives',[])}
+            retained['alternatives'] = sorted(alternatives-{retained['url']})
+            retained['discovery_sources'] = sorted({removed['source'],retained['source'],
+                *removed.get('discovery_sources',[]),*retained.get('discovery_sources',[])})
+            state.setdefault('editorial_duplicates',{})[uid] = dict(retained=preferred,record=removed)
+            counts['duplicates_consolidated'] += 1
+    return counts
 
 
 def queue_summary(state):
@@ -167,40 +219,62 @@ def automatic(state, *, limit=36):
     return accepted,changed
 
 
-def approved(state, directory=REVIEWS, *, paths=None):
+def approval_rows(path):
+    raw = path.read_bytes()
+    value = json.loads(raw)
+    if isinstance(value,dict):
+        yield path.name,sha256(raw).hexdigest(),value
+        return
+    if not isinstance(value,list) or len(value)>50:
+        raise ValueError('INVALID_EDITORIAL_BATCH')
+    for index,row in enumerate(value):
+        raw_row = json.dumps(row,sort_keys=True,ensure_ascii=False).encode()
+        yield f'{path.name}:{index+1}',sha256(raw_row).hexdigest(),row
+
+
+def approved(state, directory=REVIEWS, *, paths=None, records=None):
     """Import only a reviewed commit with identity and evidence matching the queue."""
     imported = state.setdefault('reviewed_annotations',{})
     source_ids = {row['source_id'] for row in monitor.source_rows(monitor.registry())+state.get('discovered',[])}
     accepted = []
     entries = []
+    imported_uids = []
     pending = state.get('metadata_queue',{})
-    for path in sorted(directory.glob('*.json') if paths is None else paths):
-        raw = path.read_bytes()
-        digest = sha256(raw).hexdigest()
-        if path.name in imported:
-            if imported[path.name]!=digest:
-                raise ValueError(f'APPROVED_ANNOTATION_CHANGED {path.name}')
+    if records is None:
+        records = (entry for path in sorted(directory.glob('*.json') if paths is None else paths)
+                   for entry in approval_rows(path))
+    for name,digest,value in records:
+        if name in imported:
+            if imported[name]!=digest:
+                raise ValueError(f'APPROVED_ANNOTATION_CHANGED {name}')
             continue
-        row = json.loads(raw)
+        if not isinstance(value,dict):
+            raise ValueError(f'INVALID_ANNOTATION {name}')
+        row = dict(value)
         uid = row.pop('queue_id',None)
         queued = pending.get(uid)
         proof = evidence_for(state,uid)
         if not queued or proof.get('status')!='EVIDENCE_READY' or row.get('source') not in source_ids:
-            raise ValueError(f'UNVERIFIED_ANNOTATION {path.name}')
+            raise ValueError(f'UNVERIFIED_ANNOTATION {name}')
         expected = {'url':'canonical_url','original_title':'original_title',
                     'date':'publication_date','teaser_evidence_type':'teaser_evidence_type',
                     'teaser_evidence_url':'teaser_evidence_url'}
         if any(row.get(field)!=proof.get(ref) or not row.get(field) for field,ref in expected.items()):
-            raise ValueError(f'EVIDENCE_MISMATCH {path.name}')
-        if not set(monitor.keys(row)) & set(monitor.keys(queued)):
-            raise ValueError(f'PUBLICATION_IDENTITY_MISMATCH {path.name}')
-        if not 250<=len(row.get('description',''))<=500:
-            raise ValueError(f'INVALID_TEASER_SIZE {path.name}')
+            raise ValueError(f'EVIDENCE_MISMATCH {name}')
+        common = set(monitor.keys(row)) & set(monitor.keys(queued))
+        if not any(not key.startswith('title:') for key in common):
+            raise ValueError(f'PUBLICATION_IDENTITY_MISMATCH {name}')
+        if not row.get('description','').strip() or len(row['description'])>500:
+            raise ValueError(f'INVALID_TEASER_SIZE {name}')
         provenance = ('country','language','discovery_source','discovery_sources','discovery_method',
                       'discovery_endpoint','historical','origin','detected','alternatives')
         entries.append({**{key:queued[key] for key in provenance if key in queued},**row})
-        accepted.append((path.name,digest))
-    changes = import_records.merge(state,entries) if entries else 0
+        accepted.append((name,digest))
+        imported_uids.append(uid)
+    changes = import_records.merge(state,entries,clean_queue=False,strong_identity=True) if entries else 0
+    for uid in set(imported_uids):
+        del pending[uid]
+        changes += 1
     imported.update(accepted)
     return len(accepted),changes
 
@@ -211,11 +285,17 @@ def import_approvals(state, directory=REVIEWS):
     errors = {}
     for path in sorted(directory.glob('*.json')):
         try:
-            received,changes = approved(state,paths=[path])
+            entries = list(approval_rows(path))
         except (ValueError,TypeError,KeyError,AttributeError,OSError,network.FetchError) as exc:
             errors[path.name] = type(exc).__name__
             continue
-        counts.update(received=received,changes=changes)
+        for entry in entries:
+            try:
+                received,changes = approved(state,records=[entry])
+            except (ValueError,TypeError,KeyError,AttributeError,OSError,network.FetchError) as exc:
+                errors[entry[0]] = type(exc).__name__
+                continue
+            counts.update(received=received,changes=changes)
     changed = errors!=state.get('editorial_approval_errors',{})
     if changed:
         state['editorial_approval_errors'] = errors
@@ -229,12 +309,14 @@ def main():
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     received,changes,approval_errors_changed = import_approvals(state)
+    reconciled = reconcile_queue(state,datetime.now(timezone.utc).date().isoformat())
     checked = poll(state) if args.check_evidence else 0
     automatic_count,exceptions_changed = automatic(state)
-    if received or checked or automatic_count or exceptions_changed or approval_errors_changed:
+    if received or checked or reconciled or automatic_count or exceptions_changed or approval_errors_changed:
         state['updated_at'] = datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)
     print(json.dumps(dict(approved=received,automatic=automatic_count,changes=changes,evidence_checked=checked,
+                          reconciled=reconciled,
                           pending=len(state.get('metadata_queue',{})))),flush=True)
 
 
