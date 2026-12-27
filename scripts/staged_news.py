@@ -695,6 +695,10 @@ def main():
                     if record.get('art44',{}).get('ready',0)>=record['article_count']:continue
                     if publication43.backfill_issue_art(ROOT,candidate,state,persist):ready=True;publication_date=candidate
                     break
+        if not args.preview and os.getenv('LENR_EDITORIAL_INPUT'):
+            from scripts.lenr import gemini_editorial
+            status = gemini_editorial.protected_stage(ROOT,RUNTIME.ACTIVE_BUDGET,published_or_pending=ready)
+            print('[lenr-editorial] '+status,flush=True)
         if output and ready:
             with open(output,'a',encoding='utf-8') as stream:
                 stream.write(f'published=true\nissue_date={publication_date}\n')

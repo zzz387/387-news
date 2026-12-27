@@ -611,10 +611,26 @@ jobs:
           else
             python -m scripts.mosaic44 --diagnose
           fi
+      - name: Read public LENR evidence for the optional shared-budget editorial slot
+        if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 9,11,13,15,17,19,21,22 * * *' && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true' }}
+        id: lenr-editorial-input
+        timeout-minutes: 1
+        run: |
+          if timeout 35s git fetch --no-tags --depth=1 origin refs/heads/lenr-data &&
+             git show FETCH_HEAD:state.json > "$RUNNER_TEMP/lenr-editorial-state.json"; then
+            echo "path=$RUNNER_TEMP/lenr-editorial-state.json" >> "$GITHUB_OUTPUT"
+          else
+            echo LENR_EDITORIAL_INPUT_UNAVAILABLE
+          fi
       - name: Prepare encrypted draft checkpoint or release
         id: stage
         timeout-minutes: 20
         env:
+          LENR_EDITORIAL_INPUT: ${{ steps.lenr-editorial-input.outputs.path }}
+          LENR_EDITORIAL_OUTPUT: ${{ runner.temp }}/lenr-editorial/bundle.json
+          LENR_GEMINI_FREE_PLAN_VERIFIED: ${{ vars.LENR_GEMINI_FREE_PLAN_VERIFIED }}
+          LENR_GEMINI_FREE_DAILY_LIMIT: ${{ vars.LENR_GEMINI_FREE_DAILY_LIMIT }}
+          LENR_GEMINI_MODEL: ${{ vars.LENR_GEMINI_MODEL }}
           NEWS_ART_COMPARISON_DIR: ${{ runner.temp }}/art-repair-comparison
           PHASE: ${{ steps.context.outputs.phase }}
           PREVIEW: ${{ steps.context.outputs.preview }}
@@ -657,6 +673,14 @@ jobs:
           path: ${{ runner.temp }}/quota/quota.json
           if-no-files-found: error
           retention-days: 90
+      - name: Hand finalized public LENR copy to the existing LENR workflow
+        if: ${{ always() && steps.lenr-editorial-input.outputs.path != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lenr-gemini-editorial
+          path: ${{ runner.temp }}/lenr-editorial/bundle.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Save only encrypted shared editorial inventory
         if: ${{ always() && steps.stage.outputs.stock == 'true' }}
         uses: actions/upload-artifact@v4

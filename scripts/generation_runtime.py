@@ -21,6 +21,8 @@ def merge_snapshot(ledger, snapshot):
                      or item['requests'] < 0 or not isinstance(item.get('models'), dict)
                      or not isinstance(item.get('cooldowns', {}), dict)):
             raise ValueError('Invalid quota recovery snapshot; refusing API calls')
+        if type(item.get('lenr_editorial_requests',0)) is not int or item.get('lenr_editorial_requests',0)<0:
+            raise ValueError('Invalid LENR accounting')
         for value in item.get('models', {}).values():
             if type(value) is not int or value < 0: raise ValueError('Invalid model accounting')
         for value in item.get('cooldowns', {}).values():
@@ -37,6 +39,9 @@ def merge_snapshot(ledger, snapshot):
         ledger.clear();ledger.update(copy.deepcopy(snapshot))
     elif snapshot['day'] == ledger.get('day'):
         ledger['requests']=max(ledger['requests'],snapshot['requests'])
+        lenr_requests=max(ledger.get('lenr_editorial_requests',0),snapshot.get('lenr_editorial_requests',0))
+        if lenr_requests:
+            ledger['lenr_editorial_requests']=lenr_requests
         models=ledger.setdefault('models',{})
         for model,count in snapshot['models'].items():models[model]=max(models.get(model,0),count)
     ledger['cooldowns']=cooldowns

@@ -12,7 +12,7 @@ def validate(record):
     required = ('original_title','title','description','date','source','url','type','relevance','annotation_origin')
     if any(not isinstance(record.get(k),str) or not record[k].strip() for k in required):
         raise ValueError('INCOMPLETE_PUBLICATION')
-    if record['annotation_origin'] not in ('CODEX_GPT','BIBLIOGRAPHIC_RU') or not all(re.search('[а-яА-ЯёЁ]',record[k]) for k in ('title','description')):
+    if record['annotation_origin'] not in ('CODEX_GPT','BIBLIOGRAPHIC_RU','GEMINI') or not all(re.search('[а-яА-ЯёЁ]',record[k]) for k in ('title','description')):
         raise ValueError('INVALID_ANNOTATION')
     if not record.get('tags') or record['relevance'] not in ('A','B','C'):
         raise ValueError('MISSING_CLASSIFICATION')
