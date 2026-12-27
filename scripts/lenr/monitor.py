@@ -114,7 +114,9 @@ def relevance(item, data, sid=None):
     title = normal(item.get('original_title') or item['title'])
     # An LENR phrase in a title does not make work on unrelated computing
     # or a general polemic a source on nuclear research.
-    if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|primitive worldview',title):
+    if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|primitive worldview|warp propulsion|livestock microbial fuel cell',title):
+        return None
+    if 'quantum processor' in title and 'lenr power source' in title:
         return None
     text = normal(item['title']+' '+item['description'])
     path = urlsplit(item.get('url') or '').path.casefold()

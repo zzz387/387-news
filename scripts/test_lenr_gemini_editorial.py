@@ -54,11 +54,34 @@ class EditorialBatchTests(unittest.TestCase):
                      teaser_evidence_type='BIBLIOGRAPHIC_ABSTRACT',
                      teaser_evidence_url='https://api.datacite.org/dois/10.5281/zenodo.111')
         previous = dict(row,source='ZEN',doi='10.5281/zenodo.222',url='https://zenodo.org/records/222',
-                        date='2025-03-01')
+                        date='2025-03-01',title=row['title']+' v21')
+        row['title'] += ' v27'
+        proof['original_title'] = row['title']
         self.state['items']['previous'] = previous
         self.assertEqual(enrichment.automatic(self.state),(0,True))
         self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_PUBLICATION_VERSION')
         self.assertIn('one',self.state['metadata_queue'])
+
+    def test_repository_abstract_must_independently_support_the_topic(self):
+        row = self.state['metadata_queue']['one']
+        row.update(doi='10.5281/zenodo.111',url='https://doi.org/10.5281/zenodo.111',source='DC')
+        proof = self.state['metadata_evidence']['one']
+        proof.update(canonical_url='https://zenodo.org/records/111',
+                     teaser_evidence_type='BIBLIOGRAPHIC_ABSTRACT',
+                     teaser_evidence_url='https://api.datacite.org/dois/10.5281/zenodo.111',
+                     editorial_excerpt='This paper presents a survey of automation and metadata in digital repositories, '
+                                       'including catalogue interfaces and data management.')
+        self.assertEqual(enrichment.automatic(self.state),(0,True))
+        self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_TOPIC')
+        self.assertIn('one',self.state['metadata_queue'])
+
+    def test_rediscovered_editorial_hold_is_not_queued_for_automatic_publication(self):
+        item = self.state['metadata_queue']['one']
+        self.state['editorial_withheld'] = {'previous-id':dict(
+            record=dict(item,url='https://example.org/older-deposit',doi='10.1000/alternate'))}
+        self.assertEqual(gemini_editorial.candidates(self.state,6),[])
+        self.assertEqual(enrichment.automatic(self.state),(0,True))
+        self.assertEqual(self.state['editorial_exceptions']['one'],'EDITORIAL_HOLD')
 
     def test_batch_is_partial_idempotent_and_preserves_identity(self):
         with TemporaryDirectory() as root:

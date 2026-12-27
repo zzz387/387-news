@@ -321,6 +321,7 @@ def render(root, state):
         body += table(['Способ редакционной обработки','Значение'],[
             ('Без ИИ',sum(row.get('editorial_method')=='non_ai' and row.get('ai_used') is False for row in items)),
             ('Gemini · опубликовано',sum(row.get('editorial_method')=='gemini' for row in items)),
+            ('Отправлено на дополнительную редакционную проверку',len(state.get('editorial_withheld',{}))),
             ('Gemini · учтённые запросы LENR',gemini.get('requests',0)),
             ('Gemini · модель',gemini.get('model','Нет производственных данных')),
             ('Gemini · последний результат',gemini.get('status','Нет производственных данных')),
@@ -337,6 +338,7 @@ def render(root, state):
                     ('REVIEW_SOURCE_AND_ABSTRACT','Проверить первоисточник и аннотацию'),
                     ('REVIEW_TOPIC','Уточнить тематическую связь'),
                     ('REVIEW_PUBLICATION_VERSION','Сопоставить версии материала в репозитории'),
+                    ('EDITORIAL_HOLD','Возврат к отложенной редакционной проверке'),
                     ('REVIEW_CLASSIFICATION','Уточнить рубрику'),
                     ('REVIEW_INVALID_RECORD','Исправить метаданные')) if reasons[key]])
         body += '<h2>SOURCE_RECOVERY 2.0</h2>'

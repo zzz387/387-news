@@ -24,6 +24,38 @@ BIBLIOGRAPHIC_SUBJECTS = (
 )
 
 
+REPOSITORY_TERMS = (
+    (r'calorimetr|калориметр', 'калориметрия'),
+    (r'deuteri|дейтери', 'дейтерий'),
+    (r'palladium|паллади', 'палладий'),
+    (r'titanium|титан(?:а|ом|е)?\b', 'титан'),
+    (r'lattice confinement|удержани[ея] в кристаллической', 'удержание в кристаллической решётке'),
+    (r'electron screening|электронное экранирование', 'электронное экранирование'),
+)
+
+
+def repository_title(title):
+    # Numbered versions of a recurring title require editorial comparison.
+    return re.split(r'\s+v(?:ersion)?[ .]*\d+(?:\.\d+)*\b',monitor.normal(title),maxsplit=1)[0].strip(' .:—-')
+
+
+def review_identity(record):
+    title = monitor.normal(record.get('original_title') or record.get('title',''))
+    keys = {key for key in monitor.keys(dict(record,title=title)) if key.startswith(('url:','doi:'))}
+    if len(title)>=28:
+        keys.add('review-title:'+title)
+    return keys
+
+
+def withheld_keys(state):
+    keys = set()
+    for hold in state.get('editorial_withheld',{}).values():
+        record = hold.get('record',{})
+        if record.get('url'):
+            keys.update(review_identity(record))
+    return keys
+
+
 def evidence_for(state, uid):
     normal = state.get('metadata_evidence',{}).get(uid,{})
     audit = state.get('route_audit',{}).get('metadata',{}).get(uid,{})
@@ -181,7 +213,8 @@ def automatic(state, *, limit=36):
     newest = max(1,limit*3//4)
     ready = list(dict.fromkeys([*reversed(ready[-newest:]),*ready]))
     known = {key for row in state.get('items',{}).values() for key in monitor.keys(row)}
-    repository_titles = {monitor.normal(row.get('original_title') or row['title'])
+    withheld = withheld_keys(state)
+    repository_titles = {repository_title(row.get('original_title') or row['title'])
                          for row in state.get('items',{}).values() if row.get('source')=='ZEN'}
     exceptions = {}
     accepted = 0
@@ -196,7 +229,11 @@ def automatic(state, *, limit=36):
         if not isinstance(title,str) or not isinstance(item.get('title'),str) or not url:
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
-        if known.intersection(monitor.keys(item)):
+        keys = monitor.keys(item)
+        if withheld.intersection(review_identity(item)):
+            exceptions[uid] = 'EDITORIAL_HOLD'
+            continue
+        if known.intersection(keys):
             exceptions[uid] = 'EXISTING_PUBLICATION_MATCH'
             continue
         if (not matching_location(url,proof.get('canonical_url'),item.get('doi')) or
@@ -234,16 +271,21 @@ def automatic(state, *, limit=36):
             exceptions[uid] = 'REVIEW_CLASSIFICATION'
             continue
         if repository:
-            if monitor.normal(title) in repository_titles:
+            if repository_title(title) in repository_titles:
                 exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
                 continue
             # A repository deposit is not evidence of peer review or scientific confirmation.
-            if not subject or not monitor.relevance({**item,'description':proof['editorial_excerpt']},data,item['source']) in ('A','B'):
+            abstract = {**item,'title':'','original_title':'','description':proof['editorial_excerpt']}
+            if not subject or monitor.relevance(abstract,data,item['source']) not in ('A','B'):
                 exceptions[uid] = 'REVIEW_TOPIC'
                 continue
             headline = title if russian else f'Материал по теме «{subject}» в репозитории Zenodo'
             description = (f'В репозитории Zenodo размещён материал по теме «{subject}». '
                            f'Авторы опубликовали его под DOI {item["doi"]}.')
+            terms = [label for pattern,label in REPOSITORY_TERMS
+                     if re.search(pattern,proof['editorial_excerpt'],re.I)][:2]
+            if terms:
+                description += ' Термины авторской аннотации — ' + ' и '.join(terms) + '.'
         elif russian:
             headline = title
             description = (f'Публикация источника «{publisher}» от {item["date"][:10]}. '
@@ -271,7 +313,7 @@ def automatic(state, *, limit=36):
             continue
         known.update(monitor.keys(item))
         if repository:
-            repository_titles.add(monitor.normal(title))
+            repository_titles.add(repository_title(title))
         del queue[uid]
         accepted += 1
     changed = exceptions!=state.get('editorial_exceptions',{})

@@ -43,12 +43,13 @@ def fingerprint(row):
 
 def candidates(state, count):
     known = {key for row in state.get('items',{}).values() for key in monitor.keys(row)}
+    withheld = enrichment.withheld_keys(state)
     data = monitor.registry()
     queue = state.get('metadata_queue',{})
     eligible = []
     for uid,row in sorted(queue.items()):
         selected = basis(state,uid)
-        if not selected or known.intersection(monitor.keys(row)):
+        if not selected or known.intersection(monitor.keys(row)) or withheld.intersection(enrichment.review_identity(row)):
             continue
         level = monitor.relevance({**row,'description':selected['excerpt']},data,row.get('source'))
         if level not in ('A','B','C') or state.get('editorial_gemini_reviews',{}).get(uid)==fingerprint(selected):
@@ -184,13 +185,14 @@ def consume(state, bundle):
     queue = state.get('metadata_queue',{})
     published = 0
     known = {key for item in state.get('items',{}).values() for key in monitor.keys(item)}
+    withheld = enrichment.withheld_keys(state)
     for approved in bundle.get('approved',[]):
         uid = approved.get('queue_id')
         selected = basis(state,uid)
         if not selected or fingerprint(selected)!=approved.get('fingerprint'):
             continue
         row = queue[uid]
-        if known.intersection(monitor.keys(row)):
+        if known.intersection(monitor.keys(row)) or withheld.intersection(enrichment.review_identity(row)):
             continue
         # The artifact is public-safe editorial copy. Revalidate each entry before importing.
         response = {k:v for k,v in approved.items() if k in RULES}
