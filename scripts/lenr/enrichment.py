@@ -253,7 +253,8 @@ def automatic(state, *, limit=36):
                 exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
                 continue
             # A repository deposit is not evidence of peer review or scientific confirmation.
-            if not subject or not monitor.relevance({**item,'description':proof['editorial_excerpt']},data,item['source']) in ('A','B'):
+            abstract = {**item,'title':'','original_title':'','description':proof['editorial_excerpt']}
+            if not subject or monitor.relevance(abstract,data,item['source']) not in ('A','B'):
                 exceptions[uid] = 'REVIEW_TOPIC'
                 continue
             headline = title if russian else f'Материал по теме «{subject}» в репозитории Zenodo'

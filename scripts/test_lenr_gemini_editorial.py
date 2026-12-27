@@ -62,6 +62,19 @@ class EditorialBatchTests(unittest.TestCase):
         self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_PUBLICATION_VERSION')
         self.assertIn('one',self.state['metadata_queue'])
 
+    def test_repository_abstract_must_independently_support_the_topic(self):
+        row = self.state['metadata_queue']['one']
+        row.update(doi='10.5281/zenodo.111',url='https://doi.org/10.5281/zenodo.111',source='DC')
+        proof = self.state['metadata_evidence']['one']
+        proof.update(canonical_url='https://zenodo.org/records/111',
+                     teaser_evidence_type='BIBLIOGRAPHIC_ABSTRACT',
+                     teaser_evidence_url='https://api.datacite.org/dois/10.5281/zenodo.111',
+                     editorial_excerpt='This paper presents a survey of automation and metadata in digital repositories, '
+                                       'including catalogue interfaces and data management.')
+        self.assertEqual(enrichment.automatic(self.state),(0,True))
+        self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_TOPIC')
+        self.assertIn('one',self.state['metadata_queue'])
+
     def test_batch_is_partial_idempotent_and_preserves_identity(self):
         with TemporaryDirectory() as root:
             output = Path(root)/'bundle.json'

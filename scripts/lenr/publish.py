@@ -321,6 +321,7 @@ def render(root, state):
         body += table(['Способ редакционной обработки','Значение'],[
             ('Без ИИ',sum(row.get('editorial_method')=='non_ai' and row.get('ai_used') is False for row in items)),
             ('Gemini · опубликовано',sum(row.get('editorial_method')=='gemini' for row in items)),
+            ('Отправлено на дополнительную редакционную проверку',len(state.get('editorial_withheld',{}))),
             ('Gemini · учтённые запросы LENR',gemini.get('requests',0)),
             ('Gemini · модель',gemini.get('model','Нет производственных данных')),
             ('Gemini · последний результат',gemini.get('status','Нет производственных данных')),
