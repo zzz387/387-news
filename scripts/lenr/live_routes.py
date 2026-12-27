@@ -154,8 +154,19 @@ with sync_playwright() as pw:
     visit('/adm/')
     assert page.get_by_role('columnheader',name='Причина редакционной проверки').is_visible()
     assert page.get_by_role('columnheader',name='Способ редакционной обработки').is_visible()
-    held=page.get_by_role('row',name='Отправлено на дополнительную редакционную проверку 20')
-    assert held.is_visible()
+    assert page.get_by_text('Отправлено на дополнительную редакционную проверку',exact=True).is_visible()
+    assert page.get_by_text('LENR-2026-12-28',exact=True).is_visible()
+    hypotheses=[row for row in manifest['entries'] if 'Гипотезы' in row.get('tags',[])]
+    assert hypotheses
+    for width in (390,1440):
+        page.set_viewport_size(dict(width=width,height=900))
+        args=urlencode([('tags','Гипотезы'),('tags','Без ИИ'),('editorial_category','D')])
+        visit('/lenr/?'+args)
+        page.wait_for_selector('#results article')
+        assert page.locator('#results article h2').count()>0
+        assert 'Гипотезы' in page.locator('#results article').first.inner_text()
+        assert 'Материал по теме' not in page.locator('#results article h2').first.inner_text()
+    visit('/adm/')
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
