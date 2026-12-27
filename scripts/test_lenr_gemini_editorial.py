@@ -39,6 +39,27 @@ class EditorialBatchTests(unittest.TestCase):
         return gemini_editorial.generate(self.state,self.budget,outfile,
             model='gemini-3.1-flash-lite',free_limit=80,generate_batch=generate)
 
+    def test_promotional_keyword_in_unrelated_title_does_not_make_it_topical(self):
+        title = 'Cold fusion metaphor in cryptanalysis'
+        self.assertIsNone(monitor.relevance(dict(title=title,description=''),monitor.registry()))
+        self.assertEqual(monitor.relevance(dict(title='Cold fusion experiment in palladium',description=''),
+                                           monitor.registry()),'A')
+
+    def test_same_repository_title_with_distinct_doi_is_held(self):
+        row = self.state['metadata_queue']['one']
+        row.update(doi='10.5281/zenodo.111',url='https://doi.org/10.5281/zenodo.111',
+                   source='DC',date='2025-03-04')
+        proof = self.state['metadata_evidence']['one']
+        proof.update(canonical_url='https://zenodo.org/records/111',publication_date=row['date'],
+                     teaser_evidence_type='BIBLIOGRAPHIC_ABSTRACT',
+                     teaser_evidence_url='https://api.datacite.org/dois/10.5281/zenodo.111')
+        previous = dict(row,source='ZEN',doi='10.5281/zenodo.222',url='https://zenodo.org/records/222',
+                        date='2025-03-01')
+        self.state['items']['previous'] = previous
+        self.assertEqual(enrichment.automatic(self.state),(0,True))
+        self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_PUBLICATION_VERSION')
+        self.assertIn('one',self.state['metadata_queue'])
+
     def test_batch_is_partial_idempotent_and_preserves_identity(self):
         with TemporaryDirectory() as root:
             output = Path(root)/'bundle.json'
