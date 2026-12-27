@@ -12,6 +12,7 @@ import time
 from . import editorial_policy, import_records, monitor, network, routes, sources
 
 REVIEWS = monitor.REGISTRY.parent/'reviewed'
+EVIDENCE_ADAPTER = 'exact-doi-2026-12-28'
 BIBLIOGRAPHIC_SUBJECTS = (
     (r'lattice[- ](?:confinement|assisted) fusion|格子閉じ込め核融合|格点约束聚变', 'синтез с удержанием в кристаллической решётке'),
     (r'cold (?:nuclear )?fusion|fusion froide|fusione fredda|核冷聚变', 'холодный ядерный синтез'),
@@ -172,7 +173,9 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
         cutoff = (today-timedelta(days=2**attempts if attempts<3 else 7)).isoformat()
         text_due = (previous.get('status')=='EVIDENCE_READY' and not previous.get('editorial_excerpt')
                     and outcomes.get(uid,{}).get('excerpt_checked','')<=cutoff)
-        if text_due or previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
+        new_route = (monitor.DOI.fullmatch(str(item.get('doi') or '')) and not previous.get('editorial_excerpt')
+                     and outcomes.get(uid,{}).get('adapter')!=EVIDENCE_ADAPTER)
+        if new_route or text_due or previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
             pending.append((outcomes.get(uid,{}).get('excerpt_checked',previous.get('last_verified','')),
                             queue[uid].get('detected') or '',uid))
     if not pending:
@@ -199,7 +202,7 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
             not result.get('publication_date','').startswith(queue[uid].get('date',''))
         ):
             result = previous
-        outcomes[uid] = {**result,'attempts':attempts,'excerpt_checked':today.isoformat()}
+        outcomes[uid] = {**result,'attempts':attempts,'excerpt_checked':today.isoformat(),'adapter':EVIDENCE_ADAPTER}
         checked += 1
     client.save_policy(state)
     return checked
@@ -265,7 +268,7 @@ def automatic(state, *, limit=36):
         repository = (not publisher and sources.host(proof.get('canonical_url'))=='zenodo.org'
                       and str(item.get('doi','')).startswith('10.5281/zenodo.')
                       and proof.get('teaser_evidence_type')=='BIBLIOGRAPHIC_ABSTRACT'
-                      and sources.host(proof.get('teaser_evidence_url'))=='api.datacite.org'
+                      and sources.host(proof.get('teaser_evidence_url')) in {'api.datacite.org','zenodo.org'}
                       and len(proof.get('editorial_excerpt') or '')>=100)
         if item.get('grant') or not (publisher or repository):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'

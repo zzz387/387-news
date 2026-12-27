@@ -1,6 +1,8 @@
+import json
 import unittest
+from unittest.mock import Mock
 
-from scripts.lenr import editorial_policy as policy
+from scripts.lenr import editorial_policy as policy, routes
 
 
 class EditorialPolicyTests(unittest.TestCase):
@@ -24,3 +26,20 @@ class EditorialPolicyTests(unittest.TestCase):
 
     def test_scoped_computing_records_stay_outside(self):
         self.assertEqual(policy.classify('Cold fusion metaphor in cryptanalysis','')[0],'E')
+
+    def test_exact_repository_doi_and_canonical_record(self):
+        title = 'Cold fusion mechanism in a lattice'
+        doi = '10.5281/zenodo.111'
+        url = 'https://zenodo.org/records/111'
+        payload = {'data':{'attributes':{'doi':doi,'titles':[{'title':title}],'url':url,
+                    'dates':[{'dateType':'Issued','date':'2025-03-01'}],
+                    'descriptions':[{'descriptionType':'Abstract','description':
+                        'The manuscript describes a model for cold fusion in a palladium lattice and the proposed role of deuterium.'}]}}}
+        client = Mock()
+        client.get.return_value = ('https://api.datacite.org/dois/'+doi,200,
+                                   {'content-type':'application/json'},json.dumps(payload).encode())
+        result = routes.metadata_evidence(dict(title=title,url=url,doi=doi,date='2025-03-01'),
+                                          client,'2026-12-27')
+        self.assertEqual(result['canonical_url'],url)
+        self.assertEqual(result['status'],'EVIDENCE_READY')
+        client.get.assert_called_once_with('https://api.datacite.org/dois/10.5281%2Fzenodo.111')
