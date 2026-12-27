@@ -16930,6 +16930,30 @@
       "width": 356,
       "height": 480,
       "added_at": "2026-12-26T10:07:41.733197+00:00"
+    },
+    "8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:166675",
+      "title": "Landscape",
+      "artist": "Narcisse Diaz de la Peña (French, 1807–1876)",
+      "year": "c. 1860",
+      "source_url": "https://clevelandart.org/art/2008.389",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 3,
+      "genre_evidence": "Landscape watercolor and gouache with pen and brown ink and graphite This is a rare watercolor by Narcisse Diaz, who worked primarily in oil. The view is likely from the forest of Fontainebleau, near the village of Barbizon. In the 1830s, Diaz and other painters like Jean-François Millet frequently painted there, out of doors, directly from nature. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-27/watercolor",
+      "id": "8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de",
+      "path": "assets/art/watercolor/8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de.webp",
+      "sha256": "ce31cfbcbad947f4b4c8979eb2f34648ebd2a249630fcab31faea2bdfe6660c0",
+      "original_sha256": "3481759a6220792c5623980d4e73e019e726f17f0ca241e4ff15564c9a1c79bc",
+      "visual_hash": "5851058880154945141",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 312,
+      "added_at": "2026-12-27T11:17:43.152893+00:00"
     }
   },
   "sets": {
@@ -73516,6 +73540,153 @@
           "api.artic.edu"
         ]
       }
+    },
+    "0e84af9c2406c902383935006bf3bab281710a4ddf79ffb925cc5ff4aa6b66db": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-27T11:17:11.953283+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 59,
+        "smk/abstract": 37,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-27T17:17:05.349223+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 59,
+          "smk/abstract": 37,
+          "aic": 17
+        },
+        "retry_after": "2026-12-27T17:17:05.349223+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "288c8e8cdb621fc89376a92e6a8bc218b9abe683b38179671972eef4b455e998": {
+      "genre": "Линогравюра",
+      "at": "2026-12-27T11:17:19.659947+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 57,
+        "smk/linocut": 37
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-27T17:17:05.349223+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 57,
+          "smk/linocut": 37
+        },
+        "retry_after": "2026-12-27T17:17:05.349223+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "0df5bcd8a4fc8940cfa70c7bbe7cafd5c5ddf560417316b44c0812648fde719f": {
+      "genre": "Натурализм",
+      "at": "2026-12-27T11:17:27.336926+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 39,
+        "aic": 17,
+        "cleveland": 57
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-27T17:17:05.349223+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 39,
+          "aic": 17,
+          "cleveland": 57
+        },
+        "retry_after": "2026-12-27T17:17:05.349223+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "db11cc5459e5833fc3a119df57716c5f9e6e4e297c7a4dc8999107030b471914": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-27T11:17:35.140214+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 33,
+        "cleveland": 51
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-27T17:17:05.349223+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 33,
+          "cleveland": 51
+        },
+        "retry_after": "2026-12-27T17:17:05.349223+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "f285fe291bb2fb34d2e18b45eac5a58233764af9e7d00341a94dffee499a0d4d": {
+      "genre": "Акварель",
+      "at": "2026-12-27T11:17:53.498780+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 3
+      },
+      "checked_ids": [
+        "cma:166675"
+      ],
+      "added": [
+        "8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-27T11:47:05.349223+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 3
+        },
+        "retry_after": "2026-12-27T11:47:05.349223+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -75048,6 +75219,10 @@
     "2026-12-26/watercolor": {
       "artwork_id": "ef3a85523bc3a160fcf5432d3a6e2e8712c1050041caac057ca4c91180d11d99",
       "completed_at": "2026-12-26T10:07:41.733197+00:00"
+    },
+    "2026-12-27/watercolor": {
+      "artwork_id": "8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de",
+      "completed_at": "2026-12-27T11:17:43.152893+00:00"
     }
   }
 }
