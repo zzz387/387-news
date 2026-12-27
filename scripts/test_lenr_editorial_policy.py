@@ -26,6 +26,9 @@ class EditorialPolicyTests(unittest.TestCase):
 
     def test_scoped_computing_records_stay_outside(self):
         self.assertEqual(policy.classify('Cold fusion metaphor in cryptanalysis','')[0],'E')
+        self.assertEqual(policy.classify('Cold fusion metaphor in nuclear bomb design','')[0],'E')
+        self.assertEqual(policy.classify('Mitochondrial fusion',
+                                        'The paper concerns membranes and organelles.')[0], 'E')
 
     def test_exact_repository_doi_and_canonical_record(self):
         title = 'Cold fusion mechanism in a lattice'

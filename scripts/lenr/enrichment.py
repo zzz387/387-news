@@ -240,6 +240,7 @@ def automatic(state, *, limit=36):
             continue
         keys = monitor.keys(item)
         if editorial_policy.RESTRICTED.search(title):
+            decisions_changed |= decision(state,uid,item,{},'E','TOPIC_OUTSIDE_EDITORIAL_SCOPE','EXCLUDED')
             exceptions[uid] = 'REVIEW_TOPIC'
             continue
         if not item.get('editorial_review_from') and withheld.intersection(review_identity(item)):

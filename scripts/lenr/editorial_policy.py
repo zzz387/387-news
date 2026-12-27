@@ -4,7 +4,10 @@ from unicodedata import normalize
 
 VERSION = 'LENR-2026-12-28'
 HYPOTHESES = 'Гипотезы'
-RESTRICTED = re.compile(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b', re.I)
+RESTRICTED = re.compile(
+    r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|'
+    r'\b(?:atomic|nuclear|thermonuclear) (?:bomb|weapon)s?\b|'
+    r'атомн\w+ бомб|ядерн\w+ оруж', re.I)
 PRIMARY = re.compile(
     r'\blenr\b|cold (?:nuclear )?fusion|low.energy nuclear reactions?|condensed matter nuclear|'
     r'холодн\w+ (?:ядерн\w+ )?синтез|низкоэнергетическ\w+ ядерн|'
@@ -28,7 +31,7 @@ THEORY = re.compile(
     r'theor|model|simulation|framework|mechanism|modell|теори|модел|механизм', re.I)
 INCIDENTAL = re.compile(
     r'warp propulsion|intergalactic ether|livestock microbial fuel cell|'
-    r'quantum processor.{0,90}lenr power source|coldfusion server|\bcfml\b', re.I)
+    r'quantum processor.{0,90}lenr power source|mitochondrial fusion|coldfusion server|\bcfml\b', re.I)
 
 
 def classify(title, excerpt):

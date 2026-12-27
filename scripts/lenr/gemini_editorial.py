@@ -26,7 +26,8 @@ def basis(state, uid):
     proof = enrichment.evidence_for(state,uid)
     title = row.get('original_title') or row.get('title')
     text = proof.get('editorial_excerpt') or ''
-    if (row.get('grant') or not title or proof.get('status')!='EVIDENCE_READY' or len(text)<100
+    if (row.get('grant') or not title or editorial_policy.RESTRICTED.search(title)
+            or proof.get('status')!='EVIDENCE_READY' or len(text)<100
             or proof.get('original_title')!=title or proof.get('publication_date')!=row.get('date')
             or not enrichment.matching_location(row.get('url'),proof.get('canonical_url'),row.get('doi'))
             or not sources.safe_url(proof.get('teaser_evidence_url'))):
