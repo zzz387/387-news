@@ -26058,6 +26058,238 @@
       "sha256": [
         "e6031d3271a57d8f6091654470afbe37e67d78e576e1ed7e8e7fab73ecf67346"
       ]
+    },
+    "1623222942c5015ed86f16dcedababe58bd664aae1620ac2041651b064cfff4e": {
+      "id": "1623222942c5015ed86f16dcedababe58bd664aae1620ac2041651b064cfff4e",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "d9a4cc78abc259315cd45f2eab5689c0351c1fae14f9316b1b495b417f6ab5f0",
+      "text_hash": "d2c39acd97ef25021a38d2b7c2595f789eac0b05a4c59fc13aeab2d4c9002e75",
+      "artwork_id": "799d35fc7cb01b1cd4a8c9cc6d6f1ad3657eccf390b3b25f3d11d438f5f96bcc",
+      "genre": "Импрессионизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.69446,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.56352,
+          "palette_diversity": 1,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "799d35fc7cb01b1cd4a8c9cc6d6f1ad3657eccf390b3b25f3d11d438f5f96bcc"
+      ],
+      "sha256": [
+        "c79623b9c69a0a6fcfebd7733c48557eb84b61177ffc97ae3f6f6acafbba1414"
+      ]
+    },
+    "0585f779a63a5732d0adeec4865e0af5e3c56c2f5930698c8342abadddb92252": {
+      "id": "0585f779a63a5732d0adeec4865e0af5e3c56c2f5930698c8342abadddb92252",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "ec3156560f3826ed51e9dbbf813180aa6909ed9877d97edc704ad622a959600b",
+      "text_hash": "f6d96304f0aa865b70218d13fe485d5a4d0669dc47a8767d10016c74a1ce4500",
+      "artwork_id": "20aca3026fc5052d75a92f6ba6611129717c51265e471265c364378766e400de",
+      "genre": "Акварель",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.7051,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.57871,
+          "palette_diversity": 1,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "20aca3026fc5052d75a92f6ba6611129717c51265e471265c364378766e400de"
+      ],
+      "sha256": [
+        "9ca5db24c9e97bd2925da8f2f931aabe9dc077025fd8db2913662fff66559cff"
+      ]
+    },
+    "ae48a00e8901f233bc116b042863e7d69bae8682ee901dd0343aa7eb30fa266d": {
+      "id": "ae48a00e8901f233bc116b042863e7d69bae8682ee901dd0343aa7eb30fa266d",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "1ecfcb821c8ed2090ca36a4aa758349892c6ed63caa863014dd89aeb0e3c70b0",
+      "text_hash": "7a2a3d3dbea6053ede92041d819e9a74181e3aba6c9490798e3254596269d9ce",
+      "artwork_id": "c39b3f0bf41df322a1dbf7311649f12bf29c61e6ddd3e1ece51c29cb606c336b",
+      "genre": "Конструктивизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.61297,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.54247,
+          "palette_diversity": 0.77749,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "c39b3f0bf41df322a1dbf7311649f12bf29c61e6ddd3e1ece51c29cb606c336b"
+      ],
+      "sha256": [
+        "3541584475b80ca4092be20e84b67da02c40f3fe5eb80d564604ff34986ebcf3"
+      ]
+    },
+    "e01432fd797dd14392c6d82b5ad2120cf3da1ed4ef1222ba7bf95b37f6c50c5b": {
+      "id": "e01432fd797dd14392c6d82b5ad2120cf3da1ed4ef1222ba7bf95b37f6c50c5b",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "283d050dd13a444c37910af0faaa891c8538beb8fd478831d4cbd15787df3f7a",
+      "text_hash": "29f2ebf25e3ed3de1073baf9c9837e4909cad007eae036259fc0b29af85470ef",
+      "artwork_id": "ca4e8db1ccfa5508a771fe2725fedbbdcf16eb0134f6f35afd496436057c5abd",
+      "genre": "Акварель",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.59489,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.554,
+          "palette_diversity": 0.69028,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "ca4e8db1ccfa5508a771fe2725fedbbdcf16eb0134f6f35afd496436057c5abd"
+      ],
+      "sha256": [
+        "8d84ebbd24b66d23a39800982cd6a3ba6a272fc4b797a01cfb0494a30eca058d"
+      ]
+    },
+    "5866156e009327d454a752a3146f8486fe42c96729b2957d3a0436b9b299bb94": {
+      "id": "5866156e009327d454a752a3146f8486fe42c96729b2957d3a0436b9b299bb94",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "06c8eb87ca0f86c44fbfa71152129e66f50cbfb25025fdaa35c5544dd33f7b0d",
+      "text_hash": "0ea0cb2a7b31d1e1311bc62e773e47859cb5da903386445a0652baf4de210ff2",
+      "artwork_id": "af0b0bd3c251cbbea840eadb244327085eaa0fd62034df2bdd335df7893e515e",
+      "genre": "Конструктивизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.51138,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.59005,
+          "palette_diversity": 0.32782,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "af0b0bd3c251cbbea840eadb244327085eaa0fd62034df2bdd335df7893e515e"
+      ],
+      "sha256": [
+        "7730f20b65815aa3ff656ee240e2781be990d6244bea65d008910d33ed51b08c"
+      ]
+    },
+    "fa3be70d286c384d7d00b81f738faf8c9d3d87a0a519f8a70df5096d411c10a1": {
+      "id": "fa3be70d286c384d7d00b81f738faf8c9d3d87a0a519f8a70df5096d411c10a1",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "c3e358a7c0812329d6268d5795c3094cb137138853c1ae196ca9b072b1b56d4b",
+      "text_hash": "f16599568a5f0aa9d841d6f8d5b3470761e1daee309eb1effdf7ae79c54f832e",
+      "artwork_id": "3bf6b724af922ed6f20f1557f3f59463479f3289597d02e3513167fb3bc3953c",
+      "genre": "Романтизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.50077,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.56071,
+          "palette_diversity": 0.36091,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "3bf6b724af922ed6f20f1557f3f59463479f3289597d02e3513167fb3bc3953c"
+      ],
+      "sha256": [
+        "e5f83240254a5f6f9672741cacabcbdc9acccf2cb5b2d2a642800dcb32cf376f"
+      ]
+    },
+    "c44bff09dd78e0ddb358e3b2d99560676ff5c0114597a4034ddd9a5e01b0cc21": {
+      "id": "c44bff09dd78e0ddb358e3b2d99560676ff5c0114597a4034ddd9a5e01b0cc21",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "ed8b25f3c36bbbcf81cd917dba3da3fcbcdfa17adb800526c8003e38c869d7f5",
+      "text_hash": "97b2f524006c05bc38c31f9978ca3ee560eba4b3695e7a5a89ddd7d81a0c8c03",
+      "artwork_id": "79a98660a91e49db3fad9bf664de1ca515c1007ce8135320f002f538735faab7",
+      "genre": "Импрессионизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.52926,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.56009,
+          "palette_diversity": 0.45733,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "79a98660a91e49db3fad9bf664de1ca515c1007ce8135320f002f538735faab7"
+      ],
+      "sha256": [
+        "2f5cefcb17e0567bd97a6170a681e9b2361a3bdc81e499142c10b6fa2fee9d0b"
+      ]
+    },
+    "0c338e735ad13e9d4b7fb225984dc3eac7ce32946ec29e401f419ba993fd6285": {
+      "id": "0c338e735ad13e9d4b7fb225984dc3eac7ce32946ec29e401f419ba993fd6285",
+      "issue_id": "2026-12-27",
+      "date": "2026-12-27",
+      "article_id": "bf4ad832f4bc608738bd6f8021bebca978e3d0593b5336004d5c7df5bd78abf8",
+      "text_hash": "fb3e3e1e1029e223905ecd9ad642be6037bb5b88ec0d3da06ae410932bf33707",
+      "artwork_id": "fc852a8b13ade1d1db7cfe582d6c3d7bfe4bf4d8de01413e2481bc0217264798",
+      "genre": "Акварель",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.52232,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.53983,
+          "palette_diversity": 0.48145,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "fc852a8b13ade1d1db7cfe582d6c3d7bfe4bf4d8de01413e2481bc0217264798"
+      ],
+      "sha256": [
+        "38ca6f0ffabf015ad4c3e3fa1c6bfc4d23076c7966a5d207a617b67d1a2f1c93"
+      ]
     }
   },
   "reference_uses": {
@@ -28369,6 +28601,62 @@
       "date": "2026-12-26",
       "issue_id": "2026-12-26",
       "article_id": "459f87f787a9a1e019a7beeff5f574f3c741f65795f090425b85fb338210c6fa",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "5ad2b24522b4831398a99d666f7c319b79c130ab0fa5af3d708c280b39a01621": {
+      "artwork_id": "799d35fc7cb01b1cd4a8c9cc6d6f1ad3657eccf390b3b25f3d11d438f5f96bcc",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "d9a4cc78abc259315cd45f2eab5689c0351c1fae14f9316b1b495b417f6ab5f0",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "727d3678b0b8a38a2d360ae37be9fedc6539f16ba8fdf60edde58ef226efb9ff": {
+      "artwork_id": "20aca3026fc5052d75a92f6ba6611129717c51265e471265c364378766e400de",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "ec3156560f3826ed51e9dbbf813180aa6909ed9877d97edc704ad622a959600b",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "10530a64814a964fd8b48d11b51f4b5b1e62f7434b3fd6818a841fc3db0c3d4f": {
+      "artwork_id": "c39b3f0bf41df322a1dbf7311649f12bf29c61e6ddd3e1ece51c29cb606c336b",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "1ecfcb821c8ed2090ca36a4aa758349892c6ed63caa863014dd89aeb0e3c70b0",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "b0c990a5c4a933236fbafc4a56c1962f702060a4e255a075c08e346f3ff09045": {
+      "artwork_id": "ca4e8db1ccfa5508a771fe2725fedbbdcf16eb0134f6f35afd496436057c5abd",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "283d050dd13a444c37910af0faaa891c8538beb8fd478831d4cbd15787df3f7a",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "74e2046b0d1eac0df7671026643d9bb2ab0780bb36bde14db082e2931ce9584f": {
+      "artwork_id": "af0b0bd3c251cbbea840eadb244327085eaa0fd62034df2bdd335df7893e515e",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "06c8eb87ca0f86c44fbfa71152129e66f50cbfb25025fdaa35c5544dd33f7b0d",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "2c103811212129fc04663f70a91b088e62df5d3533db5a378dab778eea9b7ca1": {
+      "artwork_id": "3bf6b724af922ed6f20f1557f3f59463479f3289597d02e3513167fb3bc3953c",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "c3e358a7c0812329d6268d5795c3094cb137138853c1ae196ca9b072b1b56d4b",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "a6252edd80f2f9b7c8765254717cf6482c0887acd1d821f8d8f4a7b9c4b9d291": {
+      "artwork_id": "79a98660a91e49db3fad9bf664de1ca515c1007ce8135320f002f538735faab7",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "ed8b25f3c36bbbcf81cd917dba3da3fcbcdfa17adb800526c8003e38c869d7f5",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "864f132968744a1c421c99c8069afb69fc30892401dc5de52c0926aa8e4e33d3": {
+      "artwork_id": "fc852a8b13ade1d1db7cfe582d6c3d7bfe4bf4d8de01413e2481bc0217264798",
+      "date": "2026-12-27",
+      "issue_id": "2026-12-27",
+      "article_id": "bf4ad832f4bc608738bd6f8021bebca978e3d0593b5336004d5c7df5bd78abf8",
       "provenance": "GENERATED_IMAGE"
     }
   },
