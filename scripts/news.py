@@ -273,7 +273,7 @@ SCHEMAS = {
 }
 
 
-def gemini(prompt, output_tokens=4800, *, schema=None):
+def gemini(prompt, output_tokens=4800, *, schema=None, selected_model=None, attempt_limit=3, request_timeout=150):
     """Robust free-tier client. Separate Lite quotas, fall back across models.
 
     Never switch to a paid model. The user has not enabled billing; the
@@ -285,6 +285,8 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
     model_list = [x.strip() for x in os.environ.get(
         'GEMINI_MODELS', 'gemini-3.5-flash-lite,gemini-3.1-flash-lite'
     ).split(',') if x.strip()]
+    if selected_model is not None:
+        model_list = [selected_model]
     SAFE_MODELS = {'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite',
                    'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3-flash-preview'}
     if not model_list or any(x not in SAFE_MODELS for x in model_list):
@@ -302,14 +304,14 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
     response_failed = False
     for model in model_list:
         url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-        for attempt in range(3):
+        for attempt in range(attempt_limit):
             generation = {
                 'responseMimeType': 'application/json',
                 'maxOutputTokens': min(30000, max(8000, output_tokens * 2)),
                 'thinkingConfig': {'thinkingLevel': 'minimal' if 'flash-lite' in model else 'low'},
             }
             if schema:
-                generation['responseJsonSchema'] = SCHEMAS[schema]
+                generation['responseJsonSchema'] = SCHEMAS[schema] if isinstance(schema,str) else schema
             payload = json.dumps({'contents':[{'role':'user','parts':[{'text':prompt}]}],
                                    'generationConfig':generation}, ensure_ascii=False).encode('utf-8')
             req = Request(url, data=payload, method='POST', headers={
@@ -317,7 +319,7 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
             if runtime.ACTIVE_BUDGET:
                 runtime.ACTIVE_BUDGET.reserve(model)
             try:
-                with urlopen(req, timeout=150) as response:
+                with urlopen(req, timeout=request_timeout) as response:
                     return _parse_gemini_response(json.loads(response.read()))
             except HTTPError as e:
                 response_failed = False
@@ -325,7 +327,7 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
                 status = (re.search(r'"status"\s*:\s*"([A-Z_]+)"',body) or [None, 'UNKNOWN'])[1]
                 reason=('PROVIDER_HIGH_DEMAND' if re.search(r'overload|high demand|too busy',body,re.I) else 'PROVIDER_UNAVAILABLE' if e.code==503 else 'QUOTA_OR_RATE_LIMIT' if e.code==429 else 'HTTP_ERROR')
                 print(f'[Gemini] model={model} HTTP {e.code} status={status} reason={reason} '
-                      f'attempt={attempt + 1}/3', file=sys.stderr, flush=True)
+                      f'attempt={attempt + 1}/{attempt_limit}', file=sys.stderr, flush=True)
                 errors.append(f'{model}: HTTP {e.code} ({status})')
                 if e.code in (429, 503):
                     # Pause this operation; persist Retry-After, never loop on503.
@@ -346,7 +348,7 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
                     raise runtime.GenerationPaused(f'Gemini HTTP {e.code}; deferred without model fallback') from None
                 if e.code in (400,401,402,403,404):
                     break
-                if e.code in (408,500,502,504) and attempt < 2:
+                if e.code in (408,500,502,504) and attempt + 1 < attempt_limit:
                     time.sleep([15, 45][attempt])
                     continue
                 break
@@ -355,13 +357,13 @@ def gemini(prompt, output_tokens=4800, *, schema=None):
                 errors.append(f'{model}: {e}')
                 print(f'[Gemini] invalid answer from {model}, try={attempt + 1}/3: {e}',
                       file=sys.stderr,flush=True)
-                if attempt < 2:
+                if attempt + 1 < attempt_limit:
                     time.sleep(8)
                     continue
             except (URLError, TimeoutError, OSError) as e:
                 response_failed = False
                 errors.append(f'{model}: network error {type(e).__name__}')
-                if attempt < 2:
+                if attempt + 1 < attempt_limit:
                     time.sleep([15, 45][attempt]); continue
     if capacity_paused:raise runtime.GenerationPaused('Allowed free models temporarily unavailable; cooldowns retained')
     error_type = GeminiResponseError if response_failed else RuntimeError

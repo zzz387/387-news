@@ -217,28 +217,41 @@ def bounded_ocr(body):
     return text.stdout[:100_000].decode('utf-8','replace')
 
 
-def abstract_matches(text, title):
+def abstract_text(text, title):
     abstract = re.search(r'(?im)^\s*(?:abstract|аннотация)\s*[:.—-]?\s*(.{100,2000}?)(?=\n\s*\n|\Z)',
                          text,re.S)
     tokens = re.findall(r'\w+',monitor.normal(title))[:10]
-    return bool(abstract and len(tokens)>=3 and ' '.join(tokens) in ' '.join(re.findall(r'\w+',monitor.normal(text))))
+    if abstract and len(tokens)>=3 and ' '.join(tokens) in ' '.join(re.findall(r'\w+',monitor.normal(text))):
+        return ' '.join(abstract[1].split())
+    return ''
 
 
-def pdf_evidence(body, title, *, ocr=False):
+def abstract_matches(text, title):
+    return bool(abstract_text(text,title))
+
+
+def pdf_excerpt(body, title, *, ocr=False):
     """Require a visible abstract and a title match before accepting a PDF."""
     if not body.startswith(b'%PDF-'):
-        return None
+        return None, ''
     try:
         result = subprocess.run(['pdftotext','-f','1','-l','2','-enc','UTF-8','-','-'],
                                 input=body,capture_output=True,timeout=6,check=True)
     except (OSError,subprocess.SubprocessError):
-        return None
+        return None, ''
     text = result.stdout[:100_000].decode('utf-8','replace')
-    if abstract_matches(text,title):
-        return 'OPEN_PDF_ABSTRACT'
-    if ocr and not text.strip() and abstract_matches(bounded_ocr(body),title):
-        return 'OPEN_PDF_OCR_ABSTRACT'
-    return None
+    excerpt = abstract_text(text,title)
+    if excerpt:
+        return 'OPEN_PDF_ABSTRACT', excerpt
+    if ocr and not text.strip():
+        excerpt = abstract_text(bounded_ocr(body),title)
+        if excerpt:
+            return 'OPEN_PDF_OCR_ABSTRACT', excerpt
+    return None, ''
+
+
+def pdf_evidence(body, title, *, ocr=False):
+    return pdf_excerpt(body,title,ocr=ocr)[0]
 
 
 def metadata_evidence(record, client, today, *, ocr=False):
@@ -258,13 +271,14 @@ def metadata_evidence(record, client, today, *, ocr=False):
             mime = headers.get('content-type','')
             if mime.split(';')[0].lower()=='application/pdf':
                 if endpoint==loc and sources.host(endpoint)==sources.host(end) and candidate(record,today):
-                    basis = pdf_evidence(body,record['title'],ocr=ocr)
+                    basis,excerpt = pdf_excerpt(body,record['title'],ocr=ocr)
                 else:
                     basis = None
                 if basis:
                     return dict(teaser_evidence_type=basis,teaser_evidence_url=sources.safe_url(end),
                                 original_title=record['title'],publication_date=record['date'],
-                                canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY')
+                                canonical_url=sources.safe_url(end),last_verified=today,status='EVIDENCE_READY',
+                                editorial_excerpt=excerpt[:1600])
                 continue
             rows, _, _ = parse.parse(body,end,mime)
         except (network.FetchError,OSError,ValueError,TypeError,AttributeError,KeyError,parse.XML.ParseError,network.http.client.HTTPException):
@@ -272,12 +286,12 @@ def metadata_evidence(record, client, today, *, ocr=False):
         for item in rows:
             same_doi = doi and (item.get('doi') or '').lower()==doi.lower()
             same_title = monitor.normal(item['title']) == monitor.normal(record['title'])
-            match = same_doi if doi and item.get('doi') else same_title
+            match = same_title and (same_doi or not (doi and item.get('doi')))
             if candidate(item,today) and match and len(item.get('description',''))>=100:
                 return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),
                             original_title=item['title'],publication_date=item['date'],
                             canonical_url=sources.safe_url(item['url']),last_verified=today,
-                            status='EVIDENCE_READY')
+                            status='EVIDENCE_READY',editorial_excerpt=item['description'][:1600])
     return dict(status='WAITING_FOR_EVIDENCE',last_verified=today)
 
 

@@ -12,11 +12,23 @@ import time
 from . import import_records, monitor, network, routes, sources
 
 REVIEWS = monitor.REGISTRY.parent/'reviewed'
+BIBLIOGRAPHIC_SUBJECTS = (
+    (r'lattice[- ](?:confinement|assisted) fusion|格子閉じ込め核融合|格点约束聚变', 'синтез с удержанием в кристаллической решётке'),
+    (r'cold (?:nuclear )?fusion|fusion froide|fusione fredda|核冷聚变', 'холодный ядерный синтез'),
+    (r'low.energy nuclear reactions?|réactions nucléaires à basse énergie|低エネルギー核反応|低能核反应|\bLENR\b',
+     'низкоэнергетические ядерные реакции'),
+    (r'condensed matter nuclear science|\bCMNS\b', 'ядерные явления в конденсированных средах'),
+    (r'quantum hydrogen energy|量子水素エネルギー|量子氢能', 'квантовая водородная энергетика'),
+    (r'nuclear transmutation', 'ядерная трансмутация'),
+    (r'solid[- ]state fusion', 'ядерный синтез в твёрдом теле'),
+)
 
 
 def evidence_for(state, uid):
     normal = state.get('metadata_evidence',{}).get(uid,{})
     audit = state.get('route_audit',{}).get('metadata',{}).get(uid,{})
+    if audit.get('editorial_excerpt') and audit.get('status')=='EVIDENCE_READY' and not normal.get('editorial_excerpt'):
+        return audit
     if normal.get('status')=='EVIDENCE_READY':
         return normal
     if audit.get('status')=='EVIDENCE_READY':
@@ -124,8 +136,11 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
         previous = evidence_for(state,uid)
         attempts = outcomes.get(uid,{}).get('attempts',0)
         cutoff = (today-timedelta(days=2**attempts if attempts<3 else 7)).isoformat()
-        if previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
-            pending.append((previous.get('last_verified',''),queue[uid].get('detected') or '',uid))
+        text_due = (previous.get('status')=='EVIDENCE_READY' and not previous.get('editorial_excerpt')
+                    and outcomes.get(uid,{}).get('excerpt_checked','')<=cutoff)
+        if text_due or previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
+            pending.append((outcomes.get(uid,{}).get('excerpt_checked',previous.get('last_verified','')),
+                            queue[uid].get('detected') or '',uid))
     if not pending:
         return 0
     client = client or network.Client(allow_pdf=True)
@@ -141,8 +156,16 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
         if time.monotonic()>=deadline:
             break
         attempts = outcomes.get(uid,{}).get('attempts',0)+1
-        outcomes[uid] = {**routes.metadata_evidence(queue[uid],client,today.isoformat(),ocr=True),
-                         'attempts':attempts}
+        previous = evidence_for(state,uid)
+        result = routes.metadata_evidence(queue[uid],client,today.isoformat(),ocr=True)
+        if previous.get('status')=='EVIDENCE_READY' and (
+            result.get('status')!='EVIDENCE_READY' or
+            not matching_location(queue[uid].get('url'),result.get('canonical_url'),queue[uid].get('doi')) or
+            result.get('original_title')!=(queue[uid].get('original_title') or queue[uid].get('title')) or
+            not result.get('publication_date','').startswith(queue[uid].get('date',''))
+        ):
+            result = previous
+        outcomes[uid] = {**result,'attempts':attempts,'excerpt_checked':today.isoformat()}
         checked += 1
     client.save_policy(state)
     return checked
@@ -179,13 +202,16 @@ def automatic(state, *, limit=36):
                 proof.get('publication_date')!=item.get('date')):
             exceptions[uid] = 'VERIFY_PUBLICATION_IDENTITY'
             continue
-        if len(re.findall('[а-яё]',title,re.I))<12 or len(re.findall('[а-яё]',title,re.I))<=len(re.findall('[a-z]',title,re.I)):
-            exceptions[uid] = 'RUSSIAN_EDITORIAL_COPY_REQUIRED'
-            continue
-        if (item.get('grant') or not sources.host(source.get('url')) or
-                sources.host(source.get('url'))!=sources.host(url) or
-                proof.get('teaser_evidence_type')!='PUBLISHER_METADATA' or
-                sources.safe_url(proof.get('teaser_evidence_url'))!=url):
+        publisher = (source.get('name') if sources.host(source.get('url')) and
+                     sources.host(source.get('url'))==sources.host(url) and
+                     proof.get('teaser_evidence_type')=='PUBLISHER_METADATA' and
+                     sources.safe_url(proof.get('teaser_evidence_url'))==url else None)
+        repository = (not publisher and sources.host(proof.get('canonical_url'))=='zenodo.org'
+                      and str(item.get('doi','')).startswith('10.5281/zenodo.')
+                      and proof.get('teaser_evidence_type')=='BIBLIOGRAPHIC_ABSTRACT'
+                      and sources.host(proof.get('teaser_evidence_url'))=='api.datacite.org'
+                      and len(proof.get('editorial_excerpt') or '')>=100)
+        if item.get('grant') or not (publisher or repository):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
         level = monitor.relevance({**item,'title':title,'description':''},data,item['source'])
@@ -195,22 +221,50 @@ def automatic(state, *, limit=36):
         if accepted>=limit:
             continue
         tags = [label for label,pattern in monitor.TAGS.items() if re.search(pattern,title,re.I)]
+        russian = len(re.findall('[а-яё]',title,re.I)) > len(re.findall('[a-z]',title,re.I))
+        subject = next((label for pattern,label in BIBLIOGRAPHIC_SUBJECTS if re.search(pattern,title,re.I)),None)
+        if not russian and not subject:
+            exceptions[uid] = 'TRANSLATION_OR_SUBJECT_NEEDED'
+            continue
+        if not tags:
+            tags = ['Научные публикации'] if item.get('doi') else []
         if not tags:
             exceptions[uid] = 'REVIEW_CLASSIFICATION'
             continue
-        description = (f'Публикация источника «{source["name"]}» от {item["date"][:10]}. '
-                       f'По заголовку материал относится к рубрикам «{", ".join(tags)}». '
-                       'По ссылке доступны сведения издателя о публикации.')
-        row = {**item,'original_title':title,'title':title,'description':description,'url':url,
-               'type':item.get('type') or 'Публикация источника','tags':tags,'relevance':level,
-               'teaser_evidence_type':proof['teaser_evidence_type'],'teaser_evidence_url':url,
-               'last_verified':proof.get('last_verified'),'annotation_origin':'BIBLIOGRAPHIC_RU'}
+        if repository:
+            # A repository deposit is not evidence of peer review or scientific confirmation.
+            if not subject or not monitor.relevance({**item,'description':proof['editorial_excerpt']},data,item['source']) in ('A','B'):
+                exceptions[uid] = 'REVIEW_TOPIC'
+                continue
+            headline = title if russian else f'Материал по теме «{subject}» в репозитории Zenodo'
+            description = (f'В репозитории Zenodo размещён материал по теме «{subject}». '
+                           f'Авторы опубликовали его под DOI {item["doi"]}.')
+        elif russian:
+            headline = title
+            description = (f'Публикация источника «{publisher}» от {item["date"][:10]}. '
+                           f'По заголовку материал относится к рубрикам «{", ".join(tags)}».')
+        else:
+            headline = f'Материал по теме «{subject}» — {publisher}'
+            description = (f'В публикации от {item["date"][:10]} заявлена тема «{subject}». '
+                           f'Издатель «{publisher}» приводит метаданные публикации'
+                           + (f' с DOI {item["doi"]}.' if item.get('doi') else '.'))
+        row = {**item,'original_title':title,'title':headline,'description':description,'url':url,
+               'type':('Материал репозитория' if repository else item.get('type') or 'Публикация источника'),
+               'tags':tags,'relevance':level,
+               'teaser_evidence_type':proof['teaser_evidence_type'],'teaser_evidence_url':proof['teaser_evidence_url'],
+               'last_verified':proof.get('last_verified'),'annotation_origin':'BIBLIOGRAPHIC_RU',
+               'editorial_method':'non_ai','translation_method':'original_ru' if russian else 'bibliographic_template',
+               'annotation_method':'deterministic','ai_used':False,
+               'editorial_processed_at':datetime.now(timezone.utc).isoformat()}
+        if repository:
+            row.update(source='ZEN',url=proof['canonical_url'],
+                       discovery_source=item.get('discovery_source') or item['source'])
         try:
             import_records.merge(state,[row],clean_queue=False)
         except (ValueError,TypeError,KeyError,network.FetchError):
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
-        known.update(monitor.keys(row))
+        known.update(monitor.keys(item))
         del queue[uid]
         accepted += 1
     changed = exceptions!=state.get('editorial_exceptions',{})
@@ -306,12 +360,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('state',type=Path)
     parser.add_argument('--check-evidence',action='store_true')
+    parser.add_argument('--bulk',action='store_true',help='Process a larger bounded slice of the persistent editorial queue')
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     received,changes,approval_errors_changed = import_approvals(state)
     reconciled = reconcile_queue(state,datetime.now(timezone.utc).date().isoformat())
-    checked = poll(state) if args.check_evidence else 0
-    automatic_count,exceptions_changed = automatic(state)
+    checked = poll(state,seconds=600 if args.bulk else 180,limit=96 if args.bulk else 36) if args.check_evidence or args.bulk else 0
+    automatic_count,exceptions_changed = automatic(state,limit=96 if args.bulk else 36)
     if received or checked or reconciled or automatic_count or exceptions_changed or approval_errors_changed:
         state['updated_at'] = datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)

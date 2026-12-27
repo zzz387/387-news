@@ -194,7 +194,10 @@ def keys(item):
     arxiv = re.search(r'arxiv\.org/(?:abs|pdf)/([\w./-]+)',item['url'])
     if arxiv:
         result.append('arxiv:'+re.sub(r'v\d+(?:\.pdf)?$','',arxiv[1]).removesuffix('.pdf'))
-    for title in {item['title'],item.get('original_title','')}:
+    titles = {item.get('original_title','')}
+    if item.get('translation_method')!='bibliographic_template':
+        titles.add(item['title'])
+    for title in sorted(titles):
         if len(title)>=24 and item.get('date'):
             result.append('title:'+normal(title)+'|'+item['date'][:10])
     return result
@@ -223,7 +226,8 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
                               original_title=item.get('original_title') or item['title'],
                               publication_date=item['date'],last_verified=today,
                               teaser_evidence_type=item['teaser_evidence_type'],
-                              teaser_evidence_url=item['teaser_evidence_url'])
+                              teaser_evidence_url=item['teaser_evidence_url'],
+                              editorial_excerpt=item['description'][:1600])
 
 
 def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False):

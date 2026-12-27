@@ -317,13 +317,23 @@ def render(root, state):
                 ('PDF_TEXT_OR_OCR','Извлечение текста PDF или OCR'),
                 ('ALTERNATIVE_EVIDENCE','Поиск альтернативного источника'),
                 ('ALREADY_PUBLISHED','Совпадение с архивом'))])
+        gemini = state.get('editorial_gemini',{})
+        body += table(['Способ редакционной обработки','Значение'],[
+            ('Без ИИ',sum(row.get('editorial_method')=='non_ai' and row.get('ai_used') is False for row in items)),
+            ('Gemini · опубликовано',sum(row.get('editorial_method')=='gemini' for row in items)),
+            ('Gemini · учтённые запросы LENR',gemini.get('requests',0)),
+            ('Gemini · модель',gemini.get('model','Нет производственных данных')),
+            ('Gemini · последний результат',gemini.get('status','Нет производственных данных')),
+            ('Gemini · последняя обработка',gemini.get('time','Нет производственных данных')),
+            ('ИИ · подтверждённая квота провайдера','Не раскрывается на публичной странице'),
+        ])
         reasons = Counter(state.get('editorial_exceptions',{}).values())
         if reasons:
             body += table(['Причина редакционной проверки','Материалы'],[
                 (label,reasons[key]) for key,label in (
                     ('EXISTING_PUBLICATION_MATCH','Совпадение с опубликованной записью'),
                     ('VERIFY_PUBLICATION_IDENTITY','Проверить дату, заголовок или прямую ссылку'),
-                    ('RUSSIAN_EDITORIAL_COPY_REQUIRED','Подготовить русский заголовок и аннотацию'),
+                    ('TRANSLATION_OR_SUBJECT_NEEDED','Подготовить перевод или уточнить тему'),
                     ('REVIEW_SOURCE_AND_ABSTRACT','Проверить первоисточник и аннотацию'),
                     ('REVIEW_TOPIC','Уточнить тематическую связь'),
                     ('REVIEW_CLASSIFICATION','Уточнить рубрику'),

@@ -64,6 +64,7 @@ jobs:
       state_sha: ${{ steps.save.outputs.state_sha }}
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Configure Git transport
         run: git config --global http.version HTTP/1.1
@@ -121,6 +122,25 @@ jobs:
         env:
           SOURCE_ID: ${{ inputs.source }}
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
+      - name: Import finalized copy from the protected Gemini slot
+        if: inputs.verify_only != true && inputs.publish_only != true && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! ids=$(timeout 30s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=lenr-gemini-editorial&per_page=10" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | sort_by(.created_at) | .[].id'); then
+            echo LENR_EDITORIAL_RELAY_DEFERRED
+            exit 0
+          fi
+          for id in $ids; do
+            if ! timeout 30s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/lenr-editorial.zip" ||
+               ! unzip -p "$RUNNER_TEMP/lenr-editorial.zip" bundle.json > "$RUNNER_TEMP/lenr-editorial.json"; then
+              echo LENR_EDITORIAL_RELAY_DEFERRED
+              break
+            fi
+            python -m scripts.lenr.gemini_editorial "$RUNNER_TEMP/lenr-state/state.json" "$RUNNER_TEMP/lenr-editorial.json"
+          done
       - name: Import committed editorial approvals and bound normal-mode evidence checks
         if: inputs.verify_only != true && inputs.publish_only != true && github.event.schedule != '13 6,8,10,12,16,18,20 * * *'
         env:
@@ -129,7 +149,9 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [[ "$EVENT" == schedule || "$ENRICHMENT_ONLY" == true ]]; then
+          if [[ "$ENRICHMENT_ONLY" == true ]]; then
+            args+=(--bulk)
+          elif [[ "$EVENT" == schedule ]]; then
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"

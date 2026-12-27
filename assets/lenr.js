@@ -64,9 +64,11 @@
   }
   const facets = {year:'Год',month:'Месяц',source:'Источники',country:'Страны',tags:'Темы',type:'Типы материалов',
                   entities:'Организации',researchers:'Исследователи',relevance:'Релевантность'};
+  const withoutAI = row => row.editorial_method==='non_ai' && row.ai_used===false;
   const values = (row, key) => {
     if (key==='year') return [row.date.slice(0,4)];
     if (key==='month') return row.date.length>=7 ? [row.date.slice(5,7)] : [];
+    if (key==='tags' && withoutAI(row)) return [...(row.tags || []),'Без ИИ'];
     return Array.isArray(row[key]) ? row[key] : row[key] ? [row[key]] : [];
   };
   let params = new URLSearchParams(location.search);
@@ -128,7 +130,7 @@
     const item=node('article');
     const date=node('time',row.date.slice(0,10));
     date.dateTime=row.date;
-    item.append(date,node('p',[row.source,row.country,row.type,...values(row,'tags')].filter(Boolean).join(' · ')));
+    item.append(date,node('p',[row.source,row.country,row.type,...(row.tags || [])].filter(Boolean).join(' · ')));
     item.append(node('h2',row.title_ru || row.title));
     if (grants) {
       const remaining=days(row);
@@ -146,6 +148,13 @@
     if (!['https:','http:'].includes(original.protocol)) throw Error('URL');
     link.href=original.href;
     link.rel='noopener noreferrer';
+    if (withoutAI(row)) {
+      const details=node('details');
+      details.append(node('summary','О материале'));
+      if (row.original_title && row.original_title!==row.title) details.append(node('p',row.original_title));
+      details.append(node('p',[...(row.tags || []),'Без ИИ'].join(' · ')));
+      item.append(details);
+    }
     item.append(link);
     return item;
   }
@@ -182,7 +191,10 @@
     let rows=base.filter(r=>(!from||r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||r.date.slice(0,10)<=to)
       && (!current.has('source_id') || r.source_id===current.get('source_id'))
       && (!view||values(r,'tags').some(t=>view.includes(t)))
-      && Object.keys(facets).every(k=>!current.has(k)||values(r,k).some(v=>current.getAll(k).includes(v))));
+      && Object.keys(facets).every(k=>!current.has(k)||(k==='tags' ?
+        (values(r,k).includes('Без ИИ') || !current.getAll(k).includes('Без ИИ')) &&
+          (current.getAll(k).every(v=>v==='Без ИИ') || (r.tags || []).some(v=>current.getAll(k).includes(v))) :
+        values(r,k).some(v=>current.getAll(k).includes(v)))));
     if (query) {
       count.textContent='Поиск по архиву…';
       rows=(await expand(rows)).filter(r=>[r.title,r.description,r.source,r.country,r.type,...values(r,'entities'),
