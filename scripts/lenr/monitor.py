@@ -116,6 +116,8 @@ def relevance(item, data, sid=None):
     # or a general polemic a source on nuclear research.
     if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|primitive worldview',title):
         return None
+    if 'quantum processor' in title and 'lenr power source' in title:
+        return None
     text = normal(item['title']+' '+item['description'])
     path = urlsplit(item.get('url') or '').path.casefold()
     if sid=='MC' and '/mike-mckubre-archive/' not in path and not any(

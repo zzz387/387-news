@@ -54,7 +54,9 @@ class EditorialBatchTests(unittest.TestCase):
                      teaser_evidence_type='BIBLIOGRAPHIC_ABSTRACT',
                      teaser_evidence_url='https://api.datacite.org/dois/10.5281/zenodo.111')
         previous = dict(row,source='ZEN',doi='10.5281/zenodo.222',url='https://zenodo.org/records/222',
-                        date='2025-03-01')
+                        date='2025-03-01',title=row['title']+' v21')
+        row['title'] += ' v27'
+        proof['original_title'] = row['title']
         self.state['items']['previous'] = previous
         self.assertEqual(enrichment.automatic(self.state),(0,True))
         self.assertEqual(self.state['editorial_exceptions']['one'],'REVIEW_PUBLICATION_VERSION')
