@@ -313,7 +313,7 @@ def parse(body, base, content_type, *, historical=False):
                          fields.get('summary') or fields.get('description'),guid=fields.get('guid') or fields.get('id'),
                          **({'doi':fields.get('doi'),'catalogue_adapter':'jstage-search-atom-v1'} if jstage else {})))
         return out,[],'RSS'
-    from .catalogue_cards import reader
+    from .catalogue_cards import Blocks, reader, words
     cards = reader(base,body,content_type)
     if cards is not None:
         return *cards,'HTML'
@@ -346,8 +346,14 @@ def parse(body, base, content_type, *, historical=False):
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
     stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','dc.date.issued','DC.Date.dateSubmitted','dc.date','pubdate','publish-date') if k in doc.meta),None)
     if not out and stamp:
+        description = doc.meta.get('description') or doc.meta.get('og:description')
+        if doc.meta.get('citation_title') and '/article/view/' in urlsplit(base).path and not description:
+            abstracts = Blocks({'abstract'})
+            abstracts.feed(decode(body,content_type))
+            description = next((text for block in abstracts.blocks
+                                if len(text:=words(block['text']).removeprefix('Abstract '))>=100),'')
         out.append(record(doc.meta.get('citation_title') or doc.meta.get('DC.Title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
-                          stamp,doc.meta.get('description') or doc.meta.get('og:description'),doi=doc.meta.get('citation_doi')))
+                          stamp,description,doi=doc.meta.get('citation_doi')))
     if base.startswith('https://www.cleanplanet.co.jp/en/news/'):
         for href,label in doc.labels:
             match=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d{2})$',label)
