@@ -111,6 +111,11 @@ def normal(text):
 
 
 def relevance(item, data, sid=None):
+    title = normal(item.get('original_title') or item['title'])
+    # An LENR phrase in a title does not make work on unrelated computing
+    # or a general polemic a source on nuclear research.
+    if re.search(r'\bsha[ -]?256\b|\bpreimage resistance\b|\bcryptanalysis\b|primitive worldview',title):
+        return None
     text = normal(item['title']+' '+item['description'])
     path = urlsplit(item.get('url') or '').path.casefold()
     if sid=='MC' and '/mike-mckubre-archive/' not in path and not any(

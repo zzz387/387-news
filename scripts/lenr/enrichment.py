@@ -181,6 +181,8 @@ def automatic(state, *, limit=36):
     newest = max(1,limit*3//4)
     ready = list(dict.fromkeys([*reversed(ready[-newest:]),*ready]))
     known = {key for row in state.get('items',{}).values() for key in monitor.keys(row)}
+    repository_titles = {monitor.normal(row.get('original_title') or row['title'])
+                         for row in state.get('items',{}).values() if row.get('source')=='ZEN'}
     exceptions = {}
     accepted = 0
     for uid in ready:
@@ -232,6 +234,9 @@ def automatic(state, *, limit=36):
             exceptions[uid] = 'REVIEW_CLASSIFICATION'
             continue
         if repository:
+            if monitor.normal(title) in repository_titles:
+                exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
+                continue
             # A repository deposit is not evidence of peer review or scientific confirmation.
             if not subject or not monitor.relevance({**item,'description':proof['editorial_excerpt']},data,item['source']) in ('A','B'):
                 exceptions[uid] = 'REVIEW_TOPIC'
@@ -265,6 +270,8 @@ def automatic(state, *, limit=36):
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
         known.update(monitor.keys(item))
+        if repository:
+            repository_titles.add(monitor.normal(title))
         del queue[uid]
         accepted += 1
     changed = exceptions!=state.get('editorial_exceptions',{})

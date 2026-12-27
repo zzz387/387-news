@@ -336,6 +336,7 @@ def render(root, state):
                     ('TRANSLATION_OR_SUBJECT_NEEDED','Подготовить перевод или уточнить тему'),
                     ('REVIEW_SOURCE_AND_ABSTRACT','Проверить первоисточник и аннотацию'),
                     ('REVIEW_TOPIC','Уточнить тематическую связь'),
+                    ('REVIEW_PUBLICATION_VERSION','Сопоставить версии материала в репозитории'),
                     ('REVIEW_CLASSIFICATION','Уточнить рубрику'),
                     ('REVIEW_INVALID_RECORD','Исправить метаданные')) if reasons[key]])
         body += '<h2>SOURCE_RECOVERY 2.0</h2>'
