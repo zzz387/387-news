@@ -77,7 +77,8 @@ class EditorialBatchTests(unittest.TestCase):
 
     def test_rediscovered_editorial_hold_is_not_queued_for_automatic_publication(self):
         item = self.state['metadata_queue']['one']
-        self.state['editorial_withheld'] = {'previous-id':dict(record=dict(item))}
+        self.state['editorial_withheld'] = {'previous-id':dict(
+            record=dict(item,url='https://example.org/older-deposit',doi='10.1000/alternate'))}
         self.assertEqual(gemini_editorial.candidates(self.state,6),[])
         self.assertEqual(enrichment.automatic(self.state),(0,True))
         self.assertEqual(self.state['editorial_exceptions']['one'],'EDITORIAL_HOLD')

@@ -39,13 +39,20 @@ def repository_title(title):
     return re.split(r'\s+v(?:ersion)?[ .]*\d+(?:\.\d+)*\b',monitor.normal(title),maxsplit=1)[0].strip(' .:—-')
 
 
+def review_identity(record):
+    title = monitor.normal(record.get('original_title') or record.get('title',''))
+    keys = {key for key in monitor.keys(dict(record,title=title)) if key.startswith(('url:','doi:'))}
+    if len(title)>=28:
+        keys.add('review-title:'+title)
+    return keys
+
+
 def withheld_keys(state):
     keys = set()
     for hold in state.get('editorial_withheld',{}).values():
         record = hold.get('record',{})
         if record.get('url'):
-            keys.update(key for key in monitor.keys(dict(record,title=record.get('original_title','')))
-                        if key.startswith(('url:','doi:')))
+            keys.update(review_identity(record))
     return keys
 
 
@@ -223,7 +230,7 @@ def automatic(state, *, limit=36):
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
         keys = monitor.keys(item)
-        if withheld.intersection(keys):
+        if withheld.intersection(review_identity(item)):
             exceptions[uid] = 'EDITORIAL_HOLD'
             continue
         if known.intersection(keys):
