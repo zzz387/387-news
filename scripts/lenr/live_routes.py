@@ -154,6 +154,8 @@ with sync_playwright() as pw:
     visit('/adm/')
     assert page.get_by_role('columnheader',name='Причина редакционной проверки').is_visible()
     assert page.get_by_role('columnheader',name='Способ редакционной обработки').is_visible()
+    held=page.get_by_role('row',name='Отправлено на дополнительную редакционную проверку 20')
+    assert held.is_visible()
     visit('/lenr/sources/')
     page.fill('#source-panel input','Clean Planet')
     page.wait_for_selector('.source-entry a[href*="/en/news/"]')
