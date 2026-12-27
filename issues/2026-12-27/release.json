@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-27",
+  "number": 64,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "8aa52912662bb3fbbb52424c475fbb2afbf4e506d51f923f321f62aa4faea8d5",
+      "markdown": "b3dea82251bafc04108bbd3fe126d818f5c0b340fb233a948e0ca99d6b3f3a48"
+    },
+    "feature-02": {
+      "html": "d159a62337f825399cf398871871b40da239be1512390753f8ac523bbb6a9bb9",
+      "markdown": "2811bc16c1818bb7114056de0d693a51f22121b41eb89d9997eedaeda9f9837d"
+    },
+    "feature-03": {
+      "html": "b6925e90cf93a2b7b551adf247a39ff8d74ec34d8b42a46020ddc5b864791952",
+      "markdown": "762468c3943f2674f9cbc2802b06dd045b616537d882eac0ad08d090f5d7ff02"
+    },
+    "feature-04": {
+      "html": "1f3aa457062a5a31c6ad551ba0be3be8c57861a773f54b56c0069939ab627cc9",
+      "markdown": "2505643417897bb7a0d16288fc508aca4f563dcd26e5b0354035bfd2a14ed700"
+    },
+    "feature-05": {
+      "html": "c87bcbe9cba1b653c5043daa92866e67e48fa3d44c0411d76dd19d41c055e31f",
+      "markdown": "4541f54c2109116d23666f67071f52ada02a223e46271ec129d72b7290a01c09"
+    },
+    "feature-06": {
+      "html": "621412e6982caf50b105af471ee6eb0a5fc34f33477b44e83ede98fe96998279",
+      "markdown": "c905e4ed12df9a1c99eb6ac2a51a16f767011f9e859f7d1aba3a29f76ec65915"
+    },
+    "feature-07": {
+      "html": "e2e532f944273061f452a83b3b835271fb139d727387f4e50e9074eaea10f1ca",
+      "markdown": "9b39a03da7b146cb87cdb67ece652ebf9f4342c5a5984416e18a395fea82816d"
+    },
+    "feature-08": {
+      "html": "0cb415e69c58c3e2fb269104a2f2f69f015ddf1e3d4becc0c9d71263777d9084",
+      "markdown": "763b6e1bbcf8d7a90e2b3b4560d7644d1c42c016f9ffe5d5b3bcad54b16d3e9c"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-27T06:00:17.456276+03:00",
+  "release_not_before": "2026-12-27T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 3,
+    "released_at": "2026-12-27T06:00:00.000167+03:00",
+    "release_not_before": "2026-12-27T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 3,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 3,
+    "light_deficit": 5,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "cbfebae2c5c187fa05adb12444cca00a92ec569515fde9b8e1bcbd2f22744a81",
+        "date": "2026-12-27",
+        "article_id": "d9a4cc78abc259315cd45f2eab5689c0351c1fae14f9316b1b495b417f6ab5f0",
+        "text_hash": "d2c39acd97ef25021a38d2b7c2595f789eac0b05a4c59fc13aeab2d4c9002e75",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "df9a3a01941f2ee68f790269b9fdeaa83d0bb38e24db72cda9275de5da6be3b7",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "79d25242cfc0750f626ba0d638e048ac95a784494b7be1f25969a5a83a023c09",
+        "date": "2026-12-27",
+        "article_id": "ec3156560f3826ed51e9dbbf813180aa6909ed9877d97edc704ad622a959600b",
+        "text_hash": "f6d96304f0aa865b70218d13fe485d5a4d0669dc47a8767d10016c74a1ce4500",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "6b0c812b3f6e7964bef58a0b4f617501892c57956a709cc8b26411d6330989d1",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "a38a54c0ef9e5de66e179ccf22151b0b622fecec7ebcc04ef9fa5e276f3107e8",
+        "date": "2026-12-27",
+        "article_id": "1ecfcb821c8ed2090ca36a4aa758349892c6ed63caa863014dd89aeb0e3c70b0",
+        "text_hash": "7a2a3d3dbea6053ede92041d819e9a74181e3aba6c9490798e3254596269d9ce",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "7d3e6c45f847dc220fed41d816aa26b31627e016a0d49be2c0f5b1a96fc7d2e6",
+        "genre": "Конструктивизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "a3d5aa6515f4dc8e78184897800733923abe132606d51307a67765310ac81b33",
+        "date": "2026-12-27",
+        "article_id": "283d050dd13a444c37910af0faaa891c8538beb8fd478831d4cbd15787df3f7a",
+        "text_hash": "29f2ebf25e3ed3de1073baf9c9837e4909cad007eae036259fc0b29af85470ef",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "edff8f9758afce4e716721c74d191239593a08032c04f6ea869701ca9eca4691",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "bd3e2096cacb460d88fa03ddd1969692327b21ebbf1547a6f33284095b45dc97",
+        "date": "2026-12-27",
+        "article_id": "06c8eb87ca0f86c44fbfa71152129e66f50cbfb25025fdaa35c5544dd33f7b0d",
+        "text_hash": "0ea0cb2a7b31d1e1311bc62e773e47859cb5da903386445a0652baf4de210ff2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "b0af9f330cbd5b8d361a3c92773ae3755cd8c9a6333f2bfc1791a69ad7ab5b2d",
+        "genre": "Конструктивизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "d71936fbb926511aeca85d15c8a562da59c57f112245f26bfa912d777bf727d3",
+        "date": "2026-12-27",
+        "article_id": "c3e358a7c0812329d6268d5795c3094cb137138853c1ae196ca9b072b1b56d4b",
+        "text_hash": "f16599568a5f0aa9d841d6f8d5b3470761e1daee309eb1effdf7ae79c54f832e",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d4d7ed269d0cf177dbdf8086193a1b4a9463960847aca347e723d350007db223",
+        "genre": "Романтизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "4521e32a81ef803a578d378aaf0a89c29af4d041f8239fcab56997c5cde8f179",
+        "date": "2026-12-27",
+        "article_id": "ed8b25f3c36bbbcf81cd917dba3da3fcbcdfa17adb800526c8003e38c869d7f5",
+        "text_hash": "97b2f524006c05bc38c31f9978ca3ee560eba4b3695e7a5a89ddd7d81a0c8c03",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "39a1f2e9e60a7e9e42bd712b46ccc52af017db56cf6c806273ade179a8466fca",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "d3a19fd786c6e0a089991542772a2b038e714622baa3499d17c92fa109256e1a",
+        "date": "2026-12-27",
+        "article_id": "bf4ad832f4bc608738bd6f8021bebca978e3d0593b5336004d5c7df5bd78abf8",
+        "text_hash": "fb3e3e1e1029e223905ecd9ad642be6037bb5b88ec0d3da06ae410932bf33707",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d4019454353d72a647d17f5b08d7c075d81b6eec2277452d46a99eb21d533c99",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Различия в анатомии гусей и лебедей",
+      "text": "Лебеди крупнее гусей и обладают более длинными шеями: у лебедей в шее насчитывается от 22 до 25 позвонков, тогда как у гусей их от 16 до 20.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/goose-swan-difference",
+        "title": "Goose vs swan: what’s the difference between these two long-necked waterbirds?",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-25T14:10:24+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Смена композитора фильма «Один дома»",
+      "text": "Изначально музыку к фильму «Один дома» должен был писать Брюс Броутон, но за два месяца до премьеры он покинул проект из-за конфликта графиков, после чего работу передали Джону Уильямсу.",
+      "source": {
+        "url": "https://www.mentalfloss.com/entertainment/movies/last-minute-decision-saved-home-alone-soundtrack?utm_source=RSS",
+        "title": "The Last-Minute Decision That Saved the 'Home Alone' Soundtrack",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-25T21:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Восстановление костных клеток у мышей",
+      "text": "Исследователи из Калифорнийского университета в Сан-Диего применили экспериментальное соединение NOCbi для терапии стареющих мышей. Спустя три месяца лечения объем губчатой костной ткани у грызунов увеличился более чем на 50 процентов.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/old-mice-regained-youthful-bone-building-cells-after-three-months-of-this-treatment/",
+        "title": "Old mice regained youthful bone-building cells after three months of this treatment",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-23T00:00:49-08:00"
+      }
+    }
+  ],
+  "light_count": 3,
+  "homepage_hash": "1775e8eb4c90b2f13b0a9d524f264c7be4172f252ae345903cf2ad4cc96361a3",
+  "overview_hash": "032ca5d710f349992202de86dc1e6fcd111f16779680957a672c4482c3d554ca",
+  "markdown_hash": "530c4fcc77886d752eefd181d850f9c7bf32cedb7a9de908c7a065c27130aa71"
+}
