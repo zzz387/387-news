@@ -39,6 +39,16 @@ def repository_title(title):
     return re.split(r'\s+v(?:ersion)?[ .]*\d+(?:\.\d+)*\b',monitor.normal(title),maxsplit=1)[0].strip(' .:—-')
 
 
+def withheld_keys(state):
+    keys = set()
+    for hold in state.get('editorial_withheld',{}).values():
+        record = hold.get('record',{})
+        if record.get('url'):
+            keys.update(key for key in monitor.keys(dict(record,title=record.get('original_title','')))
+                        if key.startswith(('url:','doi:')))
+    return keys
+
+
 def evidence_for(state, uid):
     normal = state.get('metadata_evidence',{}).get(uid,{})
     audit = state.get('route_audit',{}).get('metadata',{}).get(uid,{})
@@ -196,6 +206,7 @@ def automatic(state, *, limit=36):
     newest = max(1,limit*3//4)
     ready = list(dict.fromkeys([*reversed(ready[-newest:]),*ready]))
     known = {key for row in state.get('items',{}).values() for key in monitor.keys(row)}
+    withheld = withheld_keys(state)
     repository_titles = {repository_title(row.get('original_title') or row['title'])
                          for row in state.get('items',{}).values() if row.get('source')=='ZEN'}
     exceptions = {}
@@ -211,7 +222,11 @@ def automatic(state, *, limit=36):
         if not isinstance(title,str) or not isinstance(item.get('title'),str) or not url:
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
-        if known.intersection(monitor.keys(item)):
+        keys = monitor.keys(item)
+        if withheld.intersection(keys):
+            exceptions[uid] = 'EDITORIAL_HOLD'
+            continue
+        if known.intersection(keys):
             exceptions[uid] = 'EXISTING_PUBLICATION_MATCH'
             continue
         if (not matching_location(url,proof.get('canonical_url'),item.get('doi')) or

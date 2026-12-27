@@ -338,6 +338,7 @@ def render(root, state):
                     ('REVIEW_SOURCE_AND_ABSTRACT','Проверить первоисточник и аннотацию'),
                     ('REVIEW_TOPIC','Уточнить тематическую связь'),
                     ('REVIEW_PUBLICATION_VERSION','Сопоставить версии материала в репозитории'),
+                    ('EDITORIAL_HOLD','Возврат к отложенной редакционной проверке'),
                     ('REVIEW_CLASSIFICATION','Уточнить рубрику'),
                     ('REVIEW_INVALID_RECORD','Исправить метаданные')) if reasons[key]])
         body += '<h2>SOURCE_RECOVERY 2.0</h2>'
