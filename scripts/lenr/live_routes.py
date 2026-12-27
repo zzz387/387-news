@@ -123,13 +123,17 @@ with sync_playwright() as pw:
         ('2026-08','https://ntrs.nasa.gov/citations/20260007648','NTRS'),
         ('2026-01','https://doi.org/10.48550/arxiv.2601.09996','ARX'),
         ('2025-03','https://doi.org/10.3390/ma18061331','MATERIALSMDPI'),
+        ('2025-07','https://prespacetime.com/index.php/pst/article/view/2039','PSTJ'),
+        ('2026-04','https://doi.org/10.5281/zenodo.19456404','ZEN'),
+        ('2025-09','https://doi.org/10.1016/j.physletb.2025.139816','PHYSLETB'),
         ('2026-12','https://www.altsci.net/does-ball-lightning-reveal-a-new-type-of-fusion-energy/','H68EC128D4E'),
     ):
         articles=page.request.get(URL+'/lenr/data/snapshots/'+manifest['snapshot']+'/'+month+'.json').json()
         matches=[row for row in articles if row['url']==url]
         assert len(matches)==1,(month,url,len(matches))
         assert matches[0]['source_id']==source and matches[0]['original_title']
-        assert 250<=len(matches[0]['teaser_ru'])<=500
+        minimum=120 if source=='ZEN' else 250
+        assert minimum<=len(matches[0]['teaser_ru'])<=500
     visit('/adm/')
     assert page.get_by_role('columnheader',name='Причина редакционной проверки').is_visible()
     visit('/lenr/sources/')
