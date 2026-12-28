@@ -1,9 +1,10 @@
 // Keep immutable historical issues connected to the permanent catalog.
 (() => {
   document.querySelectorAll('nav.topics').forEach(nav => {
-    if (!nav.querySelector('a[href="/studio/"]')) {
+    for (const [href, label] of [['/studio/', 'Фотостудии'], ['/status/', 'Статус']]) {
+      if (nav.querySelector('a[href="' + href + '"]')) continue;
       const a = document.createElement('a');
-      a.href = '/studio/'; a.textContent = 'Фотостудии'; nav.append(a);
+      a.href = href; a.textContent = label; nav.append(a);
     }
   });
 })();

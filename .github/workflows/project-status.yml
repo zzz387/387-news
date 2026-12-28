@@ -1,0 +1,102 @@
+name: 387 News — Status
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 387-news-status-refresh
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 120
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and save the compact status snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source scripts/lenr/git-retry.sh
+          snapshot="$RUNNER_TEMP/status-checkpoint"
+          mkdir "$snapshot"
+          parent=''
+          previous=$(git_retry git ls-remote --heads origin refs/heads/status-data)
+          if [[ -n "$previous" ]]; then
+            git_retry git fetch --no-tags --depth=1 origin refs/heads/status-data
+            parent=$(git rev-parse FETCH_HEAD)
+            git show "$parent":ledger.json > "$snapshot/ledger.json"
+          fi
+          git_retry git fetch --no-tags --depth=220 origin refs/heads/lenr-data:refs/status-work/lenr
+          python -m scripts.status_delivery "$GITHUB_REPOSITORY" "$RUNNER_TEMP/status-deliveries.json" || echo 'Timing evidence is temporarily unavailable'
+          python -m scripts.project_status build --output "$snapshot" --delivery "$RUNNER_TEMP/status-deliveries.json"
+          report=$(git hash-object -w "$snapshot/report.json")
+          ledger=$(git hash-object -w "$snapshot/ledger.json")
+          tree=$(printf '100644 blob %s\tledger.json\n100644 blob %s\treport.json\n' "$ledger" "$report" | git mktree)
+          args=()
+          [[ -z "$parent" ]] || args=(-p "$parent")
+          commit=$(git -c user.name='387 News Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${args[@]}" -m 'Save the daily public status report')
+          git_retry git push origin "$commit:refs/heads/status-data"
+
+  publish:
+    needs: report
+    if: vars.NEWS_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: 387-news-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      actions: read
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.delivery.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/publish-site
+        id: delivery
+      - name: Verify the status report and its public routes
+        run: |
+          python - <<'PY'
+          import json, time
+          from pathlib import Path
+          from urllib.request import urlopen
+          expected = json.loads(Path('status/report.json').read_text())
+          for attempt in range(5):
+              try:
+                  with urlopen('https://387.su/status/report.json', timeout=20) as response:
+                      actual = json.load(response)
+                  assert expected == actual
+                  for route in ('/status/', '/', '/lenr/', '/adm/'):
+                      with urlopen('https://387.su'+route, timeout=20) as response:
+                          assert response.status == 200
+                          assert route != '/status/' or b'status-content' in response.read()
+                  print('Public report verified',actual['updated_at'],len(actual['lenr']),len(actual['press']))
+                  break
+              except (AssertionError,OSError,ValueError):
+                  if attempt == 4:
+                      raise
+                  time.sleep(8*(attempt+1))
+          PY

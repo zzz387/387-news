@@ -1,0 +1,18 @@
+{
+  "organizations": {
+    "lakehead": {"name":"Lakehead University","city":"Тандер-Бей","country":"CA","lat":48.42,"lon":-89.26,"url":"https://www.lakeheadu.ca/"},
+    "ubc": {"name":"University of British Columbia","city":"Ванкувер","country":"CA","lat":49.26,"lon":-123.25,"url":"https://www.ubc.ca/"},
+    "uc-davis": {"name":"University of California, Davis","city":"Дейвис","country":"US","lat":38.54,"lon":-121.75,"url":"https://www.ucdavis.edu/"},
+    "berkeley-lab": {"name":"Lawrence Berkeley National Laboratory","city":"Беркли","country":"US","lat":37.88,"lon":-122.25,"url":"https://www.lbl.gov/"},
+    "tohoku": {"name":"Tohoku University","city":"Сэндай","country":"JP","lat":38.25,"lon":140.87,"url":"https://www.tohoku.ac.jp/en/"},
+    "cp-kawasaki": {"name":"Clean Planet · Kawasaki Base","city":"Кавасаки","country":"JP","lat":35.53,"lon":139.70,"url":"https://www.cleanplanet.co.jp/"}
+  },
+  "evidence": {
+    "b97eb439eeada2b48e145d93": {"orgs":["lakehead"],"reason":"Доклад описывает опыты группы лаборатории полупроводников Университета Лейкхед."},
+    "cf5794a75c7f1e6308d6f7d9": {"orgs":["lakehead"],"reason":"В докладе ICEST названа лаборатория полупроводников Университета Лейкхед."},
+    "905150133da0010056846d87": {"orgs":["ubc"],"reason":"Публикация атрибутирует лабораторный опыт с установкой Thunderbird группе UBC."},
+    "55adff52ca2e92dd2befccf6": {"orgs":["uc-davis","berkeley-lab"],"reason":"В сообщении об эксперименте названы оба исследовательских учреждения."},
+    "1c97e9009685ba979c68a527": {"orgs":["tohoku"],"reason":"Организатор семинара указывает университетскую исследовательскую группу и место встречи."},
+    "2b15c0ea8a2d62797cdc2aef": {"orgs":["cp-kawasaki"],"reason":"В сообщении компании прямо указана действующая исследовательская площадка KAWASAKI Base."}
+  }
+}
