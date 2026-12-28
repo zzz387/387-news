@@ -16954,6 +16954,30 @@
       "width": 480,
       "height": 312,
       "added_at": "2026-12-27T11:17:43.152893+00:00"
+    },
+    "af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:172587",
+      "title": "The Temple of Edfu: The Door of the Pylon",
+      "artist": "John Frederick Lewis (British, 1805–1876)",
+      "year": "1850",
+      "source_url": "https://clevelandart.org/art/2015.73",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "The Temple of Edfu: The Door of the Pylon Watercolor (wash and point of brush work) and gouache and graphite This notable recent acquisition is the work of John Frederick Lewis, who moved to Cairo in 1841 and stayed for almost a decade. He made this drawing on an expedition up the Nile that he took with his wife in 1849–50, around the same time that the first photographers arrived in Egypt. At that time,the temple complex at Edfu was buried to a depth of almost 40 feet. Lewis’s watercolor carefully renders the ruins and records the hieroglyphic inscription,but transcends archaeological description to evoke the thrill of exploration and discovery.Photographers,influenced by painters such as David Roberts and Lewis, often chose similar viewpoints and framing for their depictions. ['England, 19th century'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-28/watercolor",
+      "id": "af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a",
+      "path": "assets/art/watercolor/af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a.webp",
+      "sha256": "c7379bd8d6de192568968be108fb78afa4a919be7e65f86b4003bbcfbad430f0",
+      "original_sha256": "6e01b0da89ec6336e095d3ec29d582ac93c980ad6bb92ab2dc4fcebdfb6e3a76",
+      "visual_hash": "8164196186670971197",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 398,
+      "added_at": "2026-12-28T11:39:57.805829+00:00"
     }
   },
   "sets": {
@@ -74814,6 +74838,163 @@
           "api.artic.edu"
         ]
       }
+    },
+    "d1304ba8cf4f8e4088249de127f9a0f97a424e74123da7a39e8e0354f2050f81": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-28T11:39:31.739506+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 61,
+        "smk/abstract": 39,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-28T17:39:24.860476+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 61,
+          "smk/abstract": 39,
+          "aic": 17
+        },
+        "retry_after": "2026-12-28T17:39:24.860476+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "6c0b0ab8e91a8e52fceb98458eae17c5c9fbfac782938f949f49fe4943f5bce4": {
+      "genre": "Линогравюра",
+      "at": "2026-12-28T11:39:37.887680+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 59,
+        "smk/linocut": 39
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-28T17:39:24.860476+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 59,
+          "smk/linocut": 39
+        },
+        "retry_after": "2026-12-28T17:39:24.860476+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "316b6e19fbd96572ddef27fffc770435f8c0442280076fb6d576a692041fdde3": {
+      "genre": "Натурализм",
+      "at": "2026-12-28T11:39:44.081269+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 41,
+        "aic": 17,
+        "cleveland": 59
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-28T17:39:24.860476+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 41,
+          "aic": 17,
+          "cleveland": 59
+        },
+        "retry_after": "2026-12-28T17:39:24.860476+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "6d02412d2c651967fc81a6ec963081badb8fa1b502653bdf14d2c7c3782eb8b4": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-28T11:39:50.193434+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 35,
+        "cleveland": 53
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-28T17:39:24.860476+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 35,
+          "cleveland": 53
+        },
+        "retry_after": "2026-12-28T17:39:24.860476+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "d29f379df9d850645c073f1bb20a4d0b36aa5c58bbea4bbce1b9b03f4841cb08": {
+      "genre": "Акварель",
+      "at": "2026-12-28T11:40:04.793062+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:120831",
+        "cma:121287",
+        "cma:123418",
+        "cma:124006",
+        "cma:128655",
+        "cma:128815",
+        "cma:137309",
+        "cma:146194",
+        "cma:154395",
+        "cma:169567",
+        "cma:172587"
+      ],
+      "added": [
+        "af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-28T12:09:24.860476+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2026-12-28T12:09:24.860476+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -76380,6 +76561,10 @@
     "2026-12-27/watercolor": {
       "artwork_id": "8000dfa6138720aca74cb215d353bb2d5e8ee8504961de5d8a328e20b8f864de",
       "completed_at": "2026-12-27T11:17:43.152893+00:00"
+    },
+    "2026-12-28/watercolor": {
+      "artwork_id": "af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a",
+      "completed_at": "2026-12-28T11:39:57.805829+00:00"
     }
   }
 }
