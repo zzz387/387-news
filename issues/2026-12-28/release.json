@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-28",
+  "number": 65,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "d3c5da5e6828234eb0147d776fb258ea80291df9f979c090813722e78c33115b",
+      "markdown": "730ba6882dfb4a7f0232baec9dc781c4e9feed5585b4666d79ab7507fb827016"
+    },
+    "feature-02": {
+      "html": "d2b8005734dad2bbedfd3df6aa520af207774d9c0f39397412f682d824be62a9",
+      "markdown": "b3d02ee2797c382e6e8a5f8b07ee1ed6268570e300ba61b8f351652ae1cbcc5b"
+    },
+    "feature-03": {
+      "html": "c1d83430775aee69146a6b417e91d6b482b2e8f269fcb7ec237bc2328e73c7d3",
+      "markdown": "5467fd79cc5d7387d8b8b3f8e60544644f95147d80f40c911c3f776ae42f6c9e"
+    },
+    "feature-04": {
+      "html": "1539a47ae9c5e7dfeffa5a77abe1b0bac3b6c406ce244b71d9d8e8680512463b",
+      "markdown": "d7ed2aeae0cbec09f0910a5402654bd1c7609dc4128c0c39edb8eb482101c06d"
+    },
+    "feature-05": {
+      "html": "046c43142006bf4b126628644f9f70e8f1c79d6aa8411b506e3de49c50081514",
+      "markdown": "9289b1b71879f240c16e4179d854a98426e4c61744d770ab65bbc92e8f1fbb9e"
+    },
+    "feature-06": {
+      "html": "3d2c96383a8ae211bb4c247dd21ac60dd9f9fac43112b4db8fac37da7e86f8ea",
+      "markdown": "5fabcb1e8cf96138a2a5b5e6c46e349270697a391c8f888d44349920c7ee2ba1"
+    },
+    "feature-07": {
+      "html": "b93f4dffd6e59956c10a446fd81b379c62fd3008929191c1c1e51afc73377269",
+      "markdown": "af5aff643e308b066dd797daf60dba5c7d0e977a0b49706e1eab4ed74141032d"
+    },
+    "feature-08": {
+      "html": "87c52dca447ec3760a5e7ff70c82199c6e6533eaecc7c6ecd07e6cef4fa80f90",
+      "markdown": "d2126992011c3c22d434c22c7e83b54f4d29967630d2fff6dffd6ff8fb36e1d9"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-28T06:00:21.044751+03:00",
+  "release_not_before": "2026-12-28T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 9,
+    "released_at": "2026-12-28T06:00:00.000171+03:00",
+    "release_not_before": "2026-12-28T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 1,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 5,
+    "light_notes": 9,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "9bd57b9742fe1d785b284443424aac4f6c59a9d43c53d0bb73341d1703ac0a42",
+        "date": "2026-12-28",
+        "article_id": "e3000ac037331ef3a6335856e44da77deb0d961c20750fa73f1705b7d97f3e74",
+        "text_hash": "8d9f69611497d34f396b2ca6d2ed8a513dfcc4a55d1bf43921e9e3b826b27b23",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "34cd9eae9f9c1e850d5e133a598bb13d96d072dc880acca7edb6ea40ffb08265",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "11bcde6509d9b66f6da888e8daa6412923902ed0cfb4aa22f3cd879cf0cf780b",
+        "date": "2026-12-28",
+        "article_id": "9c8c9cc02a0a8dd1cc1eee5b09152f947f9c0a198f735df1e8a58cc3577aead2",
+        "text_hash": "0b073d98debd762a0f16523192e5af7d3203d78c8782ee924b0a5b1a30e2b64d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "943f4058ee56697cb0acfa63b9ed7d98f07daa7453723dcd1c5cbed5cd0a7599",
+        "genre": "Конструктивизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "5059a5f852f7747feb238dccb5058d5a5a568f56c9f79dd41264c0471a43a99c",
+        "date": "2026-12-28",
+        "article_id": "e0dc392f9966d1698f89370d5517b18172de8942d4c1fe02925f288b23728543",
+        "text_hash": "1ddaf44648602f1da0b3e2433609f341e0f75f4ac4b26b5d4166485a1bde2458",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "49836b2068cd7594b11d34c377d112afaba05134349584268d9966cbfcb68e17",
+        "genre": "Романтизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "34399eae26f3a91f8cac9e179b041dff8be0a6fc108f279ad9b435b4fe67a8f7",
+        "date": "2026-12-28",
+        "article_id": "bbdd89f3d0417de23b8787c369f54b96a1d13b164c3f6427172985599b73af9c",
+        "text_hash": "98c13994b1d29b19dec382e051c42ae1e5206c223495ecca858fb86688e6d04c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d4501cfca5a0e4bf7dc994b3bf522533bdc1d6abd6ff41516ace5a858eaa2593",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "6e087f0e86cdb4c81ea4a25b15cd6b084a2ab0a6794fce84564858e0370035ed",
+        "date": "2026-12-28",
+        "article_id": "51ed9891fa057dbc15eacf034826da89a42cea66c5a85f9b29346100f9e725dc",
+        "text_hash": "8efee53e299b9b49bfe9ae5b3af2f0a3556497530ba5497f64d76fa41c32112c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "45392d2d0006c30fe21153708f53e1ebafead6426d8fa7390726d8cbb96134bc",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "5ccdd529aed5acf33cc389c111dfb8ff4188d6d55676c0c6d08b8eba1673c821",
+        "date": "2026-12-28",
+        "article_id": "c76f130629117b2d9e28c168af501afde3f253b7a8b19bc376761719c333bcbd",
+        "text_hash": "c094ca5181a579bd8fba16d48d6c6faceb6318ff8be32d8d54f721ae7d896045",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "99022bbf5adaeccb49e233bf29f13b1666a0195585396c74ec7ff45551ac21b5",
+        "genre": "Конструктивизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "2ab6e8424b8a96d45134d92db266d48e068d80ae5c5b2e9be49d602907583f76",
+        "date": "2026-12-28",
+        "article_id": "421b8e89597565f58295c3510d18c86f2e478099d03eb719cdeb21b4a9d0e7c1",
+        "text_hash": "eee27087f3e8b6ca3ce7ac26d9a70c50723a77489816e1c9eab59a0f3bfa7dd4",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d32f0cbdf152e79079a4e1f853ff922010a21371acdaa9e0db35e37036d8326c",
+        "genre": "Романтизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "14ab3eae6c49590e6e5f4ab8272a031c04f4a4a4730b4f3b7f554f71467754fa",
+        "date": "2026-12-28",
+        "article_id": "5caca743f8dc4721dd589a9efbbb9d34954089e21784c984afd1841df5ebcb15",
+        "text_hash": "719a108bb52075d91647df4a43381e7949d4073b32b8e74922304bb28bb407ce",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c03531e557bb12945c4662894d569d0b7c618cd273b36d38f5b23e8e24534e09",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Увеличение пожарного риска в Испании",
+      "text": "Согласно исследованию World Weather Attribution, из-за последствий изменения климата вероятность возникновения катастрофических лесных пожаров в центральной Испании стала в 20 раз выше, чем в доиндустриальный период.",
+      "source": {
+        "url": "https://news.mongabay.com/short-article/2026/07/climate-change-boosted-spain-wildfire-risk-20-fold-research-shows/",
+        "title": "Climate change boosted Spain wildfire risk 20-fold, research shows",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-07-31T05:33:22+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Способность сов поворачивать голову",
+      "text": "Совы обладают уникальной анатомией, позволяющей им поворачивать голову примерно на 270 градусов.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/funny-owls-gallery",
+        "title": "10 funniest owl photos we've seen this year",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-25T13:47:16+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Микротрекеры для насекомых",
+      "text": "Исследователи начали использовать миниатюрные передатчики весом меньше зерна риса для отслеживания перемещений насекомых. Технология позволяет изучать миграции бабочек и поведение шмелей в естественной среде обитания.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/",
+        "title": "Tiny trackers are unlocking the lives of insects",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-25T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "История находок лайма в Израиле",
+      "text": "Первые упоминания цитрусовых в регионе восходят к V-IV векам до нашей эры, когда в садах Персии использовались цитроны. Позже, в период между I веком до нашей эры и I веком нашей эры, лимоны стали использоваться римлянами как символ статуса.",
+      "source": {
+        "url": "https://nautil.us/750-year-old-key-lime-found-in-ancient-cave-1287874/",
+        "title": "750-Year-Old Key Lime Found in Ancient Cave",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-26T13:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Завершение кинопроката в Мехико",
+      "text": "25 апреля 2019 года состоялся визит в кинотеатр Cinemex, расположенный в торговом центре Antara в Мехико.",
+      "source": {
+        "url": "https://firstthings.com/special-christmas-ama-with-r-r-reno/",
+        "title": "Special Christmas AMA with R. R. Reno",
+        "publisher": "First Things",
+        "language": "en",
+        "published": "2026-12-25T10:00:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Восходящая звезда шведского дизайна",
+      "text": "Дизайнер Петра Фагерстрём, работающая в Лондоне, стала одной из ключевых фигур в обзоре Next Generation журнала Wallpaper*. Она известна своей сложной техникой плиссировки, с помощью которой визуализирует концепцию цифрового «глюка» в одежде.",
+      "source": {
+        "url": "https://www.wallpaper.com/fashion-beauty/petra-fagerstrom-rising-style-stars-2027",
+        "title": "Wallpaper’s rising style stars of 2027: Petra Fagerström combines rare technical know-how with a whiff of Scandi darkness",
+        "publisher": "Wallpaper*",
+        "language": "en",
+        "published": "2026-12-27T08:00:00Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Зимний оползень в Перу",
+      "text": "В регионе Пуно из-за интенсивных осадков 22 декабря 2026 года сошел крупный оползень, который обрушился на Interoceanic Highway и затронул два автобуса.",
+      "source": {
+        "url": "https://eos.org/thelandslideblog/san-gaban-1",
+        "title": "The 22 December 2026 landslide at San Gabán, Puno, Peru",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-23T15:35:46+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Рост температур в Мекке",
+      "text": "Анализ показал, что средние температуры мая в Мекке за годы климатических изменений выросли на 3,5 градуса Цельсия по сравнению с доиндустриальным периодом. Это создает дополнительные риски для паломников во время хаджа.",
+      "source": {
+        "url": "https://news.mongabay.com/short-article/2026/06/intense-heat-during-meccas-spring-threatens-millions-of-hajj-pilgrims/",
+        "title": "Intense heat during Mecca&#8217;s spring threatens millions of Hajj pilgrims",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-06-01T03:02:18+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Землетрясение в Вальдивии",
+      "text": "В 1960 году в районе Вальдивии в Чили произошло крупнейшее из когда-либо документально зарегистрированных землетрясений. Его магнитуда составила 9,5.",
+      "source": {
+        "url": "https://eos.org/articles/slow-earthquakes-are-reshaping-how-we-pinpoint-where-the-big-ones-will-happen",
+        "title": "Slow Earthquakes Are Reshaping How We Pinpoint Where “The Big Ones” Will Happen - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-23T14:12:23+00:00"
+      }
+    }
+  ],
+  "light_count": 9,
+  "homepage_hash": "46a3d4c0c69077b877aaee66bf1d0399a75e477fd8a109320fc299caba5c5830",
+  "overview_hash": "1a6e03ad79398c598650908eb91a1282f7fed8d0889eb19d18715e7f0955d9d5",
+  "markdown_hash": "764e819eb32a04b408ef73d1eaddae3a5971218e85391631981d11b317cb8eb6"
+}
