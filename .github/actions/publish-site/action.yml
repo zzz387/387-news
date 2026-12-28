@@ -47,6 +47,22 @@ runs:
         echo "state_sha=$LENR_SHA" >> "$GITHUB_OUTPUT"
         echo "code_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
         echo DEPLOY_PENDING
+    - name: Stage the latest successful public report
+      shell: bash
+      run: |
+        source scripts/lenr/git-retry.sh
+        report="$RUNNER_TEMP/status-public.json"
+        if git_retry git -c http.version=HTTP/1.1 fetch --no-tags --depth=1 origin refs/heads/status-data; then
+          git show FETCH_HEAD:report.json > "$report"
+        fi
+        if [[ ! -s "$report" ]]; then
+          curl --fail --silent --show-error --retry 2 --max-time 25 \
+            https://387.su/status/report.json -o "$report" || rm -f "$report"
+        fi
+        if ! python -m scripts.project_status render --report "$report"; then
+          echo '::warning::Project status data is temporarily unavailable'
+          python -m scripts.project_status render
+        fi
     - name: Package only final public site files
       shell: bash
       run: python -m scripts.site_checks --package '${{ runner.temp }}/public-site'

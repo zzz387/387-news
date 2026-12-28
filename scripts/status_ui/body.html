@@ -1,0 +1,91 @@
+<main class="wrap status-page">
+  <header class="status-heading">
+    <h1>Статус</h1>
+    <p id="status-updated" aria-live="polite">Загрузка отчёта…</p>
+  </header>
+  <div class="status-controls">
+    <div id="status-sections" class="status-buttons" role="group" aria-label="Раздел отчёта">
+      <button type="button" value="all" aria-pressed="true">Весь проект</button>
+      <button type="button" value="lenr" aria-pressed="false">LENR</button>
+      <button type="button" value="press" aria-pressed="false">Газета</button>
+    </div>
+    <div id="status-periods" class="status-buttons" role="group" aria-label="Период отчёта">
+      <button type="button" value="7" aria-pressed="true">7 дней</button>
+      <button type="button" value="30" aria-pressed="false">30 дней</button>
+      <button type="button" value="90" aria-pressed="false">90 дней</button>
+      <button type="button" value="365" aria-pressed="false">Год</button>
+      <button type="button" value="all" aria-pressed="false">Всё время</button>
+      <button type="button" value="custom" aria-pressed="false">Произвольный период</button>
+    </div>
+    <form id="status-custom" hidden>
+      <label>Начало <input type="date" name="from" required></label>
+      <label>Окончание <input type="date" name="through" required></label>
+      <button type="submit">Применить</button>
+    </form>
+    <p id="status-range" aria-live="polite"></p>
+  </div>
+  <noscript><p>Для интерактивного отчёта нужен JavaScript. <a href="/status/report.json">Данные отчёта</a></p></noscript>
+  <div id="status-content" hidden>
+    <section id="status-lenr" class="status-section">
+      <h2>Мониторинг LENR</h2>
+      <div id="lenr-kpis" class="status-kpis"></div>
+      <div class="status-grid">
+        <section class="status-panel"><h3>Динамика пополнения ленты</h3><div id="lenr-growth"></div></section>
+        <section class="status-panel"><h3>Охват мониторинга</h3><div id="lenr-coverage"></div></section>
+        <section class="status-panel"><h3>Тематика публикаций LENR</h3><div id="lenr-topics"></div></section>
+        <section class="status-panel"><h3>Научная сводка</h3><div id="lenr-summary"></div></section>
+      </div>
+      <section class="status-panel status-wide"><h3>Наиболее продуктивные источники</h3><div id="lenr-sources"></div></section>
+      <section class="status-panel status-wide" id="status-geography">
+        <h3>География исследований LENR</h3>
+        <p id="geo-total"></p>
+        <div class="status-map-layout">
+          <div class="status-map-frame">
+            <canvas id="status-map" aria-label="Карта стран исследования"></canvas>
+            <div class="status-map-controls">
+              <button type="button" value="in" aria-label="Приблизить карту">+</button>
+              <button type="button" value="out" aria-label="Отдалить карту">−</button>
+              <button type="button" value="reset" aria-label="Сбросить положение карты">⌂</button>
+            </div>
+          </div>
+          <div>
+            <label for="geo-choice">Страна или организация</label>
+            <select id="geo-choice"></select>
+            <div id="geo-details" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="geo-ranking"></div>
+        <small>Границы и координаты карты · Natural Earth, исходные данные в общественном достоянии. Маркеры размещены в городах исследовательских площадок.</small>
+      </section>
+      <div class="status-grid">
+        <section class="status-panel"><h3>Редакционная очередь</h3><div id="lenr-queue"></div></section>
+        <section class="status-panel"><h3>Динамика очереди</h3><div id="lenr-queue-history"></div></section>
+      </div>
+      <section class="status-panel status-wide"><h3>Исторический архив</h3><div id="lenr-archive"></div></section>
+      <a class="status-link" href="/lenr/">Перейти к ленте LENR →</a>
+    </section>
+    <section id="status-press" class="status-section">
+      <h2>Газета 387 News</h2>
+      <div id="press-kpis" class="status-kpis"></div>
+      <div class="status-grid">
+        <section class="status-panel"><h3>Динамика публикаций газеты</h3><div id="press-growth"></div></section>
+        <section class="status-panel"><h3>Тематика газеты</h3><div id="press-topics"></div></section>
+        <section class="status-panel"><h3>Редакционная сводка</h3><div id="press-summary"></div></section>
+        <section class="status-panel"><h3>Основные источники газеты</h3><div id="press-sources"></div></section>
+      </div>
+      <a class="status-link" href="/">Читать газету →</a>
+    </section>
+    <section id="status-project" class="status-section">
+      <h2>Состояние проекта</h2>
+      <ul id="project-health"></ul>
+    </section>
+  </div>
+  <details class="status-method">
+    <summary>О данных и методике</summary>
+    <p>Плановое обновление выполняется в 07:00 МСК. Время над отчётом указывает на успешное формирование данных. Выбор периода по умолчанию охватывает семь завершённых московских дней.</p>
+    <p>Тематические, географические и редакционные итоги учитывают материалы LENR по оригинальной дате выхода. Пополнение отсчитывается от первого появления карточки в последовательных снимках базы. Для записей исходного снимка дата добавления неизвестна. Переносы из исторического архива образуют отдельную серию. Даты с точностью только до месяца или года остаются в общем архиве.</p>
+    <p>Активный источник имеет подтверждённый действующий маршрут. График активных каналов учитывает уникальные подтверждённые адреса активных источников. Карточка каналов показывает полный реестр маршрутных записей. Пропуски в истории очереди и источников означают отсутствие снимка.</p>
+    <p>На кольцевой диаграмме каждому материалу соответствует одна рубрика. География основана на подтверждённых местах исследований и аффилиациях. Международная работа учитывается в каждой известной стране, поэтому доли стран могут в сумме превышать 100%. Доля страны рассчитывается от числа материалов с установленной географией.</p>
+    <p>Статьи газеты берутся из публичных выпусков. При наличии подтверждённого времени выкладки используется его московская дата, в остальных случаях используется дата номера. Для оценки своевременности берутся выпуски с подтверждённым временем в окне 06:00–06:15 МСК. Каждая явная ссылка на оригинал учитывается один раз на статью. Проценты по источникам рассчитаны от числа таких ссылок.</p>
+  </details>
+</main>
