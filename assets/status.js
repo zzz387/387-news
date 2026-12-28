@@ -353,7 +353,10 @@ async function start() {
   const first=allDates[0]||project.through;
   const intervals=by('status-periods'),sections=by('status-sections'),form=by('status-custom');
   form.elements.from.min=first;
-  form.elements.through.max=project.through;
+  const reportDay=shift(project.through,1);
+  form.elements.from.max=reportDay;
+  form.elements.through.min=first;
+  form.elements.through.max=reportDay;
   form.elements.from.value=shift(project.through,-6);
   form.elements.through.value=project.through;
   let section='all',period='7',range=[shift(project.through,-6),project.through],map;
@@ -368,7 +371,7 @@ async function start() {
       const current=project.current,active=project.history[to],previous=project.history[previousTo];
       const added=project.lenr.filter(r=>inside(r.added,from,to));
       const prevAdded=project.lenr.filter(r=>inside(r.added,previousFrom,previousTo));
-      const lenr=project.lenr.filter(r=>inside(r.date,from,to));
+      const lenr=project.lenr.filter(r=>inside(r.date,from,to)||(period==='all'&&!r.date));
       const recorded=from>project.coverage_start;
       const historical=added.filter(r=>r.historical).length;
       const originalPeriod=lenr.filter(r=>!r.historical).length;
@@ -380,7 +383,7 @@ async function start() {
         ['Каналы в реестре',n(current.channels),basis],
         ['Добавлено за период',periodAdded,recorded&&previousFrom>project.coverage_start?difference(added.length,prevAdded.length):'Сохранившиеся даты добавления'],
       ]);
-      const detail=el('p',n(lenr.length)+' датированных публикаций за период · '+n(originalPeriod)+' вне исторического наполнения · '+n(historical)+' архивных добавлений с известной датой.','status-caption');
+      const detail=el('p',n(lenr.length)+' публикаций за период · '+n(originalPeriod)+' вне исторического наполнения · '+n(historical)+' архивных добавлений с известной датой.','status-caption');
       by('lenr-kpis').after(detail);
       detail.id='status-lenr-period-note';
       const prior=detail.nextElementSibling;
@@ -467,7 +470,7 @@ async function start() {
     if(!button) return;
     select(intervals,button);period=button.value;form.hidden=period!=='custom';
     if(period==='custom') {form.elements.from.focus();return;}
-    range=[period==='all'?first:shift(project.through,1-Number(period)),project.through];
+    range=[period==='all'?first:shift(project.through,1-Number(period)),period==='all'?reportDay:project.through];
     refresh();
   });
   form.addEventListener('submit',event=>{
