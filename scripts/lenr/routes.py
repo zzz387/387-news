@@ -277,7 +277,7 @@ def repository_version(body, endpoint, doi):
                 abstract_sha256=sha256(monitor.normal(parse.plain(abstract)).encode()).hexdigest())
 
 
-def metadata_evidence(record, client, today, *, ocr=False):
+def metadata_evidence(record, client, today, *, ocr=False, minimal=False):
     loc = record.get('url')
     doi = record.get('doi')
     providers = []
@@ -307,13 +307,27 @@ def metadata_evidence(record, client, today, *, ocr=False):
                                 editorial_excerpt=excerpt[:1600])
                 continue
             rows, _, _ = parse.parse(body,end,mime)
+            if minimal and endpoint==loc and sources.host(endpoint)==sources.host(end) and 'html' in mime:
+                doc=parse.Document()
+                doc.feed(parse.decode(body,mime))
+                title=doc.meta.get('citation_title') or doc.meta.get('og:title') or doc.meta.get('dc.title')
+                if title and not rows and urlsplit(end).path not in ('','/'):
+                    rows=[parse.record(title,end,None,doc.meta.get('og:description',''))]
         except (network.FetchError,OSError,ValueError,TypeError,AttributeError,KeyError,parse.XML.ParseError,network.http.client.HTTPException):
             continue
         for item in rows:
             same_doi = doi and (item.get('doi') or '').lower()==doi.lower()
-            same_title = monitor.normal(item['title']) == monitor.normal(record['title'])
+            same_title = monitor.normal(item['title']) == monitor.normal(record.get('original_title') or record['title'])
             match = same_title and (same_doi if evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else
                                     (same_doi or not (doi and item.get('doi'))))
+            if minimal and match and sources.safe_url(item.get('url')):
+                if not same_doi and (endpoint!=loc or sources.host(loc)!=sources.host(item['url'])):
+                    continue
+                return dict(teaser_evidence_type='CATALOGUE_RECORD',teaser_evidence_url=sources.safe_url(endpoint),
+                            original_title=item['title'], publication_date=item.get('date'),
+                            canonical_url=loc if not same_doi else item['url'],
+                            identity_doi=doi.casefold() if same_doi else None,
+                            last_verified=today,status='IDENTITY_READY',editorial_excerpt=item['description'][:1600])
             if candidate(item,today) and match and len(item.get('description',''))>=100:
                 version = repository_version(body,endpoint,doi) if same_doi and evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else {}
                 return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),

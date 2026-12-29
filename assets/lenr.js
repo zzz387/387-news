@@ -100,7 +100,7 @@
     group.append(box);
     document.querySelector('#facets').append(group);
   }
-  for (const key of ['q','from','to']) form.elements[key].value=params.get(key)||'';
+  for (const key of ['q','from','to','added_from','added_to','sort']) form.elements[key].value=params.get(key)||'';
   const toggle=document.querySelector('#toggle');
   const panel=document.querySelector('#advanced');
   function open(show) {
@@ -128,7 +128,7 @@
   }
   function card(row) {
     const item=node('article');
-    const date=node('time',row.date.slice(0,10));
+    const date=node('time',(row.date_kind==='discovery'?'Обнаружено ':'')+row.date.slice(0,10));
     date.dateTime=row.date;
     item.append(date,node('p',[row.source,row.country,row.type,row.scientific_status,...(row.tags || [])].filter(Boolean).join(' · ')));
     item.append(node('h2',row.title_ru || row.title));
@@ -186,9 +186,14 @@
     if (params.get('view')) current.set('view',params.get('view'));
     history.replaceState(null,'',location.pathname+(current.size?'?'+current:''));
     const from=current.get('from'), to=current.get('to');
+    const addedFrom=current.get('added_from'), addedTo=current.get('added_to');
+    const added=row=>(row.listed_at||row.listing_ready_at||'');
+    const published=row=>row.date_kind!=='discovery';
     const query=(current.get('q')||'').trim().toLocaleLowerCase();
     const view=viewTags[current.get('view')];
-    let rows=base.filter(r=>(!from||r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||r.date.slice(0,10)<=to)
+    let rows=base.filter(r=>(!from||published(r)&&r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||published(r)&&r.date.slice(0,10)<=to)
+      && (!addedFrom||added(r).slice(0,10)>=addedFrom) && (!addedTo||added(r)&&added(r).slice(0,10)<=addedTo)
+      && (current.get('sort')!=='added'||added(r))
       && (!current.has('source_id') || r.source_id===current.get('source_id'))
       && (!view||values(r,'tags').some(t=>view.includes(t)))
       && Object.keys(facets).every(k=>!current.has(k)||(k==='tags' ?
@@ -201,7 +206,9 @@
         ...values(r,'researchers'),...values(r,'tags')].join(' ').toLocaleLowerCase().includes(query));
     }
     if (token!==generation) return;
-    matches=rows.sort((a,b)=>(grants?section(a)-section(b):0)||b.timestamp-a.timestamp||a.id.localeCompare(b.id));
+    matches=rows.sort((a,b)=>(grants?section(a)-section(b):0)||
+      (current.get('sort')==='added'?added(b).localeCompare(added(a)):Number(published(b))-Number(published(a)))||
+      b.timestamp-a.timestamp||a.id.localeCompare(b.id));
     count.textContent='Найдено публикаций · '+matches.length;
 
     cursor=0;

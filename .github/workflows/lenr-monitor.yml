@@ -131,6 +131,12 @@ jobs:
         env:
           SOURCE_ID: ${{ inputs.source }}
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
+      - name: Search independent public indexes
+        if: inputs.enrichment_only != true && inputs.archive_only != true && inputs.publish_only != true && inputs.verify_only != true && inputs.source == '' && inputs.source_recovery != true && (github.event_name == 'push' || github.event_name == 'schedule' && github.event.schedule == '31 7,9,11,13,15,17,19 * * *' || inputs.collection_recovery)
+        run: python -m scripts.lenr.radar_search "$RUNNER_TEMP/lenr-state/state.json" --seconds 65
+      - name: Publish identity-checked links ahead of enrichment
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' && inputs.verify_only != true && inputs.publish_only != true }}
+        run: python -m scripts.lenr.radar "$RUNNER_TEMP/lenr-state/state.json" --seconds 60 --observe-live
       - name: Import finalized copy from the protected Gemini slot
         if: inputs.verify_only != true && inputs.publish_only != true && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true'
         env:
@@ -161,7 +167,7 @@ jobs:
           args=()
           if [[ "$ENRICHMENT_ONLY" == true ]]; then
             args+=(--bulk)
-          elif [[ "$EVENT" == schedule && "$CRON" != '13 6,8,10,12,16,18,20 * * *' ]]; then
+          elif [[ "$EVENT" == schedule && "$CRON" == '11 0,2,4,22 * * *' ]]; then
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"

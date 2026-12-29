@@ -200,7 +200,8 @@ def aggregate(root, state, ledger, now):
         organizations = [key for key in link.get('orgs',[]) if key in orgs]
         lenr.append(dict(id=uid, title=clean(row.get('title_ru') or row.get('title'),230),
                          summary=clean(row.get('teaser_ru') or row.get('description'),200),
-                         date=exact_day(row.get('date')), added=ledger['first_seen'].get(uid),
+                         date=exact_day(row.get('published_at') or row.get('date')) if row.get('date_kind')!='discovery' else None,
+                         added=ledger['first_seen'].get(uid),
                          url=url, source=sid, topic=topic(row),
                          tags=[clean(tag,90) for tag in row.get('tags',[])[:12]],
                          historical=row.get('historical') is True or row.get('origin')=='RETROSPECTIVE',
@@ -208,6 +209,8 @@ def aggregate(root, state, ledger, now):
                          processed=exact_day(row.get('editorial_processed_at')), organizations=organizations))
     press = published_press(root, ledger.get('publications',{}))
     current = snapshot(state)
+    from scripts.lenr.radar import metrics as radar_metrics
+    current['radar'] = radar_metrics(state)
     latest_cycle = state.get('cycles',[])[-1] if state.get('cycles') else {}
     jobs = state.get('backfill',{}).get('jobs',{})
     batches = state.get('source_recovery',{}).get('v2',{}).get('batches',{}).values()
