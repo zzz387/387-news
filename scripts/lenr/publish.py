@@ -41,7 +41,9 @@ FILTERS = '''<form id="filters">
 <div class="lenr-query"><input name="q" type="search" aria-label="Поиск по публикациям" placeholder="Поиск по публикациям">
 <button type="button" aria-controls="advanced" aria-expanded="false" id="toggle">Фильтры ▾</button></div>
 <div id="advanced" hidden><div id="facets">
-<label>С даты <input name="from" type="date"></label><label>По дату <input name="to" type="date"></label>
+<label>Дата публикации с <input name="from" type="date"></label><label>По дату <input name="to" type="date"></label>
+<label>Размещено с <input name="added_from" type="date"></label><label>По дату <input name="added_to" type="date"></label>
+<label>Порядок <select name="sort"><option value="">По дате публикации</option><option value="added">По дате размещения</option></select></label>
 </div><button type="submit">Применить</button> <button type="reset">Сбросить</button>
 <button type="button" id="close">Закрыть</button></div></form>'''
 RESULTS = '''<p id="result-count" aria-live="polite"></p><p id="missing" role="status"></p><div id="results"></div>
@@ -393,6 +395,21 @@ def render(root, state):
     body += '<h2>Проверки источников и новые кандидаты</h2>'
     body += table(['Период','Проверено источников','Успешно','Уникальные кандидаты','Попытки','Ошибки'],
                   funnel(state,date.fromisoformat(today)))
+    from .radar import metrics
+    radar_metrics=metrics(state)
+    body += '<h2>Оперативное размещение LENR</h2>'
+    body += table(['Показатель','Материалы'],[
+        ('Размещено по минимальным требованиям',radar_metrics['listings']),
+        ('Размещено и ожидает обогащения',radar_metrics['enriching'])])
+    body += table(['Интервал','Измерено','В пределах цели','Медиана, ч','P90, ч','P95, ч','Максимум, ч'],[
+        (label,row['samples'],row['within'],row.get('median'),row.get('p90'),row.get('p95'),row.get('maximum'))
+        for label,row in (('Публикация → обнаружение (24 ч)',radar_metrics['discovered']),
+                          ('Обнаружение → подготовка карточки (1 ч)',radar_metrics['prepared']),
+                          ('Обнаружение → подтверждение в ленте (1 ч)',radar_metrics['visible']))])
+    search=state.get('radar',{}).get('search',{})
+    if search:
+        body += table(['Поисковый запрос','Результат','Последняя попытка','Индекс проверен по'],[
+            (name,row.get('result'),row.get('attempted_at'),row.get('through')) for name,row in sorted(search.items())])
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 

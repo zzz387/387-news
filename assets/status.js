@@ -403,6 +403,8 @@ async function start() {
       seriesChart(by('lenr-queue-history'),chart(['queue','ready','waiting']),[{label:'Вся очередь'},{label:'Готовы'},{label:'Ожидают подтверждения'}],'line');
       const queue=by('lenr-queue');
       figures(queue,[['В очереди',current.queue],['Готовы',current.ready],['Ожидают',current.waiting]]);
+      if(current.radar?.listings) queue.append(el('p','Быстро размещено · '+n(current.radar.listings)+
+        ' · из них ожидают обогащения '+n(current.radar.enriching),'status-caption'));
       const stack=el('div',null,'status-stack');
       [current.ready,current.waiting].forEach((value,i)=>{
         const part=el('span');

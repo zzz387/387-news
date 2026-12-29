@@ -74,13 +74,18 @@ def merge(state, entries, *, clean_queue=True, strong_identity=False):
         if result==previous:
             continue
         result['modified']=datetime.now(timezone.utc).isoformat()
+        if previous.get('listing_ready_at'):
+            result.update(enriched_at=result['modified'],updated_at=result['modified'],
+                          published_at=row['date'],date_kind='publication')
+            result['url']=previous['url']
+            result['alternatives']=sorted(set(result['alternatives']+[row['url']])-{previous['url']})
         state['items'][identifier]=result
         aliases.update({k:identifier for k in monitor.keys(result)})
         changes+=1
     # A primary DOI and the imported URL can differ from a pending catalogue URL.
     if clean_queue:
         for uid,record in list(state.get('metadata_queue',{}).items()):
-            if any(key in aliases for key in monitor.keys(record)):
+            if not record.get('radar_listed') and any(key in aliases for key in monitor.keys(record)):
                 del state['metadata_queue'][uid]
                 changes+=1
     return changes

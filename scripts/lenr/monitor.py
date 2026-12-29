@@ -228,6 +228,14 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
     if record['url']!=item['url']:
         record['alternatives'] = sorted(set(record.get('alternatives',())) | {item['url']})
     pending_aliases.update({key:uid for key in keys})
+    if item.get('discovery_endpoint') and item.get('last_verified') and item.get('title'):
+        identity = state.setdefault('radar',{}).setdefault('identity',{})
+        identity.setdefault(uid,dict(status='IDENTITY_READY',canonical_url=item['url'],
+                                     original_title=item.get('original_title') or item['title'],
+                                     publication_date=item.get('date'),last_verified=today,
+                                     teaser_evidence_type='CATALOGUE_RECORD',
+                                     teaser_evidence_url=item['discovery_endpoint'],
+                                     editorial_excerpt=item.get('description','')[:1600]))
     if (len(item.get('description',''))>=100 and item.get('teaser_evidence_url')
             and item.get('teaser_evidence_type')):
         proof = state.setdefault('metadata_evidence',{})

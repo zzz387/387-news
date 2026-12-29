@@ -50,7 +50,8 @@ def candidates(state, count):
     eligible = []
     for uid,row in sorted(queue.items()):
         selected = basis(state,uid)
-        if not selected or known.intersection(monitor.keys(row)) or withheld.intersection(enrichment.review_identity(row)):
+        if not selected or (not row.get('radar_listed') and (known.intersection(monitor.keys(row)) or
+                          withheld.intersection(enrichment.review_identity(row)))):
             continue
         level = monitor.relevance({**row,'description':selected['excerpt']},data,row.get('source'))
         if level not in ('A','B','C') or state.get('editorial_gemini_reviews',{}).get(uid)==fingerprint(selected):
@@ -193,7 +194,8 @@ def consume(state, bundle):
         if not selected or fingerprint(selected)!=approved.get('fingerprint'):
             continue
         row = queue[uid]
-        if known.intersection(monitor.keys(row)) or withheld.intersection(enrichment.review_identity(row)):
+        if not row.get('radar_listed') and (known.intersection(monitor.keys(row)) or
+                                           withheld.intersection(enrichment.review_identity(row))):
             continue
         # The artifact is public-safe editorial copy. Revalidate each entry before importing.
         response = {k:v for k,v in approved.items() if k in RULES}

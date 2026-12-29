@@ -130,6 +130,7 @@ def reconcile_queue(state, today):
         if len(titles)!=1 or not all(precise.startswith(stamp) for stamp in dates):
             continue
         preferred = max(uids,key=lambda uid:(
+            bool(queue[uid].get('radar_listed')),
             evidence_for(state,uid).get('status')=='EVIDENCE_READY',
             evidence_for(state,uid).get('publication_date')==queue[uid]['date'],
             len(queue[uid]['date'][:10])))
@@ -151,7 +152,7 @@ def queue_summary(state):
     known = {key for article in state.get('items',{}).values() for key in monitor.keys(article)}
     totals = Counter()
     for uid, item in state.get('metadata_queue',{}).items():
-        if known.intersection(monitor.keys(item)):
+        if not item.get('radar_listed') and known.intersection(monitor.keys(item)):
             totals['ALREADY_PUBLISHED'] += 1
         elif evidence_for(state,uid).get('status')=='EVIDENCE_READY':
             totals['EDITORIAL_REVIEW'] += 1
@@ -281,10 +282,10 @@ def automatic(state, *, limit=36):
             decisions_changed |= decision(state,uid,item,{},'E','TOPIC_OUTSIDE_EDITORIAL_SCOPE','EXCLUDED')
             exceptions[uid] = 'REVIEW_TOPIC'
             continue
-        if not item.get('editorial_review_from') and withheld.intersection(review_identity(item)):
+        if not (item.get('editorial_review_from') or item.get('radar_listed')) and withheld.intersection(review_identity(item)):
             exceptions[uid] = 'EDITORIAL_HOLD'
             continue
-        matches = {existing[key] for key in keys if key in existing}
+        matches = {existing[key] for key in keys if key in existing} - {item.get('radar_listed')}
         if matches:
             if len(matches)==1:
                 retained = next(iter(matches))
@@ -337,15 +338,16 @@ def automatic(state, *, limit=36):
         if not tags:
             tags = ['Научные публикации']
         if repository and repository_title(title) in repository_titles:
-            versions = repository_titles[repository_title(title)]
+            versions = [version for version in repository_titles[repository_title(title)] if version!=item.get('radar_listed')]
             retained = same_repository_version(state,proof,versions)
             if retained:
                 state.setdefault('editorial_duplicates',{})[uid] = dict(retained=retained,record=queue.pop(uid),
                                                                         reason='SAME_CONCEPT_AND_ABSTRACT')
                 duplicates_changed = True
-            else:
+            elif versions:
                 exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
-            continue
+            if versions:
+                continue
         phrases = {
             'A':'Материал посвящён исследованию эффектов и систем LENR.',
             'B':'В работе авторы рассматривают модель или механизм LENR.',
@@ -358,6 +360,10 @@ def automatic(state, *, limit=36):
         if subject:
             description += ' Предмет публикации — ' + subject + '.'
         terms = [label for pattern,label in REPOSITORY_TERMS if re.search(pattern,excerpt,re.I)][:3]
+        russian_excerpt=len(re.findall('[а-яё]',excerpt,re.I)) > len(re.findall('[a-z]',excerpt,re.I))
+        if item.get('radar_listed') and not (russian_excerpt or terms):
+            exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
+            continue
         if repository and evidence_type!='BIBLIOGRAPHIC_ABSTRACT' and len(terms)<2:
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
@@ -367,7 +373,7 @@ def automatic(state, *, limit=36):
             continue
         if terms:
             description += ' В авторской аннотации названы ' + ', '.join(terms) + '.'
-        if publisher and len(re.findall('[а-яё]',excerpt,re.I)) > len(re.findall('[a-z]',excerpt,re.I)):
+        if publisher and russian_excerpt:
             sentences = re.split(r'(?<=[.!?])\s+',excerpt.strip())
             selected = []
             for sentence in sentences:
@@ -400,7 +406,7 @@ def automatic(state, *, limit=36):
         except (ValueError,TypeError,KeyError,network.FetchError):
             exceptions[uid] = 'REVIEW_INVALID_RECORD'
             continue
-        published_id = sha256(monitor.keys(row)[0].encode()).hexdigest()[:24]
+        published_id = item.get('radar_listed') or sha256(monitor.keys(row)[0].encode()).hexdigest()[:24]
         existing.update({k:published_id for k in set(monitor.keys(item)+monitor.keys(row))
                          if k.startswith(('url:','doi:'))})
         decision(state,uid,row,proof,category,reason,'PUBLISHED')
