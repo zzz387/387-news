@@ -1,10 +1,15 @@
 name: 387 News — LENR collection
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      probe_news:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify-live:
-    if: github.ref == 'refs/heads/codex/lenr-fast-live'
+    if: github.ref == 'refs/heads/codex/lenr-fast-live' && !inputs.probe_news
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -22,3 +27,31 @@ jobs:
       - run: python scripts/lenr/live_routes.py
       - run: python scripts/lenr/live_status.py
       - run: python scripts/lenr/live_radar.py
+
+  probe-news:
+    if: github.ref == 'refs/heads/codex/lenr-fast-live' && inputs.probe_news
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the documented Hacker News Algolia API
+        run: |
+          python - <<'PYCODE'
+          import json, time
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          threshold=int(time.time()-72*3600)
+          base='https://hn.algolia.com'
+          with urlopen(Request(base+'/robots.txt',headers={'User-Agent':'387NewsLENR'}),timeout=10) as response:
+              from urllib.robotparser import RobotFileParser
+              rules=RobotFileParser()
+              rules.parse(response.read(100_000).decode().splitlines())
+          url=base+'/api/v1/search_by_date?'+urlencode({'query':'cold fusion','tags':'story',
+                                                       'numericFilters':'created_at_i>'+str(threshold),'hitsPerPage':10})
+          if not rules.can_fetch('387NewsLENR',url):
+              raise SystemExit('ROBOTS_DENIED')
+          with urlopen(Request(url,headers={'User-Agent':'387NewsLENR'}),timeout=12) as response:
+              data=json.load(response)
+          if not isinstance(data.get('hits'),list) or not isinstance(data.get('nbHits'),int):
+              raise SystemExit('INVALID_ENVELOPE')
+          print('VERIFIED_NEWS_API',data['nbHits'],len(data['hits']))
+          PYCODE
