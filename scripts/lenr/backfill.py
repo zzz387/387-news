@@ -480,6 +480,8 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None,rolling=
     reconcile(batch,ids)
     if touched:
         state['updated_at']=datetime.now(timezone.utc).isoformat()
+        if rolling and not group:
+            batch['last_pass_at']=state['updated_at']
     mon.atomic(path,state)
     print(json.dumps({'archive_requests':client.requests,'pages_attempted':touched,
                       'archive_items':sum(r.get('origin')=='RETROSPECTIVE' for r in state['items'].values()),

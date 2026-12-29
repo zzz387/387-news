@@ -2,7 +2,8 @@ from datetime import date, datetime, timezone
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts.lenr import backfill, coverage_report, monitor, network, parse
+from scripts.lenr import backfill, coverage_report, enrichment, monitor, network, parse, routes
+import json
 
 
 class ContinuousCoverageTests(TestCase):
@@ -53,3 +54,16 @@ class ContinuousCoverageTests(TestCase):
                                          now=datetime(2026,12,29,9,tzinfo=timezone.utc)),[])
         self.assertEqual(monitor.rotation([source],state,'2026-12-29',1,1,
                                          now=datetime(2026,12,29,11,tzinfo=timezone.utc)),[source])
+
+    def test_version_collapse_needs_shared_concept_and_same_complete_abstract(self):
+        endpoint='https://api.datacite.org/dois/10.5281%2Fzenodo.111'
+        body=json.dumps({'data':{'attributes':{'relatedIdentifiers':[
+            {'relationType':'IsVersionOf','relatedIdentifierType':'DOI','relatedIdentifier':'10.5281/zenodo.110'}]}}})
+        proof=routes.repository_version(body,endpoint,'10.5281/zenodo.111','A complete abstract')
+        retained={'status':'EVIDENCE_READY',**proof}
+        state={'metadata_evidence':{'x':retained}}
+        self.assertEqual(enrichment.same_repository_version(state,proof,['x']),'x')
+        self.assertIsNone(enrichment.same_repository_version(
+            state,{**proof,'concept_dois':['10.5281/zenodo.222']},['x']))
+        self.assertIsNone(enrichment.same_repository_version(
+            state,{**proof,'abstract_sha256':'different'},['x']))
