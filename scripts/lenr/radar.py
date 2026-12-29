@@ -13,8 +13,12 @@ from . import editorial_policy as policy, enrichment, monitor, network, parse, r
 
 VERSION = 'RADAR-1'
 GENERIC_TITLE = re.compile(r'^(?:lenr|cold fusion|news|home|archive|about|главная|новости)$',re.I)
-TECHNICAL_SUPPORT = re.compile(r'experiment|research|workshop|conference|review|critici|negative result|observation|reactor|'
-                               r'эксперимент|исследован|семинар|конференц|обзор|критик|реактор',re.I)
+TECHNICAL_SUPPORT = re.compile(
+    r'experiment|research|workshop|conference|review|re[- ]?examin|revisit|critici|negative result|observation|reactor|'
+    r'prototyp|nucleosynthes|nuclei|system design|industrial development|laborator|catalys|'
+    r'эксперимент|исследован|семинар|конференц|обзор|критик|реактор|разработк|прототип|'
+    r'開発拠点|研究開発|イノベーション|ラジオ放送',re.I)
+NON_NUCLEAR_PRODUCT = re.compile(r'\b(?:SLS powder binders?|ColdFusion server|CFML)\b',re.I)
 MULTILINGUAL = re.compile(r'fusão (?:nuclear )?fria|fusión (?:nuclear )?fría|'
                           r'reakcje jądrowe o niskiej energii|fusion nucléaire froide|'
                           r'凝聚态核反应|凝聚态核科学|低能核反应|低エネルギー核反応|'
@@ -26,6 +30,8 @@ ID_METHODS = {'API_ABSTRACT','FEED_DESCRIPTION','PUBLISHER_METADATA','BIBLIOGRAP
 def category(title, context):
     if policy.RESTRICTED.search(title) or policy.RESTRICTED.search(context):
         return None, 'EXCLUDED_RESTRICTED_TOPIC'
+    if NON_NUCLEAR_PRODUCT.search(title) and not policy.PRIMARY.search(context):
+        return None, 'TOPIC_CONTEXT_REQUIRED'
     result, reason = policy.classify(title,context)
     if result in {'A','B','C','D'}:
         return result, reason
