@@ -25,7 +25,7 @@ class Document(HTMLParser):
         if tag == 'script' and a.get('type') == 'application/ld+json':
             self.script = True
         if tag == 'meta' and a.get('content'):
-            self.meta[a.get('property', a.get('name',''))] = a['content']
+            self.meta[(a.get('property') or a.get('name') or '').strip().lower()] = a['content']
         if tag == 'link' and a.get('href'):
             rel = (a.get('rel') or '').lower().split()
             mime = (a.get('type') or '').split(';',1)[0].strip().lower()
@@ -353,16 +353,18 @@ def parse(body, base, content_type, *, historical=False):
                 loc = loc or doc.meta.get('canonical') or base
                 out.append(record(n.get('headline') or n.get('name'),urljoin(base,loc) if isinstance(loc,str) else base,
                                   n.get('datePublished'),n.get('description'),deadline=date(n.get('applicationDeadline') or n.get('validThrough'))))
-    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','DC.Date.issued','dc.date.issued','DC.Date.dateSubmitted','dc.date','pubdate','publish-date') if k in doc.meta),None)
+    stamp=next((doc.meta[k] for k in ('article:published_time','citation_publication_date','citation_date','dcterms.issued','dc.date.issued','dc.date','pubdate','publish-date') if k in doc.meta),None)
     if not out and stamp:
-        description = doc.meta.get('description') or doc.meta.get('og:description')
+        description = next((doc.meta[key] for key in ('citation_abstract','dcterms.abstract','dc.description.abstract','dc.description','description','og:description') if doc.meta.get(key)),None)
         if doc.meta.get('citation_title') and '/article/view/' in urlsplit(base).path and not description:
             abstracts = Blocks({'abstract'})
             abstracts.feed(decode(body,content_type))
             description = next((text for block in abstracts.blocks
                                 if len(text:=words(block['text']).removeprefix('Abstract '))>=100),'')
-        out.append(record(doc.meta.get('citation_title') or doc.meta.get('DC.Title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
-                          stamp,description,doi=doc.meta.get('citation_doi')))
+        out.append(record(doc.meta.get('citation_title') or doc.meta.get('dc.title') or doc.meta.get('dcterms.title') or doc.meta.get('og:title'),urljoin(base,doc.meta.get('canonical',base)),
+                          stamp,description,doi=doc.meta.get('citation_doi') or
+                          next((doc.meta[key][4:] for key in ('dc.identifier','dcterms.identifier')
+                                if doc.meta.get(key,'').lower().startswith('doi:')),None)))
     if base.startswith('https://www.cleanplanet.co.jp/en/news/'):
         for href,label in doc.labels:
             match=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d{2})$',label)

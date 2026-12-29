@@ -384,6 +384,15 @@ def render(root, state):
         body += table(['Метод','Работающих источников'],sorted(recovery['methods'].items()))
         body += ('<p><a href="/adm/lenr-recovery-problems.xlsx" download>Очередь восстановления (XLSX)</a> · '
                  '<a href="/adm/lenr-recovery-connected.xlsx" download>Работающие источники (XLSX)</a></p>')
+    from .coverage_report import archive_rows, funnel, write_csv
+    if jobs:
+        write_csv(root/'adm/lenr-archive-coverage.csv',
+                  ('source','month','proved_days','calendar_days','coverage','queued','published'),
+                  archive_rows(state))
+        body += '<p><a href="/adm/lenr-archive-coverage.csv" download>Покрытие архива по источникам и месяцам (CSV)</a></p>'
+    body += '<h2>Проверки источников и новые кандидаты</h2>'
+    body += table(['Период','Проверено источников','Успешно','Уникальные кандидаты','Попытки','Ошибки'],
+                  funnel(state,date.fromisoformat(today)))
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
@@ -391,13 +400,17 @@ def render(root, state):
 ROUTES = ('/lenr/','/lenr/grants/','/lenr/stats/','/lenr/sources/','/adm/')
 
 
-def verify_public(root=ROOT, fetch=None, attempts=5):
+def verify_public(root=ROOT, fetch=None, attempts=7):
     from scripts import site_checks
     from urllib.error import HTTPError
     base = 'https://387.su'
-    read = lambda path: retry.web(fetch or site_checks.fetch,base+path)
     manifest=json.loads((root/'lenr/data/manifest.json').read_text())
     snapshot=manifest.get('snapshot')
+    def read(path):
+        url = base+path
+        if not fetch and snapshot and not path.startswith('/lenr/data/snapshots/'):
+            url += '?lenr_snapshot='+snapshot
+        return retry.web(fetch or site_checks.fetch,url)
     prefix='/lenr/data/snapshots/'+snapshot+'/' if snapshot else '/lenr/data/'
     print('PUBLIC_VERIFICATION_PENDING',flush=True)
     for attempt in range(attempts):
@@ -427,7 +440,7 @@ def verify_public(root=ROOT, fetch=None, attempts=5):
             if isinstance(exc,HTTPError) and retry.retry_after(exc.headers.get('Retry-After','') if exc.headers else '')>30:
                 print('PUBLIC_VERIFICATION_FAILED',flush=True)
                 raise
-            time.sleep(retry.delay(attempt))
+            time.sleep(min(25,retry.delay(attempt)))
     print(json.dumps(dict(status='PUBLIC_VERIFIED',https='verified',routes=len(ROUTES),months=len(manifest['files']),
                           items=count,version=manifest['version'],snapshot=snapshot)))
 

@@ -1,5 +1,5 @@
 name: 387 News — LENR collection
-run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *')) && 'LENR editorial cycle' || format('LENR {0}', github.event_name) }}
+run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '11 0,2,4,22 * * *')) && 'LENR editorial cycle' || format('LENR {0}', github.event_name) }}
 
 on:
   schedule:
@@ -142,16 +142,17 @@ jobs:
             python -m scripts.lenr.gemini_editorial "$RUNNER_TEMP/lenr-state/state.json" "$RUNNER_TEMP/lenr-editorial.json"
           done
       - name: Import committed editorial approvals and bound normal-mode evidence checks
-        if: inputs.verify_only != true && inputs.publish_only != true && github.event.schedule != '13 6,8,10,12,16,18,20 * * *'
+        if: inputs.verify_only != true && inputs.publish_only != true
         env:
           EVENT: ${{ github.event_name }}
           ENRICHMENT_ONLY: ${{ inputs.enrichment_only }}
+          CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           args=()
           if [[ "$ENRICHMENT_ONLY" == true ]]; then
             args+=(--bulk)
-          elif [[ "$EVENT" == schedule ]]; then
+          elif [[ "$EVENT" == schedule && "$CRON" != '13 6,8,10,12,16,18,20 * * *' ]]; then
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"

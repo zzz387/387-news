@@ -1,6 +1,7 @@
 """Resumable archive traversal. Collection and deduplication never call models."""
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +12,8 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from . import monitor as mon, network, parse, sources as directory
 
 START = date(2025, 1, 1)
+END = date(2026, 12, 31)
+MOSCOW = ZoneInfo('Europe/Moscow')
 
 
 def query(loc, **updates):
@@ -245,6 +248,14 @@ def reconcile_job(job, report, source):
         report['reason']=job['reason']
 
 
+def job_report(batch, job, default):
+    if job['left']==job['year']+'-01-01' and job['right'] in (batch.get('default_end'),job['year']+'-12-31'):
+        return batch['coverage'].setdefault(job['year'],{}).setdefault(job['source'],default)
+    if 'default_end' not in batch:  # Older explicit, per-source runs use the annual display.
+        return batch['coverage'].setdefault(job['year'],{}).setdefault(job['source'],default)
+    return job.setdefault('report',default)
+
+
 def reconcile(batch, ids, recovered=None):
     for job in batch['jobs'].values():
         sid=job['source']
@@ -254,31 +265,51 @@ def reconcile(batch, ids, recovered=None):
             continue
         source=ids[sid]
         recipe = (recovered or {}).get(sid)
-        if recipe and not job.get('recovered_endpoint'):
+        if recipe:
             endpoint = mon.channel_url(recipe['endpoint'],job['left'],job['right'])
             if urlsplit(endpoint).hostname=='api.crossref.org':
                 endpoint = query(endpoint,cursor='*')
-            job['recovered_endpoint'] = endpoint
-            if endpoint not in job['seen_urls']:
-                job['queue'] = list(dict.fromkeys([endpoint,*job['queue']]))
-                job.pop('finished',None)
-                job.pop('retry',None)
+            previous = job.get('recovered_endpoint')
+            if endpoint!=previous:
+                job['recovered_endpoint'] = endpoint
+                if endpoint not in job['seen_urls']:
+                    job['queue'] = list(dict.fromkeys([endpoint,*job['queue']]))
+                    job.pop('finished',None)
+                    job.pop('retry',None)
         if not job.get('finished') and not job['queue'] and not job['seen_urls'] and sid!='XLSX':
             job['queue']=historical_endpoints(source,date.fromisoformat(job['left']),date.fromisoformat(job['right']))
-        report=batch['coverage'].setdefault(job['year'],{}).setdefault(sid,{})
+        report=job_report(batch,job,{})
         reconcile_job(job,report,source)
 
 
-def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
-    if not start<=end or end>datetime.now(timezone.utc).date():
+def archive_windows(batch, today):
+    """Keep the original windows and append closed intervals for missing dates."""
+    end = min(today, END)
+    anchor = date.fromisoformat(batch.setdefault('default_end', str(end)))
+    windows = [(max(START, date(year, 1, 1)), min(anchor,end,date(year, 12, 31)), False)
+               for year in range(START.year, min(anchor,end).year+1)]
+    tail = batch.setdefault('additional_windows', [])
+    covered = date.fromisoformat(tail[-1][1]) if tail else anchor
+    if covered < end:
+        tail.append([(covered+timedelta(days=1)).isoformat(),end.isoformat()])
+    windows.extend((date.fromisoformat(left),date.fromisoformat(right),True) for left,right in tail)
+    if today >= date(2027,1,8):
+        windows.append((date(2026,12,1), END, True))
+    return list(dict.fromkeys(windows))
+
+
+def backfill(path,start,end,*,client=None,budget_seconds=180,group=None,rolling=False):
+    today_date = datetime.now(MOSCOW).date()
+    if not start<=end or end>min(today_date,END):
         raise ValueError('INVALID_ARCHIVE_PERIOD')
     data=mon.registry()
     state=json.loads(path.read_text()) if path.exists() else {'sources':{},'channels':{},'items':{},'cycles':[]}
     directory.canonicalize(state,directory.publisher_registry()[1])
-    from .source_recovery import scope
-    recovered = {sid:checked['route']['primary_route']
-                 for sid,checked in state.get('source_recovery',{}).get('checks',{}).items()
-                 if checked.get('route',{}).get('primary_route',{}).get('scope')}
+    from .source_recovery import effective, scope
+    from .fast_audit import SUCCESS
+    known_routes = {sid:route['primary_route'] for sid,route in effective(state).items()
+                    if route.get('current_status') in SUCCESS and route.get('primary_route',{}).get('endpoint')}
+    recovered = {sid:route for sid,route in known_routes.items() if route.get('scope')}
     sources=initial_sources(data)+state.get('discovered',[])
     sources=[{**row,'stage':'QUALIFY'} if row['source_id'] in recovered and row.get('stage')=='MANUAL'
              else row for row in sources]
@@ -290,21 +321,12 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
                     s.get('priority')!='P1',s['source_id'].startswith('RESERVE:'))
     sources.sort(key=rank)
     batch=state.setdefault('backfill',{'jobs':{},'coverage':{}})
-    batch.setdefault('default_end',str(end))
-    if not group and start==START and str(end)>batch['default_end']:
-        previous=batch['default_end']
-        batch['default_end']=str(end)
-        if previous[:4]==str(end.year):
-            for key,job in list(batch['jobs'].items()):
-                if job['right']==previous and job['left']==f'{end.year}-01-01':
-                    new_key=key.replace('/'+previous+'/', '/'+str(end)+'/')
-                    if new_key not in batch['jobs']:
-                        job['right']=str(end)
-                        batch['jobs'][new_key]=batch['jobs'].pop(key)
-    # The per-year cursor extends the current year explicitly when a new range is requested.
-    years=range(start.year,end.year+1)
+    windows = archive_windows(batch,today_date) if rolling else [
+        (max(start,date(year,1,1)),min(end,date(year,12,31)),False)
+        for year in range(start.year,end.year+1)]
     jobs=batch['jobs']
-    today=datetime.now(timezone.utc).date().isoformat()
+    today=today_date.isoformat()
+    eligible_windows = {(str(left),str(right)) for left,right,_ in windows}
     aliases={k:i for i,row in state['items'].items() for k in mon.keys(row)}
     pending_aliases={k:i for i,row in state.get('metadata_queue',{}).items() for k in mon.keys(row)}
     client=client or network.Client()
@@ -312,15 +334,17 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
         client.restore_policy(state)
     deadline=time.monotonic()+budget_seconds
     leads=json.loads((mon.REGISTRY.parent/'archive-leads.json').read_text())
-    for year in years:
-        left=max(start,date(year,1,1))
-        right=min(end,date(year,12,31))
+    for left,right,extension in windows:
+        year=left.year
         for source in sources:
+            sid=source['source_id']
+            if extension and (sid not in known_routes and not state['sources'].get(sid,{}).get('active')):
+                continue
             key=f"{left}/{right}/{source['source_id']}"
             if key not in jobs:
                 jobs[key]={'source':source['source_id'],'year':str(year),'queue':historical_endpoints(source,left,right),
                            'left':str(left),'right':str(right),'seen_urls':[]}
-        if not group:
+        if not group and not extension:
             key=f'{left}/{right}/XLSX'
             ids['XLSX']={'source_id':'XLSX'}
             jobs.setdefault(key,{'source':'XLSX','year':str(year),'left':str(left),'right':str(right),
@@ -331,8 +355,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
     by_host={urlsplit(s.get('url') or '').hostname:s for s in sources if not s['source_id'].startswith('RESERVE:')}
     while time.monotonic()<deadline:
         ready=[j for j in jobs.values() if j['source'] in ids and j['queue'] and j.get('retry','')<=today and not j.get('finished')
-               and start.year<=int(j['year'])<=end.year and j['left']==str(max(start,date(int(j['year']),1,1)))
-               and j['right']==str(min(end,date(int(j['year']),12,31)))]
+               and (j['left'],j['right']) in eligible_windows]
         if not ready:
             break
         # Rotate already visited channels, preserving their cursor across runs.
@@ -341,8 +364,7 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None):
             return (len(j['seen_urls']),sid not in ('JCMNS','XLSX') and not ids[sid].get('funding_channel'), j['year'])
         job=min(ready,key=priority)
         sid=job['source']
-        report=batch['coverage'].setdefault(job['year'],{}).setdefault(sid,
-            dict(seen=0,relevant=0,excluded=0,duplicates=0,saved=0,pages=0,errors=0,status='partial'))
+        report=job_report(batch,job,dict(seen=0,relevant=0,excluded=0,duplicates=0,saved=0,pages=0,errors=0,status='partial'))
         for metric in ('seen','relevant','excluded','duplicates','saved','pending','pages','errors'):
             report.setdefault(metric,0)
         job['status']='running'
@@ -473,10 +495,10 @@ def main():
     parser.add_argument('--group')
     parser.add_argument('--seconds',type=int,default=180)
     args=parser.parse_args()
-    if args.end is None:
-        previous=json.loads(args.state.read_text()).get('backfill',{}) if args.state.exists() else {}
-        args.end=date.fromisoformat(previous['default_end']) if previous.get('default_end') else datetime.now(timezone.utc).date()
-    backfill(args.state,args.start,args.end,group=args.group,budget_seconds=min(2100,max(1,args.seconds)))
+    scheduled = args.end is None and args.start==START
+    end = args.end or min(datetime.now(MOSCOW).date(), END)
+    backfill(args.state,args.start,end,group=args.group,rolling=scheduled,
+             budget_seconds=min(2100,max(1,args.seconds)))
 
 
 if __name__=='__main__':
