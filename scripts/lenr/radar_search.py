@@ -2,49 +2,66 @@
 import argparse
 from collections import defaultdict
 from itertools import zip_longest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 import time
 from urllib.parse import parse_qsl, urlsplit
+from xml.etree.ElementTree import ParseError
 
 from . import backfill, monitor, network, parse, radar, sources
 
-TERMS = (
-    ('core','"low energy nuclear reactions" OR "cold fusion"'),
-    ('lattice','"lattice confinement fusion" OR "condensed matter nuclear science"'),
-    ('russian','"холодный ядерный синтез" OR "низкоэнергетические ядерные реакции"'),
-    ('asia','"低エネルギー核反応" OR "凝聚态核反应"'),
-    ('europe','"fusion froide" OR "kalte Fusion" OR "fusione fredda" OR "fusión fría"'),
+CROSSREF = 'https://api.crossref.org/works'
+EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
+DATACITE = 'https://api.datacite.org/dois'
+OPENALEX = 'https://api.openalex.org/works'
+GDELT = 'https://api.gdeltproject.org/api/v2/doc/doc'
+BING = 'https://www.bing.com/news/search'
+NEWS = {'RADAR-NEWS', 'NEWS-BING'}
+ARCHIVE_START = date(2025, 1, 1)
+ARCHIVE_END = date(2026, 12, 31)
 
-)
-CROSSREF='https://api.crossref.org/works'
-EPMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search'
-NEWS='https://api.gdeltproject.org/api/v2/doc/doc'
+
+def quoted(term):
+    return ' AND '.join('"'+part+'"' for part in term.split('|'))
 
 
 def tasks():
-    for key,terms in TERMS:
-        for i,term in enumerate(terms.split(' OR '),1):
-            yield f'crossref-{key}-{i}','CROSS',term
-        yield 'europepmc-'+key,'EPMC',terms
-    entities=json.loads((monitor.REGISTRY.parent/'entities.json').read_text())
+    groups = json.loads((monitor.REGISTRY.parent/'radar-terms.json').read_text())
+    for group in groups:
+        key = group['id']
+        terms = [quoted(term) for _, term in group['terms']]
+        for i, term in enumerate(terms, 1):
+            yield f'crossref-{key}-{i}', 'CROSS', term
+        yield 'europepmc-'+key, 'EPMC', ' OR '.join(f'({term})' if ' AND ' in term else term for term in terms)
+        for provider in ('DC', 'OA'):
+            for i, term in enumerate(terms, 1):
+                yield f'{provider.lower()}-{key}-{i}', provider, term
+    entities = json.loads((monitor.REGISTRY.parent/'entities.json').read_text())
     for entity in entities:
-        name=entity['name']
-        key=sha256(name.encode()).hexdigest()[:10]
-        yield 'europepmc-entity-'+key,'EPMC',f'TITLE_ABS:"{name}" AND ("cold fusion" OR "low energy nuclear reactions" OR "quantum hydrogen energy" OR "LENR")'
-    yield 'news-core','RADAR-NEWS',TERMS[0][1]
-    yield 'news-russian','RADAR-NEWS',TERMS[2][1]
+        name = entity['name']
+        key = sha256(name.encode()).hexdigest()[:10]
+        yield 'europepmc-entity-'+key, 'EPMC', f'TITLE_ABS:"{name}" AND ("cold fusion" OR "low energy nuclear reactions" OR "quantum hydrogen energy" OR "LENR")'
+    for key, term in (('core', '"cold fusion"'), ('russian', '"холодный ядерный синтез"'),
+                      ('lattice', '"lattice confinement fusion"'), ('japanese', '"低エネルギー核反応"'),
+                      ('chinese', '"凝聚态核反应"')):
+        yield 'bing-'+key, 'NEWS-BING', term
+        # Google News search RSS is disallowed by the service's robots policy.
+        if key in ('core', 'russian'):
+            yield 'news-'+key, 'RADAR-NEWS', term
 
 
-def due_tasks(history, now):
+def due_tasks(history, now, plans=None, *, historical=False):
     by_provider=defaultdict(list)
-    for task in tasks():
+    for task in tasks() if plans is None else plans:
         name, provider, _ = task
         prior=history.get(name,{})
         last=prior.get('attempted_at')
-        wait=1 if prior.get('result') in ('COMPLETE','PARTIAL') else 3
+        success = prior.get('result') in ('COMPLETE','PARTIAL','SPLIT')
+        wait = 1 if success else min(168, 3 * 2**min(6, prior.get('failures',0)))
+        if historical and prior.get('done'):
+            continue
         if not last or now-datetime.fromisoformat(last)>=timedelta(hours=wait):
             by_provider[provider].append(task)
     for lane in by_provider.values():
@@ -55,6 +72,15 @@ def due_tasks(history, now):
 
 
 def index_rows(source, body, final, content_type):
+    if source in NEWS - {'RADAR-NEWS'}:
+        rows, _, method = parse.parse(body, final, content_type)
+        if method not in ('RSS','ATOM') or not (rows or parse.empty_collection(body,method)):
+            raise ValueError('EXPECTED_NEWS_FEED')
+        for row in rows:
+            loc = urlsplit(row['url'])
+            if loc.hostname in ('www.bing.com','bing.com') and loc.path.startswith('/news/'):
+                row['url'] = dict(parse_qsl(loc.query)).get('url','')
+        return rows
     payload=json.loads(body)
     if not isinstance(payload,dict):
         raise ValueError('EXPECTED_INDEX_RESPONSE')
@@ -63,36 +89,78 @@ def index_rows(source, body, final, content_type):
         if not isinstance(articles,list):
             raise ValueError('EXPECTED_NEWS_ARTICLES')
         return [parse.record(item.get('title'),item.get('url'),None) for item in articles if isinstance(item,dict)]
-    if source=='CROSS':
-        message=payload.get('message')
-        if not isinstance(message,dict) or not isinstance(message.get('items'),list):
-            raise ValueError('EXPECTED_CROSSREF_ITEMS')
-    elif not isinstance(payload.get('hitCount'),int) or not isinstance(payload.get('resultList'),dict):
-        raise ValueError('EXPECTED_EUROPE_PMC_RESULTS')
+    envelopes = {
+        'CROSS': lambda p: isinstance(p.get('message'),dict) and isinstance(p['message'].get('items'),list),
+        'EPMC': lambda p: isinstance(p.get('hitCount'),int) and isinstance(p.get('resultList'),dict)
+                         and isinstance(p['resultList'].get('result',[]),list),
+        'DC': lambda p: isinstance(p.get('data'),list) and isinstance(p.get('meta',{}).get('total'),int),
+        'OA': lambda p: isinstance(p.get('results'),list) and isinstance(p.get('meta',{}).get('count'),int),
+    }
+    if not envelopes[source](payload):
+        raise ValueError('EXPECTED_INDEX_ENVELOPE')
     rows,_,method=parse.parse(body,final,content_type)
     if method!='API':
         raise ValueError('EXPECTED_INDEX_RESPONSE')
     return rows
 
 
-def endpoint(source, terms, left, right, cursor):
+def endpoint(source, terms, left, right, cursor, *, historical=False):
     if source=='CROSS':
-        return backfill.query(CROSSREF,filter=f'from-index-date:{left},until-index-date:{right}',
+        dimension='pub' if historical else 'index'
+        field='query.bibliographic' if historical or ' AND ' in terms else 'query.title'
+        return backfill.query(CROSSREF,filter=f'from-{dimension}-date:{left},until-{dimension}-date:{right}',
                               rows=25,cursor=cursor,select='title,DOI,URL,published,abstract',
-                              **{'query.title':terms.replace(' OR ',' ').replace(' AND ',' ')})
+                              **{field:terms.replace(' OR ',' ').replace(' AND ',' ')})
     if source=='EPMC':
-        return backfill.query(EPMC,query=f'({terms}) AND FIRST_IDEX_DATE:[{left} TO {right}]',
+        dimension='FIRST_PDATE' if historical else 'FIRST_IDEX_DATE'
+        return backfill.query(EPMC,query=f'({terms}) AND {dimension}:[{left} TO {right}]',
                               resultType='core',format='json',pageSize=25,cursorMark=cursor)
-    return backfill.query(NEWS,query='('+terms+')',format='json',mode='ArtList',maxrecords=30,
-                          sort='DateDesc',timespan='72h')
+    if source=='DC':
+        dimension='publicationYear' if historical else 'updated'
+        window=f'{left[:4]} TO {right[:4]}' if historical else f'{left}T00:00:00Z TO {right}T23:59:59Z'
+        return backfill.query(DATACITE,query=f'({terms}) AND {dimension}:[{window}]',
+                              **{'page[size]':25,'page[cursor]':cursor})
+    if source=='OA':
+        dimension='publication_date'  # The unauthenticated API offers no updated-date filter.
+        return backfill.query(OPENALEX,search=terms,filter=f'from_{dimension}:{left},to_{dimension}:{right}',
+                              per_page=25,cursor=cursor,select='id,doi,title,publication_date,primary_location,abstract_inverted_index')
+    if source=='NEWS-BING':
+        return backfill.query(BING,q=terms,format='rss')
+    return backfill.query(GDELT,query=terms,format='json',mode='ArtList',maxrecords=10,
+                          sort='DateDesc',timespan='24h')
 
 
-def scan(state, seconds, *, now=None, client=None):
+def archive_tasks(now):
+    end = min(now.date(), ARCHIVE_END)
+    for name, provider, terms in tasks():
+        if provider in NEWS:
+            continue
+        left = ARCHIVE_START
+        while left <= end:
+            months = 12 if provider=='DC' else 3
+            following=date(left.year+(left.month+months-1)//12,(left.month+months-1)%12+1,1)
+            right=min(end,following-timedelta(days=1))
+            yield f'{name}:{left}:{right}',provider,terms
+            left=following
+
+
+def window(prior, now, name, historical):
+    if historical:
+        _, left, right = name.rsplit(':',2)
+        return left, right
+    if prior.get('next_page') or prior.get('cursor'):
+        return prior['left'], prior['right']
+    watermark=datetime.fromisoformat(prior['through']) if prior.get('through') else now-timedelta(days=2)
+    overlap = timedelta(days=30 if name.startswith('oa-') else 2)
+    return (watermark-overlap).date().isoformat(),now.date().isoformat()
+
+
+def scan(state, seconds, *, now=None, client=None, historical=False, plans=None):
     now=now or datetime.now(timezone.utc)
     today=now.date().isoformat()
     client=client or network.Client()
     client.restore_policy(state)
-    data=state.setdefault('radar',{}).setdefault('search',{})
+    data=state.setdefault('radar',{}).setdefault('history' if historical else 'search',{})
     known={key for item in state['items'].values() for key in monitor.keys(item) if not key.startswith('title:')}
     state.setdefault('metadata_queue',{})
     pending={key:uid for uid,row in state['metadata_queue'].items() for key in monitor.keys(row) if not key.startswith('title:')}
@@ -101,34 +169,50 @@ def scan(state, seconds, *, now=None, client=None):
     domains={sources.host(row.get('url')):row['source_id'] for row in monitor.source_rows(monitor.registry())+channels if row.get('url')}
     deadline=time.monotonic()+seconds
     new=0
-    for name,source,terms in due_tasks(data,now):
+    run_counts=defaultdict(int)
+    if historical and plans is None:
+        plans = list(archive_tasks(now))
+        terms_by_name = {name:terms for name,_,terms in tasks()}
+        for name, row in data.items():
+            task = name.rsplit(':',2)[0]
+            if row.get('children') and task in terms_by_name:
+                plans.extend((child,row['provider'],terms_by_name[task]) for child in row['children'])
+        plans = dict.fromkeys(plans)
+    for name,source,terms in due_tasks(data,now,plans,historical=historical):
         if time.monotonic()>=deadline:
             break
         prior=data.get(name,{})
-        left=prior.get('left') if prior.get('cursor') else None
-        if not left:
-            watermark=datetime.fromisoformat(prior['through']) if prior.get('through') else now-timedelta(days=2)
-            left=(watermark-timedelta(days=2)).date().isoformat()
-        right=prior.get('right') if prior.get('cursor') else today
-        location=endpoint(source,terms,left,right,prior.get('cursor') or '*')
-        data[name]={**prior,'attempted_at':now.isoformat()}
+        left,right=window(prior,now,name,historical)
+        location=prior.get('next_page') or endpoint(source,terms,left,right,prior.get('cursor') or '*',historical=historical)
+        data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right}
         try:
             final,_,headers,body=client.get(location)
             records=index_rows(source,body,final,headers.get('content-type',''))
-            if source=='RADAR-NEWS':
+            if source in NEWS:
                 following=[]
-                complete=len(records)<30
+                complete=False  # These endpoints expose capped, rolling feeds.
             else:
-                following,complete=backfill.next_pages(location,final,headers,body,'API',len(records))
+                count=len(records)
+                if source=='CROSS':
+                    count=len(json.loads(body)['message']['items'])
+                elif source=='EPMC':
+                    count=len(json.loads(body)['resultList'].get('result',[]))
+                following,complete=backfill.next_pages(location,final,headers,body,'API',count)
+                if following and (following[0] == location or following[0] == final):
+                    following,complete=[],False
             for row in records:
                 direct=sources.safe_url(row.get('url'))
-                if not direct or not radar.category(row['title'],row['description'])[0]:
+                if not direct or not row.get('title') or not radar.category(row['title'],row['description'])[0]:
                     continue
                 dated=row.get('date')
                 if dated and not '2025'<=dated[:10]<=today:
                     continue
-                if source=='RADAR-NEWS':
-                    domain=sources.host(direct)
+                if historical and (not dated or not (left[:len(dated[:10])] <= dated[:10] <= right[:len(dated[:10])])):
+                    continue
+                domain=sources.host(direct)
+                if domain in ('news.google.com','google.com','www.bing.com','bing.com'):
+                    continue
+                if source in NEWS:
                     sid=domains.get(domain) or 'DISC-'+sha256(domain.encode()).hexdigest()[:16]
                     if not domains.get(domain) and sid not in subscribed and len(channels)<500:
                         channels.append(dict(source_id=sid,name=domain,url='https://'+domain+'/',
@@ -142,7 +226,7 @@ def scan(state, seconds, *, now=None, client=None):
                 row.update(url=direct,source=sid,original_title=row['title'],detected=today,discovered_at=now.isoformat(),
                            origin='RADAR_DISCOVERY',historical=bool(dated and dated[:10]<(now-timedelta(days=14)).date().isoformat()),
                            discovery_method='INDEX',type='Научная публикация' if row.get('doi') else 'Публикация источника')
-                if source!='RADAR-NEWS':
+                if source not in NEWS:
                     row.update(discovery_endpoint=location,last_verified=today,
                                teaser_evidence_type='API_ABSTRACT',teaser_evidence_url=location)
                 keys=[key for key in monitor.keys(row) if not key.startswith('title:')]
@@ -151,24 +235,35 @@ def scan(state, seconds, *, now=None, client=None):
                 if not any(key in pending for key in keys):
                     new+=1
                 monitor.queue_for_review(state,row,sha256(keys[0].encode()).hexdigest()[:24],pending,keys,today)
-            parameter='cursor' if source=='CROSS' else 'cursorMark'
-            cursor=dict(parse_qsl(urlsplit(following[0]).query)).get(parameter) if following else None
-            if complete:
-                data[name].update(through=right,cursor=None)
-            elif cursor:
-                data[name].update(left=left,right=right,cursor=cursor)
-            data[name].update(result='COMPLETE' if complete else 'PARTIAL',rows=len(records))
-        except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError) as error:
-            data[name]['result']=str(error) if isinstance(error,network.FetchError) else str(error) if str(error).startswith('EXPECTED_') else type(error).__name__
+            outcome='COMPLETE' if complete else 'PARTIAL' if following or source in NEWS else 'PAGINATION_UNRESOLVED'
+            data[name].update(through=right if complete else prior.get('through'),
+                              next_page=following[0] if following else None,cursor=None,
+                              done=historical and complete,result=outcome,rows=len(records),
+                              processed_rows=prior.get('processed_rows',0)+len(records),
+                              last_success=now.isoformat(),failures=0)
+            if historical and not complete and left < right and source!='DC' and (
+                    not following or prior.get('processed_rows',0)>=225):
+                first,last=date.fromisoformat(left),date.fromisoformat(right)
+                middle=first+(last-first)//2
+                task=name.rsplit(':',2)[0]
+                data[name].update(done=True,result='SPLIT',children=[
+                    f'{task}:{first}:{middle}', f'{task}:{middle+timedelta(days=1)}:{last}'])
+                outcome='SPLIT'
+            run_counts[f'{source}:{outcome}']+=1
+        except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,ParseError) as error:
+            result=str(error) if isinstance(error,network.FetchError) else str(error) if str(error).startswith('EXPECTED_') else type(error).__name__
+            data[name].update(result=result,failures=prior.get('failures',0)+1)
+            run_counts[f'{source}:{result}']+=1
     client.save_policy(state)
-    return dict(new_candidates=new,requests=client.requests,queries=len(data))
+    return dict(new_candidates=new,requests=client.requests,queries=len(data),outcomes=dict(run_counts))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('state',type=Path)
     parser.add_argument('--seconds',type=int,default=80)
+    parser.add_argument('--historical',action='store_true')
     args=parser.parse_args()
     state=json.loads(args.state.read_text())
-    print(json.dumps(scan(state,args.seconds)),flush=True)
+    print(json.dumps(scan(state,args.seconds,historical=args.historical)),flush=True)
     monitor.atomic(args.state,state)

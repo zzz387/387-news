@@ -15,7 +15,7 @@ FIELDS = ('id','title','date','description','country','language','relevance','ta
           'original_title','title_ru','teaser_ru','discovery_method','discovery_endpoint',
           'teaser_evidence_type','teaser_evidence_url','confidence','last_verified','editorial_method',
           'published_at','discovered_at','listed_at','listing_ready_at','enriched_at','updated_at','date_kind',
-          'editorial_category','scientific_status','translation_method','annotation_method','ai_used','editorial_provider','editorial_model','editorial_processed_at')
+          'editorial_category','topic_status','scientific_status','version_urls','translation_method','annotation_method','ai_used','editorial_provider','editorial_model','editorial_processed_at')
 MONTHS = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split()
 
 

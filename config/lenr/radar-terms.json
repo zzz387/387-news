@@ -1,0 +1,9 @@
+[
+  {"id":"core","terms":[["en","low energy nuclear reactions"],["en","cold fusion"]]},
+  {"id":"lattice","terms":[["en","lattice confinement fusion"],["en","condensed matter nuclear science"]]},
+  {"id":"russian","terms":[["ru","холодный ядерный синтез"],["ru","низкоэнергетические ядерные реакции"]]},
+  {"id":"asia","terms":[["ja","低エネルギー核反応"],["zh","凝聚态核反应"]]},
+  {"id":"europe","terms":[["fr","fusion froide"],["de","kalte Fusion"],["it","fusione fredda"],["es","fusión fría"]]},
+  {"id":"solid","terms":[["en","solid state fusion"],["en","condensed matter nuclear reactions"],["ja","固体核融合"],["ko","저에너지 핵반응"],["pt","fusão nuclear fria"]]},
+  {"id":"adjacent","terms":[["en","excess heat|deuterium"],["en","nuclear transmutation|metal hydride"],["en","hydrogen loading|nuclear reaction"]]}
+]

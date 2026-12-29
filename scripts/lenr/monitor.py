@@ -417,7 +417,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     error='EMPTY_'+kind
                 elif rows and not valid:
                     error='INVALID_DATE_OR_LINK'
-                if valid and (any(relevance(i,data,sid) for i in valid) or
+                own_feed = (kind=='RSS' and directory.host(end)==directory.host(source.get('url'))
+                            and len({item['url'] for item in valid if directory.host(item['url'])==directory.host(end)})>=2)
+                if valid and (own_feed or any(relevance(i,data,sid) for i in valid) or
                               any(grant_candidate(i,source) for i in valid) or scoped_catalogue
                               or (recipe and recipe.get('parser') and kind=='HTML' and candidate==recipe['endpoint']
                                   and any(item.get('catalogue_adapter')==recipe['parser'] for item in valid))

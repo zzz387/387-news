@@ -72,8 +72,8 @@ class RadarTests(TestCase):
             self.assertEqual(entry['listing_ready_at'],NOW.isoformat())
 
     def test_expensive_provider_cannot_take_first_three_slots(self):
-        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:3]]
-        self.assertEqual(set(providers),{'RADAR-NEWS','CROSS','EPMC'})
+        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:6]]
+        self.assertEqual(set(providers),{'RADAR-NEWS','NEWS-BING','CROSS','EPMC','DC','OA'})
 
     def test_malformed_provider_data_cannot_close_index_window(self):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):
@@ -89,3 +89,26 @@ class RadarTests(TestCase):
                 self.assertEqual(radar.list_ready(fixture(title),NOW)['LISTED'],1)
         self.assertEqual(radar.list_ready(
             fixture('Cold Fusion SLS Powder Binders for Industrial Prototyping'),NOW)['TOPIC_CONTEXT_REQUIRED'],1)
+
+    def test_title_only_provisional_is_marked_and_version_titles_do_not_hold(self):
+        title = 'Conditions under which Real Cold Fusion is possible'
+        state = fixture(title)
+        state['items']['prior'] = dict(title=title,url='https://doi.org/10.5281/zenodo.111',doi='10.5281/zenodo.111')
+        state['metadata_queue']['q']['doi'] = '10.5281/zenodo.222'
+        self.assertEqual(radar.list_ready(state,NOW)['LISTED'],1)
+        added = next(row for uid,row in state['items'].items() if uid!='prior')
+        self.assertIn('topic_status',added)
+
+    def test_bing_feed_uses_publisher_link_and_rejects_html(self):
+        body = b'<rss><channel><item><title>Cold fusion research</title><link>https://www.bing.com/news/apiclick?url=https%3A%2F%2Fexample.org%2Fone</link></item></channel></rss>'
+        rows = radar_search.index_rows('NEWS-BING',body,radar_search.BING,'application/rss+xml')
+        self.assertEqual(rows[0]['url'],'https://example.org/one')
+        with self.assertRaisesRegex(ValueError,'EXPECTED_NEWS_FEED'):
+            radar_search.index_rows('NEWS-BING',b'<html/>',radar_search.BING,'text/html')
+
+    def test_historical_index_windows_use_publication_dates(self):
+        plans = list(radar_search.archive_tasks(NOW))
+        self.assertTrue(any(name.endswith(':2026-10-01:2026-12-29') for name,_,_ in plans))
+        self.assertTrue(all(source not in radar_search.NEWS for _,source,_ in plans))
+        url = radar_search.endpoint('CROSS','cold fusion','2025-01-01','2025-03-31','*',historical=True)
+        self.assertEqual(parse_qs(urlsplit(url).query)['filter'],['from-pub-date:2025-01-01,until-pub-date:2025-03-31'])
