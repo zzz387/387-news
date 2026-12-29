@@ -13,6 +13,7 @@ from . import editorial_policy, import_records, monitor, network, routes, source
 
 REVIEWS = monitor.REGISTRY.parent/'reviewed'
 EVIDENCE_ADAPTER = 'exact-doi-2026-12-28'
+VERSION_ADAPTER = 'zenodo-concept-2026-12-29'
 BIBLIOGRAPHIC_SUBJECTS = (
     (r'lattice[- ](?:confinement|assisted) fusion|格子閉じ込め核融合|格点约束聚变', 'синтез с удержанием в кристаллической решётке'),
     (r'cold (?:nuclear )?fusion|fusion froide|fusione fredda|核冷聚变', 'холодный ядерный синтез'),
@@ -32,6 +33,11 @@ REPOSITORY_TERMS = (
     (r'titanium|титан(?:а|ом|е)?\b', 'титан'),
     (r'lattice confinement|удержани[ея] в кристаллической', 'удержание в кристаллической решётке'),
     (r'electron screening|электронное экранирование', 'электронное экранирование'),
+    (r'coulomb barrier|кулоновск[а-я]+ барьер', 'кулоновский барьер'),
+    (r'quantum tunnel|квантов[а-я]+ туннел', 'квантовое туннелирование'),
+    (r'activation memory', 'память об активации материала'),
+    (r'localized thermalization', 'локальная термализация'),
+    (r'poisson measurements', 'пуассоновская статистика измерений'),
 )
 
 
@@ -165,7 +171,15 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
     queue = state.get('metadata_queue',{})
     outcomes = state.get('metadata_evidence',{})
     pending = []
-    for uid,item in queue.items():
+    review = {uid:row for uid,row in queue.items() if
+              state.get('editorial_exceptions',{}).get(uid)=='REVIEW_PUBLICATION_VERSION'
+              and str(row.get('doi','')).startswith('10.5281/zenodo.')}
+    version_titles = {repository_title(row.get('original_title') or row['title']) for row in review.values()}
+    version_records = {**review,**{uid:row for uid,row in state.get('items',{}).items() if
+                       str(row.get('doi','')).startswith('10.5281/zenodo.') and
+                       repository_title(row.get('original_title') or row['title']) in version_titles}}
+    candidates = {**queue,**version_records}
+    for uid,item in candidates.items():
         if editorial_policy.RESTRICTED.search(item.get('original_title') or item.get('title','')):
             continue
         previous = evidence_for(state,uid)
@@ -175,9 +189,13 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
                     and outcomes.get(uid,{}).get('excerpt_checked','')<=cutoff)
         new_route = (monitor.DOI.fullmatch(str(item.get('doi') or '')) and not previous.get('editorial_excerpt')
                      and outcomes.get(uid,{}).get('adapter')!=EVIDENCE_ADAPTER)
-        if new_route or text_due or previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff:
+        version_due = uid in version_records and (
+            outcomes.get(uid,{}).get('version_adapter') != VERSION_ADAPTER or
+            not previous.get('concept_dois') and outcomes.get(uid,{}).get('excerpt_checked','') <= cutoff)
+        if version_due or (uid in queue and (new_route or text_due or
+                previous.get('status')!='EVIDENCE_READY' and previous.get('last_verified','')<=cutoff)):
             pending.append((outcomes.get(uid,{}).get('excerpt_checked',previous.get('last_verified','')),
-                            queue[uid].get('detected') or '',uid))
+                            item.get('detected') or '',uid))
     if not pending:
         return 0
     client = client or network.Client(allow_pdf=True)
@@ -194,18 +212,33 @@ def poll(state, *, client=None, seconds=180, limit=36, today=None):
             break
         attempts = outcomes.get(uid,{}).get('attempts',0)+1
         previous = evidence_for(state,uid)
-        result = routes.metadata_evidence(queue[uid],client,today.isoformat(),ocr=True)
+        item = candidates[uid]
+        result = routes.metadata_evidence(item,client,today.isoformat(),ocr=uid in queue)
         if previous.get('status')=='EVIDENCE_READY' and (
             result.get('status')!='EVIDENCE_READY' or
-            not matching_location(queue[uid].get('url'),result.get('canonical_url'),queue[uid].get('doi')) or
-            result.get('original_title')!=(queue[uid].get('original_title') or queue[uid].get('title')) or
-            not result.get('publication_date','').startswith(queue[uid].get('date',''))
+            not matching_location(item.get('url'),result.get('canonical_url'),item.get('doi')) or
+            result.get('original_title')!=(item.get('original_title') or item.get('title')) or
+            not result.get('publication_date','').startswith(item.get('date','')[:10])
         ):
             result = previous
         outcomes[uid] = {**result,'attempts':attempts,'excerpt_checked':today.isoformat(),'adapter':EVIDENCE_ADAPTER}
+        if uid in version_records:
+            outcomes[uid]['version_adapter'] = VERSION_ADAPTER
         checked += 1
     client.save_policy(state)
     return checked
+
+
+def same_repository_version(state, proof, candidates):
+    parents = set(proof.get('concept_dois',[]))
+    digest = proof.get('abstract_sha256')
+    if not parents or not digest:
+        return None
+    for uid in candidates:
+        original = evidence_for(state,uid)
+        if digest==original.get('abstract_sha256') and parents.intersection(original.get('concept_dois',[])):
+            return uid
+    return None
 
 
 def automatic(state, *, limit=36):
@@ -216,13 +249,18 @@ def automatic(state, *, limit=36):
     ready = sorted((uid for uid in queue if evidence_for(state,uid).get('status')=='EVIDENCE_READY'),
                    key=lambda uid:(queue[uid].get('detected') or '',uid))
     newest = max(1,limit*3//4)
-    ready = list(dict.fromkeys([*reversed(ready[-newest:]),*ready]))
+    recent = sorted(ready,key=lambda uid:(
+        not queue[uid].get('historical'), queue[uid].get('date') or '',queue[uid].get('detected') or '',uid),
+        reverse=True)
+    ready = list(dict.fromkeys([*recent[:newest],*ready]))
     from .policy_review import decision
     existing = {key:uid for uid,row in state.get('items',{}).items() for key in monitor.keys(row)
                 if key.startswith(('url:','doi:'))}
     withheld = withheld_keys(state)
-    repository_titles = {repository_title(row.get('original_title') or row['title'])
-                         for row in state.get('items',{}).values() if row.get('source')=='ZEN'}
+    repository_titles = defaultdict(list)
+    for published_id,row in state.get('items',{}).items():
+        if row.get('source')=='ZEN':
+            repository_titles[repository_title(row.get('original_title') or row['title'])].append(published_id)
     exceptions = {}
     accepted = 0
     decisions_changed = False
@@ -262,19 +300,25 @@ def automatic(state, *, limit=36):
                 proof.get('publication_date')!=item.get('date')):
             exceptions[uid] = 'VERIFY_PUBLICATION_IDENTITY'
             continue
-        publisher = (source.get('name') if sources.host(source.get('url')) and
-                     sources.host(source.get('url'))==sources.host(url) and
-                     proof.get('teaser_evidence_type')=='PUBLISHER_METADATA' and
-                     sources.safe_url(proof.get('teaser_evidence_url'))==url else None)
-        repository = (not publisher and sources.host(proof.get('canonical_url'))=='zenodo.org'
-                      and str(item.get('doi','')).startswith('10.5281/zenodo.')
-                      and proof.get('teaser_evidence_type')=='BIBLIOGRAPHIC_ABSTRACT'
-                      and sources.host(proof.get('teaser_evidence_url')) in {'api.datacite.org','zenodo.org'}
-                      and len(proof.get('editorial_excerpt') or '')>=100)
+        excerpt = proof.get('editorial_excerpt') or ''
+        evidence_type = proof.get('teaser_evidence_type')
+        evidence_url = sources.safe_url(proof.get('teaser_evidence_url'))
+        owner = sources.host(source.get('url'))
+        publisher = (source.get('name') if owner and sources.host(url)==owner and
+                     ((evidence_type=='PUBLISHER_METADATA' and evidence_url==url) or
+                      (evidence_type=='FEED_DESCRIPTION' and sources.host(evidence_url)==owner
+                       and len(excerpt)>=100 and not re.match(r'^By:',title,re.I))) else None)
+        repository_evidence = (
+            evidence_type=='BIBLIOGRAPHIC_ABSTRACT' and sources.host(evidence_url) in {'api.datacite.org','zenodo.org'}
+            or evidence_type=='API_ABSTRACT' and sources.host(evidence_url)=='api.datacite.org'
+            or evidence_type=='PUBLISHER_METADATA' and matching_location(url,evidence_url,item.get('doi')))
+        doi = str(item.get('doi') or '')
+        repository = (not publisher and re.fullmatch(r'10\.5281/zenodo\.\d+',doi,re.I)
+                      and matching_location('https://doi.org/'+doi,proof.get('canonical_url'),doi)
+                      and repository_evidence and len(excerpt)>=100)
         if item.get('grant') or not (publisher or repository):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
-        excerpt = proof.get('editorial_excerpt') or ''
         level = monitor.relevance({**item,'title':title,'description':excerpt},data,item['source'])
         category, reason = editorial_policy.classify(title,excerpt)
         if not excerpt and publisher and level in ('A','B') and category is None:
@@ -293,7 +337,14 @@ def automatic(state, *, limit=36):
         if not tags:
             tags = ['Научные публикации']
         if repository and repository_title(title) in repository_titles:
-            exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
+            versions = repository_titles[repository_title(title)]
+            retained = same_repository_version(state,proof,versions)
+            if retained:
+                state.setdefault('editorial_duplicates',{})[uid] = dict(retained=retained,record=queue.pop(uid),
+                                                                        reason='SAME_CONCEPT_AND_ABSTRACT')
+                duplicates_changed = True
+            else:
+                exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
             continue
         phrases = {
             'A':'Материал посвящён исследованию эффектов и систем LENR.',
@@ -307,8 +358,28 @@ def automatic(state, *, limit=36):
         if subject:
             description += ' Предмет публикации — ' + subject + '.'
         terms = [label for pattern,label in REPOSITORY_TERMS if re.search(pattern,excerpt,re.I)][:3]
+        if repository and evidence_type!='BIBLIOGRAPHIC_ABSTRACT' and len(terms)<2:
+            exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
+            continue
+        if publisher and evidence_type=='FEED_DESCRIPTION' and not terms and not subject and not (
+                len(re.findall('[а-яё]',excerpt,re.I)) > len(re.findall('[a-z]',excerpt,re.I))):
+            exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
+            continue
         if terms:
             description += ' В авторской аннотации названы ' + ', '.join(terms) + '.'
+        if publisher and len(re.findall('[а-яё]',excerpt,re.I)) > len(re.findall('[a-z]',excerpt,re.I)):
+            sentences = re.split(r'(?<=[.!?])\s+',excerpt.strip())
+            selected = []
+            for sentence in sentences:
+                if sentence and len(' '.join([*selected,sentence]))<=470:
+                    selected.append(sentence)
+                if len(selected)==2:
+                    break
+            if selected:
+                description = 'По сообщению источника, ' + selected[0][0].lower()+selected[0][1:]
+                if len(selected)>1:
+                    description += ' ' + selected[1]
+
         headline = title
         scientific_status = ('Междисциплинарная гипотеза' if category=='D' else
                              'Теоретическая работа' if category=='B' else None)
@@ -334,7 +405,7 @@ def automatic(state, *, limit=36):
                          if k.startswith(('url:','doi:'))})
         decision(state,uid,row,proof,category,reason,'PUBLISHED')
         if repository:
-            repository_titles.add(repository_title(title))
+            repository_titles[repository_title(title)].append(published_id)
         if review_id := item.get('editorial_review_from'):
             hold = state.get('editorial_withheld',{}).get(review_id)
             if hold is not None:

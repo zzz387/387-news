@@ -219,8 +219,8 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
     fields = ('source','date','url','title','original_title','doi','discovery_source','discovery_method',
               'discovery_endpoint','country','language','relevance','tags','type','grant',
               'funding_scope','funding_kind','amount','currency','ano','deadline','status',
-              'historical','origin','detected')
-    record = queue.setdefault(uid,{'id':uid})
+              'historical','origin','detected','discovered_at')
+    record = queue.setdefault(uid,{'id':uid,'discovered_at':datetime.now(timezone.utc).isoformat()})
     for key in fields:
         if item.get(key) is not None:
             record.setdefault(key,item[key])
@@ -240,22 +240,34 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
                               editorial_excerpt=item['description'][:1600])
 
 
-def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False):
+def active_interval(source):
+    if source.get('source_id') in {'CROSS','DC','OA','ZEN','JCMNS','NTRS'}:
+        return timedelta(hours=6)
+    return timedelta(hours=12 if source.get('priority')=='P1' else 24)
+
+
+def rotation(sources, statuses, today, candidate_limit, retry_limit, initial=False, now=None):
     active, activation, first, retries = [], [], [], []
     for source in sources:
         status = statuses.get(source['source_id'], {})
         checked = status.get('checked') or ''
-        if source.get('stage') not in DUE or status.get('success') == today and not initial:
+        if source.get('stage') not in DUE:
             continue
-        if status.get('archival_only') and (status.get('retry') or '') > today:
+        if not initial and (status.get('retry') or '') > today:
             continue
         if status.get('active'):
+            attempted = status.get('attempted_at')
+            if not initial and now and attempted:
+                if now-datetime.fromisoformat(attempted) < active_interval(source):
+                    continue
+            elif not initial and status.get('success')==today:
+                continue
             active.append(source)
-        elif source.get('audited_channel') and checked<today and (status.get('retry') or '')<=today:
+        elif source.get('audited_channel') and checked<today:
             activation.append(source)
         elif not checked:
             first.append(source)
-        elif checked < today and (status.get('retry') or '') <= today:
+        elif checked < today:
             retries.append(source)
     priority = lambda row: (not row.get('audited_channel'), row.get('priority') not in ('P1', 'P2'), row.get('priority') != 'P1',
                             not row.get('funding_channel'), row['source_id'])
@@ -294,6 +306,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     aliases = {k:i for i,row in state['items'].items() for k in keys(row)}
     pending_aliases = {k:i for i,row in state.get('metadata_queue',{}).items() for k in keys(row)}
     counters = Counter()
+    attempted_sources, successful_sources = [], []
     sources = source_rows(data)+state.setdefault('discovered',[])
     entities = json.loads((REGISTRY.parent/'entities.json').read_text())
     researchers={name for row in state['items'].values() for name in row.get('researchers',[])}
@@ -309,7 +322,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     sources = [{**source,'audited_channel':True,
                 'stage':'QUALIFY' if source.get('stage')=='MANUAL' else source.get('stage')}
                if source['source_id'] in audited_routes else source for source in sources]
-    selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial)
+    selected = rotation(sources,state['sources'],today,candidate_limit,retry_limit,initial,now=now)
     if source_id:
         requested = {name.strip() for name in source_id.split(',') if name.strip()}
         selected = [source for source in sources if source['source_id'] in requested and source.get('stage') in DUE]
@@ -457,6 +470,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         status['checked'] = today
         status['attempted_at'] = datetime.now(timezone.utc).isoformat()
         counters['attempted'] += 1
+        attempted_sources.append(sid)
         if not method:
             error=next((code for code in errors if code in network.ACCESS_ERRORS or code.startswith('ROBOTS_UNVERIFIED')),error)
             failures = status.get('failures',0)+1
@@ -466,6 +480,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             status.update(active=True,success=today,method=method,failures=0,retry='',code='NO_NEW_ITEMS')
             status.update(last_success_at=datetime.now(timezone.utc).isoformat(), verified_endpoint=verified_endpoint)
             counters['checked']+=1
+            successful_sources.append(sid)
             for item in found:
                 if item['date'][:10]<floor[:len(item['date'][:10])]:
                     metrics['before_window'] += 1
@@ -517,6 +532,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     metrics['duplicates'] += 1
                 else:
                     metrics['pending'] += 1
+                    counters['unique_candidates'] += 1
                 queue_for_review(state,item,identifier,pending_aliases,choices,today)
                 host=urlsplit(item['url']).hostname
                 if (level and added<5 and len(state['discovered'])<500 and host in reference_hosts and host not in registered_hosts
@@ -541,7 +557,9 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
         status['totals'] = dict(Counter(status.get('totals', {})) + metrics)
         atomic(path,state)
     state['updated_at']=datetime.now(timezone.utc).isoformat()
-    state['cycles'].append(dict(counters,completed_at=state['updated_at'],date=today,seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0))
+    state['cycles'].append(dict(counters,completed_at=state['updated_at'],date=today,
+                                seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0,
+                                attempted_sources=attempted_sources,successful_sources=successful_sources))
     state['cycles']=state['cycles'][-365:]
     atomic(path,state)
     print(json.dumps(state['cycles'][-1],ensure_ascii=False))

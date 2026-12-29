@@ -1,0 +1,91 @@
+[
+  {
+    "queue_id": "5811b3877b01377ba1052d27",
+    "source": "ZEN",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.25692871",
+    "original_title": "Cold Fusion in Metal Hydrides: Mechanism Identification, Finite-Control Bounds, and Energy Closure",
+    "title": "Холодный синтез в гидридах металлов: как различить вклад топлива и механизма реакции",
+    "description": "В препринте рассматривается, как отличить увеличение количества топлива в палладиевой фольге от роста вероятности реакции. Автор оценивает пределы вывода из шумных измерений в линейной модели и показывает на математическом примере, когда смена экспериментального режима позволяет различить механизмы, дающие одинаковый сигнал.",
+    "date": "2026-12-27",
+    "tags": [
+      "Теоретические исследования",
+      "Гипотезы"
+    ],
+    "type": "Материал репозитория",
+    "relevance": "A",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22cold+fusion%22+OR+%22low+energy+nuclear+reactions%22%29+AND+prefix%3A10.5281&page%5Bsize%5D=30&sort=-published",
+    "last_verified": "2026-12-29",
+    "annotation_origin": "CODEX_GPT",
+    "editorial_category": "B",
+    "editorial_policy_version": "LENR-2026-12-28",
+    "doi": "10.5281/zenodo.25692871",
+    "scientific_status": "Теоретическая гипотеза"
+  },
+  {
+    "queue_id": "833b45503accb204568aede0",
+    "source": "ZEN",
+    "url": "https://doi.org/10.5281/zenodo.20405353",
+    "original_title": "Theoretical Supplement to Condensed Matter Nuclear Reactions: Global Cold Fusion and Local Thermal Fusion",
+    "title": "Гипотеза о памяти активации и локальной термализации в исследованиях холодного синтеза",
+    "description": "Автор предлагает два механизма в рамках модели ограниченной квантовой геометрии. Первый призван объяснить, почему после дегазации и хранения повторная загрузка материала могла бы сократить период активации. Второй касается локальной термализации. Связь между предполагаемой памятью и перестройкой материала изложена как гипотеза.",
+    "date": "2026-05-27",
+    "tags": [
+      "Теоретические исследования",
+      "Гипотезы"
+    ],
+    "type": "Материал репозитория",
+    "relevance": "A",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTc3OTAxOTEzNDAwMCwxMC41MjgxL3plbm9kby4yMDI1NzEwMA&page%5Bsize%5D=50&query=titles.title%3A%28%22cold+fusion%22%29+AND+publicationYear%3A2026",
+    "last_verified": "2026-12-27",
+    "annotation_origin": "CODEX_GPT",
+    "editorial_category": "B",
+    "editorial_policy_version": "LENR-2026-12-28",
+    "doi": "10.5281/zenodo.20405353",
+    "scientific_status": "Теоретическая гипотеза"
+  },
+  {
+    "queue_id": "23387881807f8afc90845eea",
+    "source": "ZEN",
+    "url": "https://doi.org/10.5281/zenodo.20533723",
+    "original_title": "Cold Nuclear Fusion: A XieDimensional Mechanism — Extreme-Xie Entanglement Catalyzing Low-Energy Nuclear Fusion",
+    "title": "Гипотеза о квантовой запутанности и туннелировании в решётке металла",
+    "description": "Автор предлагает модель, в которой запутанное состояние меняет вероятность туннелирования лёгких ядер в решётке металла. В аннотации как примеры названы дейтерий и тритий в палладии или никеле. Предполагаемое снижение кулоновского барьера — вывод из модели автора.",
+    "date": "2026-06-03",
+    "tags": [
+      "Теоретические исследования",
+      "Гипотезы"
+    ],
+    "type": "Материал репозитория",
+    "relevance": "B",
+    "teaser_evidence_type": "API_ABSTRACT",
+    "teaser_evidence_url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTc3OTAxOTEzNDAwMCwxMC41MjgxL3plbm9kby4yMDI1NzEwMA&page%5Bsize%5D=50&query=titles.title%3A%28%22cold+fusion%22%29+AND+publicationYear%3A2026",
+    "last_verified": "2026-12-27",
+    "annotation_origin": "CODEX_GPT",
+    "editorial_category": "B",
+    "editorial_policy_version": "LENR-2026-12-28",
+    "doi": "10.5281/zenodo.20533723",
+    "scientific_status": "Теоретическая гипотеза"
+  },
+  {
+    "queue_id": "93584c0d5333fd7ee85b5518",
+    "source": "FP",
+    "url": "https://www.futureon.it/futureon-at-iwahlm-17-a-post-workshop-overview/",
+    "original_title": "FutureOn at IWAHLM-17: A Post-Workshop Overview",
+    "title": "FutureOn об участии в семинаре IWAHLM-17 в Бергамо",
+    "description": "Компания FutureOn опубликовала отчёт об участии в семинаре по аномалиям в металлах, насыщенных водородом. Встреча прошла в Бергамо 24–26 марта 2026 года. В сообщении компании участие описано с точки зрения исследований и разработки технологий LENR.",
+    "date": "2026-03-26T14:35:36+00:00",
+    "tags": [
+      "Конференции и семинары"
+    ],
+    "type": "Публикация источника",
+    "relevance": "A",
+    "teaser_evidence_type": "FEED_DESCRIPTION",
+    "teaser_evidence_url": "https://www.futureon.it/feed/",
+    "last_verified": "2026-12-27",
+    "annotation_origin": "CODEX_GPT",
+    "editorial_category": "A",
+    "editorial_policy_version": "LENR-2026-12-28"
+  }
+]

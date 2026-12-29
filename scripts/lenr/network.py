@@ -155,6 +155,36 @@ class Client:
         finally:
             connection.close()
 
+    def load_robots(self, origin):
+        endpoint = origin+'/robots.txt'
+        host = urlsplit(origin).hostname.removeprefix('www.')
+        visited = set()
+        for _ in range(5):
+            if endpoint in visited:
+                raise FetchError('ROBOTS_REDIRECT_LOOP')
+            visited.add(endpoint)
+            status, headers, body = self.request(endpoint,{})
+            if status == 429:
+                self.rate_limited(endpoint, headers)
+            if status in (301,302,307,308):
+                redirected = url(urljoin(endpoint,headers.get('location','')),
+                                 allow_http=endpoint.startswith('http://'))
+                target = urlsplit(redirected)
+                if target.path!='/robots.txt' or target.hostname.removeprefix('www.')!=host:
+                    raise FetchError('ROBOTS_UNVERIFIED_HTTP_'+str(status))
+                endpoint = redirected
+                continue
+            if status not in (200,404,410):
+                raise FetchError('ROBOTS_UNVERIFIED_HTTP_'+str(status))
+            if status==200 and body.lstrip().startswith(b'<'):
+                raise FetchError('ROBOTS_UNVERIFIED')
+            rules = RobotFileParser()
+            rules.parse(body.decode('utf-8','replace').splitlines() if body else ['User-agent: *','Allow: /'])
+            self.robots[origin] = rules
+            self.robots_checked[origin] = time.time()
+            return
+        raise FetchError('ROBOTS_REDIRECT_LIMIT')
+
     def get(self, target, headers=None, *, allow_http=False):
         target = url(target,allow_http=allow_http)
         original = target
@@ -164,22 +194,7 @@ class Client:
         for _ in range(4):
             origin = urlsplit(target).scheme+'://'+urlsplit(target).netloc
             if origin not in self.robots:
-                status,robots_headers,body = self.request(origin+'/robots.txt',{})
-                if status == 429:
-                    self.rate_limited(target, robots_headers)
-                if status in (301,302,307,308):
-                    redirected = url(urljoin(origin+'/robots.txt',robots_headers.get('location','')),allow_http=allow_http)
-                    old, new = urlsplit(origin), urlsplit(redirected)
-                    if new.path=='/robots.txt' and new.hostname.removeprefix('www.')==old.hostname.removeprefix('www.'):
-                        status,robots_headers,body = self.request(redirected,{})
-                if status not in (200,404,410):
-                    raise FetchError('ROBOTS_UNVERIFIED_HTTP_'+str(status))
-                if status==200 and body.lstrip().startswith(b'<'):
-                    raise FetchError('ROBOTS_UNVERIFIED')
-                rules = RobotFileParser()
-                rules.parse(body.decode('utf-8','replace').splitlines() if body else ['User-agent: *','Allow: /'])
-                self.robots[origin] = rules
-                self.robots_checked[origin] = time.time()
+                self.load_robots(origin)
             if not self.robots[origin].can_fetch('387NewsLENR',target):
                 raise FetchError('ROBOTS_DENIED')
             status,meta,body = self.request(target,headers or {})

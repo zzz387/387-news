@@ -1,5 +1,5 @@
 name: 387 News — LENR collection
-run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *')) && 'LENR editorial cycle' || format('LENR {0}', github.event_name) }}
+run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '11 0,2,4,22 * * *')) && 'LENR editorial cycle' || (inputs.archive_only || github.event.schedule == '13 6,8,10,12,16,18,20 * * *') && 'LENR archive cycle' || inputs.collection_recovery && 'LENR collection recovery' || format('LENR {0}', github.event_name) }}
 
 on:
   schedule:
@@ -31,6 +31,14 @@ on:
         default: false
       publish_only:
         description: Publish and verify the current snapshot without collection
+        type: boolean
+        default: false
+      archive_only:
+        description: Continue the scheduled archive windows with the normal time budget
+        type: boolean
+        default: false
+      collection_recovery:
+        description: Resume collection after a missed schedule
         type: boolean
         default: false
       start:
@@ -87,7 +95,7 @@ jobs:
             git -C "$state" init
           fi
       - name: Collect daily public metadata
-        if: inputs.enrichment_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
+        if: inputs.enrichment_only != true && inputs.archive_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
         env:
           AUDIT: ${{ inputs.audit }}
           CRON: ${{ github.event.schedule }}
@@ -103,8 +111,9 @@ jobs:
         if: inputs.enrichment_only != true && inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true
         run: python -m scripts.lenr.source_recovery "$RUNNER_TEMP/lenr-state/state.json"
       - name: Continue the bounded archive pass
-        if: inputs.enrichment_only != true && (github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *')
+        if: inputs.enrichment_only != true && (github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.archive_only || inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *')
         env:
+          ARCHIVE_ONLY: ${{ inputs.archive_only }}
           FROM_DATE: ${{ inputs.start }}
           TO_DATE: ${{ inputs.end }}
           SOURCE_GROUP: ${{ inputs.group }}
@@ -115,7 +124,7 @@ jobs:
           [[ -z "$TO_DATE" ]] || args+=(--end "$TO_DATE")
           [[ -z "$SOURCE_GROUP" ]] || args+=(--group "$SOURCE_GROUP")
           budget=600
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then budget=1800; fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$ARCHIVE_ONLY" != true ]]; then budget=1800; fi
           python -m scripts.lenr.backfill "$RUNNER_TEMP/lenr-state/state.json" --seconds "$budget" "${args[@]}"
       - name: Requalify selected source
         if: inputs.enrichment_only != true && inputs.source != '' && !inputs.verify_only && !inputs.publish_only
@@ -142,16 +151,17 @@ jobs:
             python -m scripts.lenr.gemini_editorial "$RUNNER_TEMP/lenr-state/state.json" "$RUNNER_TEMP/lenr-editorial.json"
           done
       - name: Import committed editorial approvals and bound normal-mode evidence checks
-        if: inputs.verify_only != true && inputs.publish_only != true && github.event.schedule != '13 6,8,10,12,16,18,20 * * *'
+        if: inputs.verify_only != true && inputs.publish_only != true
         env:
           EVENT: ${{ github.event_name }}
           ENRICHMENT_ONLY: ${{ inputs.enrichment_only }}
+          CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           args=()
           if [[ "$ENRICHMENT_ONLY" == true ]]; then
             args+=(--bulk)
-          elif [[ "$EVENT" == schedule ]]; then
+          elif [[ "$EVENT" == schedule && "$CRON" != '13 6,8,10,12,16,18,20 * * *' ]]; then
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"

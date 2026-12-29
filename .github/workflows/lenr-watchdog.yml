@@ -75,7 +75,37 @@ jobs:
             gh workflow run lenr-recovery-v2.yml --repo "$GITHUB_REPOSITORY" --ref main
             break
           done
+      - name: Recover overdue collection or archive work
+        id: coverage
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/lenr-audit-state.json"
+          now=$(date -u +%s)
+          latest_collection=$(jq -r '[.cycles[]? | select((.attempted // 0)>0)][-1].completed_at // "1970-01-01T00:00:00Z"' "$state")
+          latest_archive=$(jq -r '.backfill.last_pass_at // "1970-01-01T00:00:00Z"' "$state")
+          today=$(TZ=Europe/Moscow date +%F)
+          args=()
+          if (( now - $(date -u -d "$latest_collection" +%s) >= 28800 )); then
+            title='LENR collection recovery'
+            args=(-f collection_recovery=true)
+          elif (( now - $(date -u -d "$latest_archive" +%s) >= 43200 )) &&
+               jq -e --arg today "$today" 'any(.backfill.jobs[]?; (.queue|length)>0 and (.finished|not) and (.retry // "") <= $today)' "$state" >/dev/null; then
+            title='LENR archive cycle'
+            args=(-f archive_only=true)
+          else
+            exit 0
+          fi
+          since=$(date -u -d "@$((now-10800))" +%FT%TZ)
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-monitor.yml/runs" \
+            -f branch=main -F per_page=20 > "$RUNNER_TEMP/lenr-coverage-runs.json"
+          jq -e --arg since "$since" --arg title "$title" '
+            all(.workflow_runs[]; .status == "completed" and
+                (.display_title != $title or .created_at < $since))
+          ' "$RUNNER_TEMP/lenr-coverage-runs.json" >/dev/null || exit 0
+          gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main "${args[@]}"
+          echo dispatched=true >> "$GITHUB_OUTPUT"
       - name: Resume overdue editorial work
+        if: steps.coverage.outputs.dispatched != 'true'
         run: |
           set -euo pipefail
           state="$RUNNER_TEMP/lenr-audit-state.json"
