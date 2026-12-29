@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-29",
+  "number": 66,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "aae5cc493371d4b993837e5c2bddb21ed0fbcad9f342d674f4cbdb1f27d3ca40",
+      "markdown": "a420813a13882c0dec3af6bc0d246e32240e4b35aec347167137d3bcb820cc9b"
+    },
+    "feature-02": {
+      "html": "b03e7961a548c8d6c30019bbe8d49e86fd65c359b200964f7aaf1f36d094002b",
+      "markdown": "73f22099a6f4b2725aaee930a8f7fc438e7e0dba7d34b4f37bffe20b6d489ea2"
+    },
+    "feature-03": {
+      "html": "cf48ea2010363612f1691c3871c606c919e09dddab4ba93953d6fd900d1d120c",
+      "markdown": "d4dbda023a01e5c77d05b3eba2b1ef1bc08260f414638ac1e642c431bbff8a96"
+    },
+    "feature-04": {
+      "html": "32e083ba2f2d8a3e5e1e2aeb9d8fbb1ac51d09959f63b20cfb54a8479e4f9d46",
+      "markdown": "7acb1d58154b4d510a5b8b97f5cb99daff3990b6ea85b25563983c7614d003cd"
+    },
+    "feature-05": {
+      "html": "20435d30deb80ca73458a415f0d5247ca321f0353bd0ab9576ea8f29f1eafb55",
+      "markdown": "2a37667cd0d531147206cd5ea3ce902a1418ba62d9d0328916b29617fc52760e"
+    },
+    "feature-06": {
+      "html": "e65825e480eb90809553dbcc99894ec79126bf154a77c0856d220d10b62d92be",
+      "markdown": "351c0e10444bee93ac1be61d815747cd7cd6da0ccfe776cc80bf836be2f85595"
+    },
+    "feature-07": {
+      "html": "e1ecb10d9ecb1366504690d96357e08789f745749aace52b3cfa61539308ecfe",
+      "markdown": "84b2374d26c883f8853df6bcc5c9e661a5160a0e12805d2f50088e626e9eec0f"
+    },
+    "feature-08": {
+      "html": "ab8b86f2a035c96c943211c3e274d11be2ec0e891a3f2e12ce729945fc362bf8",
+      "markdown": "c2e40b6a78a1f2c2b4869330f3ca89a15acc77f4b95df2f9b3812784c68feab1"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-29T06:41:56.501181+03:00",
+  "release_not_before": "2026-12-29T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 5,
+    "released_at": "2026-12-29T06:41:36.296480+03:00",
+    "release_not_before": "2026-12-29T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 0,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 2,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 6,
+    "light_notes": 5,
+    "light_deficit": 3,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "17dbd33a5a5979e236687eac71276d49906f142ab13dc230ab556f63abfe7de7",
+        "date": "2026-12-29",
+        "article_id": "c105468af9120ac44c06a002d57729381f81690bc7d2ab0a94ccd56d7e71e21d",
+        "text_hash": "7d279e43f7d3ce816b0f49df2a33622b278d66f1eea3c3284339f277e9e2bdb3",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "dd6a5f8f8854249e0144f3fc5e57fcb06afb3b8e6c1a237ca67c16129d1690b6",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "b6aff3da8cf0139451ec5cbd80d62f49b0ac4ca2f0fac89427dc4baf3064beeb",
+        "date": "2026-12-29",
+        "article_id": "b7088a28c4a59f7d9121a29c0f82d356a7fced427b88953bf5f946f33cf80dec",
+        "text_hash": "12a9de28fca7d805bccd2dedf4bf948479a204ea434ed6c82e3a76f20d8fa326",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "251ca908d21076cfd4b92b278eb19d8f5b91fbbf21e905668b1128ed3643574b",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "8d814dad7fe8de0a47d6b2fc196508370436e234d4a935512bfacb252cbc3249",
+        "date": "2026-12-29",
+        "article_id": "08242a20ddbd5f6d3def5020238a6fffffc2c6a86a0173f6fefe74a75be8f0cc",
+        "text_hash": "c1cfa86a93765011da6b0070d7216866e6d59bb5f71264c713c4751c073ae58c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "2c42a052202301e3a29b2703a4555506ea8655785822328adb6b01d96be4d361",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "b92831d0cff1e19de65a96fd8ffdc97ee89e22cd087c42b7d409b35b7e8dccba",
+        "date": "2026-12-29",
+        "article_id": "6f743e9f12c3e598c07bfbf858765075b9068ca46f79689b589b7257a53da5ca",
+        "text_hash": "6e12cbb8eebe811707a69391c4772779672369c46d6b98d35db394836ccf4a2b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "4b02f81cc4579485fc85deadf1674c19b4dbac6bdddff356a1f6bf6e525eff6c",
+        "genre": "Конструктивизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "7050fbae34e360af0de5288f086bd272fc7625049ca593f580c07bcb733782ef",
+        "date": "2026-12-29",
+        "article_id": "637cb01602da9c22e0c69416a754c97db1f528f174e512c90cd79ce5bb139930",
+        "text_hash": "d46500e03c5b58925ef61bd1e70f19f6e3c417c70f00f3a071ae407628607782",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "fe070737592e0d3f9aaf053ccc7a7b70cbb6be51413a4eece2bff787903b1896",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "e271b96c74dd7ebaf456add7199458c4a5e01eec2bc26aef2e485d66991663e6",
+        "date": "2026-12-29",
+        "article_id": "bd1ec4b68f56af26b13c7148523746e900dc93391ad55f0eb65a7a38929055fa",
+        "text_hash": "abc10554bbfd8ed9b97a090e67d7e422edb731c8dfbc893a60c5cca241b8a1ad",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "906f58db05488f3cd523e450945faaec14bd6ae0d382c0dcc3a2614eed34f9a1",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "e53e0b1ba684cfb174a2a19e3ebb1b187499f4d95d0b84c0c04b0699bffd3770",
+        "date": "2026-12-29",
+        "article_id": "9b7170ce3ff54f79e468d7490dc2946089f08d5a30d97a0e7e12030acd250dd3",
+        "text_hash": "810cf98fadbdedda982cb9e785ab50eb0506b75d45119e19c8d0259d99b55d0d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "88db9534a0ec4d8cd32f2d26821654c796e3f352ccc99396b3ae3888c1dc8edf",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "97093204cdafbd0ba3fadcbbd0d891faecab2651278b8dbf2160d71cf886ace3",
+        "date": "2026-12-29",
+        "article_id": "c2f0fdbc4bb857a7c60658b98fab242a4ad68e488263ed091c465d4b2e404bed",
+        "text_hash": "6b20651ef9817f7c42ae6df18ae907dbbf1e62b3ccb51edcc79e6163810e0dd2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "5856fddce5da250e7ab9ab66a1d54ecc9eb8b2f8ad7a7a3ad1500263f6367ccc",
+        "genre": "Символизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "news",
+      "title": "Идея назвать улицу в честь Тарасовой",
+      "text": "В Москве предложили присвоить одной из новых улиц имя выдающегося тренера по фигурному катанию Татьяны Тарасовой. С такой инициативой выступил депутат Мосгордумы.",
+      "source": {
+        "url": "https://moskvichmag.ru/gorod/odnu-iz-novyh-ulits-moskvy-predlozhili-nazvat-v-chest-tatyany-tarasovoj/",
+        "title": "Одну из новых улиц Москвы предложили назвать в честь Татьяны Тарасовой",
+        "publisher": "Москвич Mag",
+        "language": "ru",
+        "published": "2026-12-28T11:37:12+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Инициатива научных гипотез от ИИ",
+      "text": "Компания Anthropic представила сотни научных гипотез, созданных с помощью искусственного интеллекта. Исследовательские лаборатории получили гранты на экспериментальную проверку этих предположений.",
+      "source": {
+        "url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909/",
+        "title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-24T20:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Улавливание пластика пузырьковыми завесами",
+      "text": "Технология Great Bubble Barrier позволяет задерживать около 86 процентов плавающего в реках пластика с помощью воздушных пузырьков. Система не препятствует движению судов и миграции рыб, работая на полную ширину и глубину потока.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/the-great-bubble-barrier-bubble-curtains-are-intercepting-86-percent-of-river-plastic-2/",
+        "title": "The Great Bubble Barrier: bubble curtains are intercepting 86 percent of river plastic",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-28T00:00:29-08:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Закон о модернизации прогнозов погоды",
+      "text": "Конгресс США одобрил законопроект, направленный на улучшение систем раннего предупреждения и прогнозирования погоды. Инициатива призвана повысить точность данных о стихийных бедствиях.",
+      "source": {
+        "url": "https://eos.org/research-and-developments/congress-passes-weather-forecasting-modernization-act",
+        "title": "Congress Passes Weather Forecasting Modernization Act - Eos",
+        "publisher": "Eos",
+        "language": "en",
+        "published": "2026-12-21T16:28:04+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Рождественский обмен инженерными проектами",
+      "text": "YouTube-блогеры и создатели техники провели ежегодный обмен самодельными подарками. В проектах 2026 года участвовали устройства разного назначения: от музыкальных арт-объектов до функциональных инструментов.",
+      "source": {
+        "url": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
+        "title": "Youtube Secret Santa Makers Keep on Giving",
+        "publisher": "Make: DIY Projects and Ideas for Makers",
+        "language": "en",
+        "published": "2026-12-23T17:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 5,
+  "homepage_hash": "21f1c68e69771c8ab9f5f6a97ac958b7e85236b7d7efba44c57b0846dd82207a",
+  "overview_hash": "deb98856bff4a9ebdeb22ec732ccae4f7fe40cf9b2f642e202df00ce0ac0fe15",
+  "markdown_hash": "2d4f3709bf5259be8b04f1644ed5c301f4769fdd33df3953251ff7d01b7e3757"
+}
