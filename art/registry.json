@@ -16978,6 +16978,30 @@
       "width": 480,
       "height": 398,
       "added_at": "2026-12-28T11:39:57.805829+00:00"
+    },
+    "5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:311853",
+      "title": "Caricature of Paul Gauguin",
+      "artist": "Émile Bernard (French, 1868–1941)",
+      "year": "1889",
+      "source_url": "https://clevelandart.org/art/2018.75",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "Caricature of Paul Gauguin watercolor and black ink on paper Émile Bernard worked closely with Paul Gauguin in the village of Pont-Aven during the late 1880s, adopting a new style that emphasized imagination rather than observed reality. This caricatural portrait dates to their most intense period of collaboration, and shows Gauguin as the leader of a new school of painting, seated regally and holding a walking stick that resembles a scepter. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-29/watercolor",
+      "id": "5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d",
+      "path": "assets/art/watercolor/5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d.webp",
+      "sha256": "6934216c75bae2a9b8326425335932b1c96b8afe80227a71ae21263bd7befa14",
+      "original_sha256": "27c724b5beb6ddf423329140ef4730d9905d7a2a5464afffbcac930021092bfd",
+      "visual_hash": "4409924920886375721",
+      "perceptual_neighbours": [],
+      "width": 377,
+      "height": 480,
+      "added_at": "2026-12-29T10:50:28.637636+00:00"
     }
   },
   "sets": {
@@ -76477,6 +76501,164 @@
           "api.artic.edu"
         ]
       }
+    },
+    "fcca9e43df48f2b8ae83726cef30be203b827b2076f4157d16ad73089dcdc017": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-29T10:49:56.506133+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 65,
+        "smk/abstract": 43,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-29T16:49:49.638945+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 65,
+          "smk/abstract": 43,
+          "aic": 17
+        },
+        "retry_after": "2026-12-29T16:49:49.638945+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c5a80dd3f6f1f8f8c9d607f011fa7b0114a156053e9368aa02134334e36c4ac6": {
+      "genre": "Линогравюра",
+      "at": "2026-12-29T10:50:04.521652+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 63,
+        "smk/linocut": 43
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-29T16:49:49.638945+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 63,
+          "smk/linocut": 43
+        },
+        "retry_after": "2026-12-29T16:49:49.638945+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "9ddb91abe4d1501d3c05bca786c70065ad0f964a9fea15d809cf8910da389299": {
+      "genre": "Натурализм",
+      "at": "2026-12-29T10:50:12.916318+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 45,
+        "aic": 17,
+        "cleveland": 63
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-29T16:49:49.638945+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 45,
+          "aic": 17,
+          "cleveland": 63
+        },
+        "retry_after": "2026-12-29T16:49:49.638945+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "78d719f331b9f1e9f3bc68cde55550c263c7b467436fd972faba5f9a9b44470c": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-29T10:50:20.870421+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 39,
+        "cleveland": 57
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-29T16:49:49.638945+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 39,
+          "cleveland": 57
+        },
+        "retry_after": "2026-12-29T16:49:49.638945+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "f3a557f65f2138088cd0a4b8203e054b0b46314b06df510dfd105c0caac20d1b": {
+      "genre": "Акварель",
+      "at": "2026-12-29T10:50:39.258317+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:108526",
+        "cma:120828",
+        "cma:120837",
+        "cma:120840",
+        "cma:121265",
+        "cma:121284",
+        "cma:123417",
+        "cma:124426",
+        "cma:124427",
+        "cma:134853",
+        "cma:137310",
+        "cma:311853"
+      ],
+      "added": [
+        "5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-29T11:19:49.638945+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2026-12-29T11:19:49.638945+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -78067,6 +78249,10 @@
     "2026-12-28/watercolor": {
       "artwork_id": "af5edab02b57839509e8ffb06ccdb0b99702e799c55b26755e6b0b57ee1bde9a",
       "completed_at": "2026-12-28T11:39:57.805829+00:00"
+    },
+    "2026-12-29/watercolor": {
+      "artwork_id": "5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d",
+      "completed_at": "2026-12-29T10:50:28.637636+00:00"
     }
   }
 }
