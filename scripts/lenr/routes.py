@@ -255,20 +255,26 @@ def pdf_evidence(body, title, *, ocr=False):
     return pdf_excerpt(body,title,ocr=ocr)[0]
 
 
-def repository_version(body, endpoint, doi, abstract):
+def repository_version(body, endpoint, doi):
     if sources.host(endpoint) not in {'api.datacite.org','zenodo.org'} or not doi.startswith('10.5281/zenodo.'):
         return {}
     payload = json.loads(body)
     if sources.host(endpoint)=='api.datacite.org':
         attributes = payload.get('data',{}).get('attributes',{})
+        descriptions = attributes.get('descriptions') or []
+        abstract = next((entry.get('description') for entry in descriptions if isinstance(entry,dict)
+                         and entry.get('descriptionType')=='Abstract'),None)
         related = attributes.get('relatedIdentifiers') or []
         parents = [entry.get('relatedIdentifier','').lower() for entry in related if isinstance(entry,dict)
                    and entry.get('relationType')=='IsVersionOf' and entry.get('relatedIdentifierType')=='DOI']
     else:
         parents = [payload.get('conceptdoi') or '']
+        abstract = payload.get('metadata',{}).get('description')
+    if not isinstance(abstract,str) or not parse.plain(abstract):
+        return {}
     return dict(concept_dois=sorted({parent for parent in parents
                                     if parent!=doi and re.fullmatch(r'10\.5281/zenodo\.\d+',parent)}),
-                abstract_sha256=sha256(monitor.normal(abstract).encode()).hexdigest())
+                abstract_sha256=sha256(monitor.normal(parse.plain(abstract)).encode()).hexdigest())
 
 
 def metadata_evidence(record, client, today, *, ocr=False):
@@ -309,7 +315,7 @@ def metadata_evidence(record, client, today, *, ocr=False):
             match = same_title and (same_doi if evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else
                                     (same_doi or not (doi and item.get('doi'))))
             if candidate(item,today) and match and len(item.get('description',''))>=100:
-                version = repository_version(body,endpoint,doi,item['description']) if same_doi and evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else {}
+                version = repository_version(body,endpoint,doi) if same_doi and evidence_type=='BIBLIOGRAPHIC_ABSTRACT' else {}
                 return dict(teaser_evidence_type=evidence_type,teaser_evidence_url=sources.safe_url(endpoint),
                             original_title=item['title'],publication_date=item['date'],
                             canonical_url=sources.safe_url(item['url']),last_verified=today,

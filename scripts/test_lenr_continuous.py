@@ -57,9 +57,13 @@ class ContinuousCoverageTests(TestCase):
 
     def test_version_collapse_needs_shared_concept_and_same_complete_abstract(self):
         endpoint='https://api.datacite.org/dois/10.5281%2Fzenodo.111'
-        body=json.dumps({'data':{'attributes':{'relatedIdentifiers':[
+        body=json.dumps({'data':{'attributes':{
+            'descriptions':[{'descriptionType':'Abstract','description':'X'*1200+'Ending A'}],
+            'relatedIdentifiers':[
             {'relationType':'IsVersionOf','relatedIdentifierType':'DOI','relatedIdentifier':'10.5281/zenodo.110'}]}}})
-        proof=routes.repository_version(body,endpoint,'10.5281/zenodo.111','A complete abstract')
+        proof=routes.repository_version(body,endpoint,'10.5281/zenodo.111')
+        changed=routes.repository_version(body.replace('Ending A','Ending B'),endpoint,'10.5281/zenodo.111')
+        self.assertNotEqual(proof['abstract_sha256'],changed['abstract_sha256'])
         retained={'status':'EVIDENCE_READY',**proof}
         state={'metadata_evidence':{'x':retained}}
         self.assertEqual(enrichment.same_repository_version(state,proof,['x']),'x')
