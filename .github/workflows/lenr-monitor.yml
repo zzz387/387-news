@@ -1,5 +1,5 @@
 name: 387 News — LENR collection
-run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '11 0,2,4,22 * * *')) && 'LENR editorial cycle' || (inputs.archive_only || github.event.schedule == '13 6,8,10,12,16,18,20 * * *') && 'LENR archive cycle' || inputs.collection_recovery && 'LENR collection recovery' || format('LENR {0}', github.event_name) }}
+run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '11 0,2,4,22 * * *')) && 'LENR editorial cycle' || (inputs.archive_only || github.event.schedule == '13 6,8,10,12,16,18,20 * * *') && 'LENR archive cycle' || (inputs.radar_only || github.event.schedule == '27 0,6,12,18 * * *') && 'LENR index cycle' || inputs.collection_recovery && 'LENR collection recovery' || format('LENR {0}', github.event_name) }}
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
     - cron: '13 6,8,10,12,16,18,20 * * *'
     - cron: '31 7,9,11,13,15,17,19 * * *'
     - cron: '11 0,2,4,22 * * *'
+    - cron: '27 0,6,12,18 * * *'
   workflow_dispatch:
     inputs:
       enrichment_only:
@@ -35,6 +36,10 @@ on:
         default: false
       archive_only:
         description: Continue the scheduled archive windows with the normal time budget
+        type: boolean
+        default: false
+      radar_only:
+        description: Search independent public indexes and publish verified links
         type: boolean
         default: false
       collection_recovery:
@@ -95,7 +100,7 @@ jobs:
             git -C "$state" init
           fi
       - name: Collect daily public metadata
-        if: inputs.enrichment_only != true && inputs.archive_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
+        if: inputs.radar_only != true && inputs.enrichment_only != true && inputs.archive_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' && github.event.schedule != '27 0,6,12,18 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
         env:
           AUDIT: ${{ inputs.audit }}
           CRON: ${{ github.event.schedule }}
@@ -132,7 +137,7 @@ jobs:
           SOURCE_ID: ${{ inputs.source }}
         run: python -m scripts.lenr.monitor "$RUNNER_TEMP/lenr-state/state.json" --source "$SOURCE_ID" --seconds 150
       - name: Search independent public indexes
-        if: inputs.enrichment_only != true && inputs.archive_only != true && inputs.publish_only != true && inputs.verify_only != true && inputs.source == '' && inputs.source_recovery != true && (github.event_name == 'push' || github.event_name == 'schedule' && github.event.schedule == '31 7,9,11,13,15,17,19 * * *' || inputs.collection_recovery)
+        if: inputs.enrichment_only != true && inputs.archive_only != true && inputs.publish_only != true && inputs.verify_only != true && inputs.source == '' && inputs.source_recovery != true && (github.event_name == 'push' || github.event_name == 'schedule' && github.event.schedule == '31 7,9,11,13,15,17,19 * * *' || inputs.collection_recovery || inputs.radar_only || github.event.schedule == '27 0,6,12,18 * * *')
         run: python -m scripts.lenr.radar_search "$RUNNER_TEMP/lenr-state/state.json" --seconds 65
       - name: Publish identity-checked links ahead of enrichment
         if: ${{ !cancelled() && steps.restore.outcome == 'success' && inputs.verify_only != true && inputs.publish_only != true }}

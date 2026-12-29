@@ -1,5 +1,7 @@
 """Bounded public discovery by index date and via an independent news feed."""
 import argparse
+from collections import defaultdict
+from itertools import zip_longest
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -15,7 +17,7 @@ TERMS = (
     ('russian','"холодный ядерный синтез" OR "низкоэнергетические ядерные реакции"'),
     ('asia','"低エネルギー核反応" OR "凝聚态核反应"'),
     ('europe','"fusion froide" OR "kalte Fusion" OR "fusione fredda" OR "fusión fría"'),
-    ('entities','"Clean Planet" AND ("quantum hydrogen energy" OR "cold fusion")'),
+
 )
 CROSSREF='https://api.crossref.org/works'
 EPMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search'
@@ -27,8 +29,50 @@ def tasks():
         for i,term in enumerate(terms.split(' OR '),1):
             yield f'crossref-{key}-{i}','CROSS',term
         yield 'europepmc-'+key,'EPMC',terms
+    entities=json.loads((monitor.REGISTRY.parent/'entities.json').read_text())
+    for entity in entities:
+        name=entity['name']
+        key=sha256(name.encode()).hexdigest()[:10]
+        yield 'europepmc-entity-'+key,'EPMC',f'TITLE_ABS:"{name}" AND ("cold fusion" OR "low energy nuclear reactions" OR "quantum hydrogen energy" OR "LENR")'
     yield 'news-core','RADAR-NEWS',TERMS[0][1]
     yield 'news-russian','RADAR-NEWS',TERMS[2][1]
+
+
+def due_tasks(history, now):
+    by_provider=defaultdict(list)
+    for task in tasks():
+        name, provider, _ = task
+        prior=history.get(name,{})
+        last=prior.get('attempted_at')
+        wait=1 if prior.get('result') in ('COMPLETE','PARTIAL') else 3
+        if not last or now-datetime.fromisoformat(last)>=timedelta(hours=wait):
+            by_provider[provider].append(task)
+    for lane in by_provider.values():
+        lane.sort(key=lambda task:history.get(task[0],{}).get('attempted_at',''))
+    ordered=sorted(by_provider.values(),key=lambda lane:history.get(lane[0][0],{}).get('attempted_at',''))
+    for batch in zip_longest(*ordered):
+        yield from (task for task in batch if task)
+
+
+def index_rows(source, body, final, content_type):
+    payload=json.loads(body)
+    if not isinstance(payload,dict):
+        raise ValueError('EXPECTED_INDEX_RESPONSE')
+    if source=='RADAR-NEWS':
+        articles=payload.get('articles')
+        if not isinstance(articles,list):
+            raise ValueError('EXPECTED_NEWS_ARTICLES')
+        return [parse.record(item.get('title'),item.get('url'),None) for item in articles if isinstance(item,dict)]
+    if source=='CROSS':
+        message=payload.get('message')
+        if not isinstance(message,dict) or not isinstance(message.get('items'),list):
+            raise ValueError('EXPECTED_CROSSREF_ITEMS')
+    elif not isinstance(payload.get('hitCount'),int) or not isinstance(payload.get('resultList'),dict):
+        raise ValueError('EXPECTED_EUROPE_PMC_RESULTS')
+    rows,_,method=parse.parse(body,final,content_type)
+    if method!='API':
+        raise ValueError('EXPECTED_INDEX_RESPONSE')
+    return rows
 
 
 def endpoint(source, terms, left, right, cursor):
@@ -54,15 +98,13 @@ def scan(state, seconds, *, now=None, client=None):
     pending={key:uid for uid,row in state['metadata_queue'].items() for key in monitor.keys(row) if not key.startswith('title:')}
     channels=state.setdefault('discovered',[])
     subscribed={row['source_id'] for row in channels}
+    domains={sources.host(row.get('url')):row['source_id'] for row in monitor.source_rows(monitor.registry())+channels if row.get('url')}
     deadline=time.monotonic()+seconds
     new=0
-    for name,source,terms in sorted(tasks(),key=lambda value:data.get(value[0],{}).get('attempted_at','')):
+    for name,source,terms in due_tasks(data,now):
         if time.monotonic()>=deadline:
             break
         prior=data.get(name,{})
-        last=prior.get('attempted_at')
-        if last and now-datetime.fromisoformat(last)<timedelta(hours=1):
-            continue
         left=prior.get('left') if prior.get('cursor') else None
         if not left:
             watermark=datetime.fromisoformat(prior['through']) if prior.get('through') else now-timedelta(days=2)
@@ -72,16 +114,12 @@ def scan(state, seconds, *, now=None, client=None):
         data[name]={**prior,'attempted_at':now.isoformat()}
         try:
             final,_,headers,body=client.get(location)
+            records=index_rows(source,body,final,headers.get('content-type',''))
             if source=='RADAR-NEWS':
-                articles=json.loads(body).get('articles',[])
-                records=[parse.record(item.get('title'),item.get('url'),None) for item in articles if isinstance(item,dict)]
                 following=[]
-                complete=len(articles)<30
+                complete=len(records)<30
             else:
-                records,_,method=parse.parse(body,final,headers.get('content-type',''))
-                if method!='API':
-                    raise ValueError('EXPECTED_INDEX_RESPONSE')
-                following,complete=backfill.next_pages(location,final,headers,body,method,len(records))
+                following,complete=backfill.next_pages(location,final,headers,body,'API',len(records))
             for row in records:
                 direct=sources.safe_url(row.get('url'))
                 if not direct or not radar.category(row['title'],row['description'])[0]:
@@ -91,11 +129,14 @@ def scan(state, seconds, *, now=None, client=None):
                     continue
                 if source=='RADAR-NEWS':
                     domain=sources.host(direct)
-                    sid='DISC-'+sha256(domain.encode()).hexdigest()[:16]
-                    if sid not in subscribed:
+                    sid=domains.get(domain) or 'DISC-'+sha256(domain.encode()).hexdigest()[:16]
+                    if not domains.get(domain) and sid not in subscribed and len(channels)<500:
                         channels.append(dict(source_id=sid,name=domain,url='https://'+domain+'/',
                                              stage='QUALIFY',priority='P2',discovered=today,origin=direct))
                         subscribed.add(sid)
+                        domains[domain]=sid
+                    if domain not in domains:
+                        continue
                 else:
                     sid=source
                 row.update(url=direct,source=sid,original_title=row['title'],detected=today,discovered_at=now.isoformat(),
@@ -118,7 +159,7 @@ def scan(state, seconds, *, now=None, client=None):
                 data[name].update(left=left,right=right,cursor=cursor)
             data[name].update(result='COMPLETE' if complete else 'PARTIAL',rows=len(records))
         except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError) as error:
-            data[name]['result']=str(error) if isinstance(error,network.FetchError) else type(error).__name__
+            data[name]['result']=str(error) if isinstance(error,network.FetchError) else str(error) if str(error).startswith('EXPECTED_') else type(error).__name__
     client.save_policy(state)
     return dict(new_candidates=new,requests=client.requests,queries=len(data))
 

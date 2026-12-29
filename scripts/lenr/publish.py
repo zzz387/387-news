@@ -405,7 +405,8 @@ def render(root, state):
         (label,row['samples'],row['within'],row.get('median'),row.get('p90'),row.get('p95'),row.get('maximum'))
         for label,row in (('Публикация → обнаружение (24 ч)',radar_metrics['discovered']),
                           ('Обнаружение → подготовка карточки (1 ч)',radar_metrics['prepared']),
-                          ('Обнаружение → подтверждение в ленте (1 ч)',radar_metrics['visible']))])
+                          ('Обнаружение → подтверждение в ленте (1 ч)',radar_metrics['visible']),
+                          ('Подтверждение в ленте → обогащение (24 ч)',radar_metrics['enriched']))])
     search=state.get('radar',{}).get('search',{})
     if search:
         body += table(['Поисковый запрос','Результат','Последняя попытка','Индекс проверен по'],[
