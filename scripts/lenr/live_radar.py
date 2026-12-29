@@ -1,0 +1,36 @@
+import json
+import shutil
+from urllib.parse import urlencode
+
+from playwright.sync_api import expect, sync_playwright
+
+base='https://387.su'
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+    page=browser.new_page(viewport={'width':390,'height':844})
+    manifest=page.request.get(base+'/lenr/data/manifest.json').json()
+    added=[row for row in manifest['entries'] if row.get('listing_ready_at')]
+    assert len({row['id'] for row in manifest['entries']})==manifest['total']
+    assert added
+    target=next((row for row in added if not row.get('editorial_method')),added[0])
+    path='/lenr/data/snapshots/'+manifest['snapshot']+'/'+target['date'][:7]+'.json'
+    row=next(row for row in page.request.get(base+path).json() if row['id']==target['id'])
+    assert row['title'] and row['url'].startswith('https://')
+    query=urlencode({'sort':'added','q':row['title'][:45]})
+    assert page.goto(base+'/lenr/?'+query).ok
+    card=page.locator('#results article').filter(has_text=row.get('title_ru') or row['title']).first
+    expect(card).to_be_visible()
+    expect(card.get_by_role('link',name='Первоисточник →')).to_have_attribute('href',row['url'])
+    if row.get('date_kind')=='discovery':
+        expect(card.locator('time')).to_contain_text('Обнаружено')
+    if not row.get('description'):
+        assert card.locator('p').count()==1
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.goto(base+'/adm/').ok
+    expect(page.get_by_role('heading',name='Оперативное размещение LENR')).to_be_visible()
+    expect(page.locator('#publication')).to_contain_text('Публикация проверена',timeout=20000)
+    report=page.request.get(base+'/status/report.json').json()
+    assert report['current']['items']==manifest['total']
+    print(json.dumps(dict(live=manifest['total'],version=manifest['version'],radar=len(added),
+                          status_report=report['current']['items'],title=row['title'][:100],description=bool(row.get('description'))),
+                     ensure_ascii=False))
