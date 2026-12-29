@@ -70,3 +70,12 @@ class RadarTests(TestCase):
             [entry]=manifest['entries']
             self.assertEqual(entry['date_kind'],'discovery')
             self.assertEqual(entry['listing_ready_at'],NOW.isoformat())
+
+    def test_expensive_provider_cannot_take_first_three_slots(self):
+        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:3]]
+        self.assertEqual(set(providers),{'RADAR-NEWS','CROSS','EPMC'})
+
+    def test_malformed_provider_data_cannot_close_index_window(self):
+        for provider in ('RADAR-NEWS','CROSS','EPMC'):
+            with self.assertRaisesRegex(ValueError,'EXPECTED_'):
+                radar_search.index_rows(provider,b'{"error":"quota"}','https://example.org','application/json')

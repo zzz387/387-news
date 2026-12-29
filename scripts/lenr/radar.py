@@ -20,7 +20,7 @@ MULTILINGUAL = re.compile(r'fusão (?:nuclear )?fria|fusión (?:nuclear )?fría|
                           r'凝聚态核反应|凝聚态核科学|低能核反应|低エネルギー核反応|'
                           r'quantum hydrogen energy|量子水素エネルギー',re.I)
 ID_METHODS = {'API_ABSTRACT','FEED_DESCRIPTION','PUBLISHER_METADATA','BIBLIOGRAPHIC_ABSTRACT',
-              'PDF_TEXT','PDF_OCR','CATALOGUE_RECORD'}
+              'OPEN_PDF_ABSTRACT','OPEN_PDF_OCR_ABSTRACT','CATALOGUE_RECORD'}
 
 
 def category(title, context):
@@ -217,6 +217,7 @@ def metrics(state):
     readiness=[]
     placement=[]
     discovery=[]
+    enriched=[]
     for item in items:
         delta=hour_delta(item.get('discovered_at'),item.get('listing_ready_at'))
         if delta is not None:
@@ -224,6 +225,9 @@ def metrics(state):
         delta=hour_delta(item.get('discovered_at'),item.get('listed_at'))
         if delta is not None:
             placement.append(delta)
+        delta=hour_delta(item.get('listed_at'),item.get('enriched_at'))
+        if delta is not None:
+            enriched.append(delta)
         if not item.get('historical'):
             delta=hour_delta(item.get('published_at'),item.get('discovered_at'))
             if delta is not None:
@@ -238,7 +242,7 @@ def metrics(state):
                     p90=round(values[ceil(len(values)*.90)-1],2),p95=round(values[ceil(len(values)*.95)-1],2),
                     maximum=round(values[-1],2))
     return dict(prepared=summary(readiness,1),visible=summary(placement,1),discovered=summary(discovery,24),
-                listings=sum(bool(row.get('listing_ready_at')) for row in items),
+                enriched=summary(enriched,24),listings=sum(bool(row.get('listing_ready_at')) for row in items),
                 enriching=sum(row.get('annotation')=='PENDING_ENRICHMENT' for row in items))
 
 
