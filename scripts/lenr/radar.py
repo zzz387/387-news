@@ -255,11 +255,15 @@ def main():
     state=json.loads(args.state.read_text())
     old=json.dumps(state,ensure_ascii=False)
     confirmed=see_public(state) if args.observe_live else 0
-    counts=list_ready(state)
-    counts['PUBLIC_OBSERVED']=confirmed
+    before=len(state['items'])
+    list_ready(state)
+    requests=0
     if args.seconds:
-        counts['IDENTITY_REQUESTS']=confirm_pending(state,args.seconds)
-        counts.update(list_ready(state))
+        requests=confirm_pending(state,args.seconds)
+        list_ready(state)
+    counters=Counter(value['result'] for uid,value in state['radar']['decisions'].items()
+                     if uid in state['metadata_queue'] and value['result']!='LISTED')
+    counts=dict(counters,LISTED=len(state['items'])-before,PUBLIC_OBSERVED=confirmed,IDENTITY_REQUESTS=requests)
     if json.dumps(state,ensure_ascii=False)!=old:
         state['updated_at']=datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)
