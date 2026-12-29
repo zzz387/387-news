@@ -8,5 +8,14 @@
   {"id":"iccf","name":"ICCF","aliases":["International Conference on Condensed Matter Nuclear Science"],"kind":"конференция","source_id":"ICCF"},
   {"id":"brillouin","name":"Brillouin Energy","aliases":["Hydrogen Hot Tube"],"kind":"компания","source_id":"BE"},
   {"id":"ecat","name":"E-Cat","aliases":["Energy Catalyzer"],"kind":"технология"},
-  {"id":"marrs","name":"MARRS","aliases":[],"kind":"программа"}
+  {"id":"marrs","name":"MARRS","aliases":[],"kind":"программа"},
+  {"id":"palladium-deuterium","name":"palladium deuterium","aliases":[],"kind":"экспериментальная система"},
+  {"id":"nasa-lcf","name":"NASA lattice confinement fusion","aliases":[],"kind":"проект"},
+  {"id":"mfmp","name":"Martin Fleischmann Memorial Project","aliases":[],"kind":"научная группа"},
+  {"id":"mizuno","name":"Tadahiko Mizuno","aliases":[],"kind":"исследователь"},
+  {"id":"storms","name":"Edmund Storms","aliases":[],"kind":"исследователь"},
+  {"id":"mckubre","name":"Michael McKubre","aliases":[],"kind":"исследователь"},
+  {"id":"miles","name":"Melvin Miles","aliases":[],"kind":"исследователь"},
+  {"id":"takahashi","name":"Akito Takahashi","aliases":[],"kind":"исследователь"},
+  {"id":"qh-energy","name":"Quantum Hydrogen Energy","aliases":[],"kind":"технология"}
 ]

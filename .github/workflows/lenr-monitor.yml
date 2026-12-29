@@ -115,6 +115,9 @@ jobs:
       - name: Qualify the next configured SOURCE_RECOVERY batch
         if: inputs.enrichment_only != true && inputs.source_recovery == true && inputs.verify_only != true && inputs.publish_only != true
         run: python -m scripts.lenr.source_recovery "$RUNNER_TEMP/lenr-state/state.json"
+      - name: Search historical public index windows
+        if: inputs.archive_only == true || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *'
+        run: python -m scripts.lenr.radar_search "$RUNNER_TEMP/lenr-state/state.json" --historical --seconds 75
       - name: Continue the bounded archive pass
         if: inputs.enrichment_only != true && (github.event_name == 'workflow_dispatch' && !inputs.verify_only && !inputs.publish_only && inputs.source == '' && (inputs.archive_only || inputs.start != '' || inputs.group != '' || inputs.end != '') || github.event_name == 'schedule' && github.event.schedule == '13 6,8,10,12,16,18,20 * * *')
         env:

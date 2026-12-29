@@ -130,7 +130,7 @@
     const item=node('article');
     const date=node('time',(row.date_kind==='discovery'?'Обнаружено ':'')+row.date.slice(0,10));
     date.dateTime=row.date;
-    item.append(date,node('p',[row.source,row.country,row.type,row.scientific_status,...(row.tags || [])].filter(Boolean).join(' · ')));
+    item.append(date,node('p',[row.source,row.country,row.type,row.scientific_status,row.topic_status,...(row.tags || [])].filter(Boolean).join(' · ')));
     item.append(node('h2',row.title_ru || row.title));
     if (grants) {
       const remaining=days(row);
@@ -148,6 +148,21 @@
     if (!['https:','http:'].includes(original.protocol)) throw Error('URL');
     link.href=original.href;
     link.rel='noopener noreferrer';
+    if (row.version_urls?.length) {
+      const versions=node('details');
+      versions.append(node('summary','Связанные версии'));
+      for (const url of row.version_urls) {
+        const version = new URL(url,original);
+        if (!['https:','http:'].includes(version.protocol)) continue;
+        const entry=node('a',version.hostname + version.pathname);
+        entry.href=version.href;
+        entry.rel='noopener noreferrer';
+        const paragraph=node('p');
+        paragraph.append(entry);
+        versions.append(paragraph);
+      }
+      item.append(versions);
+    }
     if (withoutAI(row)) {
       const details=node('details');
       details.append(node('summary','О материале'));

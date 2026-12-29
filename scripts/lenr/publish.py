@@ -411,6 +411,12 @@ def render(root, state):
     if search:
         body += table(['Поисковый запрос','Результат','Последняя попытка','Индекс проверен по'],[
             (name,row.get('result'),row.get('attempted_at'),row.get('through')) for name,row in sorted(search.items())])
+    history = state.get('radar',{}).get('history',{})
+    if history:
+        counts = Counter((row.get('provider'),row.get('result')) for row in history.values())
+        body += '<h2>Исторический поиск по индексам</h2>'
+        body += table(['Индекс','Результат прохода','Интервалы'], [
+            (provider,result,count) for (provider,result),count in sorted(counts.items())])
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 

@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from . import editorial_policy as policy, enrichment, monitor, network, parse, routes, sources
 
-VERSION = 'RADAR-1'
+VERSION = 'RADAR-2'
 GENERIC_TITLE = re.compile(r'^(?:lenr|cold fusion|news|home|archive|about|главная|новости)$',re.I)
 TECHNICAL_SUPPORT = re.compile(
     r'experiment|research|workshop|conference|review|re[- ]?examin|revisit|critici|negative result|observation|reactor|'
@@ -30,7 +30,7 @@ ID_METHODS = {'API_ABSTRACT','FEED_DESCRIPTION','PUBLISHER_METADATA','BIBLIOGRAP
 def category(title, context):
     if policy.RESTRICTED.search(title) or policy.RESTRICTED.search(context):
         return None, 'EXCLUDED_RESTRICTED_TOPIC'
-    if NON_NUCLEAR_PRODUCT.search(title) and not policy.PRIMARY.search(context):
+    if NON_NUCLEAR_PRODUCT.search(title) and not (policy.PRIMARY.search(context) and policy.PHYSICS.search(context)):
         return None, 'TOPIC_CONTEXT_REQUIRED'
     result, reason = policy.classify(title,context)
     if result in {'A','B','C','D'}:
@@ -39,6 +39,10 @@ def category(title, context):
     has_subject = policy.PHYSICS.search(title) or policy.THEORY.search(title) or TECHNICAL_SUPPORT.search(title)
     if direct and has_subject and not policy.INCIDENTAL.search(title):
         return 'D' if policy.INTERDISCIPLINARY.search(title) else 'B' if policy.THEORY.search(title) else 'A', 'TOPIC_FROM_TITLE'
+    if direct and not policy.INCIDENTAL.search(title):
+        # The source supplies the headline. Surface directly named topics even
+        # when it supplies no abstract, with a visible qualification.
+        return 'C', 'TOPIC_LINK_PROVISIONAL'
     return None, 'TOPIC_CONTEXT_REQUIRED'
 
 
@@ -62,10 +66,11 @@ def restore_holds(state):
     queue = state.setdefault('metadata_queue',{})
     known={key for item in [*queue.values(),*state['items'].values()] for key in monitor.keys(item)
            if not key.startswith('title:')}
-    for uid,hold in state.get('editorial_withheld',{}).items():
+    holds = {**state.get('editorial_decisions',{}), **state.get('editorial_withheld',{})}
+    for uid,hold in holds.items():
         row=hold.get('record',{})
         title=row.get('original_title') or row.get('title')
-        if hold.get('decision')=='PUBLISHED' or not title or not sources.safe_url(row.get('url')) or not row.get('source'):
+        if hold.get('decision') in ('PUBLISHED','DUPLICATE','CONSOLIDATED') or uid in state.get('editorial_duplicates',{}) or not title or not sources.safe_url(row.get('url')) or not row.get('source'):
             continue
         row={**row,'title':title}
         keys={key for key in monitor.keys(row) if not key.startswith('title:')}
@@ -83,11 +88,15 @@ def list_ready(state, now=None):
     providers={r['source_id']:r for r in monitor.source_rows(monitor.registry())+state.get('discovered',[])}
     strong=defaultdict(set)
     titles=defaultdict(list)
+    concepts=defaultdict(list)
     for uid,item in state['items'].items():
         for key in monitor.keys(item):
             if not key.startswith('title:'):
                 strong[key].add(uid)
         if str(item.get('doi','')).startswith('10.5281/zenodo.'):
+            proof = enrichment.evidence_for(state,uid)
+            for concept in item.get('concept_dois') or proof.get('concept_dois',[]):
+                concepts[concept].append(uid)
             titles[enrichment.repository_title(item.get('original_title') or item['title'])].append(uid)
     counters=Counter()
     for uid,item in sorted(queue.items(),key=lambda entry: (entry[1].get('date') or '',entry[0]),reverse=True):
@@ -99,6 +108,7 @@ def list_ready(state, now=None):
         checked=state['radar'].get('identity',{}).get(uid,{})
         if not identity(item,proof):
             proof=checked
+        verified = identity(item,proof)
         context=proof.get('editorial_excerpt') or ''
         labels,evidence=category(title,context)
         if item.get('grant') and not labels and evidence!='EXCLUDED_RESTRICTED_TOPIC' and item.get('funding_scope')=='LENR':
@@ -122,13 +132,16 @@ def list_ready(state, now=None):
                 result='IDENTIFIER_TITLE_CONFLICT'
         elif evidence=='EXCLUDED_RESTRICTED_TOPIC':
             result=evidence
-        elif not identity(item,proof):
+        elif not verified:
             result='IDENTITY_CHECK_REQUIRED'
         elif not labels:
             result=evidence
-        elif (str(item.get('doi','')).startswith('10.5281/zenodo.') and
-              titles[enrichment.repository_title(title)]):
-            result='COMPARE_REPOSITORY_VERSIONS'
+        elif (retained := enrichment.same_repository_version(
+                state, proof, titles[enrichment.repository_title(title)]
+        )) and str(item.get('doi','')).startswith('10.5281/zenodo.'):
+            state.setdefault('editorial_duplicates',{})[uid] = {
+                'retained': retained, 'record':queue.pop(uid), 'reason':'SAME_CONCEPT_AND_ABSTRACT'}
+            result='DUPLICATE'
         else:
             detected=item.get('discovered_at') or item.get('detected') or proof.get('last_verified')
             published=parse.date(proof.get('publication_date') or item.get('date'))
@@ -151,6 +164,18 @@ def list_ready(state, now=None):
                     'discovered_at':detected,'listing_ready_at':when,'updated_at':when,
                     'annotation':'PENDING_ENRICHMENT','editorial_category':labels,'radar_reason':evidence,
                     'tags':sorted(tags or {'Научные публикации'})}
+                parents = proof.get('concept_dois',[])
+                if parents:
+                    state['items'][identifier]['concept_dois'] = parents
+                    related = {other for parent in parents for other in concepts[parent]}
+                    for other in related:
+                        for current, alternative in ((identifier,other),(other,identifier)):
+                            card = state['items'][current]
+                            card['version_urls'] = sorted(set(card.get('version_urls',[])) | {state['items'][alternative]['url']})
+                    for parent in parents:
+                        concepts[parent].append(identifier)
+                if evidence == 'TOPIC_LINK_PROVISIONAL':
+                    state['items'][identifier]['topic_status']='Тематическая связь требует уточнения'
                 if re.search(r'\b(withdrawn|retracted|ritrattato)\b|отозван',title,re.I):
                     state['items'][identifier]['scientific_status']='Отозванная публикация'
                 item['radar_listed']=identifier
@@ -159,7 +184,7 @@ def list_ready(state, now=None):
                 if str(item.get('doi','')).startswith('10.5281/zenodo.'):
                     titles[enrichment.repository_title(title)].append(identifier)
                 result='LISTED'
-        if records.get(uid,{}).get('result')!=result:
+        if records.get(uid,{}).get('result')!=result or records[uid].get('version')!=VERSION:
             records[uid]={'result':result,'checked_at':when,'version':VERSION}
         counters[result]+=1
     return counters
