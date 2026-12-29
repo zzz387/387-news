@@ -79,3 +79,13 @@ class RadarTests(TestCase):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):
             with self.assertRaisesRegex(ValueError,'EXPECTED_'):
                 radar_search.index_rows(provider,b'{"error":"quota"}','https://example.org','application/json')
+
+    def test_title_only_accepts_named_technology_updates_and_reexamination(self):
+        titles=('Cold fusion problem reexamined',
+                'ENG8 advances LENR technology from lab to industrial prototyping',
+                '量子水素エネルギー（QHe）の開発拠点を新横浜に移転します')
+        for title in titles:
+            with self.subTest(title=title):
+                self.assertEqual(radar.list_ready(fixture(title),NOW)['LISTED'],1)
+        self.assertEqual(radar.list_ready(
+            fixture('Cold Fusion SLS Powder Binders for Industrial Prototyping'),NOW)['TOPIC_CONTEXT_REQUIRED'],1)
