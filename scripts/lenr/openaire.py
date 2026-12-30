@@ -10,6 +10,11 @@ def objects(value):
     return [row for row in rows if isinstance(row,dict)]
 
 
+def mapping(row, key):
+    value = row.get(key)
+    return value if isinstance(value,dict) else {}
+
+
 def field(row, key):
     return next((entry['$'] for entry in objects(row.get(key))
                  if isinstance(entry.get('$'),str)),None)
@@ -23,9 +28,9 @@ def window(endpoint, start, end):
 
 
 def envelope(payload):
-    response = payload.get('response') or {}
-    header = response.get('header') or {}
-    results = response.get('results') or {}
+    response = mapping(payload,'response')
+    header = mapping(response,'header')
+    results = mapping(response,'results')
     total = next(iter(objects(header.get('total'))),{}).get('$')
     return results.get('result'),str(total) if isinstance(total,(int,str)) else None
 
@@ -34,24 +39,25 @@ def records(payload, record):
     results,_ = envelope(payload)
     rows = []
     for result in objects(results):
-        publication = result.get('metadata',{}).get('oaf:entity',{}).get('oaf:result',{})
+        entity = mapping(mapping(result,'metadata'),'oaf:entity')
+        publication = mapping(entity,'oaf:result')
         issued = next((entry.get('$') for entry in objects(publication.get('relevantdate'))
                        if entry.get('@classid')=='issued'),None)
-        doi = next((entry.get('$','') for entry in objects(publication.get('pid'))
-                    if entry.get('@classid')=='doi' and
-                    re.fullmatch(r'10\.\d{4,9}/\S+',entry.get('$',''))),None)
-        urls = [field(instance,'url') for instance in objects(publication.get('children',{}).get('instance'))]
+        doi = next((entry['$'] for entry in objects(publication.get('pid'))
+                    if entry.get('@classid')=='doi' and isinstance(entry.get('$'),str)
+                    and re.fullmatch(r'10\.\d{4,9}/\S+',entry['$'])),None)
+        urls = [field(instance,'url') for instance in objects(mapping(publication,'children').get('instance'))]
         url = 'https://doi.org/'+doi if doi else next((url for url in urls if url and url.startswith('https://')),None)
         awards = []
         projects = []
-        for relation in objects(publication.get('rels',{}).get('rel')):
-            target = relation.get('to',{})
+        for relation in objects(mapping(publication,'rels').get('rel')):
+            target = mapping(relation,'to')
             code = field(relation,'code')
             if target.get('@type')=='project' and code and re.fullmatch(r'\d{5,12}',code):
                 awards.append(code)
-            graph_id = target.get('$','')
+            graph_id = target.get('$')
             if (target.get('@type')=='project' and target.get('@class')=='isProducedBy' and
-                    relation.get('@inferred') is False and
+                    relation.get('@inferred') is False and isinstance(graph_id,str) and
                     re.fullmatch(r'[a-z0-9_]+::[a-f0-9]{32}',graph_id)):
                 projects.append(graph_id)
         if url:
