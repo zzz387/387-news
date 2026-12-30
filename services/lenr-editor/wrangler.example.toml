@@ -1,0 +1,19 @@
+name = "lenr-editor"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+PUBLIC_ORIGIN = "https://387.su"
+ACCESS_ISSUER = "https://REPLACE.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE"
+ADMIN_EMAILS = "REPLACE"
+PUBLIC_ENABLED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lenr-editor"
+database_id = "REPLACE"
+
+[triggers]
+crons = ["17 2 * * *"]
