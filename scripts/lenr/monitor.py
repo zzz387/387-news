@@ -80,6 +80,9 @@ def registry():
 
 def source_rows(data):
     base = [dict(row) for row in data['sources']]
+    if not any(row['source_id']=='OPENAIRE' for row in base):
+        base.append(dict(source_id='OPENAIRE',name='OpenAIRE',url='https://explore.openaire.eu/',
+                         source_type='Библиографический индекс',stage='REFERENCE_ONLY',priority='P2'))
     funding_hosts = {urlsplit(s.get('url') or '').hostname for s in base if 'финанс' in str(s.get('category','')).lower()}
     for key,(name,loc) in PUBLISHERS.items():
         host = directory.host(loc)

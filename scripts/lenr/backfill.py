@@ -103,9 +103,12 @@ def next_pages(loc,end,headers,body,method,count):
         obj = json.loads(body)
         cursor = obj.get('nextCursorMark')
         current = dict(parse_qsl(urlsplit(loc).query)).get('cursorMark')
+        total=obj.get('hitCount')
+        if isinstance(total,int) and (total==0 or current=='*' and count==total):
+            return [],True
         if count and isinstance(cursor,str) and cursor and cursor!=current:
             return [query(loc,cursorMark=cursor)],False
-        return [],isinstance(obj.get('hitCount'),int) and (count==0 or cursor==current)
+        return [],isinstance(total,int) and (count==0 and current not in ('*',None) or cursor==current and bool(cursor))
     if method=='API' and host in ('api.openalex.org','api.datacite.org','ntrs.nasa.gov'):
         obj=json.loads(body)
         vals=dict(parse_qsl(urlsplit(loc).query))

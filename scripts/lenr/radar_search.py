@@ -16,6 +16,7 @@ CROSSREF = 'https://api.crossref.org/works'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 DATACITE = 'https://api.datacite.org/dois'
 OPENALEX = 'https://api.openalex.org/works'
+OPENAIRE = 'https://api.openaire.eu/search/publications'
 GDELT = 'https://api.gdeltproject.org/api/v2/doc/doc'
 BING = 'https://www.bing.com/news/search'
 NEWS = {'RADAR-NEWS', 'NEWS-BING'}
@@ -35,7 +36,7 @@ def tasks():
         for i, term in enumerate(terms, 1):
             yield f'crossref-{key}-{i}', 'CROSS', term
         yield 'europepmc-'+key, 'EPMC', ' OR '.join(f'({term})' if ' AND ' in term else term for term in terms)
-        for provider in ('DC', 'OA'):
+        for provider in ('DC', 'OA', 'OPENAIRE'):
             for i, term in enumerate(terms, 1):
                 yield f'{provider.lower()}-{key}-{i}', provider, term
     entities = json.loads((monitor.REGISTRY.parent/'entities.json').read_text())
@@ -71,6 +72,13 @@ def due_tasks(history, now, plans=None, *, historical=False):
         yield from (task for task in batch if task)
 
 
+def openaire_envelope(payload):
+    if not isinstance(payload.get('response'),dict):
+        return False
+    rows,total = parse.openaire.envelope(payload)
+    return bool(total and total.isdigit() and (total=='0' or isinstance(rows,(list,dict)) and rows))
+
+
 def index_rows(source, body, final, content_type):
     if source in NEWS - {'RADAR-NEWS'}:
         rows, _, method = parse.parse(body, final, content_type)
@@ -95,6 +103,7 @@ def index_rows(source, body, final, content_type):
                          and isinstance(p['resultList'].get('result',[]),list),
         'DC': lambda p: isinstance(p.get('data'),list) and isinstance(p.get('meta',{}).get('total'),int),
         'OA': lambda p: isinstance(p.get('results'),list) and isinstance(p.get('meta',{}).get('count'),int),
+        'OPENAIRE': openaire_envelope,
     }
     if not envelopes[source](payload):
         raise ValueError('EXPECTED_INDEX_ENVELOPE')
@@ -124,13 +133,30 @@ def endpoint(source, terms, left, right, cursor, *, historical=False):
         dimension='publication_date'  # The unauthenticated API offers no updated-date filter.
         return backfill.query(OPENALEX,search=terms,filter=f'from_{dimension}:{left},to_{dimension}:{right}',
                               per_page=25,cursor=cursor,select='id,doi,title,publication_date,primary_location,abstract_inverted_index')
+    if source=='OPENAIRE':
+        return parse.openaire.window(backfill.query(OPENAIRE,keywords=terms.replace('"','').replace(' AND ',' '),
+                                                     page=1),left,right)
     if source=='NEWS-BING':
         return backfill.query(BING,q=terms,format='rss')
     return backfill.query(GDELT,query=terms,format='json',mode='ArtList',maxrecords=10,
                           sort='DateDesc',timespan='24h')
 
 
+def review_tasks(now):
+    today = now.date()
+    sunday = today-timedelta(days=today.weekday()+1)
+    previous = sunday-timedelta(days=7)
+    for days in (7,30,90):
+        if (days==30 and sunday.isocalendar().week%2) or (days==90 and sunday.month==previous.month):
+            continue
+        left=sunday-timedelta(days=days-1)
+        for name,provider,terms in tasks():
+            if name in ('crossref-lattice-1','europepmc-asia','oa-solid-1','openaire-lattice-1'):
+                yield f'review-{days}-{name}:{left}:{sunday}',provider,terms
+
+
 def archive_tasks(now):
+    yield from review_tasks(now)
     end = min(now.date(), ARCHIVE_END)
     for name, provider, terms in tasks():
         if provider in NEWS:
@@ -173,10 +199,14 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
     if historical and plans is None:
         plans = list(archive_tasks(now))
         terms_by_name = {name:terms for name,_,terms in tasks()}
+        terms_by_name.update((name.rsplit(':',2)[0],terms) for name,_,terms in review_tasks(now))
         for name, row in data.items():
             task = name.rsplit(':',2)[0]
-            if row.get('children') and task in terms_by_name:
-                plans.extend((child,row['provider'],terms_by_name[task]) for child in row['children'])
+            term = row.get('terms') or terms_by_name.get(task)
+            if row.get('children') and term:
+                plans.extend((child,row['provider'],term) for child in row['children'])
+            if task.startswith('review-') and not row.get('done') and term:
+                plans.append((name,row['provider'],term))
         plans = dict.fromkeys(plans)
     for name,source,terms in due_tasks(data,now,plans,historical=historical):
         if time.monotonic()>=deadline:
@@ -184,7 +214,7 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
         prior=data.get(name,{})
         left,right=window(prior,now,name,historical)
         location=prior.get('next_page') or endpoint(source,terms,left,right,prior.get('cursor') or '*',historical=historical)
-        data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right}
+        data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right,'terms':terms}
         try:
             final,_,headers,body=client.get(location)
             records=index_rows(source,body,final,headers.get('content-type',''))
@@ -207,7 +237,10 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                 dated=row.get('date')
                 if dated and not '2025'<=dated[:10]<=today:
                     continue
-                if historical and (not dated or not (left[:len(dated[:10])] <= dated[:10] <= right[:len(dated[:10])])):
+                if historical and (not dated or source!='OPENAIRE' and
+                                   not (left[:len(dated[:10])] <= dated[:10] <= right[:len(dated[:10])])):
+                    continue
+                if historical and not name.startswith('review-') and dated[:10] > ARCHIVE_END.isoformat():
                     continue
                 domain=sources.host(direct)
                 if domain in ('news.google.com','google.com','www.bing.com','bing.com'):
