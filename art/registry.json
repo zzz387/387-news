@@ -17002,6 +17002,30 @@
       "width": 377,
       "height": 480,
       "added_at": "2026-12-29T10:50:28.637636+00:00"
+    },
+    "d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:662050",
+      "title": "Hardwar, India",
+      "artist": "Edward Lear (British, 1812–1888)",
+      "year": "1875",
+      "source_url": "https://clevelandart.org/art/2023.127",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "Hardwar, India Watecolor over pencil, heightened with white Known for his limericks and nonsense rhymes, such as The Owl and the Pussycat, Edward Lear was primarily a landscape painter. In 1848, he left Europe for extensive explorations to the Mediterranean, the Levant, and Southeast Asia, making drawings of the landscapes along the way. He reached Hardiwar (alt. spelling Hardwar), located northeast of Delhi on the right bank of the Ganges where the river exits the Himalayan foothills, on April 2, 1874. This finished watercolor was made a year after his visit, based on his on-site sketches and assiduous notes. He depicted the vibrant mass of people on the stairway to the Ganges from across the river and the majestic mountains beyond. ['England'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-30/watercolor",
+      "id": "d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71",
+      "path": "assets/art/watercolor/d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71.webp",
+      "sha256": "f05140cc86ba59a43ebe678be6204fea66fc45373a18b86dfba64482aa176c18",
+      "original_sha256": "1cac66cb71092717985421adfb33b1331054082f1ba642329184297eb757cc06",
+      "visual_hash": "2179498153979104340",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 311,
+      "added_at": "2026-12-30T10:10:20.245439+00:00"
     }
   },
   "sets": {
@@ -78145,6 +78169,153 @@
           "api.artic.edu"
         ]
       }
+    },
+    "01defe081da97cb8e2a41f31f25fcaa498de08415aff8d98477d6f4555740997": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-30T10:09:50.324588+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 69,
+        "smk/abstract": 45,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-30T16:09:43.527218+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 69,
+          "smk/abstract": 45,
+          "aic": 17
+        },
+        "retry_after": "2026-12-30T16:09:43.527218+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "2757fae87974829303631e4dc758fabb12eb14f3f1e8873419b1f959ba9b72ec": {
+      "genre": "Линогравюра",
+      "at": "2026-12-30T10:09:57.804675+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 67,
+        "smk/linocut": 45
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-30T16:09:43.527218+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 67,
+          "smk/linocut": 45
+        },
+        "retry_after": "2026-12-30T16:09:43.527218+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "e69b835615c3c7746dfbacf16da5fca8d11eb603b3ff7dc94b2f26a552c36d32": {
+      "genre": "Натурализм",
+      "at": "2026-12-30T10:10:05.687369+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 47,
+        "aic": 17,
+        "cleveland": 67
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-30T16:09:43.527218+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 47,
+          "aic": 17,
+          "cleveland": 67
+        },
+        "retry_after": "2026-12-30T16:09:43.527218+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "012c1a6cbfb1c3f6f3ac897bec0dc4192e72428d29709782b74a6079c170cccd": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-30T10:10:13.146883+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 41,
+        "cleveland": 61
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-30T16:09:43.527218+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 41,
+          "cleveland": 61
+        },
+        "retry_after": "2026-12-30T16:09:43.527218+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c313cf966f23edceff6c9f3876e058dc13cb0ee61d4415b4c22fe43b8537a0a0": {
+      "genre": "Акварель",
+      "at": "2026-12-30T10:10:29.606912+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:662050"
+      ],
+      "added": [
+        "d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-30T10:39:43.527218+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2026-12-30T10:39:43.527218+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -79759,6 +79930,10 @@
     "2026-12-29/watercolor": {
       "artwork_id": "5f44828392b2c693a5da09a523cf921051bb5e95e8998f98b1fc16e929bff53d",
       "completed_at": "2026-12-29T10:50:28.637636+00:00"
+    },
+    "2026-12-30/watercolor": {
+      "artwork_id": "d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71",
+      "completed_at": "2026-12-30T10:10:20.245439+00:00"
     }
   }
 }
