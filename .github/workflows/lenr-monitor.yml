@@ -18,15 +18,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            /scripts/lenr/live_routes.py
-            /scripts/lenr/live_status.py
-            /scripts/lenr/live_dec29.py
-            /scripts/lenr/live_radar.py
+            /scripts/lenr/live_manual_editor.py
           sparse-checkout-cone-mode: false
       - run: python -m pip install playwright
-      - run: python scripts/lenr/live_routes.py
-      - run: python scripts/lenr/live_status.py
-      - run: python scripts/lenr/live_radar.py
+      - run: python scripts/lenr/live_manual_editor.py
 
   probe-news:
     if: github.ref == 'refs/heads/codex/lenr-fast-live' && inputs.probe_news
