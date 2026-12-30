@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from . import archive, editor_model as model, monitor, network, parse, routes, sources
@@ -59,6 +59,9 @@ def matches(state, row, exclude=None):
             keys.add('canonical:'+url.netloc+url.path+'?'+urlencode(sorted(parse_qsl(url.query))))
             if url.hostname in ('doi.org','dx.doi.org'):
                 keys.add('doi:'+unquote(url.path).lstrip('/').casefold())
+        reference=item.get('reference_id') or item.get('guid')
+        if isinstance(reference,str) and reference:
+            keys.add('reference:'+sources.host(item['url'])+':'+reference.casefold())
         return keys
     keys = identities(row)
     strong, similar = [], []
@@ -68,32 +71,66 @@ def matches(state, row, exclude=None):
         overlap = keys.intersection(identities(item))
         if any(not key.startswith('title:') for key in overlap):
             strong.append(uid)
-        elif overlap:
+        elif overlap or row['url'] in item.get('version_urls',[]) or (
+                monitor.normal(row.get('original_title') or row['title']) == monitor.normal(item.get('original_title') or item['title'])
+                and row.get('authors') and set(row['authors']).intersection(item.get('authors',[]))
+                and row.get('date') and item.get('date','')[:4]==row['date'][:4]):
             similar.append(uid)
     return strong, similar
+
+
+def doi_record(location, client):
+    parsed=urlsplit(location)
+    doi=unquote(parsed.path.lstrip('/'))
+    if parsed.hostname not in ('doi.org','dx.doi.org') or not monitor.DOI.fullmatch(doi):
+        return None
+    endpoint=('https://api.datacite.org/dois/' if doi.startswith('10.5281/') else 'https://api.crossref.org/works/')
+    try:
+        _,_,items,_,_=routes.read(client,endpoint+quote(doi,safe=''))
+        return next((row for row in items if row.get('title') and (row.get('doi') or '').casefold()==doi.casefold()),None)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,network.FetchError):
+        return None
 
 
 def metadata(state, location, client=None):
     location = public_url(location)
     client = client or network.Client(timeout=7, attempts=1)
-    final, _, headers, body = client.get(location)
-    mime = headers.get('content-type', '')
-    records, _, _ = parse.parse(body, final, mime)
-    final_safe = public_url(final)
+    indexed=doi_record(location,client)
     doc = parse.Document()
-    if 'html' in mime:
-        doc.feed(parse.decode(body, mime))
-    row = next((r for r in records if r.get('title') and sources.safe_url(r.get('url')) == final_safe), {})
+    if indexed:
+        row=indexed
+        final_safe=location
+    else:
+        final, _, headers, body = client.get(location)
+        mime = headers.get('content-type', '')
+        records, _, _ = parse.parse(body, final, mime)
+        final_safe = public_url(final)
+        if 'html' in mime:
+            doc.feed(parse.decode(body, mime))
+        row = next((r for r in records if r.get('title') and sources.safe_url(r.get('url')) == final_safe), {})
     title = row.get('title') or doc.meta.get('citation_title') or doc.meta.get('og:title') or doc.meta.get('dc.title')
-    if not title and not final_safe.startswith('https://doi.org/'):
+    if not title:
         raise ValueError('NO_METADATA')
+    host=sources.host(final_safe)
+    source=next((entry for entry in monitor.source_rows(monitor.registry())
+                 if sources.host(entry.get('url'))==host),{})
+    abstract=(row.get('description') or parse.plain(doc.meta.get('description')))[:1600]
+    doi=row.get('doi') or doc.meta.get('citation_doi')
     result = dict(url=final_safe, original_title=parse.plain(title)[:500],
-                  source_display=parse.plain(doc.meta.get('og:site_name') or sources.host(final_safe))[:180],
-                  authors=row.get('authors') or [doc.meta['citation_author']] if doc.meta.get('citation_author') else row.get('authors', []),
+                  source=source.get('source_id'),source_display=parse.plain(doc.meta.get('og:site_name') or source.get('name') or host)[:180],
+                  authors=row.get('authors') or doc.authors,
                   language=doc.meta.get('dc.language') or doc.meta.get('og:locale'),
-                  original_description=(row.get('description') or parse.plain(doc.meta.get('description')))[:1600],
-                  doi=row.get('doi') or doc.meta.get('citation_doi'),
-                  published_at=row.get('date') or parse.date(doc.meta.get('citation_publication_date') or doc.meta.get('article:published_time')))
+                  original_description=abstract,doi=doi,
+                  published_at=row.get('date') or parse.date(doc.meta.get('citation_publication_date') or doc.meta.get('article:published_time')),
+                  type='Научная публикация' if doi else 'Материал источника',
+                  tags=[tag for tag,pattern in monitor.TAGS.items() if re.search(pattern,title+' '+abstract,re.I)])
+    for href in doc.russian[:2]:
+        try:
+            alternate=public_url(urljoin(final_safe,href))
+            if sources.host(alternate)==host and alternate!=final_safe:
+                result.setdefault('alternatives',[]).append(alternate)
+        except (ValueError,network.FetchError):
+            continue
     if result['original_title']:
         strong, similar = matches(state, dict(result, title=result['original_title'], date=result['published_at']))
     else:
