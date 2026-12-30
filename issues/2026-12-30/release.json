@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-30",
+  "number": 67,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "e88a4a2115b99ab117ee1ced25631a97cb17eeb55e6838e67b6a38ab305bafb1",
+      "markdown": "5e1177e97f8973198fa833e5885ee6dfdc73b4468b014b1e926b4da46c541b0e"
+    },
+    "feature-02": {
+      "html": "6624270f1858dbe2a523390bbdd3e48b5a554363d06b8b45f26f4a1e84ddc6f6",
+      "markdown": "2fd12069148bcb72a0b87159193b0a4a2dc9a437c4e1aab78941f09aa2e528a6"
+    },
+    "feature-03": {
+      "html": "50a673c03576629c075c1fff674a80c3a22fdb51123f31236df14031cbbd5a01",
+      "markdown": "c56e8f956ea21a38635692f220f1b97d89fa3fd81701d64ef8eebe1327c26e1e"
+    },
+    "feature-04": {
+      "html": "0683734e77529c66fb15da53e76caf7ae4800f3edf1bb4ff6da11c9b3adb0266",
+      "markdown": "a27141ad78059fce16a414f9301d3137d13554b52aa609bd54c099220898b155"
+    },
+    "feature-05": {
+      "html": "e04ee42a94b00c4fc9da59feefd2f7cd9487d63de19c9ac694a5f1077b2b3c4f",
+      "markdown": "483f87d1faed97de18f84614fd4db16e4137552e03d7e588656c46708c8a663b"
+    },
+    "feature-06": {
+      "html": "c2be5f3b97f3750aab31a6f7bb0664f340dab24ab418c168e4726ca37479cb8b",
+      "markdown": "643cacfa4727140f314cbf9c3387f53f2cfa524798a6de25958e777780cefcab"
+    },
+    "feature-07": {
+      "html": "7b418f1b309da78dc198a99210ffd71e6c64cfc5a175ebf103f09daf73bd71cf",
+      "markdown": "60eeb0d3bea98ba27f6061432befc2ea0446709abdc0f1a2bf751ae465c35502"
+    },
+    "feature-08": {
+      "html": "7caa4f9af5992cb1655043ee6762e9eac716040f8718b85594196595b71a0c78",
+      "markdown": "7a33500d2fd52908d2239a9ec0a4307f938d9aa72c61555385637db1b0dfed4d"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2026-12-30T06:00:18.309350+03:00",
+  "release_not_before": "2026-12-30T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 7,
+    "released_at": "2026-12-30T06:00:00.000160+03:00",
+    "release_not_before": "2026-12-30T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 3,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 7,
+    "light_deficit": 1,
+    "light_compliant": false,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "97a284ac66af21757a6180423da8377acd23febef5eadf3755911deeb87c83bc",
+        "date": "2026-12-30",
+        "article_id": "9d7785b78c54262a6dc2db933c85f86488501887c945cd50c60d2f4d82c61002",
+        "text_hash": "ea86152336484d4a685ee41bec7b5c824eaac4556ec7afe931f3e141e3e3effa",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "9ba5bbf664b408373c2a157f63ebc237b761bf89222dacef06d253fbe85f082d",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "64e7a59bbda65f9ad0ea44d9fa3b1dd83ba68ebb2837bd35ab0a42002fd7d0da",
+        "date": "2026-12-30",
+        "article_id": "816bdb43704c6509a6ef040f8b79fb7b41acc1e51f44de9903896a33fd1a2720",
+        "text_hash": "5afa4f6ed84f5cac96742928d756a9887e597533f0850cbd9674ea15daa8f76d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8851f88386cded212a85f87f935361bc23c0cfbeea8c37e3262823251b9c6865",
+        "genre": "Акварель",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "50a583ab6bc9625b2e8aaa718255d98d89efffff570dcd307885cc6d52e49c3c",
+        "date": "2026-12-30",
+        "article_id": "542186471d5a38f8dcbac10c538708a78cc1dbdeb77755378ca0bc5271b49806",
+        "text_hash": "285a89ec297211597c1837a78d8e0579989cced82e5275f961601ee4b2c358f4",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c6c9e0398db09187af0debe61d1609dbd821650015f541a047ee6755ef57d245",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "6abcd6c058b0f80b9ce359db101369073e9bed20124d5355951efccbe1c34659",
+        "date": "2026-12-30",
+        "article_id": "e72f67c3c08fa6eb142d491769ec8a5022719ebdfe49bb25f4ec2a9837955eec",
+        "text_hash": "b24d7a99723e31caaa9d190cf5571fa3ee1ea47f28e2f6835c3c86a65633c92c",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "3b7e275ac14285feb808dd4e4d0541aa93c9dfa61266ecc82bd1ddc6d92ec183",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "7a7ba50ddca54e2edc7f018b4bee64a03e2cb74a55996d2a50d25afba0151338",
+        "date": "2026-12-30",
+        "article_id": "cc70cf3930132997c48eec45898066d09bc3d39103a99d7059bdf43a2202849a",
+        "text_hash": "bf10dd85d239277eb8c78a22b6ce38f6c065ff5875ade4b82299536237475091",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "a2694c03635cfb23451409904dc9e4f6decfdbb674a84b1df99e2e09553abcc6",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "5b515119aa142a6b621ff90f40b91cfa3cc397755a963f34d41d78cb289f3277",
+        "date": "2026-12-30",
+        "article_id": "0597c7ff8456210025d4c18e8ed02dd5ac918cbdb9a010d0cb423d6baa18d3ad",
+        "text_hash": "834fe16b68098f3e50bd3593f69e9605623f7d673beb20737841f88db4291161",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "aaa2aab5d6eaaa46f1fbcd10072a9806d1e5f691d68285016edb58fd50d50b3b",
+        "genre": "Символизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "1ec82283cc75cf8d2267a0f70ac2d994cc80bcd3e7dd17fa7e6224c082d1c26e",
+        "date": "2026-12-30",
+        "article_id": "ae411780a74afa5717e234e7378a296bd69f5c740e38c5585407a88ae1c633ca",
+        "text_hash": "9a7bd4e7f28acde3ea41ca2c6e3d9040bdabbdbd15d742a79a5e6d62296992c2",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "fef7943c536833382941ed165226f9e1cbcfc421ab4e99118a35c0431498ded6",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "4477d9c422a99e346a5291cd79e198dc95b025eb5fc2f2c7757e249dd09c136e",
+        "date": "2026-12-30",
+        "article_id": "b6afc1df6d41ac803c328cc2bdc62598aa04b4f1aa0b1d6b1df679102b2a55b7",
+        "text_hash": "92f636d16737c16d5c7a25449e886f4ad55f021efd9822d84b084d3de30c748b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "3141e1950f7c3b32e9ef6ad539e1982814e835182c57cc176984d1e1e66b5888",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Факты об истории и устройстве США",
+      "text": "В школьную программу для третьих классов входят базовые знания о государственном устройстве. К ним относятся количество полос на американском флаге, соответствующих числу первых колоний, и количество звезд, равное 50.",
+      "source": {
+        "url": "https://www.mentalfloss.com/random-facts/are-you-smarter-than-3rd-grader-trivia-questions?utm_source=RSS",
+        "title": "Are You Smarter Than a 3rd Grader? These Trivia Questions (With Answers) Will Put That to the Test",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-28T21:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Уникальное строение генома червя",
+      "text": "Микроскопический червь Auanema rhodense обладает необычной генетической особенностью. В процессе эмбрионального развития организм избавляется от более чем 60 процентов своей ДНК.",
+      "source": {
+        "url": "https://nautil.us/a-tiny-gender-bending-worm-proves-even-stranger-than-expected-1288069/",
+        "title": "A Tiny Gender-Bending Worm Proves Even Stranger Than Expected",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-29T19:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Возвращение зрения при дегенерации сетчатки",
+      "text": "Клинические испытания системы PRIMA показали эффективность беспроводного глазного имплантата. У 81 процента пациентов с возрастной дегенерацией сетчатки устройство восстановило центральное зрение, позволив читать текст.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/a-wireless-eye-implant-is-helping-people-with-macular-degeneration-read-again-2/",
+        "title": "A wireless eye implant is helping people with macular degeneration read again",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-29T00:00:18-08:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Клоны гигантских секвой в Детройте",
+      "text": "В Детройте начали высадку саженцев гигантских секвой, выращенных методом клонирования из древних деревьев Калифорнии. Это поможет сохранить генетическое наследие вида, чьи природные рощи оказались под угрозой уничтожения лесными пожарами.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/giant-sequoia-clones-from-3000-year-old-trees-are-taking-root-in-detroit-2/",
+        "title": "Giant sequoia clones from 3,000-year-old trees are taking root in Detroit",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-29T00:00:19-08:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Новогодние обещания столетней давности",
+      "text": "В 1920-х годах люди нередко публиковали свои новогодние обещания в газетах. В отличие от современных целей, связанных с продуктивностью, тогда чаще стремились к улучшению манер, например, меньше ругаться или помогать родителям.",
+      "source": {
+        "url": "https://www.mentalfloss.com/history/new-years-resolutions-100-years-ago?utm_source=RSS",
+        "title": "What Your New Year's Resolution Would Have Looked Like 100 Years Ago",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-28T23:00:01Z"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Восстановление саванны в Нигере без посадки деревьев",
+      "text": "В Нигере успешно применили метод естественного восстановления лесов, при котором фермеры ухаживают за побегами, прорастающими из сохранившихся в почве корней. Благодаря этому подходу удалось восстановить пять миллионов гектаров земель.",
+      "source": {
+        "url": "https://www.optimistdaily.com/2026/12/how-niger-restored-5-million-hectares-without-planting-a-single-tree-2/",
+        "title": "How Niger restored 5 million hectares without planting a single tree",
+        "publisher": "The Optimist Daily: Making Solutions the News",
+        "language": "en",
+        "published": "2026-12-28T00:00:25-08:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Новое представление о диплокаулусе",
+      "text": "Палеонтологи выяснили, что странная форма головы амфибии диплокаулуса была приспособлением для защиты от хищников, а не для плавания. Моделирование гидродинамики показало, что эта древняя амфибия была скорее добычей, чем активным охотником.",
+      "source": {
+        "url": "https://nautil.us/diplocaulus-the-boomerang-headed-amphibian-wasnt-an-ancient-predator-after-all-1287934/",
+        "title": "Diplocaulus, the Boomerang-Headed Amphibian, Wasn’t An Ancient Predator After All",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-27T13:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 7,
+  "homepage_hash": "68ea1dccbbbead710b5785a3c1c168f07b173bef1c4f3a6a0d911771d8bec715",
+  "overview_hash": "c4d0e13bd60b7e1fb4ec2d4006d3ff3b8130ea942cf8155d90336272b6978df1",
+  "markdown_hash": "14d00bfabc99b92e980ad85a30983dc3036bb067124b7ec57d0670931c872906"
+}
