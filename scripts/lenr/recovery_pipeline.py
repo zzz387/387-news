@@ -62,7 +62,7 @@ def candidates(row, config, previous, prior_tasks, shared):
             recipe = owned_catalogue(endpoint,host,shared)
             recipe.update(discovery_version=discovery.VERSION,discovered_from=test['endpoint'],
                           discovery_kind=link['kind'])
-            if link['kind'] in ('RSS','JSON_FEED','WORDPRESS','OAI_PMH'):
+            if link['kind'] in ('RSS','JSON_FEED','WORDPRESS','OAI_PMH','SITEMAP'):
                 recipe['article_path'] = r'^/.+'
             if endpoint not in observed or digest(recipe) in prior_tasks:
                 exact.append(recipe)
@@ -107,6 +107,11 @@ def candidates(row, config, previous, prior_tasks, shared):
     return list(unique.values())
 
 
+def published_channel(recipe):
+    return not recipe.get('research_only') and recipe.get('discovery_kind') in {
+        'RSS','JSON_FEED','WORDPRESS','OAI_PMH','SITEMAP'}
+
+
 def queue(state, today):
     found = recovery.effective(state)
     live = state.get('sources',{})
@@ -135,7 +140,7 @@ def queue(state, today):
             if not task or (task.get('status')=='TEMPORARY_FAILURE' and
                             task.get('count',0)<4 and (task.get('next_check') or '')<=today):
                 pending.append((key,recipe,task.get('count',0)))
-        pending.sort(key=lambda task:task[2])
+        pending.sort(key=lambda task:(not published_channel(task[1]),task[2]))
         owner = config.get('owner_action')
         status = ('READY' if pending else 'OWNER_ACTION' if owner else
                   'REGISTRY_ALIAS' if row.get('matched_source_ids') else
@@ -148,7 +153,8 @@ def queue(state, today):
                             manual=bool(config),attempted=len(prior_tasks),
                             legacy_status=found.get(sid,{}).get('current_status','NOT_YET_TESTED')))
     return sorted(entries,key=lambda row:(recovery.PRIORITY.get(row['priority'],3),
-                                         not row['manual'],row['attempted'],row['id']))
+                                         not row['manual'],not (row['task'] and published_channel(row['task'][1])),
+                                         row['attempted'],row['id']))
 
 
 def plan(state, today, only=None):
