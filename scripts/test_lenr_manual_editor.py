@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from unittest import TestCase
 
-from scripts.lenr import editor_model as model, manual_editor as editor
+from scripts.lenr import editor_model as model, gemini_editorial, manual_editor as editor
 from scripts.project_status import snapshot
 
 NOW=datetime(2026,12,30,12,tzinfo=timezone.utc)
@@ -77,3 +77,31 @@ class ManualEditorTests(TestCase):
         uid=self.publish()
         self.assertNotIn('comment', self.state['items'][uid])
         self.assertNotIn('before', self.state['editor_receipts']['one'])
+
+    def test_title_and_abstract_previews_are_separate_and_use_shared_reserve(self):
+        class Budget:
+            def __init__(self):
+                self.ledger={'day':datetime.now(timezone.utc).date().isoformat(),
+                             'requests':2,'lenr_editorial_requests':0}
+                self.used=0
+                self.day_limit=180
+                self.persist=lambda:None
+            def can_request(self):
+                return True
+        budget=Budget()
+        commands=[dict(id='title',selection='title',original_title='Cold fusion experiments',
+                       original_description='The abstract must not be sent for a title-only request'),
+                  dict(id='abstract',selection='abstract',original_title='Title excluded from request',
+                       original_description='Experiments used palladium.')]
+        def generate(prompt,**_):
+            self.assertNotIn('must not be sent',prompt)
+            self.assertNotIn('Title excluded',prompt)
+            budget.used+=1
+            budget.persist()
+            return {'rows':[dict(id='title',title_ru='Эксперименты по холодному синтезу',teaser_ru=''),
+                            dict(id='abstract',title_ru='',teaser_ru='В опытах использован палладий.')]}
+        rows=gemini_editorial.manual_preview(commands,budget,model='gemini-2.5-flash',free_limit=180,generate_batch=generate)
+        self.assertEqual([list(row['translation']) for row in rows],[['title_ru'],['teaser_ru']])
+        self.assertEqual(budget.ledger['lenr_editorial_requests'],1)
+        self.assertEqual(gemini_editorial.manual_preview(commands,budget,model='gemini-2.5-flash',
+                                                        free_limit=20,generate_batch=generate),[])

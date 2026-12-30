@@ -61,3 +61,70 @@ test('rejects unauthorized admin writes and bridge calls',async()=>{
   assert.deepEqual(await bridge.json(),{commands:[]});
   assert.equal(db.sqlite.prepare('SELECT count(*) AS n FROM operations').get().n,0);
 });
+
+test('authorized update goes through SQLite and the real LENR writer, then waits for the receipt',async()=>{
+  const {spawnSync}=await import('node:child_process');
+  const {mkdtempSync,writeFileSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const db=database();
+  const issuer='https://edition.cloudflareaccess.com';
+  const env={DB:db,BRIDGE_SECRET:secret,ACCESS_ISSUER:issuer,ACCESS_AUDIENCE:'editor-test',ADMIN_EMAILS:'editor@example.org'};
+  const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,
+    publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+  const jwk=await crypto.subtle.exportKey('jwk',key.publicKey);
+  const encode=data=>Buffer.from(JSON.stringify(data)).toString('base64url');
+  const tokenData=encode({alg:'RS256',kid:'test'})+'.'+encode({iss:issuer,aud:['editor-test'],
+    email:'editor@example.org',exp:Math.floor(Date.now()/1000)+120});
+  const signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,new TextEncoder().encode(tokenData));
+  const adminHeader={'CF-Access-Jwt-Assertion':tokenData+'.'+Buffer.from(signature).toString('base64url')};
+  const actionHeader={Authorization:'Bearer '+secret};
+  let current={items:{card:{id:'card',title:'Cold fusion experiment title',original_title:'Cold fusion experiment title',
+    source:'TEST',date:'2025-03-01',url:'https://example.org/study',description:''}}};
+  let manifest={entries:[{id:'card'}]};
+  const original=globalThis.fetch;
+  globalThis.fetch=async url=>{
+    if (url===issuer+'/cdn-cgi/access/certs') return Response.json({keys:[{...jwk,kid:'test'}]});
+    if (url.startsWith('https://raw.githubusercontent.com/')) return Response.json(current);
+    if (url===origin+'/lenr/data/manifest.json') return Response.json(manifest);
+    throw Error('Unexpected request');
+  };
+  const dbroot=mkdtempSync(join(tmpdir(),'lenr-editor-test-'));
+  try {
+    const view=await worker.fetch(makeRequest('admin/cards/card',{headers:adminHeader}),env,ctx);
+    assert.equal(view.status,200);
+    const card=await view.json();
+    const update=await worker.fetch(makeRequest('admin/operations',{method:'POST',headers:adminHeader,
+      value:{operation:'update',record_id:'card',expected:card.expected,fields:{title_ru:'Редакция заголовка'},
+        comment:'Private editor note'}}),env,ctx);
+    assert.equal(update.status,202);
+    const {id}=await update.json();
+    const intake=await worker.fetch(makeRequest('bridge/pull',{headers:actionHeader}),env,ctx);
+    const {commands}=await intake.json();
+    const paths=['state.json','results.json','commands.json'].map(name=>join(dbroot,name));
+    writeFileSync(paths[0],JSON.stringify(current));
+    writeFileSync(paths[2],JSON.stringify(commands));
+    const local=spawnSync('python',['-m','scripts.lenr.manual_editor',paths[0],paths[1],'--commands',paths[2]],{encoding:'utf8'});
+    assert.equal(local.status,0,local.stderr);
+    const results=JSON.parse(readFileSync(paths[1],'utf8'));
+    assert.equal(results[0].status,'saved');
+    current=JSON.parse(readFileSync(paths[0],'utf8'));
+    assert.equal(current.items.card.title,'Редакция заголовка');
+    assert.equal(current.items.card.date,'2025-03-01');
+    assert.ok(current.items.card.editor_locks.includes('title_ru'));
+    assert.ok(!JSON.stringify(current).includes('Private editor note'));
+    for (const step of ['prepare','ack']) {
+      const confirmed=await worker.fetch(makeRequest('bridge/'+step,{headers:actionHeader,
+        method:'POST',value:{results}}),env,ctx);
+      assert.equal(confirmed.status,200);
+    }
+    const getStatus=async()=>await (await worker.fetch(makeRequest('admin/operations/'+id,{headers:adminHeader}),env,ctx)).json();
+    assert.equal((await getStatus()).status,'delivering');
+    manifest={entries:[{id:'card',editor_revision:id}],editor_receipts:current.editor_receipts};
+    assert.equal((await getStatus()).status,'published');
+    const history=await worker.fetch(makeRequest('admin/history?id=card',{headers:adminHeader}),env,ctx);
+    const [event]=await history.json();
+    assert.equal(event.comment,'Private editor note');
+    assert.equal(event.prepared.before.fields.original_title,'Cold fusion experiment title');
+  } finally {globalThis.fetch=original;rmSync(dbroot,{recursive:true,force:true});}
+});

@@ -165,8 +165,9 @@ def change(state, command, now=None):
         fields=result['fields']
         if result['duplicates']:
             return dict(status='duplicate',matches=result['duplicates'])
+        level,reason=category(fields['original_title'],fields['original_description'])
         if (command.get('may_publish') is True and fields['original_title']
-                and category(fields['original_title'],fields['original_description'])[0]
+                and level and reason!='TOPIC_LINK_PROVISIONAL'
                 and sources.host(fields['url'])==sources.host(command['url'])):
             return change(state,dict(operation='publish',id=opid,relevant=True,
                                      fields={key:value for key,value in fields.items() if value is not None}),now)
