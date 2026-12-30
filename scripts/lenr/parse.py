@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as XML
 
-from . import openaire
+from . import doaj, openaire
 
 class Document(HTMLParser):
     def __init__(self):
@@ -167,6 +167,8 @@ def parse(body, base, content_type, *, historical=False):
     """Return records, candidate child documents, and method."""
     if 'json' in content_type or body.lstrip().startswith((b'{',b'[')):
         obj = json.loads(body)
+        if urlsplit(base).hostname==doaj.HOST and urlsplit(base).path.startswith('/api/search/articles/') and isinstance(obj,dict):
+            return doaj.records(obj,record), [], 'API'
         if urlsplit(base).hostname==openaire.HOST and isinstance(obj,dict):
             return openaire.records(obj,record), [], 'API'
         if isinstance(obj,dict) and str(obj.get('version','')).startswith('https://jsonfeed.org/version/'):

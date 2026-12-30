@@ -70,8 +70,10 @@ def public_sitemaps(rules, origin):
 
 
 class Client:
-    def __init__(self, *, allow_pdf=False, max_crawl_wait=8):
+    def __init__(self, *, allow_pdf=False, max_crawl_wait=8, timeout=10, attempts=2):
         self.allow_pdf = allow_pdf
+        self.timeout = timeout
+        self.attempts = attempts
         self.max_crawl_wait = max_crawl_wait
         self.robots = {}
         self.robots_checked = {}
@@ -82,11 +84,11 @@ class Client:
         self.observed_redirects = {}
 
     def request(self, target, headers):
-        for attempt in range(2):
+        for attempt in range(self.attempts):
             try:
                 status, meta, body = self._request(target, headers)
             except (TimeoutError, ConnectionError, socket.gaierror, http.client.RemoteDisconnected):
-                if attempt:
+                if attempt+1==self.attempts:
                     raise
                 time.sleep(retry.delay(attempt))
                 continue
@@ -98,7 +100,7 @@ class Client:
                 self.cooldowns[host] = time.monotonic()+max(wait,60 if status==429 else 1)
                 self.cooldown_codes[host]='HTTP_'+str(status)
                 return status,meta,body
-            if attempt:
+            if attempt+1==self.attempts:
                 return status,meta,body
             time.sleep(wait)
 
@@ -135,7 +137,7 @@ class Client:
                     last = exc
             raise last
         transport = http.client.HTTPSConnection if port==443 else http.client.HTTPConnection
-        connection = transport(p.hostname,timeout=10)
+        connection = transport(p.hostname,timeout=self.timeout)
         connection._create_connection = connect
         try:
             connection.request('GET',p.path+('?' + p.query if p.query else ''),headers={'User-Agent':AGENT,**headers})

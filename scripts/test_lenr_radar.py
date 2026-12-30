@@ -71,9 +71,11 @@ class RadarTests(TestCase):
             self.assertEqual(entry['date_kind'],'discovery')
             self.assertEqual(entry['listing_ready_at'],NOW.isoformat())
 
-    def test_expensive_provider_cannot_take_first_three_slots(self):
-        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:7]]
-        self.assertEqual(set(providers),{'RADAR-NEWS','NEWS-BING','CROSS','EPMC','DC','OA','OPENAIRE'})
+    def test_provider_rounds_have_one_request_per_provider(self):
+        first=next(radar_search.due_rounds({},NOW))
+        self.assertEqual(len(first),len({provider for _,provider,_ in first}))
+        self.assertEqual({provider for _,provider,_ in first},
+                         radar_search.NEWS | {'CROSS','EPMC','DC','OA','OPENAIRE','DOAJ'})
 
     def test_malformed_provider_data_cannot_close_index_window(self):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):
@@ -128,3 +130,33 @@ class RadarTests(TestCase):
         self.assertEqual(rows,[])
         windows = list(radar_search.review_tasks(NOW))
         self.assertIn('review-7-openaire-lattice-1:2026-12-21:2026-12-27',[name for name,_,_ in windows])
+
+    def test_doaj_uses_month_precision_and_doi(self):
+        url = radar_search.endpoint('DOAJ','"cold fusion"','2025-01-01','2025-12-31','*',historical=True)
+        body=b'{"total":1,"results":[{"bibjson":{"title":"Cold fusion review","year":"2025","month":"3","identifier":[{"type":"doi","id":"10.1234/abc"}]}}]}'
+        [row]=radar_search.index_rows('DOAJ',body,url,'application/json')
+        self.assertEqual((row['date'],row['url']),('2025-03','https://doi.org/10.1234/abc'))
+        self.assertEqual(backfill.next_pages(url,url,{},body,'API',1),([],True))
+
+    def test_archive_parent_coverage_requires_all_children(self):
+        root='test:2026-01-01:2026-03-31'
+        left='test:2026-01-01:2026-02-14'
+        right='test:2026-02-15:2026-03-31'
+        history={root:dict(result='SPLIT',done=True,children=[left,right]),
+                 left:dict(result='COMPLETE',done=True)}
+        state={'radar':{'history':history}}
+        for expected in (False,True):
+            rows={r['name']:r for r in radar_search.archive_coverage(state,NOW)}
+            self.assertEqual(rows[root]['covered'],expected)
+            history[right]=dict(result='COMPLETE',done=True)
+
+    def test_rate_limit_stops_only_its_provider(self):
+        class Client:
+            def get(self,url):
+                if 'openalex.org' in url:
+                    raise radar_search.network.FetchError('HTTP_429')
+                return url,200,{},b''
+        plans=[('oa-1','OA','cold fusion'),('oa-2','OA','cold fusion'),
+               ('dc-1','DC','cold fusion'),('dc-2','DC','cold fusion')]
+        results=list(radar_search.fetch_rounds({},NOW,plans,False,Client(),float('inf')))
+        self.assertEqual([row[0] for row in results],['oa-1','dc-1','dc-2'])

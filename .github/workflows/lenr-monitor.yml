@@ -146,7 +146,7 @@ jobs:
         if: ${{ !cancelled() && steps.restore.outcome == 'success' && inputs.verify_only != true && inputs.publish_only != true }}
         run: python -m scripts.lenr.radar "$RUNNER_TEMP/lenr-state/state.json" --seconds 60 --observe-live
       - name: Import finalized copy from the protected Gemini slot
-        if: inputs.verify_only != true && inputs.publish_only != true && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true'
+        if: inputs.verify_only != true && inputs.publish_only != true && vars.LENR_GEMINI_ENABLED == 'true' && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

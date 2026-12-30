@@ -612,7 +612,7 @@ jobs:
             python -m scripts.mosaic44 --diagnose
           fi
       - name: Read public LENR evidence for the optional shared-budget editorial slot
-        if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 9,11,13,15,17,19,21,22 * * *' && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true' }}
+        if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 9,11,13,15,17,19,21,22 * * *' && vars.LENR_GEMINI_ENABLED == 'true' && vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true' }}
         id: lenr-editorial-input
         timeout-minutes: 1
         run: |

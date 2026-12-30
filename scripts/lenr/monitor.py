@@ -83,6 +83,9 @@ def source_rows(data):
     if not any(row['source_id']=='OPENAIRE' for row in base):
         base.append(dict(source_id='OPENAIRE',name='OpenAIRE',url='https://explore.openaire.eu/',
                          source_type='Библиографический индекс',stage='REFERENCE_ONLY',priority='P2'))
+    if not any(row['source_id']=='DOAJ' for row in base):
+        base.append(dict(source_id='DOAJ',name='Directory of Open Access Journals',url='https://doaj.org/',
+                         source_type='Библиографический индекс',stage='REFERENCE_ONLY',priority='P2'))
     funding_hosts = {urlsplit(s.get('url') or '').hostname for s in base if 'финанс' in str(s.get('category','')).lower()}
     for key,(name,loc) in PUBLISHERS.items():
         host = directory.host(loc)
@@ -222,7 +225,7 @@ def queue_for_review(state, item, identifier, pending_aliases, keys, today):
     fields = ('source','date','url','title','original_title','doi','discovery_source','discovery_method',
               'discovery_endpoint','country','language','relevance','tags','type','grant',
               'funding_scope','funding_kind','amount','currency','ano','deadline','status',
-              'historical','origin','detected','discovered_at')
+              'historical','origin','detected','discovered_at','discovery_review')
     record = queue.setdefault(uid,{'id':uid,'discovered_at':datetime.now(timezone.utc).isoformat()})
     for key in fields:
         if item.get(key) is not None:
