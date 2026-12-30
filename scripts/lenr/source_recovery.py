@@ -204,6 +204,13 @@ def check_route(sid, recipe, raw, data, client, today, deadline):
         tests.append(dict(endpoint=endpoint,parser=recipe.get('parser'),
                           discovery_version=recipe.get('discovery_version'),result=error_code(exc)))
         return tests,None
+    if not samples and recipe.get('discovery_version') and not recipe.get('research_only') and adapter in ('RSS','API'):
+        from .radar import category
+        if len({item['url'] for item in valid})>=2:
+            samples = [dict(item,evidence='VERIFIED_HEADLINE')
+                       for item in relevant if category(item['title'],item.get('description',''))[0]]
+            if samples:
+                tests[0]['result']='VERIFIED_HEADLINE'
     if not samples:
         return tests,None
     cutoff = (date.fromisoformat(today)-timedelta(days=365)).isoformat()
