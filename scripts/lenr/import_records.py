@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from . import archive, monitor, network
+from . import editor_model, archive, monitor, network
 
 
 def validate(record):
@@ -79,7 +79,7 @@ def merge(state, entries, *, clean_queue=True, strong_identity=False):
                           published_at=row['date'],date_kind='publication')
             result['url']=previous['url']
             result['alternatives']=sorted(set(result['alternatives']+[row['url']])-{previous['url']})
-        state['items'][identifier]=result
+        state['items'][identifier]=editor_model.preserve(previous,result)
         aliases.update({k:identifier for k in monitor.keys(result)})
         changes+=1
     # A primary DOI and the imported URL can differ from a pending catalogue URL.

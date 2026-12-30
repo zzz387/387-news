@@ -206,7 +206,7 @@
     const published=row=>row.date_kind!=='discovery';
     const query=(current.get('q')||'').trim().toLocaleLowerCase();
     const view=viewTags[current.get('view')];
-    let rows=base.filter(r=>(!from||published(r)&&r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||published(r)&&r.date.slice(0,10)<=to)
+    let rows=base.filter(r=>(!params.has('id')||r.id===params.get('id')) && (!from||published(r)&&r.date.slice(0,10)>=from.slice(0,r.date.length)) && (!to||published(r)&&r.date.slice(0,10)<=to)
       && (!addedFrom||added(r).slice(0,10)>=addedFrom) && (!addedTo||added(r)&&added(r).slice(0,10)<=addedTo)
       && (current.get('sort')!=='added'||added(r))
       && (!current.has('source_id') || r.source_id===current.get('source_id'))

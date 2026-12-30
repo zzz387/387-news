@@ -53,7 +53,7 @@ def build(root, items, names):
     for raw in items:
         entry = {k:raw[k] for k in FIELDS if raw.get(k) is not None}
         entry.update(url=url(raw['url'],allow_http=raw.get('verified_http') is True),
-                     source=names.get(raw['source'],raw['source']), source_id=raw['source'], timestamp=stamp(raw['date']))
+                     source=raw.get('source_display') or names.get(raw['source'],raw['source']), source_id=raw['source'], timestamp=stamp(raw['date']))
         groups.setdefault(entry['date'][:7],[]).append(entry)
     manifest = dict(version=os.getenv('LENR_SHA') or sha256(json.dumps(items,sort_keys=True).encode()).hexdigest(),
                     total=len(items),files={},entries=[])
@@ -64,7 +64,7 @@ def build(root, items, names):
         manifest['files'][period] = dict(count=len(rows),sha256=sha256(path.read_bytes()).hexdigest())
         manifest['entries'].extend({k:v for k,v in row.items() if k in
             ('id','date','timestamp','source','source_id','country','type','tags','entities','researchers','relevance',
-             'grant','funding_kind','deadline','status','ano','editorial_category','editorial_method','ai_used',
+             'grant','funding_kind','deadline','status','ano','editorial_category','editorial_method','ai_used','url','doi',
              'date_kind','published_at','discovered_at','listed_at','listing_ready_at')} for row in rows)
     atomic(root/'index.json',sorted(groups,reverse=True))
     atomic(root/'manifest.json',manifest)

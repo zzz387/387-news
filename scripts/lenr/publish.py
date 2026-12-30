@@ -32,9 +32,25 @@ def page(path,title,body,section=True):
     path.write_text(f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>{escape(title)} · 387 News</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/lenr.css"><script defer src="/assets/lenr.js"></script><script defer src="/assets/lenr-sources.js"></script></head>
+<link rel="stylesheet" href="/assets/lenr.css"><script defer src="/assets/lenr.js"></script><script defer src="/assets/lenr-sources.js"></script><script defer src="/assets/lenr-editor.js"></script></head>
 <body><header class="mast wrap"><a class="logo" href="/">387 <span>NEWS</span></a></header>
 <main class="wrap lenr">{nav}<h1>{escape(title)}</h1>{body}</main></body></html>''',encoding='utf-8')
+
+
+SUGGEST = """<details id="lenr-suggest"><summary>Предложить материал</summary>
+<form method="post" action="/api/lenr/suggest">
+<label>Ссылка на публикацию <input name="url" type="url" maxlength="2000" required></label>
+<label>Комментарий <textarea name="comment" rows="2" maxlength="800"></textarea></label>
+<label hidden>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<button type="submit">Отправить</button>
+</form><p role="status" aria-live="polite"></p></details>"""
+
+EDITOR = """<section id="lenr-editor" aria-labelledby="lenr-editor-heading">
+<h2 id="lenr-editor-heading">Редактор LENR</h2>
+<p><a href="/api/lenr/admin/login">Войти в редактор</a></p>
+<nav class="editor-bar" aria-label="Вкладки редактора"></nav>
+<div class="editor-settings"></div><p role="status" aria-live="polite"></p>
+<div class="editor-panel"></div></section>"""
 
 
 FILTERS = '''<form id="filters">
@@ -131,7 +147,8 @@ def render(root, state):
     directory.canonicalize(state,directory.publisher_registry()[1])
     sources = source_rows(data)+state.get('discovered',[])
     statuses = state.get('sources',{})
-    items = list(state.get('items',{}).values())
+    from .editor_model import visible_items
+    items = visible_items(state)
     cycles = state.get('cycles',[])
     source_names = {s['source_id']:s['name'] for s in sources}
     today = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
@@ -150,6 +167,8 @@ def render(root, state):
     atomic(target/'data/sources.json',catalog)
     directory.export(target/'data',catalog)
     data_root=target/'data'
+    if state.get('editor_receipts'):
+        manifest['editor_receipts'] = state['editor_receipts']
     manifest['catalog_sha256']=sha256((data_root/'sources.json').read_bytes()).hexdigest()
     manifest['snapshot']=sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
     atomic(data_root/'manifest.json',manifest)
@@ -160,7 +179,7 @@ def render(root, state):
     counts=Counter(i['date'][:7] for i in items)
     grants=[i for i in items if i.get('grant') or i.get('funding_kind')]
     source_button = f'<button type="button" id="source-toggle" data-count="{len(sources)}" aria-controls="source-panel" aria-expanded="false">Источники ({len(sources)}) ▾</button>'
-    filters = FILTERS.replace('Фильтры ▾</button></div>', 'Фильтры ▾</button>'+source_button+'</div>')
+    filters = SUGGEST + FILTERS.replace('Фильтры ▾</button></div>', 'Фильтры ▾</button>'+source_button+'</div>')
     page(target/'index.html','Мониторинг LENR',filters+source_panel(hidden=True)+
          '<p class="lenr-callout"><a href="/lenr/grants/">Возможности финансирования →</a></p>'+
          RESULTS+archive.links(counts,'/lenr/'))
@@ -426,7 +445,7 @@ def render(root, state):
         body += '<h2>Исторический поиск по индексам</h2>'
         body += table(['Индекс','Состояние окна','Интервалы'], [
             (provider,result,count) for (provider,result),count in sorted(counts.items())])
-    body += diagnostics(sources,statuses,items,state,coverage,today)
+    body += EDITOR + diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)
 
 

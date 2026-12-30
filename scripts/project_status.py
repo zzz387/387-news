@@ -140,7 +140,7 @@ def snapshot(state):
     jobs = state.get('backfill', {}).get('jobs', {})
     active = {uid for uid,row in state.get('sources',{}).items() if row.get('active') is True}
     endpoints = {state['sources'][uid].get('verified_endpoint') for uid in active}
-    return dict(items=len(state.get('items',{})), active=len(active), channels=len(state.get('channels',{})),
+    return dict(items=sum(not row.get('editor_hidden') for row in state.get('items',{}).values()), active=len(active), channels=len(state.get('channels',{})),
                 verified_channels=len(endpoints & set(state.get('channels',{}))),
                 queue=len(queue), ready=ready, waiting=len(queue)-ready,
                 archive_total=len(jobs),
@@ -180,7 +180,7 @@ def topic(item):
 
 
 def aggregate(root, state, ledger, now):
-    items = state['items']
+    items = {key:row for key,row in state['items'].items() if not row.get('editor_hidden')}
     directory = {row['source_id']:row for row in monitor.source_rows(monitor.registry())+state.get('discovered',[])}
     geo = read(ROOT/'config/status/geography.json',{})
     links = geo['evidence']
