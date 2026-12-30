@@ -112,6 +112,17 @@ class RecoveryPipelineTests(unittest.TestCase):
         self.assertEqual(parse.parse(body,endpoint,'application/json'),([],[],'API'))
         self.assertTrue(parse.empty_collection(body,'API'))
 
+    def test_openaire_missing_relationships_keep_valid_publications(self):
+        item = {'title':{'$':'Published LENR article'},'pid':[{'@classid':'doi','$':None},
+                 {'@classid':'doi','$':'10.1234/abc'}],'children':None,'rels':{'rel':{'to':None}}}
+        payload = {'response':{'results':{'result':[
+            {'metadata':None},{'metadata':{'oaf:entity':{'oaf:result':item}}}]}}}
+        rows,_,kind = parse.parse(json.dumps(payload).encode(),
+                                  'https://api.openaire.eu/search/publications','application/json')
+        self.assertEqual(kind,'API')
+        self.assertEqual([row['url'] for row in rows],['https://doi.org/10.1234/abc'])
+        self.assertEqual(rows[0]['projects'],[])
+
     def test_following_official_listing_links_does_not_refetch_fragments(self):
         body = b'''<a href="#content">Skip</a><a href="?utm_source=nav#news">News</a>
                   <a href="/news/article#top">Article</a><a href="/news/article?utm_medium=nav">Read</a>
