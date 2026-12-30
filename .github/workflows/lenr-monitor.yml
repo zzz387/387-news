@@ -39,33 +39,14 @@ jobs:
           persist-credentials: false
       - run: |
           python - <<'PYCODE'
-          import json
-          from concurrent.futures import ThreadPoolExecutor
-          from scripts.lenr import network, parse
-          targets={
-            'Google News':'https://news.google.com/rss/search?q=%22cold+fusion%22&hl=en-US&gl=US&ceid=US:en',
-            'Bing News':'https://www.bing.com/news/search?q=%22cold+fusion%22&format=rss',
-            'GDELT':'https://api.gdeltproject.org/api/v2/doc/doc?query=%22cold%20fusion%22&mode=artlist&format=json&timespan=24h&maxrecords=10',
-            'DataCite':'https://api.datacite.org/dois?query=titles.title%3A%22cold%20fusion%22&page%5Bsize%5D=2',
-            'OpenAlex':'https://api.openalex.org/works?search=cold%20fusion&per_page=2',
-            'HAL':'https://api.archives-ouvertes.fr/search/?q=title_t%3A%22cold%20fusion%22&rows=2',
-            'DOAJ':'https://doaj.org/api/search/articles/cold%20fusion?pageSize=2',
-            'OpenAIRE':'https://api.openaire.eu/search/publications?keywords=cold%20fusion&format=json&size=2',
-            'arXiv':'https://export.arxiv.org/api/query?search_query=all%3A%22cold%20fusion%22&max_results=2',
-          }
-          def probe(entry):
-              name,url=entry
+          import traceback
+          from scripts.lenr import network, radar_search
+          for left,right in [('2025-01-01','2025-03-31'),('2025-04-01','2025-06-30')]:
+              url=radar_search.endpoint('OPENAIRE','"low energy nuclear reactions"',left,right,'*',historical=True)
               try:
                   final,status,headers,body=network.Client().get(url)
-                  mime=headers.get('content-type','')
-                  if 'json' in mime:
-                      doc=json.loads(body)
-                      print(name,status,'JSON', sorted(doc) if isinstance(doc,dict) else type(doc).__name__,flush=True)
-                  else:
-                      rows,_,kind=parse.parse(body,final,mime)
-                      print(name,status,kind,len(rows),'VALID_FEED', body.lstrip().startswith((b'<?xml',b'<rss',b'<feed')),flush=True)
-              except Exception as error:
-                  print(name,type(error).__name__,str(error),flush=True)
-          with ThreadPoolExecutor(max_workers=5) as pool:
-              list(pool.map(probe,targets.items()))
+                  rows=radar_search.index_rows('OPENAIRE',body,final,headers['content-type'])
+                  print(left,'VALID',len(rows),flush=True)
+              except Exception:
+                  traceback.print_exc()
           PYCODE
