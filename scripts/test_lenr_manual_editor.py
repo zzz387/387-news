@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from scripts.lenr import manual_editor as editor
+from scripts.lenr import manual_editor as editor, editor_form
 
 BASE = dict(url='https://example.org/lenr-study', original_title='New lattice research',
             editorial_category='A', published_at='2025-03', source='Example Institute')
@@ -69,6 +69,14 @@ class ManualEditorTests(unittest.TestCase):
                     'https://name:password@example.org','https://example.org/?token=secret'):
             with self.subTest(url=url),self.assertRaisesRegex(editor.EditError,'UNSAFE_URL'):
                 self.publish(url=url)
+
+    def test_public_form_is_opt_in(self):
+        self.assertEqual(editor_form.render(), '')
+        markup=editor_form.render('https://editor.example.org','public_sitekey_123',enabled=True)
+        self.assertIn('https://editor.example.org/api/suggest',markup)
+        self.assertIn('Предложить материал',markup)
+        with self.assertRaisesRegex(ValueError,'INVALID_EDITOR_PUBLIC_CONFIG'):
+            editor_form.render('https://editor.example.org/?secret=x','public_sitekey_123',enabled=True)
 
     def test_history_contains_delta_not_stored(self):
         id=self.publish(title_ru='Первый')['id']

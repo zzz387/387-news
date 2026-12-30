@@ -101,6 +101,30 @@ async function suggest(req,env){
   // Same public response for a repeated suggestion; never disclose stored comments.
   return {message:'Спасибо. Материал передан на обработку'};
 }
+const ADMIN_HTML = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Предложенные материалы · LENR</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#20242b}h1{font-size:1.75rem}button,select{font:inherit;padding:.45rem .7rem}button{cursor:pointer}article{border-top:1px solid #ddd;padding:1rem 0}article p{overflow-wrap:anywhere;white-space:pre-wrap}a{overflow-wrap:anywhere;color:#225c88}nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}time{font-size:.875rem;color:#555}</style></head>
+<body><main><a href="https://387.su/adm/">← Диагностика 387 News</a>
+<h1>Предложенные материалы LENR</h1>
+<nav><label>Статус <select id="status"><option value="pending">Ожидают обработки</option><option value="rejected">Отклонены</option></select></label>
+<button id="prev" disabled>←</button><button id="next" disabled>→</button></nav>
+<p id="message" role="status"></p><section id="rows"></section></main>
+<script type="module" src="/admin/suggestions.mjs"></script></body></html>`;
+const ADMIN_JS = `let page=1;const rows=document.getElementById('rows'),message=document.getElementById('message'),status=document.getElementById('status'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el};
+async function load(){message.textContent='Загрузка…';rows.replaceChildren();prev.disabled=true;next.disabled=true;
+ try{const response=await fetch('/api/admin/suggestions?status='+encodeURIComponent(status.value)+'&page='+page,{cache:'no-store'});
+ if(!response.ok)throw Error('Не удалось получить предложения: '+response.status);const data=await response.json();
+ message.textContent=data.items.length?'Страница '+page:'Предложений нет';prev.disabled=page===1;next.disabled=data.items.length<50;
+ for(const item of data.items){const el=document.createElement('article'),a=text('a',item.url);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
+ el.append(a,text('p',item.comment||'Без комментария'),text('time',new Date(item.created_at).toLocaleString('ru-RU')));
+ const button=text('button',item.status==='pending'?'Отклонить':'Вернуть в очередь');
+ button.addEventListener('click',async()=>{button.disabled=true;try{const r=await fetch('/api/admin/suggestions/'+encodeURIComponent(item.id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:item.status==='pending'?'rejected':'pending'})});
+ if(!r.ok)throw Error('Ошибка сохранения: '+r.status);await load()}catch(e){message.textContent=e.message;button.disabled=false}});
+ el.append(document.createElement('br'),button);rows.append(el)}
+ }catch(e){message.textContent=e.message}}
+ status.onchange=()=>{page=1;load()};prev.onclick=()=>{if(page>1){page--;load()}};next.onclick=()=>{page++;load()};load();`;
 const cors = env => ({'Access-Control-Allow-Origin':env.PUBLIC_ORIGIN,'Vary':'Origin',
   'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});
 export default {
@@ -114,6 +138,13 @@ export default {
         return new Response(null,{status:204,headers:{...extra,'Cache-Control':'no-store'}});
       }
       if(isPublic&&req.method==='POST')return json(await suggest(req,env),202,extra);
+      if((u.pathname==='/admin/'||u.pathname==='/admin/suggestions.mjs')&&req.method==='GET'){
+        await administrator(req,env);
+        const html=u.pathname==='/admin/';
+        return new Response(html?ADMIN_HTML:ADMIN_JS,{headers:{...headers,
+          'Content-Type':html?'text/html; charset=utf-8':'text/javascript; charset=utf-8',
+          'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
+      }
       if(u.pathname==='/api/admin/suggestions'&&req.method==='GET'){
         await administrator(req,env);
         const status=u.searchParams.get('status')||'pending';
