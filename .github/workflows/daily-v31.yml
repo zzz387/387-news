@@ -631,6 +631,8 @@ jobs:
           LENR_GEMINI_FREE_PLAN_VERIFIED: ${{ vars.LENR_GEMINI_FREE_PLAN_VERIFIED }}
           LENR_GEMINI_FREE_DAILY_LIMIT: ${{ vars.LENR_GEMINI_FREE_DAILY_LIMIT }}
           LENR_GEMINI_MODEL: ${{ vars.LENR_GEMINI_MODEL }}
+          LENR_EDITOR_BRIDGE: ${{ vars.LENR_EDITOR_BRIDGE }}
+          LENR_EDITOR_BRIDGE_SECRET: ${{ secrets.LENR_EDITOR_BRIDGE_SECRET }}
           NEWS_ART_COMPARISON_DIR: ${{ runner.temp }}/art-repair-comparison
           PHASE: ${{ steps.context.outputs.phase }}
           PREVIEW: ${{ steps.context.outputs.preview }}

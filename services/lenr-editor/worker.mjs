@@ -140,7 +140,7 @@ async function dispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return;
   const now=Date.now();
   const lease=await env.DB.prepare(`UPDATE settings SET value=? WHERE key='lease' AND CAST(value AS INTEGER)<?
-    AND EXISTS (SELECT 1 FROM operations WHERE status IN ('queued','translation_wait') AND next_attempt<=?)
+    AND EXISTS (SELECT 1 FROM operations WHERE status='queued' AND next_attempt<=?)
     RETURNING key`).bind(String(now+8*60_000),now,now).first();
   if (!lease) return;
   try {
@@ -228,7 +228,8 @@ async function editorStatus(db,id) {
       const manifest=await published();
       const entry=manifest.entries.find(item=>item.id===row.result.record_id);
       const receipt=manifest.editor_receipts?.[id];
-      if (receipt && (row.result.hidden?!entry:Boolean(entry))) row.status='published';
+      if (receipt && (row.result.hidden?!entry:entry?.editor_revision===id)) row.status='published';
+      else if (receipt && entry?.editor_revision && entry.editor_revision!==id) row.status='superseded';
       else if (Date.now()-row.created>20*60_000) row.status='delivery_error';
       else row.status='delivering';
     } catch { row.status='delivery_check_unavailable'; }
@@ -310,6 +311,27 @@ async function admin(request,env,ctx,path,params) {
         input.hidden=prior.hidden;
         input.locks=Object.fromEntries(fields.map(key=>[key,prior.locks.includes(key)]));
       }
+      if (input.operation==='translate') {
+        if (!['title','abstract','both'].includes(input.selection)) throw fail(400,'INVALID_TRANSLATION_REQUEST');
+        input.original_title=string(input.original_title||'',500);
+        input.original_description=string(input.original_description||'',1600);
+        if (input.selection!=='abstract' && !input.original_title || input.selection!=='title' && !input.original_description)
+          throw fail(400,'INVALID_TRANSLATION_REQUEST');
+      }
+      delete input.verified_translation_fields;
+      if (input.translation_from && input.fields) {
+        const accepted=[];
+        for (const field of ['title_ru','teaser_ru']) {
+          const previewId=input.translation_from[field];
+          if (typeof previewId!=='string') continue;
+          const saved=await db.prepare("SELECT result FROM operations WHERE id=? AND kind='translate' AND status='preview'")
+            .bind(previewId).first('result');
+          const preview=JSON.parse(saved||'null');
+          if (preview?.provider==='gemini' && preview.translation?.[field]===input.fields[field])
+            accepted.push(field);
+        }
+        input.verified_translation_fields=accepted;
+      }
       const id=await enqueue(db,editor,input);
       ctx.waitUntil(dispatch(env));
       return json({id,status:'queued'},202);
@@ -322,10 +344,18 @@ async function bridge(request,env,path) {
   await authorizedBridge(request,env);
   const db=env.DB;
   if (path==='pull' && request.method==='GET') {
-    const {results}=await db.prepare(`SELECT payload,author FROM operations WHERE status IN ('queued','translation_wait')
+    const {results}=await db.prepare(`SELECT payload,author FROM operations WHERE status='queued'
       AND next_attempt<=? ORDER BY CASE kind WHEN 'translate' THEN 1 ELSE 0 END, created LIMIT 8`).bind(Date.now()).all();
     const enabled=await setting(db,'autopublish')==='1';
     return json({commands:results.map(({payload,author})=>({...JSON.parse(payload),may_publish:author==='public-review'?enabled:true}))});
+  }
+  if (path==='translations' && request.method==='GET') {
+    const {results}=await db.prepare(`SELECT payload FROM operations WHERE kind='translate' AND status='translation_wait'
+      AND next_attempt<=? ORDER BY created LIMIT 3`).bind(Date.now()).all();
+    return json({commands:results.map(({payload})=>{
+      const {id,selection,original_title,original_description}=JSON.parse(payload);
+      return {id,selection,original_title,original_description};
+    })});
   }
   if (request.method==='POST' && ['prepare','ack'].includes(path)) {
     const data=await body(request,340000);
@@ -342,7 +372,7 @@ async function bridge(request,env,path) {
         const payload=await db.prepare('SELECT proposal,kind FROM operations WHERE id=?').bind(result.id).first();
         if (!payload) continue;
         updates.push(db.prepare("UPDATE operations SET status=?,result=?,next_attempt=? WHERE id=? AND status IN ('queued','translation_wait')")
-          .bind(result.status,JSON.stringify(stored),result.status==='translation_wait'?Date.now()+86400_000:0,result.id));
+          .bind(result.status,JSON.stringify(stored),result.status==='translation_wait' && result.provider_attempt?Date.now()+86400_000:0,result.id));
         if (payload.proposal && payload.kind!=='translate') {
           const status=result.status==='saved'?(payload.kind==='merge'?'merged':'accepted'):
             result.status==='preview'?'review':result.status==='duplicate'?'duplicate':'needs_review';

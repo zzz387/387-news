@@ -13,6 +13,7 @@
     REVISION_CONFLICT:'Карточка изменилась. Откройте свежую редакцию и сравните поля.',
     OPERATION_FAILED:'Действие завершилось ошибкой. Проверьте ссылку и поля.',
     TOPIC_CONFIRMATION_REQUIRED:'Подтвердите тематическую связь.',
+    INVALID_TRANSLATION_REQUEST:'Заполните исходный заголовок или аннотацию для выбранного перевода.',
     TRANSLATION_PROVIDER_UNAVAILABLE:'Переводчик недоступен. Запрос сохранён и будет повторён. Поля можно заполнить вручную.',
   };
   Object.assign(errors,{INVALID_DOI:'Проверьте DOI.',INVALID_DATE:'Проверьте дату публикации.',INVALID_TEXT:'Проверьте длину и формат полей.'});
@@ -80,7 +81,7 @@
   const statuses={
     queued:'Ожидает обработки',saved:'Сохранено',delivering:'Выполняется доставка',
     published:'Опубликовано / публичная версия проверена',delivery_error:'Доставка задерживается. Повторите проверку позже.',
-    delivery_check_unavailable:'Публичная проверка временно недоступна',
+    delivery_check_unavailable:'Публичная проверка временно недоступна',superseded:'Сохранена более новая редакция.',
     preview:'Данные готовы к предпросмотру',translation_wait:'Ожидает переводчика',pending:'Ожидает обработки',
     needs_review:'Требует проверки',review:'Метаданные получены',rejected:'Отклонено',duplicate:'Найден дубль',
     merged:'Объединено',accepted:'Принято',
@@ -166,7 +167,7 @@
           lock.checked=false; controls[key].auto=true;
         }));
       }
-      control.addEventListener('input',()=>{lock.checked=true;controls[key].auto=false;});
+      control.addEventListener('input',()=>{lock.checked=true;controls[key].auto=false;controls[key].translationId=null;});
       controls[key]={control,lock,initial:original,auto:false};
       grid.append(area);
     }
@@ -178,13 +179,14 @@
     if(!id)container.append(topic,different);
     const preview=node('div'); preview.className='editor-preview';
     const data=()=>{
-      const values={}, protections={}, fill=[];
-      for(const [key,{initial,control,lock,auto}] of Object.entries(controls)) {
+      const values={}, protections={}, fill=[], translations={};
+      for(const [key,{initial,control,lock,auto,translationId}] of Object.entries(controls)) {
         if(auto) fill.push(key);
         else if(control.value!==initial || !id && control.value) values[key]=listFields.has(key)?control.value.split('\n').map(x=>x.trim()).filter(Boolean):control.value;
+        if(translationId)translations[key]=translationId;
         if(lock.checked!==beforeLocks.has(key)||lock.checked && control.value!==initial) protections[key]=lock.checked;
       }
-      return {record_id:id,fields:values,locks:protections,auto:fill,expected,proposal,comment:comment.value,
+      return {record_id:id,fields:values,locks:protections,auto:fill,translation_from:translations,expected,proposal,comment:comment.value,
         relevant:relevant.checked,distinct:distinct.checked};
     };
     const bar=node('div'); bar.className='editor-bar';
@@ -210,7 +212,7 @@
         preview.replaceChildren(node('h3','Предпросмотр перевода'));
         for(const key of ['title_ru','teaser_ru']) if(result[key]) {
           preview.append(node('p',result[key]),button('Принять '+names[key].toLowerCase(),()=>{
-            controls[key].control.value=result[key];controls[key].lock.checked=true;
+            controls[key].control.value=result[key];controls[key].lock.checked=true;controls[key].translationId=row.id;
           }));
         }
       }))));

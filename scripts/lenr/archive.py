@@ -15,7 +15,7 @@ FIELDS = ('id','title','date','description','country','language','relevance','ta
           'original_title','title_ru','teaser_ru','discovery_method','discovery_endpoint',
           'teaser_evidence_type','teaser_evidence_url','confidence','last_verified','editorial_method',
           'published_at','discovered_at','listed_at','listing_ready_at','enriched_at','updated_at','date_kind',
-          'editorial_category','topic_status','scientific_status','version_urls','translation_method','annotation_method','ai_used','editorial_provider','editorial_model','editorial_processed_at')
+          'editor_revision','editorial_category','topic_status','scientific_status','version_urls','translation_method','annotation_method','ai_used','editorial_provider','editorial_model','editorial_processed_at')
 MONTHS = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split()
 
 
@@ -65,7 +65,7 @@ def build(root, items, names):
         manifest['entries'].extend({k:v for k,v in row.items() if k in
             ('id','date','timestamp','source','source_id','country','type','tags','entities','researchers','relevance',
              'grant','funding_kind','deadline','status','ano','editorial_category','editorial_method','ai_used','url','doi',
-             'date_kind','published_at','discovered_at','listed_at','listing_ready_at')} for row in rows)
+             'date_kind','published_at','discovered_at','listed_at','listing_ready_at','editor_revision')} for row in rows)
     atomic(root/'index.json',sorted(groups,reverse=True))
     atomic(root/'manifest.json',manifest)
     validate(lambda key:(root/key).read_text(encoding='utf-8'),manifest)

@@ -149,6 +149,7 @@ def change(state, command, now=None):
     if not isinstance(requested,dict) or set(requested)-set(model.FIELDS):
         raise ValueError('INVALID_LOCKS')
     provenance = dict(old.get('editor_provenance', {}))
+    accepted = set(command.get('verified_translation_fields', [])) & {'title_ru','teaser_ru'} & fields.keys()
     for field in command.get('auto', []):
         if field not in model.FIELDS or field not in old.get('editor_auto', {}):
             raise ValueError('AUTO_VALUE_MISSING')
@@ -158,7 +159,7 @@ def change(state, command, now=None):
     for field, value in fields.items():
         row[field] = clean(field, value)
         locks.add(field)
-        provenance[field] = 'manual'
+        provenance[field] = 'gemini_preview_accepted' if field in accepted else 'manual'
     for field, locked in requested.items():
         if type(locked) is not bool:
             raise ValueError('INVALID_LOCKS')
@@ -214,6 +215,12 @@ def change(state, command, now=None):
                    annotation='MANUAL')
     elif fields.keys() & {'original_title','title_ru','original_description','teaser_ru'}:
         row['editorial_method'] = 'manual'
+    if accepted:
+        row.update(editorial_method='gemini',editorial_provider='gemini',ai_used=True)
+        if 'title_ru' in accepted:
+            row['translation_method']='gemini'
+        if 'teaser_ru' in accepted:
+            row['annotation_method']='gemini'
     uid = uid or sha256(('manual:'+opid).encode()).hexdigest()[:24]
     row['id'] = uid
     event = dict(status='saved', record_id=uid, hidden=bool(row.get('editor_hidden')), revision=opid)
