@@ -27430,6 +27430,35 @@
       "sha256": [
         "473de389d6d22991a8d9a1800aa7bb4010c6bf81940185bf571a6ff344be4383"
       ]
+    },
+    "e6c8c71c9b6e0ca0115c1ba1d3316dcf7f0d88c5f188a3593661b2e600592b82": {
+      "id": "e6c8c71c9b6e0ca0115c1ba1d3316dcf7f0d88c5f188a3593661b2e600592b82",
+      "issue_id": "2026-12-14",
+      "date": "2026-12-31",
+      "article_id": "9910b5319dd8ce06e6f6c49940d185df8e5e48433533bb0b5687747a5d50941e",
+      "text_hash": "d6ce3a275a9c5a77929eeef5ce00e74208cc86ad2e254c95a3bd90e0e8b6ff6c",
+      "artwork_id": "fe0c90b8c62f68233510beab976642babf55e1306f0350de0b7b3c41d6247add",
+      "genre": "Кубизм",
+      "selection": {
+        "reference_selection_version": "387-reference-selection-1",
+        "reference_selection_score": 0.57341,
+        "reference_selection_reason": {
+          "metadata_and_tonal_proxy": 0.57557,
+          "palette_diversity": 0.56837,
+          "weights": {
+            "meaning": 0.7,
+            "diversity": 0.3
+          },
+          "mood_inference": "TRANSPARENT_HEURISTIC_NOT_VERIFIED_MOOD",
+          "preserved_for_prompt_correction": false
+        }
+      },
+      "artwork_ids": [
+        "fe0c90b8c62f68233510beab976642babf55e1306f0350de0b7b3c41d6247add"
+      ],
+      "sha256": [
+        "0add059e1623914b88ef06df08fa52379ba357c6f728ce3740439045662c703b"
+      ]
     }
   },
   "reference_uses": {
@@ -30049,6 +30078,13 @@
       "date": "2026-12-31",
       "issue_id": "2026-12-25",
       "article_id": "7c7e1dac2efdb75c865d259e64c0c7d8ff92260e42df1529d226f54f8591898c",
+      "provenance": "GENERATED_IMAGE"
+    },
+    "8842d71123fb8af5bb3eb702151309f22a24aa7ccb47d82119709f2e361de30b": {
+      "artwork_id": "fe0c90b8c62f68233510beab976642babf55e1306f0350de0b7b3c41d6247add",
+      "date": "2026-12-31",
+      "issue_id": "2026-12-14",
+      "article_id": "9910b5319dd8ce06e6f6c49940d185df8e5e48433533bb0b5687747a5d50941e",
       "provenance": "GENERATED_IMAGE"
     }
   },
