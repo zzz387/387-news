@@ -198,6 +198,7 @@
     const current=new URLSearchParams();
     for (const [k,v] of new FormData(form)) if (v) current.append(k,v);
     if (params.get('source_id')) current.set('source_id',params.get('source_id'));
+    if (params.get('id')) current.set('id',params.get('id'));
     if (params.get('view')) current.set('view',params.get('view'));
     history.replaceState(null,'',location.pathname+(current.size?'?'+current:''));
     const from=current.get('from'), to=current.get('to');
