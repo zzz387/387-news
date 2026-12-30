@@ -72,6 +72,7 @@
 
   const root=document.querySelector('#lenr-editor');
   if (!root) return;
+  root.querySelector('#lenr-editor-login').onclick=()=>location.assign(base+'admin/login');
   const navigation=root.querySelector('nav');
   const panel=root.querySelector('.editor-panel');
   const status=root.querySelector('[role=status]');

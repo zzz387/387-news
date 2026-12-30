@@ -47,7 +47,7 @@ SUGGEST = """<details id="lenr-suggest"><summary>Предложить матер
 
 EDITOR = """<section id="lenr-editor" aria-labelledby="lenr-editor-heading">
 <h2 id="lenr-editor-heading">Редактор LENR</h2>
-<p><a href="/api/lenr/admin/login">Войти в редактор</a></p>
+<p><button id="lenr-editor-login" type="button">Войти в редактор</button></p>
 <nav class="editor-bar" aria-label="Вкладки редактора"></nav>
 <div class="editor-settings"></div><p role="status" aria-live="polite"></p>
 <div class="editor-panel"></div></section>"""
