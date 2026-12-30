@@ -194,7 +194,7 @@ def process(item, source, data, state, aliases, pending_aliases, report, today):
         saved=state['items'][existing]
         saved['discovery_sources'] = sorted(set(saved.get('discovery_sources', [])) | {
             source['source_id'], saved.get('discovery_source') or saved['source']})
-        if saved['url']!=item['url']:
+        if saved['url']!=item['url'] and 'alternatives' not in saved.get('editor_locks',()):
             saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
         for key in keys:
             aliases[key]=existing

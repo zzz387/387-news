@@ -132,7 +132,7 @@ class LenrTests(unittest.TestCase):
             (root/'index.html').write_text('<html><body>Main</body></html>')
             (root/'favicon.svg').write_text('<svg/>')
             (root/'assets').mkdir()
-            for file in ('style.css','lenr.css','lenr.js','lenr-sources.js'):
+            for file in ('style.css','lenr.css','lenr.js','lenr-sources.js','lenr-editor.js'):
                 (root/'assets'/file).touch()
             publish.render(root,{})
             output=site_checks.package(root,Path(temp)/'public')

@@ -31,3 +31,24 @@
 .source-list summary, .source-reserve summary { cursor: pointer; padding: .5rem; }
 .source-entry { padding: .65rem .5rem; border-bottom: 1px solid currentColor; }
 .source-entry p { margin-block: .35rem; }
+
+#lenr-suggest { margin-block: 1rem; }
+#lenr-suggest summary { cursor: pointer; display: inline-block; padding: .5rem .85rem; border: 1px solid currentColor; }
+#lenr-suggest form { margin-top: .75rem; max-width: 39rem; display: grid; gap: .65rem; }
+#lenr-suggest label:not([hidden]), #lenr-editor label { display: block; }
+#lenr-suggest input:not([type=checkbox]), #lenr-suggest textarea,
+#lenr-editor input:not([type=checkbox]), #lenr-editor textarea {
+  width: 100%; max-width: 100%; box-sizing: border-box; display: block;
+  font: inherit; margin: .25rem 0 .45rem; border: 1px solid #9a9690; padding: .45rem;
+}
+#lenr-editor { margin-block: 1.5rem; border-top: 1px solid #aaa49a; padding-block-start: 1rem; }
+#lenr-editor button { min-height: 2.45rem; }
+#lenr-editor button[aria-pressed=true] { font-weight: bold; text-decoration: underline; }
+#lenr-editor .editor-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: .7rem 1rem; margin-block: .8rem; }
+#lenr-editor .editor-grid > * { min-width: 0; }
+#lenr-editor .editor-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+#lenr-editor article, #lenr-editor .editor-preview { overflow-wrap: anywhere; border-top: 1px solid #aaa49a; padding-block: .7rem; }
+#lenr-editor .editor-panel [role=status], #lenr-suggest [role=status] { overflow-wrap: anywhere; }
+#lenr-editor .editor-panel form:not(.editor-grid) { display: block; }
+#lenr-editor .editor-grid > div > label + label { font: .85rem/1.35 system-ui,sans-serif; color: var(--muted,#555); }
+#lenr-editor .editor-grid textarea { min-height: 5rem; resize: vertical; }

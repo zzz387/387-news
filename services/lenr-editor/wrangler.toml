@@ -1,0 +1,9 @@
+name = "387-lenr-editor"
+main = "worker.mjs"
+compatibility_date = "2026-01-15"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Add the D1 binding and the 387.su/api/lenr/* route during provisioning.

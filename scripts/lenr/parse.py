@@ -14,6 +14,7 @@ class Document(HTMLParser):
         super().__init__()
         self.meta, self.scripts, self.feeds, self.links = {}, [], [], []
         self.advertised = []
+        self.authors, self.russian = [], []
         self.script = False
         self.next = None
         self.anchor = None
@@ -25,9 +26,13 @@ class Document(HTMLParser):
         if tag == 'script' and a.get('type') == 'application/ld+json':
             self.script = True
         if tag == 'meta' and a.get('content'):
+            if (a.get('name') or '').casefold()=='citation_author' and len(self.authors)<24:
+                self.authors.append(a['content'])
             self.meta[(a.get('property') or a.get('name') or '').strip().lower()] = a['content']
         if tag == 'link' and a.get('href'):
             rel = (a.get('rel') or '').lower().split()
+            if 'alternate' in rel and (a.get('hreflang') or '').split('-',1)[0].casefold()=='ru':
+                self.russian.append(a['href'])
             mime = (a.get('type') or '').split(';',1)[0].strip().lower()
             if 'next' in rel:
                 self.next = a['href']

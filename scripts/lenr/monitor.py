@@ -530,7 +530,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                     metrics['duplicates'] += 1
                     saved=state['items'][existing]
                     saved['discovery_sources'] = sorted(set(saved.get('discovery_sources', [])) | {sid, saved.get('discovery_source') or saved['source']})
-                    if item['url']!=saved['url']:
+                    if item['url']!=saved['url'] and 'alternatives' not in saved.get('editor_locks',()):
                         saved['alternatives']=sorted(set(saved.get('alternatives',[])+[item['url']]))
                     if grant and saved.get('source')==sid and (
                         item.get('deadline') and saved.get('deadline')!=item['deadline'] or
@@ -539,7 +539,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
                         saved.setdefault('changes',[]).append({'date':today,'previous_deadline':saved.get('deadline')})
                         if item.get('deadline'):
                             saved['deadline']=item['deadline']
-                        if saved.get('annotation')=='SOURCE_METADATA':
+                        if saved.get('annotation')=='SOURCE_METADATA' and 'teaser_ru' not in saved.get('editor_locks',()):
                             saved['description']=item['description']
                     continue
                 identifier=hashlib.sha256(choices[0].encode()).hexdigest()[:24]

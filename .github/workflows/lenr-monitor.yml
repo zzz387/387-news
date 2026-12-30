@@ -15,6 +15,10 @@ on:
         description: Review the editorial queue and publish approved records
         type: boolean
         default: false
+      manual_editor:
+        description: Apply pending editor operations before publishing
+        type: boolean
+        default: false
       verify_only:
         description: Verify the saved snapshot through HTTPS without deployment
         type: boolean
@@ -179,6 +183,12 @@ jobs:
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
+      - name: Apply pending manual editor operations
+        if: inputs.manual_editor && inputs.publish_only && vars.LENR_EDITOR_BRIDGE != ''
+        env:
+          LENR_EDITOR_BRIDGE: ${{ vars.LENR_EDITOR_BRIDGE }}
+          LENR_EDITOR_BRIDGE_SECRET: ${{ secrets.LENR_EDITOR_BRIDGE_SECRET }}
+        run: python -m scripts.lenr.manual_editor "$RUNNER_TEMP/lenr-state/state.json" "$RUNNER_TEMP/lenr-editor-results.json"
       - name: Save accumulated results
         id: save
         if: always() && steps.restore.outcome == 'success'
@@ -186,6 +196,7 @@ jobs:
           VERIFY_ONLY: ${{ inputs.verify_only }}
           PUBLISH_ONLY: ${{ inputs.publish_only }}
           COLLECTION_RESULT: ${{ job.status }}
+          MANUAL_EDITOR: ${{ inputs.manual_editor }}
         run: |
           set -euo pipefail
           state="$RUNNER_TEMP/lenr-state"
@@ -199,6 +210,9 @@ jobs:
           git -C "$state" add state.json
           if git -C "$state" diff --cached --quiet; then
             if [[ "$COLLECTION_RESULT" != success ]]; then echo COLLECTION_FAILED; fi
+            if [[ "$MANUAL_EDITOR" == true ]] && ! jq -e 'any(.[]; .status=="saved")' "$RUNNER_TEMP/lenr-editor-results.json" >/dev/null 2>&1; then
+              exit 0
+            fi
             if [[ "$GITHUB_EVENT_NAME" == push || "$PUBLISH_ONLY" == true ]]; then
               echo "deploy=true" >> "$GITHUB_OUTPUT"
             else
@@ -220,6 +234,13 @@ jobs:
           if [[ "$COLLECTION_RESULT" == success ]]; then echo COLLECTION_OK; else echo COLLECTION_PARTIAL; fi
           echo STATE_SAVED
           echo "deploy=true" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm saved editor operations
+        if: inputs.manual_editor && inputs.publish_only && steps.save.outcome == 'success' && vars.LENR_EDITOR_BRIDGE != ''
+        env:
+          LENR_EDITOR_BRIDGE: ${{ vars.LENR_EDITOR_BRIDGE }}
+          LENR_EDITOR_BRIDGE_SECRET: ${{ secrets.LENR_EDITOR_BRIDGE_SECRET }}
+        run: python -m scripts.lenr.manual_editor "$RUNNER_TEMP/lenr-state/state.json" "$RUNNER_TEMP/lenr-editor-results.json" --ack
 
   deploy:
     concurrency:
