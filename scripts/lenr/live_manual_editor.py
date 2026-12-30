@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     gateway=page.request.get(base+'/api/lenr/health')
     assert page.goto(base+'/adm/#lenr-editor').ok
     expect(page.get_by_role('heading',name='Редактор LENR')).to_be_visible()
-    expect(page.get_by_role('link',name='Войти в редактор')).to_be_visible()
+    expect(page.get_by_role('button',name='Войти в редактор')).to_be_visible()
     assert page.goto(base+'/status/').ok
     assert page.goto(base+'/').ok
     edition=page.locator('[data-issue-date]').first.get_attribute('data-issue-date')
