@@ -394,6 +394,7 @@ export default {
       if (!url.pathname.startsWith(PREFIX)) throw fail(404,'UNKNOWN_ROUTE');
       if (!env.DB) throw fail(503,'EDITOR_NOT_CONFIGURED');
       const path=url.pathname.slice(PREFIX.length);
+      if (path==='health' && request.method==='GET') return json({suggestions:Boolean(env.BRIDGE_SECRET && env.GH_DISPATCH_TOKEN)});
       if (path==='suggest' && request.method==='POST') return await suggest(request,env,ctx);
       if (path.startsWith('admin/')) return await admin(request,env,ctx,path.slice(6),url.searchParams);
       if (path.startsWith('bridge/')) return await bridge(request,env,path.slice(7));

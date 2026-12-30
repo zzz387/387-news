@@ -46,6 +46,13 @@
   if (suggestion) {
     const form=suggestion.querySelector('form');
     const status=suggestion.querySelector('[role=status]');
+    suggestion.addEventListener('toggle',async()=>{
+      if (!suggestion.open) return;
+      const submit=form.querySelector('button');
+      try { submit.disabled=!(await api('health')).suggestions; }
+      catch { submit.disabled=true; }
+      if(submit.disabled)announce(status,'Приём предложений пока недоступен.');
+    });
     form.onsubmit=async event=>{
       event.preventDefault();
       const submit=form.querySelector('button');

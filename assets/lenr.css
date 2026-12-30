@@ -49,3 +49,6 @@
 #lenr-editor .editor-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
 #lenr-editor article, #lenr-editor .editor-preview { overflow-wrap: anywhere; border-top: 1px solid #aaa49a; padding-block: .7rem; }
 #lenr-editor .editor-panel [role=status], #lenr-suggest [role=status] { overflow-wrap: anywhere; }
+#lenr-editor .editor-panel form:not(.editor-grid) { display: block; }
+#lenr-editor .editor-grid > div > label + label { font: .85rem/1.35 system-ui,sans-serif; color: var(--muted,#555); }
+#lenr-editor .editor-grid textarea { min-height: 5rem; resize: vertical; }

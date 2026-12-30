@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import socket
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
@@ -19,7 +20,11 @@ def public_url(value):
     host = urlsplit(safe).hostname
     if host.endswith(('.internal', '.local', '.localhost', '.lan', '.home', '.test', '.invalid', '.onion', '.arpa')):
         raise ValueError('INVALID_PUBLIC_URL')
-    return safe
+    try:
+        socket.inet_aton(host)
+    except OSError:
+        return safe
+    raise ValueError('INVALID_PUBLIC_URL')
 
 
 def clean(field, value):
