@@ -44,6 +44,7 @@ with sync_playwright() as pw:
     expect(page.locator('#publication')).to_contain_text('Публикация проверена',timeout=20000)
     report=page.request.get(base+'/status/report.json').json()
     assert report['current']['items']==manifest['total']
+    assert (report['current']['active'],report['current']['channels'])==(40,66)
     print(json.dumps(dict(live=manifest['total'],version=manifest['version'],radar=len(added),
-                          status_report=report['current']['items'],newspaper_issue=edition,title=row['title'][:100],description=bool(row.get('description'))),
+                          status_report=report['current']['items'],active=report['current']['active'],channels=report['current']['channels'],newspaper_issue=edition,title=row['title'][:100],description=bool(row.get('description'))),
                      ensure_ascii=False))
