@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from unittest import TestCase
 from urllib.parse import parse_qs, urlsplit
 
-from scripts.lenr import archive, import_records, radar, radar_search
+from scripts.lenr import archive, backfill, import_records, radar, radar_search
 
 NOW=datetime(2026,12,29,12,tzinfo=timezone.utc)
 TITLE='Review of cold fusion experiments using palladium'
@@ -72,8 +72,8 @@ class RadarTests(TestCase):
             self.assertEqual(entry['listing_ready_at'],NOW.isoformat())
 
     def test_expensive_provider_cannot_take_first_three_slots(self):
-        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:6]]
-        self.assertEqual(set(providers),{'RADAR-NEWS','NEWS-BING','CROSS','EPMC','DC','OA'})
+        providers=[provider for _,provider,_ in list(radar_search.due_tasks({},NOW))[:7]]
+        self.assertEqual(set(providers),{'RADAR-NEWS','NEWS-BING','CROSS','EPMC','DC','OA','OPENAIRE'})
 
     def test_malformed_provider_data_cannot_close_index_window(self):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):
@@ -112,3 +112,19 @@ class RadarTests(TestCase):
         self.assertTrue(all(source not in radar_search.NEWS for _,source,_ in plans))
         url = radar_search.endpoint('CROSS','cold fusion','2025-01-01','2025-03-31','*',historical=True)
         self.assertEqual(parse_qs(urlsplit(url).query)['filter'],['from-pub-date:2025-01-01,until-pub-date:2025-03-31'])
+
+    def test_terminal_europe_pmc_page_with_reported_total(self):
+        target = radar_search.endpoint('EPMC','cold fusion','2025-01-01','2025-03-31','*',historical=True)
+        for body,count,expected in ((b'{"hitCount":6}',6,True),(b'{"hitCount":6}',0,False),
+                                    (b'{"hitCount":10}',6,False),(b'{"hitCount":0}',0,True)):
+            self.assertEqual(backfill.next_pages(target,target,{},body,'API',count),([],expected))
+
+    def test_open_aire_global_plan_and_recheck(self):
+        query = radar_search.endpoint('OPENAIRE','"cold fusion"','2025-01-01','2025-03-31','*',historical=True)
+        values = parse_qs(urlsplit(query).query)
+        self.assertEqual(values['fromDateAccepted'],['2025-01-01'])
+        self.assertEqual(values['keywords'],['cold fusion'])
+        rows = radar_search.index_rows('OPENAIRE',b'{"response":{"header":{"total":{"$":0}}}}',query,'application/json')
+        self.assertEqual(rows,[])
+        windows = list(radar_search.review_tasks(NOW))
+        self.assertIn('review-7-openaire-lattice-1:2026-12-21:2026-12-27',[name for name,_,_ in windows])
