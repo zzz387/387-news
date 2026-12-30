@@ -92,6 +92,17 @@ def next_pages(loc,end,headers,body,method,count):
         candidate = urljoin(end,nxt[1])
         if urlsplit(candidate).hostname == host:
             return [candidate], False
+    if method=='API' and host==parse.doaj.HOST:
+        payload = json.loads(body)
+        rows,total = parse.doaj.envelope(payload)
+        params = dict(parse_qsl(urlsplit(loc).query))
+        page = int(params.get('page',1))
+        size = int(params.get('pageSize',20))
+        if (page-1)*size+len(rows)>=total:
+            return [],True
+        if len(rows)==size and page*size<total:
+            return [query(loc,page=page+1)],False
+        return [],False
     if method=='API' and host==parse.openaire.HOST:
         _,total = parse.openaire.envelope(json.loads(body))
         page = int(dict(parse_qsl(urlsplit(loc).query)).get('page',1))

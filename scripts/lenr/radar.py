@@ -247,6 +247,7 @@ def metrics(state):
     items=state.get('items',{}).values()
     readiness=[]
     placement=[]
+    total=[]
     discovery=[]
     enriched=[]
     for item in items:
@@ -272,7 +273,11 @@ def metrics(state):
         return dict(samples=len(values),within=sum(v<=target for v in values),median=round(median(values),2),
                     p90=round(values[ceil(len(values)*.90)-1],2),p95=round(values[ceil(len(values)*.95)-1],2),
                     maximum=round(values[-1],2))
-    return dict(prepared=summary(readiness,1),visible=summary(placement,1),discovered=summary(discovery,24),
+    for item in items:
+        delta=hour_delta(item.get('published_at'),item.get('listed_at'))
+        if delta is not None:
+            total.append(delta)
+    return dict(prepared=summary(readiness,1),visible=summary(placement,1),discovered=summary(discovery,24),total_delay=summary(total,25),
                 enriched=summary(enriched,24),listings=sum(bool(row.get('listing_ready_at')) for row in items),
                 enriching=sum(row.get('annotation')=='PENDING_ENRICHMENT' for row in items))
 

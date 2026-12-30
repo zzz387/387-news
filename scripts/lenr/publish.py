@@ -4,7 +4,7 @@ from html import escape
 import argparse
 import json
 from pathlib import Path
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from .monitor import registry,source_rows,atomic,ROOT
 from . import archive, routes, source_recovery, sources as directory, retry
@@ -406,16 +406,25 @@ def render(root, state):
         for label,row in (('Публикация → обнаружение (24 ч)',radar_metrics['discovered']),
                           ('Обнаружение → подготовка карточки (1 ч)',radar_metrics['prepared']),
                           ('Обнаружение → подтверждение в ленте (1 ч)',radar_metrics['visible']),
+                          ('Публикация → подтверждение в ленте (25 ч)',radar_metrics['total_delay']),
                           ('Подтверждение в ленте → обогащение (24 ч)',radar_metrics['enriched']))])
+    from .radar_search import archive_coverage, tasks
     search=state.get('radar',{}).get('search',{})
+    planned=list(tasks())
     if search:
-        body += table(['Поисковый запрос','Результат','Последняя попытка','Индекс проверен по'],[
-            (name,row.get('result'),row.get('attempted_at'),row.get('through')) for name,row in sorted(search.items())])
-    history = state.get('radar',{}).get('history',{})
-    if history:
-        counts = Counter((row.get('provider'),row.get('result')) for row in history.values())
+        relevant=Counter()
+        for name,provider,_ in planned:
+            record=search.get(name,{})
+            status=record.get('result','Ожидает первого запуска')
+            relevant[(provider,status)]+=1
+        body += table(['Провайдер','Последний результат','Запросы'],[
+            (provider,result,count) for (provider,result),count in sorted(relevant.items())])
+    matrix=list(archive_coverage(state,datetime.now(timezone.utc)))
+    if matrix:
+        counts=Counter((row['provider'] or '—','Покрыто' if row['covered'] else
+                        row.get('result','Ожидает начала')) for row in matrix)
         body += '<h2>Исторический поиск по индексам</h2>'
-        body += table(['Индекс','Результат прохода','Интервалы'], [
+        body += table(['Индекс','Состояние окна','Интервалы'], [
             (provider,result,count) for (provider,result),count in sorted(counts.items())])
     body += diagnostics(sources,statuses,items,state,coverage,today)
     page(root/'adm/index.html','Диагностика 387 News',body,False)

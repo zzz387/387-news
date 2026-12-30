@@ -1,13 +1,14 @@
 """Bounded public discovery by index date and via an independent news feed."""
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 import time
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, quote, urlsplit
 from xml.etree.ElementTree import ParseError
 
 from . import backfill, monitor, network, parse, radar, sources
@@ -19,7 +20,14 @@ OPENALEX = 'https://api.openalex.org/works'
 OPENAIRE = 'https://api.openaire.eu/search/publications'
 GDELT = 'https://api.gdeltproject.org/api/v2/doc/doc'
 BING = 'https://www.bing.com/news/search'
-NEWS = {'RADAR-NEWS', 'NEWS-BING'}
+REGIONAL_FEEDS = {
+    'NEWS-YAHOO-JP': 'https://news.yahoo.co.jp/rss/topics/science.xml',
+    'NEWS-SCIENCEDAILY': 'https://www.sciencedaily.com/rss/matter_energy/energy_and_resources.xml',
+}
+NEWS = {'RADAR-NEWS', 'NEWS-BING', *REGIONAL_FEEDS}
+NETWORK_ERRORS = (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,ParseError,
+                  network.http.client.HTTPException)
+
 ARCHIVE_START = date(2025, 1, 1)
 ARCHIVE_END = date(2026, 12, 31)
 
@@ -36,7 +44,7 @@ def tasks():
         for i, term in enumerate(terms, 1):
             yield f'crossref-{key}-{i}', 'CROSS', term
         yield 'europepmc-'+key, 'EPMC', ' OR '.join(f'({term})' if ' AND ' in term else term for term in terms)
-        for provider in ('DC', 'OA', 'OPENAIRE'):
+        for provider in ('DC', 'OA', 'OPENAIRE', 'DOAJ'):
             for i, term in enumerate(terms, 1):
                 yield f'{provider.lower()}-{key}-{i}', provider, term
     entities = json.loads((monitor.REGISTRY.parent/'entities.json').read_text())
@@ -52,8 +60,11 @@ def tasks():
         if key in ('core', 'russian'):
             yield 'news-'+key, 'RADAR-NEWS', term
 
+    for provider in REGIONAL_FEEDS:
+        yield provider.lower(),provider,''
 
-def due_tasks(history, now, plans=None, *, historical=False):
+
+def due_rounds(history, now, plans=None, *, historical=False):
     by_provider=defaultdict(list)
     for task in tasks() if plans is None else plans:
         name, provider, _ = task
@@ -63,13 +74,22 @@ def due_tasks(history, now, plans=None, *, historical=False):
         wait = 1 if success else min(168, 3 * 2**min(6, prior.get('failures',0)))
         if historical and prior.get('done'):
             continue
-        if not last or now-datetime.fromisoformat(last)>=timedelta(hours=wait):
+        revised = provider=='OPENAIRE' and prior.get('result')=='AttributeError' and not prior.get('attempted_radar3')
+        if revised or not last or now-datetime.fromisoformat(last)>=timedelta(hours=wait):
             by_provider[provider].append(task)
     for lane in by_provider.values():
-        lane.sort(key=lambda task:history.get(task[0],{}).get('attempted_at',''))
+        lane.sort(key=lambda task:(
+            not (task[1]=='OPENAIRE' and history.get(task[0],{}).get('result')=='AttributeError'
+                 and not history[task[0]].get('attempted_radar3')),
+            history.get(task[0],{}).get('attempted_at','')))
     ordered=sorted(by_provider.values(),key=lambda lane:history.get(lane[0][0],{}).get('attempted_at',''))
     for batch in zip_longest(*ordered):
-        yield from (task for task in batch if task)
+        yield tuple(task for task in batch if task)
+
+
+def due_tasks(history, now, plans=None, *, historical=False):
+    for batch in due_rounds(history,now,plans,historical=historical):
+        yield from batch
 
 
 def openaire_envelope(payload):
@@ -104,6 +124,7 @@ def index_rows(source, body, final, content_type):
         'DC': lambda p: isinstance(p.get('data'),list) and isinstance(p.get('meta',{}).get('total'),int),
         'OA': lambda p: isinstance(p.get('results'),list) and isinstance(p.get('meta',{}).get('count'),int),
         'OPENAIRE': openaire_envelope,
+        'DOAJ': lambda p: bool(parse.doaj.envelope(p)),
     }
     if not envelopes[source](payload):
         raise ValueError('EXPECTED_INDEX_ENVELOPE')
@@ -128,7 +149,7 @@ def endpoint(source, terms, left, right, cursor, *, historical=False):
         dimension='publicationYear' if historical else 'updated'
         window=f'{left[:4]} TO {right[:4]}' if historical else f'{left}T00:00:00Z TO {right}T23:59:59Z'
         return backfill.query(DATACITE,query=f'({terms}) AND {dimension}:[{window}]',
-                              **{'page[size]':25,'page[cursor]':cursor})
+                              **{'page[size]':10,'page[cursor]':cursor})
     if source=='OA':
         dimension='publication_date'  # The unauthenticated API offers no updated-date filter.
         return backfill.query(OPENALEX,search=terms,filter=f'from_{dimension}:{left},to_{dimension}:{right}',
@@ -136,8 +157,17 @@ def endpoint(source, terms, left, right, cursor, *, historical=False):
     if source=='OPENAIRE':
         return parse.openaire.window(backfill.query(OPENAIRE,keywords=terms.replace('"','').replace(' AND ',' '),
                                                      page=1),left,right)
+    if source=='DOAJ':
+        field = f'bibjson.year:[{left[:4]} TO {right[:4]}]' if historical else (
+            f'last_updated:[{left}T00:00:00Z TO {right}T23:59:59Z]')
+        search = quote(f'({terms}) AND {field}',safe='')
+        return backfill.query('https://doaj.org/api/search/articles/'+search,page=1,pageSize=20)
+    if source in REGIONAL_FEEDS:
+        return REGIONAL_FEEDS[source]
     if source=='NEWS-BING':
-        return backfill.query(BING,q=terms,format='rss')
+        market = ('ja-JP' if '低エ' in terms else 'zh-CN' if '核反应' in terms
+                  else 'ru-RU' if 'синтез' in terms else 'en-US')
+        return backfill.query(BING,q=terms,format='rss',mkt=market,setlang=market.lower())
     return backfill.query(GDELT,query=terms,format='json',mode='ArtList',maxrecords=10,
                           sort='DateDesc',timespan='24h')
 
@@ -163,7 +193,7 @@ def archive_tasks(now):
             continue
         left = ARCHIVE_START
         while left <= end:
-            months = 12 if provider=='DC' else 3
+            months = 12 if provider in ('DC','DOAJ') else 3
             following=date(left.year+(left.month+months-1)//12,(left.month+months-1)%12+1,1)
             right=min(end,following-timedelta(days=1))
             yield f'{name}:{left}:{right}',provider,terms
@@ -181,10 +211,66 @@ def window(prior, now, name, historical):
     return (watermark-overlap).date().isoformat(),now.date().isoformat()
 
 
+def archive_coverage(state, now):
+    """Report all required windows, retaining dynamically split children and saved work."""
+    history=state.get('radar',{}).get('history',{})
+    planned={name:(provider,terms) for name,provider,terms in archive_tasks(now)}
+    for name,row in history.items():
+        planned.setdefault(name,(row.get('provider'),row.get('terms')))
+        for child in row.get('children',()):
+            planned.setdefault(child,(row.get('provider'),row.get('terms')))
+    def covered(name, ancestors=()):
+        if name in ancestors:
+            return False
+        row=history.get(name,{})
+        if row.get('result')=='COMPLETE':
+            return True
+        children=row.get('children')
+        return bool(children and all(covered(child,(*ancestors,name)) for child in children))
+    for name,(provider,terms) in planned.items():
+        row=history.get(name,{})
+        _,left,right=name.rsplit(':',2)
+        yield dict(row,name=name,provider=provider,terms=terms,left=left,right=right,
+                   covered=covered(name),started=bool(row))
+
+
+def fetch_rounds(data, now, plans, historical, client, deadline):
+    """Fetch one page per provider in each round and apply results in order."""
+    failures=defaultdict(int)
+    stopped=set()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for batch in due_rounds(data,now,plans,historical=historical):
+            if time.monotonic()>=deadline:
+                break
+            requests=[]
+            for name,source,terms in batch:
+                if source in stopped:
+                    continue
+                prior=data.get(name,{})
+                left,right=window(prior,now,name,historical)
+                location=prior.get('next_page') or endpoint(source,terms,left,right,prior.get('cursor') or '*',
+                                                             historical=historical)
+                host=sources.host(location)
+                if getattr(client,'cooldowns',{}).get(host,0)>time.monotonic():
+                    stopped.add(source)
+                    continue
+                requests.append((name,source,terms,left,right,location,pool.submit(client.get,location)))
+            for name,source,terms,left,right,location,job in requests:
+                try:
+                    response,error=job.result(),None
+                    failures[source]=0
+                except NETWORK_ERRORS as exc:
+                    response,error=None,exc
+                    failures[source]+=1
+                    if failures[source]>=2 or str(exc).startswith(('HTTP_429','ROBOTS_')):
+                        stopped.add(source)
+                yield name,source,terms,left,right,location,response,error
+
+
 def scan(state, seconds, *, now=None, client=None, historical=False, plans=None):
     now=now or datetime.now(timezone.utc)
     today=now.date().isoformat()
-    client=client or network.Client()
+    client=client or network.Client(timeout=6,attempts=1)
     client.restore_policy(state)
     data=state.setdefault('radar',{}).setdefault('history' if historical else 'search',{})
     known={key for item in state['items'].values() for key in monitor.keys(item) if not key.startswith('title:')}
@@ -205,18 +291,18 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
             term = row.get('terms') or terms_by_name.get(task)
             if row.get('children') and term:
                 plans.extend((child,row['provider'],term) for child in row['children'])
-            if task.startswith('review-') and not row.get('done') and term:
+            if not row.get('done') and term:
                 plans.append((name,row['provider'],term))
         plans = dict.fromkeys(plans)
-    for name,source,terms in due_tasks(data,now,plans,historical=historical):
-        if time.monotonic()>=deadline:
-            break
+    for name,source,terms,left,right,location,response,error in fetch_rounds(
+            data,now,plans,historical,client,deadline):
         prior=data.get(name,{})
-        left,right=window(prior,now,name,historical)
-        location=prior.get('next_page') or endpoint(source,terms,left,right,prior.get('cursor') or '*',historical=historical)
-        data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right,'terms':terms}
+        data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right,
+                    'terms':terms,'attempted_radar3':True}
         try:
-            final,_,headers,body=client.get(location)
+            if error:
+                raise error
+            final,_,headers,body=response
             records=index_rows(source,body,final,headers.get('content-type',''))
             if source in NEWS:
                 following=[]
@@ -230,6 +316,7 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                 following,complete=backfill.next_pages(location,final,headers,body,'API',count)
                 if following and (following[0] == location or following[0] == final):
                     following,complete=[],False
+            relevant,duplicates,unique=0,0,0
             for row in records:
                 direct=sources.safe_url(row.get('url'))
                 if not direct or not row.get('title') or not radar.category(row['title'],row['description'])[0]:
@@ -242,6 +329,7 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                     continue
                 if historical and not name.startswith('review-') and dated[:10] > ARCHIVE_END.isoformat():
                     continue
+                relevant+=1
                 domain=sources.host(direct)
                 if domain in ('news.google.com','google.com','www.bing.com','bing.com'):
                     continue
@@ -259,22 +347,28 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                 row.update(url=direct,source=sid,original_title=row['title'],detected=today,discovered_at=now.isoformat(),
                            origin='RADAR_DISCOVERY',historical=bool(dated and dated[:10]<(now-timedelta(days=14)).date().isoformat()),
                            discovery_method='INDEX',type='Научная публикация' if row.get('doi') else 'Публикация источника')
+                if name.startswith('review-'):
+                    row['discovery_review']=name
                 if source not in NEWS:
                     row.update(discovery_endpoint=location,last_verified=today,
                                teaser_evidence_type='API_ABSTRACT',teaser_evidence_url=location)
                 keys=[key for key in monitor.keys(row) if not key.startswith('title:')]
                 if known.intersection(keys):
+                    duplicates+=1
                     continue
                 if not any(key in pending for key in keys):
                     new+=1
+                    unique+=1
                 monitor.queue_for_review(state,row,sha256(keys[0].encode()).hexdigest()[:24],pending,keys,today)
             outcome='COMPLETE' if complete else 'PARTIAL' if following or source in NEWS else 'PAGINATION_UNRESOLVED'
             data[name].update(through=right if complete else prior.get('through'),
                               next_page=following[0] if following else None,cursor=None,
                               done=historical and complete,result=outcome,rows=len(records),
                               processed_rows=prior.get('processed_rows',0)+len(records),
-                              last_success=now.isoformat(),failures=0)
-            if historical and not complete and left < right and source!='DC' and (
+                              last_success=now.isoformat(),failures=0,
+                              pages=prior.get('pages',0)+1,relevant_rows=relevant,duplicate_rows=duplicates,
+                              unique_rows=unique)
+            if historical and not complete and left < right and source not in ('DC','DOAJ') and (
                     not following or prior.get('processed_rows',0)>=225):
                 first,last=date.fromisoformat(left),date.fromisoformat(right)
                 middle=first+(last-first)//2
@@ -283,7 +377,7 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                     f'{task}:{first}:{middle}', f'{task}:{middle+timedelta(days=1)}:{last}'])
                 outcome='SPLIT'
             run_counts[f'{source}:{outcome}']+=1
-        except (network.FetchError,OSError,ValueError,TypeError,KeyError,AttributeError,ParseError) as error:
+        except NETWORK_ERRORS as error:
             result=str(error) if isinstance(error,network.FetchError) else str(error) if str(error).startswith('EXPECTED_') else type(error).__name__
             data[name].update(result=result,failures=prior.get('failures',0)+1)
             run_counts[f'{source}:{result}']+=1
