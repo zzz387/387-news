@@ -37,11 +37,13 @@ with sync_playwright() as pw:
         assert card.locator(':scope > p').count()==1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.goto(base+'/').ok
+    edition=page.locator('[data-issue-date]').first.get_attribute('data-issue-date')
+    assert edition and edition >= '2026-12-29'
     assert page.goto(base+'/adm/').ok
     expect(page.get_by_role('heading',name='Оперативное размещение LENR')).to_be_visible()
     expect(page.locator('#publication')).to_contain_text('Публикация проверена',timeout=20000)
     report=page.request.get(base+'/status/report.json').json()
     assert report['current']['items']==manifest['total']
     print(json.dumps(dict(live=manifest['total'],version=manifest['version'],radar=len(added),
-                          status_report=report['current']['items'],title=row['title'][:100],description=bool(row.get('description'))),
+                          status_report=report['current']['items'],newspaper_issue=edition,title=row['title'][:100],description=bool(row.get('description'))),
                      ensure_ascii=False))
