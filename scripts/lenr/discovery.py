@@ -4,7 +4,27 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 from . import parse, sources
 
-VERSION = 'advertised-v1'
+VERSION = 'advertised-v2'
+PLATFORMS = {
+    'wordpress':r'wordpress|/wp-content/|/wp-includes/',
+    'drupal':r'drupal|/sites/default/files/|/core/misc/drupal',
+    'joomla':r'joomla|/media/system/js/',
+    'ojs':r'open journal systems|/plugins/generic/',
+    'dspace':r'dspace|/server/api/core/',
+    'eprints':r'eprints|/view/subjects/',
+    'inveniordm':r'invenio(?:rdm)?|invenio-app-rdm',
+    'bitrix':r'bitrix|/bitrix/',
+    'webflow':r'webflow|webflow-assets',
+}
+CATALOGUES = {
+    'wordpress':(('RSS','/feed/'),('WORDPRESS','/wp-json/')),
+    'drupal':(('RSS','/rss.xml'),),
+    'joomla':(('RSS','/?format=feed&type=rss'),),
+    'dspace':(('OAI_PMH','/server/oai/request?verb=ListRecords&metadataPrefix=oai_dc'),),
+    'eprints':(('OAI_PMH','/cgi/oai2?verb=ListRecords&metadataPrefix=oai_dc'),),
+    'inveniordm':(('OAI_PMH','/oai2d?verb=ListRecords&metadataPrefix=oai_dc'),),
+}
+
 CATALOGUE = re.compile(
     r'(?:^|/)(?:news|publications?|papers|press|research-outputs|'
     r'proceedings|archive|articles|conferences|grants)/(?:index\.html?)?$'
@@ -30,10 +50,14 @@ def wordpress_posts(endpoint):
 
 def observations(body, base, mime, owner, sitemaps=()):
     doc = parse.Document()
-    doc.feed(parse.decode(body,mime))
-    platform = doc.meta.get('generator','').split()
-    platform = (platform[0].lower() if platform and platform[0].lower() in
-                ('wordpress','drupal','joomla','bitrix','ojs','webflow') else None)
+    html = parse.decode(body,mime)
+    doc.feed(html)
+    generator = doc.meta.get('generator','').casefold()
+    platform = next((name for name,signal in PLATFORMS.items() if re.search(signal,generator)),None)
+    if not platform:
+        assets = ' '.join(re.findall(r'(?:src|href)=[\x22\x27]([^\x22\x27]+)',html[:250_000],re.I))
+        platform = next((name for name,signal in PLATFORMS.items()
+                         if re.search(signal,assets,re.I)),None)
     if not platform and any(kind=='WORDPRESS' for kind,_ in doc.advertised):
         platform = 'wordpress'
     candidates = {}
@@ -58,6 +82,7 @@ def observations(body, base, mime, owner, sitemaps=()):
               or ('rss' in urlsplit(base).path.lower() and
                   re.search(r'/(?:news|newsall|press|publications?)\.xml$',path,re.I))):
             links.append(('RSS',href))
+    links[len(doc.advertised):len(doc.advertised)] = CATALOGUES.get(platform,())
     for kind,href in links:
         try:
             endpoint = sources.safe_url(urljoin(base,href))

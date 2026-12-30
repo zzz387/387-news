@@ -66,7 +66,7 @@ class RecoveryPipelineTests(unittest.TestCase):
         base = 'https://example.org/'
         links,platform = discovery.observations(body,base,'text/html','example.org')
         self.assertEqual(platform,'wordpress')
-        self.assertEqual([link['kind'] for link in links],['JSON_FEED','WORDPRESS','CATALOGUE','OAI_PMH'])
+        self.assertEqual([link['kind'] for link in links],['JSON_FEED','WORDPRESS','RSS','CATALOGUE','OAI_PMH'])
         self.assertIn('metadataPrefix=oai_dc',links[-1]['endpoint'])
         recipes = pipeline.candidates(
             dict(canonical_domain='example.org',candidate_endpoints=[base]),{},

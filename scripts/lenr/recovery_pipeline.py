@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from . import discovery, fast_audit, monitor, network, routes, source_recovery as recovery, sources
 
@@ -74,7 +74,14 @@ def candidates(row, config, previous, prior_tasks, shared):
         if sources.safe_url(endpoint) not in observed or digest(recipe) in prior_tasks:
             exact.append(recipe)
     probes = []
-    for endpoint in row.get('candidate_endpoints',[]):
+    endpoints = row.get('candidate_endpoints',[])
+    official = next((urlsplit(url) for url in endpoints if sources.host(url)==host),None)
+    homepage = urlunsplit(official._replace(scheme='https',path='/',query='')) if official else None
+    blocked_host = any(str(test.get('result','')).startswith('ROBOTS_') for test in previous
+                       if sources.host(test.get('endpoint'))==host)
+    if homepage and not blocked_host and row.get('stage') not in ('MANUAL','OUT_OF_SCOPE','REFERENCE_ONLY'):
+        endpoints = [*endpoints,homepage]
+    for endpoint in dict.fromkeys(endpoints):
         if not endpoint.startswith('https://') or sources.host(endpoint)!=host:
             continue
         path = urlsplit(endpoint).path
@@ -86,7 +93,8 @@ def candidates(row, config, previous, prior_tasks, shared):
         old_recipe = owned_catalogue(endpoint,host,shared)
         if digest(old_recipe) in prior_tasks and prior_tasks[digest(old_recipe)]['status']=='TEMPORARY_FAILURE':
             probes.append(old_recipe)
-        elif not prior or any(item['result']=='NO_PUBLICATION_METADATA' for item in prior):
+        elif not prior or any(item['result'] in ('NO_PUBLICATION_METADATA','NO_RELEVANT_SAMPLE')
+                              for item in prior):
             recipe = {**old_recipe,'discovery_version':discovery.VERSION}
             revised = not any(item.get('discovery_version')==discovery.VERSION for item in prior)
             if revised or digest(recipe) in prior_tasks:
