@@ -148,6 +148,17 @@ class RecoveryPipelineTests(unittest.TestCase):
         backfill.reconcile(batch,ids,recovered)
         self.assertEqual(job['queue'],[])
 
+    def test_news_sitemap_uses_publication_date_and_never_lastmod(self):
+        body = b"""<urlset xmlns:n="http://www.google.com/schemas/sitemap-news/0.9">
+          <url><loc>https://example.org/research/a</loc><lastmod>2026-03-20</lastmod>
+            <n:news><n:publication_date>2025-02-01</n:publication_date><n:title>Cold fusion research</n:title></n:news>
+          </url>
+          <url><loc>https://example.org/two</loc><lastmod>2026-04-04</lastmod></url></urlset>"""
+        rows, links, method = parse.parse(body,'https://example.org/news.xml','application/xml')
+        self.assertEqual(method,'SITEMAP')
+        self.assertEqual(len(links),2)
+        self.assertEqual([(r['title'],r['date']) for r in rows],[('Cold fusion research','2025-02-01')])
+
 
 if __name__ == '__main__':
     unittest.main()

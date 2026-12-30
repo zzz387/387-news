@@ -280,7 +280,20 @@ def parse(body, base, content_type, *, historical=False):
         local = lambda node: node.tag.rsplit('}',1)[-1]
         if local(root) in ('urlset','sitemapindex'):
             links=[n.text.strip() for n in root.iter() if local(n)=='loc' and n.text]
-            return [],links if historical else links[:25],'SITEMAP'
+            news_ns='{http://www.google.com/schemas/sitemap-news/0.9}'
+            records=[]
+            for item in root:
+                if local(item)!='url':
+                    continue
+                loc=next((node.text for node in item if local(node)=='loc'),None)
+                news=item.find(news_ns+'news')
+                if news is None or not loc:
+                    continue
+                title=news.findtext(news_ns+'title')
+                published=date(news.findtext(news_ns+'publication_date'))
+                if title and published:
+                    records.append(record(title,loc.strip(),published))
+            return records,links if historical else links[:25],'SITEMAP'
         if local(root)=='OAI-PMH':
             records = []
             for item in (node for node in root.iter() if local(node)=='record'):
