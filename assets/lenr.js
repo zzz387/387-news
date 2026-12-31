@@ -22,6 +22,7 @@
   }
   const directory = /^[a-f0-9]{64}$/.test(manifest.snapshot || '')
     ? '/lenr/data/snapshots/' + manifest.snapshot + '/' : '/lenr/data/';
+  if (output) output.dataset.version=manifest.version;
   async function load(period) {
     if (!cache.has(period)) {
       cache.set(period, (async () => {
@@ -128,9 +129,12 @@
   }
   function card(row) {
     const item=node('article');
+    item.dataset.id=row.id;
     const date=node('time',(row.date_kind==='discovery'?'Обнаружено ':'')+row.date.slice(0,10));
     date.dateTime=row.date;
-    item.append(date,node('p',[row.source,row.country,row.type,row.scientific_status,row.topic_status,...(row.tags || [])].filter(Boolean).join(' · ')));
+    const metadata=node('p',[row.source,row.country,row.type,row.scientific_status,row.topic_status,...(row.tags || [])].filter(Boolean).join(' · '));
+    metadata.className='lenr-card-meta';
+    item.append(date,metadata);
     item.append(node('h2',row.title_ru || row.title));
     if (grants) {
       const remaining=days(row);
@@ -142,8 +146,13 @@
       if (row.amount) item.append(node('p',[row.amount,row.currency==='RUB' && String(row.amount).includes('руб') ? '' : row.currency].filter(Boolean).join(' ')));
       if (row.grant) item.append(node('p',[row.applicants,row.cofunding,'Участие АНО — '+(row.ano || 'не установлено')].filter(Boolean).join(' · ')));
     }
-    if (row.teaser_ru || row.description) item.append(node('p',row.teaser_ru || row.description));
+    if (row.teaser_ru || row.description) {
+      const teaser=node('p',row.teaser_ru || row.description);
+      teaser.className='lenr-card-teaser';
+      item.append(teaser);
+    }
     const link=node('a','Первоисточник →');
+    link.className='lenr-card-source';
     const original=new URL(row.url);
     if (!['https:','http:'].includes(original.protocol)) throw Error('URL');
     link.href=original.href;

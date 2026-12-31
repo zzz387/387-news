@@ -4,10 +4,36 @@ from unittest.mock import Mock, patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.lenr import enrichment, monitor
+from scripts.lenr import editorial_inventory, enrichment, monitor
 
 
 class AutonomousEditorialTests(unittest.TestCase):
+    def test_exact_index_abstract_updates_the_card_and_keeps_original_date(self):
+        endpoint = 'https://api.openalex.org/works?search=LENR'
+        title = 'Low energy nuclear reactions in deuterium-loaded palladium'
+        record = dict(id='one',source='OA',url='https://doi.org/10.1000/example',
+                      doi='10.1000/example',title=title,date='2025-02-01',
+                      discovery_method='INDEX',discovery_endpoint=endpoint,
+                      annotation='PENDING_ENRICHMENT',listing_ready_at='2025-02-02T00:00:00Z')
+        evidence = dict(status='EVIDENCE_READY',canonical_url=record['url'],original_title=title,
+                        publication_date=record['date'],teaser_evidence_type='API_ABSTRACT',
+                        teaser_evidence_url=endpoint,
+                        editorial_excerpt='The authors examine low energy nuclear reactions in palladium '
+                                          'samples using deuterium loading and calorimetry.')
+        state = dict(items={'one':record}, metadata_queue={'queue':dict(record,radar_listed='one')},
+                     metadata_evidence={'queue':evidence})
+        self.assertEqual(editorial_inventory.summary(state)['unique_pending'],1)
+        evidence['teaser_evidence_url'] = 'https://example.org/fake'
+        self.assertEqual(enrichment.automatic(state)[0],0)
+        evidence['teaser_evidence_url'] = endpoint
+        self.assertEqual(enrichment.automatic(state)[0],1)
+        self.assertEqual(enrichment.automatic(state)[0],0)
+        self.assertEqual(list(state['items']),['one'])
+        self.assertEqual(state['items']['one']['date'],record['date'])
+        self.assertEqual(state['items']['one']['original_title'],title)
+        self.assertEqual(state['items']['one']['editorial_method'],'non_ai')
+        self.assertNotEqual(state['items']['one']['title'],title)
+
     def test_only_exact_verified_zenodo_identifier_can_reconcile_urls(self):
         doi = '10.5281/zenodo.18070951'
         resolver = 'https://doi.org/'+doi

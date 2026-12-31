@@ -22,6 +22,7 @@ SCHEMA = {'type':'object','properties':{'records':{'type':'array','items':{
 
 
 def basis(state, uid):
+    from .radar import identity
     row = state.get('metadata_queue',{}).get(uid,{})
     proof = enrichment.evidence_for(state,uid)
     title = row.get('original_title') or row.get('title')
@@ -29,10 +30,13 @@ def basis(state, uid):
     if (row.get('grant') or not title or editorial_policy.RESTRICTED.search(title)
             or proof.get('status')!='EVIDENCE_READY' or len(text)<100
             or proof.get('original_title')!=title or proof.get('publication_date')!=row.get('date')
-            or not enrichment.matching_location(row.get('url'),proof.get('canonical_url'),row.get('doi'))
+            or not identity(row,proof)
             or not sources.safe_url(proof.get('teaser_evidence_url'))):
         return None
-    return dict(queue_id=uid, original_title=title, excerpt=text[:1600],
+    current = state.get('items', {}).get(row.get('radar_listed'), {})
+    if current and (current.get('editor_hidden') or current.get('date') != row.get('date')):
+        return None
+    return dict(queue_id=uid, original_title=title, excerpt=text[:1600], policy=editorial_policy.VERSION,
                 publication_type=row.get('type') or 'Материал источника',
                 evidence_type=proof.get('teaser_evidence_type'), date=row.get('date'),
                 evidence_url=proof['teaser_evidence_url'])
@@ -95,7 +99,7 @@ def generate(state, budget, outfile, *, model, free_limit, generate_batch=news.g
             or ledger['requests']+24>=min(free_limit,budget.day_limit)
             or ledger.get('lenr_editorial_requests',0)>=3):
         return 'NEWSPAPER_RESERVE'
-    selected = candidates(state,3 if state.get('editorial_gemini',{}).get('status')=='INVALID_RESPONSE' else 6)
+    selected = candidates(state,5 if state.get('editorial_gemini',{}).get('status')=='INVALID_RESPONSE' else 8)
     if not selected:
         return 'NO_VERIFIED_EXCERPTS'
     previous_persist = budget.persist
@@ -140,16 +144,26 @@ def generate(state, budget, outfile, *, model, free_limit, generate_batch=news.g
             status = 'INVALID_RESPONSE'
     except news.GeminiResponseError:
         status = 'INVALID_RESPONSE'
-    except news.runtime.GenerationPaused:
-        status = 'PROVIDER_DEFERRED'
-    except (RuntimeError, ValueError, OSError):
-        status = 'PROVIDER_UNAVAILABLE'
+    except news.runtime.GenerationPaused as exc:
+        status = 'RATE_LIMITED' if '429' in str(exc) else 'PROVIDER_DEFERRED'
+    except (RuntimeError, ValueError, OSError) as exc:
+        problem = str(exc)
+        code = re.search(r'HTTP (\d{3})', problem)
+        status = {'401':'AUTHORIZATION_FAILED','403':'ACCESS_DENIED','404':'MODEL_UNAVAILABLE',
+                  '400':'REQUEST_REJECTED'}.get(code[1] if code else '', 'PROVIDER_UNAVAILABLE')
+        if 'network error' in problem:
+            status = 'NETWORK_ERROR'
+        if 'API_KEY is missing' in problem:
+            status = 'KEY_MISSING'
     finally:
         budget.persist = previous_persist
     requests = budget.used-starting_requests
-    if requests or status=='PROVIDER_UNAVAILABLE':
+    if requests or status != 'OK':
+        cooldowns = ledger.get('cooldowns', {})
+        retry = max(cooldowns.get(model,0), cooldowns.get('__all_models__',0))
         monitor.atomic(outfile,dict(model=model,time=now.isoformat(),status=status,
-                                    requests=requests,approved=approved,reviews=reviews))
+                                    requests=requests,approved=approved,reviews=reviews,
+                                    retry_after=datetime.fromtimestamp(retry, timezone.utc).isoformat() if retry else None))
     return status
 
 
@@ -267,6 +281,8 @@ def consume(state, bundle):
     known = {key for item in state.get('items',{}).values() for key in monitor.keys(item)}
     withheld = enrichment.withheld_keys(state)
     for approved in bundle.get('approved',[]):
+        if not isinstance(approved, dict):
+            continue
         uid = approved.get('queue_id')
         selected = basis(state,uid)
         if not selected or fingerprint(selected)!=approved.get('fingerprint'):
@@ -311,7 +327,9 @@ def consume(state, bundle):
     previous = state.get('editorial_gemini',{})
     state['editorial_gemini'] = dict(model=model,time=timestamp,status=bundle['status'],
                                     requests=previous.get('requests',0)+bundle['requests'],
-                                    published=previous.get('published',0)+published)
+                                    published=previous.get('published',0)+published,
+                                    retry_after=bundle.get('retry_after'),
+                                    last_success_at=timestamp if bundle['status']=='OK' else previous.get('last_success_at'))
     return published
 
 
