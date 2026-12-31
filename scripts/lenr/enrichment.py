@@ -54,6 +54,34 @@ REPOSITORY_TERMS = (
     (r'muon[- ]cataly', 'мюонный катализ'),
     (r'neutron diffraction', 'нейтронная дифракция'),
     (r'x.ray diffraction', 'рентгеновская дифракция'),
+    (r'crystal lattice|lattice structure', 'кристаллическая решётка'),
+    (r'interstellar medium|interstellar matter', 'межзвёздная среда'),
+    (r"earth.s crust|terrestrial crust", 'земная кора'),
+    (r'nuclear structure|structure of (?:atomic )?nuclei', 'структура атомных ядер'),
+    (r'nuclear fission', 'деление атомных ядер'),
+    (r'circulating nucleons', 'циркуляция нуклонов'),
+    (r'electron capture', 'электронный захват'),
+    (r'element formation|formation of (?:chemical )?elements', 'образование химических элементов'),
+    (r'isotope (?:ratio|analysis|distribution)|isotopic (?:composition|ratio)', 'изотопный состав'),
+    (r'laser[- ]induced|laser irradiation|laser ablation', 'воздействие лазерного излучения'),
+    (r'neutron detection|neutron detector', 'регистрация нейтронов'),
+    (r'plasma discharge|glow discharge|electric discharge', 'электрический разряд'),
+    (r'thermal desorption', 'термическая десорбция'),
+    (r'proton accelerator|deuteron accelerator', 'ускорительная установка'),
+    (r'metal nanoparticles|palladium nanoparticles|nickel nanoparticles', 'металлические наночастицы'),
+    (r'nickel.hydrogen|hydrogen.nickel', 'система никель — водород'),
+    (r'chemical reactions?', 'химические реакции'),
+    (r'fusion cross.section|reaction cross.section', 'сечение реакции'),
+    (r'thermal model|heat transfer', 'теплоперенос'),
+    (r'molecular dynamics', 'молекулярная динамика'),
+    (r'open quantum systems?', 'открытые квантовые системы'),
+    (r'magnetic field', 'магнитное поле'),
+    (r'dark matter', 'тёмная материя'),
+    (r'quantum entanglement', 'квантовая запутанность'),
+    (r'geothermal energy', 'геотермальная энергия'),
+    (r'cosmic rays', 'космические лучи'),
+    (r'binding energy', 'энергия связи'),
+    (r'neutrino', 'нейтрино'),
 )
 
 INDEX_HOSTS = {
@@ -134,17 +162,28 @@ def matching_location(queued, verified, doi):
 
 def reconcile_queue(state, today):
     """Consolidate exact DOI matches and fill coarse dates from matching evidence."""
+    from .radar import identity
+
     groups = defaultdict(list)
     queue = state.get('metadata_queue',{})
     counts = Counter()
     for uid,item in queue.items():
+        proof = evidence_for(state,uid)
+        previous = item.get('date') or ''
+        verified = proof.get('publication_date') or ''
+        displayed = state.get('items', {}).get(item.get('radar_listed'), {})
+        if (previous != verified and verified and displayed.get('date') == verified
+                and displayed.get('date_kind') != 'discovery' and proof.get('status') == 'EVIDENCE_READY'
+                and identity(item, proof) and set(monitor.keys(displayed)).intersection(
+                    key for key in monitor.keys(item) if key.startswith(('url:', 'doi:')))):
+            item.setdefault('queued_date_original', previous)
+            item['date'] = verified
+            counts['dates_aligned_to_listed_record'] += 1
+            previous = verified
         doi = str(item.get('doi') or '').strip().casefold()
         if not monitor.DOI.fullmatch(doi):
             continue
         groups[doi].append(uid)
-        proof = evidence_for(state,uid)
-        previous = item.get('date') or ''
-        verified = proof.get('publication_date') or ''
         if (proof.get('status')=='EVIDENCE_READY' and len(previous) in (4,7)
                 and re.fullmatch(r'\d{4}-\d{2}-\d{2}',verified)
                 and verified.startswith(previous+'-') and verified<=today
@@ -415,9 +454,11 @@ def automatic(state, *, limit=36):
             description = f'Источник «{publisher}» опубликовал материал от {item["date"][:10]}. Тематика определена по оригинальному заголовку.'
         if subject:
             description += ' Предмет публикации — ' + subject + '.'
-        terms = [label for pattern,label in REPOSITORY_TERMS if re.search(pattern,excerpt,re.I)][:3]
+        terms = list(dict.fromkeys(label for pattern,label in REPOSITORY_TERMS
+                                   if re.search(pattern,excerpt,re.I)))[:3]
+        title_terms = [label for pattern,label in REPOSITORY_TERMS if re.search(pattern,title,re.I)]
         russian_excerpt=len(re.findall('[а-яё]',excerpt,re.I)) > len(re.findall('[a-z]',excerpt,re.I))
-        if item.get('radar_listed') and not (russian_excerpt or terms):
+        if item.get('radar_listed') and not (russian_excerpt or terms or subject and title_terms):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
         if repository and evidence_type!='BIBLIOGRAPHIC_ABSTRACT' and len(terms)<2:
@@ -429,6 +470,8 @@ def automatic(state, *, limit=36):
             continue
         if terms:
             description += ' В аннотации упоминаются следующие объекты и методы: ' + ', '.join(terms) + '.'
+        elif title_terms:
+            description += ' В оригинальном заголовке упоминаются ' + ', '.join(title_terms[:2]) + '.'
         if russian_excerpt:
             sentences = re.split(r'(?<=[.!?])\s+',excerpt.strip())
             selected = []
@@ -443,8 +486,8 @@ def automatic(state, *, limit=36):
                     description += ' ' + selected[1]
 
         headline = title
-        if not russian and subject and terms and (index_abstract or exact_abstract):
-            headline = subject.capitalize() + ' · ' + ', '.join(terms[:2])
+        if not russian and subject and (title_terms or terms) and (index_abstract or exact_abstract or repository):
+            headline = subject.capitalize() + ' · ' + ', '.join((title_terms or terms)[:2])
         scientific_status = ('Отозванная публикация' if re.search(
             r'\b(withdrawn|retracted|ritrattato)\b|отозван',title,re.I) else
                              'Междисциплинарная гипотеза' if category=='D' else

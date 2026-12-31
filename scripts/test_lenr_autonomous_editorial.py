@@ -8,6 +8,23 @@ from scripts.lenr import editorial_inventory, enrichment, monitor
 
 
 class AutonomousEditorialTests(unittest.TestCase):
+    def test_queue_date_can_follow_verified_existing_card_but_never_changes_it(self):
+        uid, date = 'listed', '2026-01-21'
+        title, url = 'Cold fusion bibliography', 'https://example.org/report'
+        stored = dict(title=title,url=url,date=date,date_kind='publication')
+        queued = dict(stored,date='2025-12-27',radar_listed=uid)
+        proof = dict(status='EVIDENCE_READY',canonical_url=url,original_title=title,
+                     publication_date=date,teaser_evidence_type='PUBLISHER_METADATA',
+                     teaser_evidence_url=url)
+        state = dict(items={uid:stored},metadata_queue={'q':queued},metadata_evidence={'q':proof})
+        proof['publication_date'] = '2026-01-22'
+        self.assertFalse(enrichment.reconcile_queue(state,'2026-12-31'))
+        proof['publication_date'] = date
+        self.assertEqual(enrichment.reconcile_queue(state,'2026-12-31'),{'dates_aligned_to_listed_record':1})
+        self.assertEqual(stored['date'],date)
+        self.assertEqual(queued['date'],date)
+        self.assertEqual(queued['queued_date_original'],'2025-12-27')
+
     def test_exact_index_abstract_updates_the_card_and_keeps_original_date(self):
         endpoint = 'https://api.openalex.org/works?search=LENR'
         title = 'Low energy nuclear reactions in deuterium-loaded palladium'
