@@ -38,7 +38,44 @@ REPOSITORY_TERMS = (
     (r'activation memory', 'память об активации материала'),
     (r'localized thermalization', 'локальная термализация'),
     (r'poisson measurements', 'пуассоновская статистика измерений'),
+    (r'fusion neutrons?|neutron emission|neutron yield', 'нейтронное излучение'),
+    (r'proton[- ]boron', 'протон-борное топливо'),
+    (r'metal hydrides?', 'гидриды металлов'),
+    (r'hydrogen loading', 'насыщение водородом'),
+    (r'deuterium loading', 'насыщение дейтерием'),
+    (r'electroly[st]', 'электролиз'),
+    (r'excess heat|anomalous heat', 'избыточное тепловыделение'),
+    (r'beam[- ]target|deuteron beam', 'пучок и мишень'),
+    (r'co[- ]?deposition', 'совместное осаждение'),
+    (r'hydrogen permeation', 'проникновение водорода'),
+    (r'bose.\s*einstein condens', 'конденсация Бозе — Эйнштейна'),
+    (r'density functional theory', 'теория функционала плотности'),
+    (r'phonon', 'фононы'),
+    (r'muon[- ]cataly', 'мюонный катализ'),
+    (r'neutron diffraction', 'нейтронная дифракция'),
+    (r'x.ray diffraction', 'рентгеновская дифракция'),
 )
+
+INDEX_HOSTS = {
+    'OA': 'api.openalex.org', 'OPENAIRE': 'api.openaire.eu', 'DOAJ': 'doaj.org',
+    'DC': 'api.datacite.org', 'EPMC': 'www.ebi.ac.uk', 'CROSS': 'api.crossref.org',
+    'NTRS': 'ntrs.nasa.gov',
+}
+
+
+def recover_listed_entries(state):
+    queue = state.setdefault('metadata_queue', {})
+    pending = {row.get('radar_listed') for row in queue.values()}
+    aliases = {key for row in queue.values() for key in monitor.keys(row) if not key.startswith('title:')}
+    recovered = 0
+    for uid, row in state.get('items', {}).items():
+        if (row.get('annotation') != 'PENDING_ENRICHMENT' or row.get('editor_hidden')
+                or uid in queue or uid in pending or not row.get('published_at')
+                or any(key in aliases for key in monitor.keys(row))):
+            continue
+        queue[uid] = {**row, 'radar_listed': uid}
+        recovered += 1
+    return recovered
 
 
 def repository_title(title):
@@ -244,6 +281,7 @@ def same_repository_version(state, proof, candidates):
 
 def automatic(state, *, limit=36):
     """Publish verified original headlines and attributed Russian annotations."""
+    from .radar import identity
     data = monitor.registry()
     directory = {row['source_id']:row for row in monitor.source_rows(data)+state.get('discovered',[])}
     queue = state.get('metadata_queue',{})
@@ -296,10 +334,16 @@ def automatic(state, *, limit=36):
                     continue
             exceptions[uid] = 'EXISTING_PUBLICATION_MATCH'
             continue
-        if (not matching_location(url,proof.get('canonical_url'),item.get('doi')) or
+        if (not identity(item,proof) or
                 proof.get('original_title')!=title or not isinstance(item.get('date'),str) or
                 proof.get('publication_date')!=item.get('date')):
             exceptions[uid] = 'VERIFY_PUBLICATION_IDENTITY'
+            continue
+        listed = state.get('items', {}).get(item.get('radar_listed'))
+        if listed and (listed.get('date') != item['date'] or listed.get('editor_hidden')
+                       or not set(monitor.keys(listed)).intersection(
+                           key for key in keys if key.startswith(('url:', 'doi:')))):
+            exceptions[uid] = 'VERIFY_LISTED_REVISION'
             continue
         excerpt = proof.get('editorial_excerpt') or ''
         evidence_type = proof.get('teaser_evidence_type')
@@ -317,7 +361,17 @@ def automatic(state, *, limit=36):
         repository = (not publisher and re.fullmatch(r'10\.5281/zenodo\.\d+',doi,re.I)
                       and matching_location('https://doi.org/'+doi,proof.get('canonical_url'),doi)
                       and repository_evidence and len(excerpt)>=100)
-        if item.get('grant') or not (publisher or repository):
+        index_abstract = (
+            evidence_type == 'API_ABSTRACT' and item.get('discovery_method') == 'INDEX'
+            and evidence_url and evidence_url == sources.safe_url(item.get('discovery_endpoint'))
+            and sources.host(evidence_url) == INDEX_HOSTS.get(item.get('source')) and len(excerpt) >= 100
+        )
+        exact_abstract = (
+            evidence_type == 'BIBLIOGRAPHIC_ABSTRACT' and len(excerpt) >= 100
+            and monitor.DOI.fullmatch(doi) and proof.get('identity_doi') == doi.casefold()
+            and sources.host(evidence_url) in {'api.crossref.org', 'api.datacite.org', 'zenodo.org'}
+        )
+        if item.get('grant') or not (publisher or repository or index_abstract or exact_abstract):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
         level = monitor.relevance({**item,'title':title,'description':excerpt},data,item['source'])
@@ -340,13 +394,15 @@ def automatic(state, *, limit=36):
         if repository and repository_title(title) in repository_titles:
             versions = [version for version in repository_titles[repository_title(title)] if version!=item.get('radar_listed')]
             retained = same_repository_version(state,proof,versions)
-            if retained:
+            if retained and item.get('radar_listed'):
+                exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
+            elif retained:
                 state.setdefault('editorial_duplicates',{})[uid] = dict(retained=retained,record=queue.pop(uid),
                                                                         reason='SAME_CONCEPT_AND_ABSTRACT')
                 duplicates_changed = True
-            elif versions:
+            elif versions and not item.get('radar_listed'):
                 exceptions[uid] = 'REVIEW_PUBLICATION_VERSION'
-            if versions:
+            if retained or (versions and not item.get('radar_listed')):
                 continue
         phrases = {
             'A':'Материал посвящён исследованию эффектов и систем LENR.',
@@ -372,8 +428,8 @@ def automatic(state, *, limit=36):
             exceptions[uid] = 'REVIEW_SOURCE_AND_ABSTRACT'
             continue
         if terms:
-            description += ' В авторской аннотации названы ' + ', '.join(terms) + '.'
-        if publisher and russian_excerpt:
+            description += ' В аннотации упоминаются следующие объекты и методы: ' + ', '.join(terms) + '.'
+        if russian_excerpt:
             sentences = re.split(r'(?<=[.!?])\s+',excerpt.strip())
             selected = []
             for sentence in sentences:
@@ -387,7 +443,11 @@ def automatic(state, *, limit=36):
                     description += ' ' + selected[1]
 
         headline = title
-        scientific_status = ('Междисциплинарная гипотеза' if category=='D' else
+        if not russian and subject and terms and (index_abstract or exact_abstract):
+            headline = subject.capitalize() + ' · ' + ', '.join(terms[:2])
+        scientific_status = ('Отозванная публикация' if re.search(
+            r'\b(withdrawn|retracted|ritrattato)\b|отозван',title,re.I) else
+                             'Междисциплинарная гипотеза' if category=='D' else
                              'Теоретическая работа' if category=='B' else None)
         row = {**item,'original_title':title,'title':headline,'description':description,'url':url,
                'type':('Материал репозитория' if repository else item.get('type') or 'Публикация источника'),
@@ -395,7 +455,8 @@ def automatic(state, *, limit=36):
                'editorial_policy_version':editorial_policy.VERSION,'scientific_status':scientific_status,
                'teaser_evidence_type':proof['teaser_evidence_type'],'teaser_evidence_url':proof['teaser_evidence_url'],
                'last_verified':proof.get('last_verified'),'annotation_origin':'BIBLIOGRAPHIC_RU',
-               'editorial_method':'non_ai','translation_method':'original_ru' if russian else 'original_language',
+               'editorial_method':'non_ai','translation_method':('original_ru' if russian else
+                   'bibliographic_template' if headline!=title else 'original_language'),
                'annotation_method':'deterministic','ai_used':False,
                'editorial_processed_at':datetime.now(timezone.utc).isoformat()}
         if repository:
@@ -524,14 +585,24 @@ def main():
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     received,changes,approval_errors_changed = import_approvals(state)
+    recovered = recover_listed_entries(state)
     reconciled = reconcile_queue(state,datetime.now(timezone.utc).date().isoformat())
-    checked = poll(state,seconds=600 if args.bulk else 180,limit=96 if args.bulk else 36) if args.check_evidence or args.bulk else 0
-    automatic_count,exceptions_changed = automatic(state,limit=96 if args.bulk else 36)
-    if received or checked or reconciled or automatic_count or exceptions_changed or approval_errors_changed:
+    depth = len(state.get('metadata_queue', {}))
+    limit = min(96, max(36, depth // 2)) if args.bulk or args.check_evidence else 36
+    automatic_count, exceptions_changed = automatic(state, limit=limit)
+    if received or recovered or reconciled or automatic_count or exceptions_changed or approval_errors_changed:
         state['updated_at'] = datetime.now(timezone.utc).isoformat()
         monitor.atomic(args.state,state)
+    checked = poll(state, seconds=min(480, 5*limit), limit=limit) if args.check_evidence or args.bulk else 0
+    if checked:
+        follow_up = reconcile_queue(state, datetime.now(timezone.utc).date().isoformat())
+        reconciled.update(follow_up)
+        additional, _ = automatic(state, limit=limit)
+        automatic_count += additional
+        state['updated_at'] = datetime.now(timezone.utc).isoformat()
+        monitor.atomic(args.state, state)
     print(json.dumps(dict(approved=received,automatic=automatic_count,changes=changes,evidence_checked=checked,
-                          reconciled=reconciled,
+                          reconciled=reconciled,recovered=recovered,
                           pending=len(state.get('metadata_queue',{})))),flush=True)
 
 

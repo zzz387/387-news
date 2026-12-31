@@ -1,5 +1,5 @@
 name: 387 News — LENR collection
-run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '11 0,2,4,22 * * *')) && 'LENR editorial cycle' || (inputs.archive_only || github.event.schedule == '13 6,8,10,12,16,18,20 * * *') && 'LENR archive cycle' || (inputs.radar_only || github.event.schedule == '27 0,6,12,18 * * *') && 'LENR index cycle' || inputs.collection_recovery && 'LENR collection recovery' || format('LENR {0}', github.event_name) }}
+run-name: ${{ (inputs.enrichment_only || (github.event_name == 'schedule' && github.event.schedule == '51 1,4,7,10,13,16,19,22 * * *')) && 'LENR editorial cycle' || (inputs.archive_only || github.event.schedule == '13 6,8,10,12,16,18,20 * * *') && 'LENR archive cycle' || (inputs.radar_only || github.event.schedule == '27 0,6,12,18 * * *') && 'LENR index cycle' || inputs.collection_recovery && 'LENR collection recovery' || inputs.publish_only && !inputs.manual_editor && 'LENR delivery repair' || format('LENR {0}', github.event_name) }}
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
     - cron: '43 14 * * *'
     - cron: '13 6,8,10,12,16,18,20 * * *'
     - cron: '31 7,9,11,13,15,17,19 * * *'
-    - cron: '11 0,2,4,22 * * *'
+    - cron: '51 1,4,7,10,13,16,19,22 * * *'
     - cron: '27 0,6,12,18 * * *'
   workflow_dispatch:
     inputs:
@@ -104,7 +104,7 @@ jobs:
             git -C "$state" init
           fi
       - name: Collect daily public metadata
-        if: inputs.radar_only != true && inputs.enrichment_only != true && inputs.archive_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '11 0,2,4,22 * * *' && github.event.schedule != '27 0,6,12,18 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
+        if: inputs.radar_only != true && inputs.enrichment_only != true && inputs.archive_only != true && inputs.source_recovery != true && inputs.verify_only != true && inputs.source == '' && inputs.publish_only != true && (github.event_name == 'schedule' && github.event.schedule != '13 6,8,10,12,16,18,20 * * *' && github.event.schedule != '51 1,4,7,10,13,16,19,22 * * *' && github.event.schedule != '27 0,6,12,18 * * *' || github.event_name == 'workflow_dispatch' && inputs.start == '' && inputs.end == '' && inputs.group == '')
         env:
           AUDIT: ${{ inputs.audit }}
           CRON: ${{ github.event.schedule }}
@@ -179,10 +179,29 @@ jobs:
           args=()
           if [[ "$ENRICHMENT_ONLY" == true ]]; then
             args+=(--bulk)
-          elif [[ "$EVENT" == schedule && "$CRON" == '11 0,2,4,22 * * *' ]]; then
+          elif [[ "$EVENT" == schedule && "$CRON" == '51 1,4,7,10,13,16,19,22 * * *' ]]; then
             args+=(--check-evidence)
           fi
           python -m scripts.lenr.enrichment "$RUNNER_TEMP/lenr-state/state.json" "${args[@]}"
+      - name: Diagnose the protected Gemini slot without sending a request
+        if: inputs.enrichment_only || github.event.schedule == '51 1,4,7,10,13,16,19,22 * * *'
+        env:
+          ENABLED: ${{ vars.LENR_GEMINI_ENABLED == 'true' }}
+          FREE_VERIFIED: ${{ vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true' }}
+          KEY_PRESENT: ${{ secrets.GEMINI_API_KEY != '' }}
+          MODEL: ${{ vars.LENR_GEMINI_MODEL }}
+          FREE_LIMIT: ${{ vars.LENR_GEMINI_FREE_DAILY_LIMIT }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          model = os.environ.get('MODEL', '')
+          limit = os.environ.get('FREE_LIMIT', '')
+          print('LENR_GEMINI_CONFIGURATION', json.dumps(dict(
+              enabled=os.environ['ENABLED']=='true', free_verified=os.environ['FREE_VERIFIED']=='true',
+              key_present=os.environ['KEY_PRESENT']=='true',
+              model=model if re.fullmatch(r'gemini-[0-9.]+-flash(?:-lite)?', model) else None,
+              free_limit_configured=bool(re.fullmatch(r'[0-9]{1,3}', limit) and 1 <= int(limit) <= 300))))
+          PY
       - name: Apply pending manual editor operations
         if: inputs.manual_editor && inputs.publish_only && vars.LENR_EDITOR_BRIDGE != ''
         env:
@@ -300,3 +319,18 @@ jobs:
           python -m scripts.lenr.publish "$RUNNER_TEMP/lenr-verify.json" --root "$RUNNER_TEMP/lenr-verify"
           python -m scripts.lenr.publish --verify-public --root "$RUNNER_TEMP/lenr-verify"
           python -m scripts.site_checks --attempts 5
+      - name: Reconcile every public card in Chromium
+        env:
+          LENR_CODE_SHA: ${{ needs.deploy.outputs.code_sha || github.sha }}
+        run: |
+          python -m pip install playwright
+          command -v google-chrome >/dev/null || python -m playwright install --with-deps chromium
+          python -m scripts.lenr.browser_delivery "$RUNNER_TEMP/lenr-verify" "$RUNNER_TEMP/lenr-delivery.json"
+      - name: Retain the delivery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lenr-delivery-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lenr-delivery.json
+          if-no-files-found: ignore
+          retention-days: 14

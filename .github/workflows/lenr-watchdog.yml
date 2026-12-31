@@ -38,7 +38,7 @@ jobs:
   resume-stalled-audit:
     if: github.event_name == 'schedule' && github.repository == 'zzz387/387-news' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -142,3 +142,23 @@ jobs:
                 (.display_title != "LENR editorial cycle" or .created_at < $since))
           ' "$RUNNER_TEMP/lenr-editorial-runs.json" >/dev/null || exit 0
           gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f enrichment_only=true
+      - uses: actions/checkout@v4
+      - name: Reconcile the public archive and repair a persistent disagreement
+        if: vars.NEWS_RELEASE_APPROVED == 'true'
+        run: |
+          set -euo pipefail
+          sha=$(git ls-remote origin refs/heads/lenr-data | cut -f1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          result=0
+          timeout 90s python -m scripts.lenr.publish --is-live "$sha" --check-archive || result=$?
+          # A transient network failure is insufficient evidence to replace a deployment.
+          [[ "$result" == 1 ]] || exit 0
+          since=$(date -u -d '6 hours ago' +%FT%TZ)
+          runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/lenr-monitor.yml/runs" \
+            -f branch=main -F per_page=20)
+          jq -e --arg since "$since" '
+            all(.workflow_runs[]; .status == "completed" and
+                (.display_title != "LENR delivery repair" or .created_at < $since))
+          ' <<< "$runs" >/dev/null || exit 0
+          [[ $(git ls-remote origin refs/heads/lenr-data | cut -f1) == "$sha" ]] || exit 0
+          gh workflow run lenr-monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f publish_only=true

@@ -256,6 +256,27 @@ def render(root, state):
         ('Файлы проверены при сборке',len(counts)),('Российские конкурсы',sum(i.get('grant') and i.get('country')=='RU' or False for i in grants)),
         ('Последний успешный обход',next((c.get('completed_at') or c['date'] for c in reversed(cycles) if c.get('checked')),None)),
         ('Активные каналы без успешной проверки сегодня',sum(bool(v.get('active')) and v.get('success')!=today for v in activity))])
+    from .editorial_inventory import summary as editorial_summary
+    editorial = editorial_summary(state)
+    body += '<h2>Редакционная воронка LENR</h2>' + table(['Показатель','Значение'], [
+        (label, editorial.get(key, 0)) for label, key in (
+            ('Уникальные материалы по DOI и ссылкам','discovered'),
+            ('Идентичность подтверждена сохранёнными доказательствами','identified'),
+            ('Есть оригинальная аннотация или выдержка','with_original_abstract'),
+            ('Карточки в публичном наборе','visible'), ('Русские заголовки','russian_title'),
+            ('Русские аннотации','russian_annotation'), ('Ожидают обогащения','pending_enrichment'),
+            ('Вся очередь метаданных','queued'), ('Очередь уже в публичном наборе','queued_visible'),
+            ('Доказательства готовы','ready_queue'), ('Ожидают доказательств','waiting_queue'),
+            ('Открытые редакционные исключения','exceptions'), ('Действующие удержания','held'),
+            ('Всего уникальных незавершённых','unique_pending'), ('Gemini','gemini'),
+            ('Без ИИ','non_ai'), ('Способ неизвестен','unknown_method'),
+            ('Подготовлено к размещению за 24 часа','added_24h'),
+            ('Обогащено за 24 часа','processed_24h'),
+            ('Впервые замечено в публичном индексе за 24 часа','observed_24h'),
+            ('Возраст старейшей записи с готовыми доказательствами, ч','oldest_ready_hours'),
+            ('Медиана от готовности карточки до обогащения, ч','median_editorial_hours'),
+            ('Объём выборки для медианы','editorial_sample'))])
+    body += '<p>Причины ожидания могут пересекаться. Итог по незавершённым материалам объединяет совпадения по идентификаторам, DOI и ссылкам.</p>'
     body+=f'<p id="publication" data-version="{manifest["version"]}" data-total="{len(items)}">Ожидается проверка опубликованных файлов</p>'
     if phases:
         labels={'partial':'Частично','complete':'Полностью','pending':'Ожидает','retry':'Повтор',
@@ -566,14 +587,37 @@ def main():
     parser.add_argument('--restore-live',action='store_true')
     parser.add_argument('--root',type=Path,default=ROOT)
     parser.add_argument('--is-live')
+    parser.add_argument('--check-archive',action='store_true')
     args = parser.parse_args()
     if args.is_live:
         from scripts import site_checks
         try:
-            live=json.loads(retry.web(site_checks.fetch,'https://387.su/lenr/data/manifest.json'))
-        except (OSError,ValueError,RuntimeError):
+            base='https://387.su/lenr/data/'
+            suffix='?lenr_version='+args.is_live if args.check_archive else ''
+            live=json.loads(retry.web(site_checks.fetch,base+'manifest.json'+suffix))
+            if live['version']!=args.is_live:
+                print('LENR_LIVE_VERSION_MISMATCH')
+                raise SystemExit(1)
+            if args.check_archive:
+                snapshot=live.get('snapshot','')
+                if not re.fullmatch(r'[0-9a-f]{64}',snapshot):
+                    raise ValueError('LENR_LIVE_SNAPSHOT_MISSING')
+                from urllib.error import HTTPError
+                try:
+                    archive.validate(lambda name: site_checks.fetch(base+'snapshots/'+snapshot+'/'+name),live)
+                except HTTPError as exc:
+                    if exc.code!=404:
+                        raise
+                    print('LENR_LIVE_ARCHIVE_MISSING')
+                    raise SystemExit(1) from None
+                except (ValueError, KeyError, TypeError):
+                    print('LENR_LIVE_ARCHIVE_MISMATCH')
+                    raise SystemExit(1) from None
+        except (OSError,ValueError,RuntimeError,KeyError,TypeError):
+            print('LENR_LIVE_CHECK_DEFERRED')
             raise SystemExit(2) from None
-        raise SystemExit(0 if live['version']==args.is_live else 1)
+        print('LENR_LIVE_ARCHIVE_OK' if args.check_archive else 'LENR_LIVE_VERSION_OK')
+        raise SystemExit(0)
     if args.restore_live:
         restore_live(args.root)
     elif args.verify_public:
