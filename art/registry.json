@@ -17026,6 +17026,30 @@
       "width": 480,
       "height": 311,
       "added_at": "2026-12-30T10:10:20.245439+00:00"
+    },
+    "8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:74551",
+      "title": "The Monks",
+      "artist": "François Marius Granet (French, 1775–1849)",
+      "year": "c. 1802–30",
+      "source_url": "https://clevelandart.org/art/2018.1059",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "The Monks watercolor, pen and brown ink on laid paper The French artist François Granet traveled to Rome in 1802, where he became fascinated by the lives of monks and priests, and the cloistered interiors where they lived and worked. For most of his career, these figures and settings remained the primary subject of his work. This drawing shows one such group in the midst of private study and contemplation. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2026-12-31/watercolor",
+      "id": "8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5",
+      "path": "assets/art/watercolor/8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5.webp",
+      "sha256": "e03a04cbf50145e231725d110a5171fb9b2d393c8aa60b379f5fec4dd1f6249b",
+      "original_sha256": "d9c2741b62bf7e8357a8e2461f4735b8ac3b0c6239402220e334e62da77aecbe",
+      "visual_hash": "8174369093104787821",
+      "perceptual_neighbours": [],
+      "width": 334,
+      "height": 480,
+      "added_at": "2026-12-31T10:42:10.834036+00:00"
     }
   },
   "sets": {
@@ -79979,6 +80003,154 @@
           "api.artic.edu"
         ]
       }
+    },
+    "1490a3b7ebf0474166a622ce7292880252b767d8cd0e5be2789f6443963fc721": {
+      "genre": "Абстракционизм",
+      "at": "2026-12-31T10:41:37.598889+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 73,
+        "smk/abstract": 49,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2026-12-31T16:41:30.997391+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 73,
+          "smk/abstract": 49,
+          "aic": 17
+        },
+        "retry_after": "2026-12-31T16:41:30.997391+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "9c1059ee4b13ada6f6f7dbc87d51613dca064c0c9ff75f9f6b43200976251029": {
+      "genre": "Линогравюра",
+      "at": "2026-12-31T10:41:45.810161+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 71,
+        "smk/linocut": 49
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-31T16:41:30.997391+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 71,
+          "smk/linocut": 49
+        },
+        "retry_after": "2026-12-31T16:41:30.997391+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "28276f0397dc40d7d7f9ab8f81da5319168f3b99912acce65a0a7557ce384203": {
+      "genre": "Натурализм",
+      "at": "2026-12-31T10:41:54.115160+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 51,
+        "aic": 17,
+        "cleveland": 71
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-31T16:41:30.997391+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 51,
+          "aic": 17,
+          "cleveland": 71
+        },
+        "retry_after": "2026-12-31T16:41:30.997391+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c09d86301e2c61f5ab75ac7a43bbb59527b409ea3865f0ca76defb42467f1603": {
+      "genre": "Ботаническая живопись",
+      "at": "2026-12-31T10:42:02.422776+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 45,
+        "cleveland": 65
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2026-12-31T16:41:30.997391+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 45,
+          "cleveland": 65
+        },
+        "retry_after": "2026-12-31T16:41:30.997391+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "50d298b7c9de2a955db5321bf562cfd1de5089b40e0124f2c3f7288668d68901": {
+      "genre": "Акварель",
+      "at": "2026-12-31T10:42:22.246737+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:124004",
+        "cma:74551"
+      ],
+      "added": [
+        "8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5"
+      ],
+      "code": "ADDED",
+      "retry_after": "2026-12-31T11:11:30.997391+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2026-12-31T11:11:30.997391+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -81612,6 +81784,10 @@
     "2026-12-30/watercolor": {
       "artwork_id": "d530f5162d5dd039c6188b268032e6b90a2434b8bf347d98b7178a53fa328a71",
       "completed_at": "2026-12-30T10:10:20.245439+00:00"
+    },
+    "2026-12-31/watercolor": {
+      "artwork_id": "8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5",
+      "completed_at": "2026-12-31T10:42:10.834036+00:00"
     }
   }
 }
