@@ -71,7 +71,7 @@ def due_rounds(history, now, plans=None, *, historical=False):
         prior=history.get(name,{})
         last=prior.get('attempted_at')
         success = prior.get('result') in ('COMPLETE','PARTIAL','SPLIT')
-        wait = 1 if success else min(168, 3 * 2**min(6, prior.get('failures',0)))
+        wait = (4 if name.startswith('fresh-') else 1) if success else min(168, 3 * 2**min(6, prior.get('failures',0)))
         if historical and prior.get('done'):
             continue
         revised = provider=='OPENAIRE' and prior.get('result')=='AttributeError' and not prior.get('attempted_radar3')
@@ -81,7 +81,14 @@ def due_rounds(history, now, plans=None, *, historical=False):
         lane.sort(key=lambda task:(
             not (task[1]=='OPENAIRE' and history.get(task[0],{}).get('result')=='AttributeError'
                  and not history[task[0]].get('attempted_radar3')),
+            not task[0].startswith('fresh-'),
             history.get(task[0],{}).get('attempted_at','')))
+        if historical:
+            continued=[task for task in lane if history.get(task[0],{}).get('next_page')]
+            other=[task for task in lane if not history.get(task[0],{}).get('next_page')]
+            # Resume useful cursors first while reserving every third slot for other windows.
+            lane[:] = [task for group in zip_longest(continued[::2],continued[1::2],other)
+                       for task in group if task]
     ordered=sorted(by_provider.values(),key=lambda lane:history.get(lane[0][0],{}).get('attempted_at',''))
     for batch in zip_longest(*ordered):
         yield tuple(task for task in batch if task)
@@ -183,6 +190,18 @@ def review_tasks(now):
         for name,provider,terms in tasks():
             if name in ('crossref-lattice-1','europepmc-asia','oa-solid-1','openaire-lattice-1'):
                 yield f'review-{days}-{name}:{left}:{sunday}',provider,terms
+        yield (f'review-{days}-electrochemical:{left}:{sunday}','CROSS',
+               '"condensed matter nuclear science" AND "calorimetry"')
+        yield (f'review-{days}-deuterated-metals:{left}:{sunday}','EPMC',
+               'TITLE_ABS:("deuterated palladium" OR "deuterated titanium") AND TITLE_ABS:("excess heat" OR "neutron emission")')
+    if today >= date(2027,1,1):
+        for name,provider,terms in tasks():
+            if name in ('crossref-core-1','europepmc-core','openaire-core-1','doaj-core-1'):
+                yield f'review-late-december-{name}:2026-12-01:2026-12-31',provider,terms
+        yield ('review-radar4-rollover-electrochemical:2026-12-26:2027-01-01','CROSS',
+               '"condensed matter nuclear science" AND "calorimetry"')
+        yield ('review-radar4-rollover-deuterated-metals:2026-12-26:2027-01-01','EPMC',
+               'TITLE_ABS:("deuterated palladium" OR "deuterated titanium") AND TITLE_ABS:("excess heat" OR "neutron emission")')
 
 
 def archive_tasks(now):
@@ -204,6 +223,8 @@ def window(prior, now, name, historical):
     if historical:
         _, left, right = name.rsplit(':',2)
         return left, right
+    if name.startswith('fresh-'):
+        return (now-timedelta(days=2)).date().isoformat(),now.date().isoformat()
     if prior.get('next_page') or prior.get('cursor'):
         return prior['left'], prior['right']
     watermark=datetime.fromisoformat(prior['through']) if prior.get('through') else now-timedelta(days=2)
@@ -262,12 +283,12 @@ def fetch_rounds(data, now, plans, historical, client, deadline):
                 except NETWORK_ERRORS as exc:
                     response,error=None,exc
                     failures[source]+=1
-                    if failures[source]>=2 or str(exc).startswith(('HTTP_429','ROBOTS_')):
+                    if failures[source]>=2 or str(exc).startswith(('HTTP_401','HTTP_429','ROBOTS_')):
                         stopped.add(source)
                 yield name,source,terms,left,right,location,response,error
 
 
-def scan(state, seconds, *, now=None, client=None, historical=False, plans=None):
+def scan(state, seconds, *, now=None, client=None, historical=False, plans=None, review=False):
     now=now or datetime.now(timezone.utc)
     today=now.date().isoformat()
     client=client or network.Client(timeout=6,attempts=1)
@@ -283,17 +304,27 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
     new=0
     run_counts=defaultdict(int)
     if historical and plans is None:
-        plans = list(archive_tasks(now))
+        plans = list(review_tasks(now) if review else archive_tasks(now))
         terms_by_name = {name:terms for name,_,terms in tasks()}
         terms_by_name.update((name.rsplit(':',2)[0],terms) for name,_,terms in review_tasks(now))
         for name, row in data.items():
+            if name.startswith('review-') != review:
+                continue
             task = name.rsplit(':',2)[0]
             term = row.get('terms') or terms_by_name.get(task)
             if row.get('children') and term:
                 plans.extend((child,row['provider'],term) for child in row['children'])
             if not row.get('done') and term:
                 plans.append((name,row['provider'],term))
-        plans = dict.fromkeys(plans)
+        plans = dict.fromkeys(task for task in plans if task[0].startswith('review-') == review)
+    if not historical and plans is None:
+        plans = list(tasks())
+        # A long traversal of an old window must not delay the first sight of new publications.
+        plans.extend(('fresh-'+name,provider,terms) for name,provider,terms in list(plans)
+                     if data.get(name,{}).get('next_page') and data[name]['right'] < today)
+    if plans is not None:
+        providers = state.setdefault('radar',{}).setdefault('provider_access',{})
+        plans = [plan for plan in plans if providers.get(plan[1],{}).get('retry_after','')<=now.isoformat()]
     for name,source,terms,left,right,location,response,error in fetch_rounds(
             data,now,plans,historical,client,deadline):
         prior=data.get(name,{})
@@ -361,6 +392,8 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
                     unique+=1
                 monitor.queue_for_review(state,row,sha256(keys[0].encode()).hexdigest()[:24],pending,keys,today)
             outcome='COMPLETE' if complete else 'PARTIAL' if following or source in NEWS else 'PAGINATION_UNRESOLVED'
+            if name.startswith('fresh-') and following:
+                following=[]  # The regular search retains its independent cursor and completion proof.
             data[name].update(through=right if complete else prior.get('through'),
                               next_page=following[0] if following else None,cursor=None,
                               done=historical and complete,result=outcome,rows=len(records),
@@ -380,6 +413,10 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None)
         except NETWORK_ERRORS as error:
             result=str(error) if isinstance(error,network.FetchError) else str(error) if str(error).startswith('EXPECTED_') else type(error).__name__
             data[name].update(result=result,failures=prior.get('failures',0)+1)
+            if result == 'HTTP_401':
+                state.setdefault('radar',{}).setdefault('provider_access',{})[source] = {
+                    'reason':result,'checked_at':now.isoformat(),
+                    'retry_after':(now+timedelta(hours=6)).isoformat()}
             run_counts[f'{source}:{result}']+=1
     client.save_policy(state)
     return dict(new_candidates=new,requests=client.requests,queries=len(data),outcomes=dict(run_counts))
@@ -390,7 +427,8 @@ if __name__=='__main__':
     parser.add_argument('state',type=Path)
     parser.add_argument('--seconds',type=int,default=80)
     parser.add_argument('--historical',action='store_true')
+    parser.add_argument('--review',action='store_true',help='Run the bounded control search and late-index review')
     args=parser.parse_args()
     state=json.loads(args.state.read_text())
-    print(json.dumps(scan(state,args.seconds,historical=args.historical)),flush=True)
+    print(json.dumps(scan(state,args.seconds,historical=args.historical or args.review,review=args.review)),flush=True)
     monitor.atomic(args.state,state)
