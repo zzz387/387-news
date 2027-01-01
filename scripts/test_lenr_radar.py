@@ -60,6 +60,23 @@ class RadarTests(TestCase):
         self.assertEqual(parse_qs(urlsplit(url).query)['filter'],
                          ['from-index-date:2026-12-25,until-index-date:2026-12-29'])
 
+    def test_rollover_keeps_resumable_cursors_and_allows_2027_card(self):
+        january=datetime(2027,1,1,12,tzinfo=timezone.utc)
+        old=dict(left='2026-12-20',right='2026-12-28',next_page='https://api.crossref.org/works?cursor=old')
+        self.assertEqual(radar_search.window(old,january,'crossref-core-1',False),
+                         ('2026-12-20','2026-12-28'))
+        self.assertEqual(radar_search.window({},january,'fresh-crossref-core-1',False),
+                         ('2026-12-30','2027-01-01'))
+        planned=list(radar_search.archive_tasks(january))
+        self.assertTrue(all(name.rsplit(':',1)[1]<='2026-12-31'
+                            for name,_,_ in planned if not name.startswith('review-')))
+        self.assertTrue(any(name.endswith(':2026-12-01:2026-12-31') and name.startswith('review-')
+                            for name,_,_ in planned))
+        state=fixture(published='2027-01-01')
+        state['metadata_queue']['q']['discovered_at']='2027-01-01T10:00:00+00:00'
+        self.assertEqual(radar.list_ready(state,january)['LISTED'],1)
+        self.assertEqual(next(iter(state['items'].values()))['date'],'2027-01-01')
+
     def test_original_and_added_dates_project_separately(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

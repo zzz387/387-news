@@ -321,6 +321,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     pending_aliases = {k:i for i,row in state.get('metadata_queue',{}).items() for k in keys(row)}
     counters = Counter()
     attempted_sources, successful_sources = [], []
+    failed_sources = {}
     sources = source_rows(data)+state.setdefault('discovered',[])
     entities = json.loads((REGISTRY.parent/'entities.json').read_text())
     researchers={name for row in state['items'].values() for name in row.get('researchers',[])}
@@ -491,6 +492,7 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
             error=next((code for code in errors if code in network.ACCESS_ERRORS or code.startswith('ROBOTS_UNVERIFIED')),error)
             failures = status.get('failures',0)+1
             status.update(code=error, failures=failures, retry=(now+timedelta(days=min(14,2**min(4,failures-1)))).date().isoformat())
+            failed_sources[sid] = error
             counters['errors']+=1
         else:
             status.update(active=True,success=today,method=method,failures=0,retry='',code='NO_NEW_ITEMS')
@@ -575,7 +577,8 @@ def collect(path, client=None, now=None, initial=False, maximum_seconds=1050, ca
     state['updated_at']=datetime.now(timezone.utc).isoformat()
     state['cycles'].append(dict(counters,completed_at=state['updated_at'],date=today,
                                 seconds=round(time.monotonic()-clock,1),requests=client.requests,ai_requests=0,
-                                attempted_sources=attempted_sources,successful_sources=successful_sources))
+                                attempted_sources=attempted_sources,successful_sources=successful_sources,
+                                failed_sources=failed_sources))
     state['cycles']=state['cycles'][-365:]
     atomic(path,state)
     print(json.dumps(state['cycles'][-1],ensure_ascii=False))
