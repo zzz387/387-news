@@ -289,7 +289,9 @@ def fetch_rounds(data, now, plans, historical, client, deadline):
                 if getattr(client,'cooldowns',{}).get(host,0)>time.monotonic():
                     stopped.add(source)
                     continue
-                requests.append((name,source,terms,left,right,location,pool.submit(client.get,location)))
+                headers=network.accept_headers(location)
+                arguments=(location,headers) if headers else (location,)
+                requests.append((name,source,terms,left,right,location,pool.submit(client.get,*arguments)))
             for name,source,terms,left,right,location,job in requests:
                 try:
                     response,error=job.result(),None

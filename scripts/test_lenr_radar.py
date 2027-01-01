@@ -105,6 +105,18 @@ class RadarTests(TestCase):
         self.assertEqual(backfill.next_pages(url,url,{'link':f'<{following}>; rel="next"'},body,'API',1),
                          ([following],False))
 
+    def test_osti_global_scanner_requests_json(self):
+        from unittest.mock import Mock
+
+        client=Mock(requests=1,cooldowns={})
+        url=radar_search.endpoint('OSTI',radar_search.OSTI_TERMS,'2026-12-25','2026-12-29','*')
+        client.get.return_value=url,200,{'content-type':'application/json','x-total-count':'0'},b'[]'
+        state={'items':{}}
+        results=radar_search.scan(state,5,now=NOW,client=client,
+                                  plans=[('osti-lattice-1','OSTI',radar_search.OSTI_TERMS)])
+        client.get.assert_called_once_with(url,{'Accept':'application/json'})
+        self.assertEqual(results['outcomes'],{'OSTI:COMPLETE':1})
+
     def test_malformed_provider_data_cannot_close_index_window(self):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):
             with self.assertRaisesRegex(ValueError,'EXPECTED_'):
