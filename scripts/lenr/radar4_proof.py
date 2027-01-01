@@ -6,7 +6,7 @@ import subprocess
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from urllib.error import HTTPError
 
-from scripts.lenr import backfill, network, parse, radar_search
+from scripts.lenr import backfill, network, parse, radar, radar_search
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -41,8 +41,10 @@ def provider(job):
             shape,meta=[],{}
         print(json.dumps(dict(provider=name,status=status,format=kind,rows=len(rows),
              dated=sum(bool(x.get('date')) for x in rows),years=sorted({x['date'][:4] for x in rows if x.get('date')}),
-             shape=shape,meta=meta),ensure_ascii=False),flush=True)
-    except (OSError,ValueError,TypeError) as exc:
+             shape=shape,meta=meta, pagination={k:v for k,v in headers.items()
+                            if any(t in k.lower() for t in ('total','page','link'))},
+             relevant=[(x['title'][:140],x['date'],x['url']) for x in rows if radar.category(x['title'],x['description'])[0]][:3]),ensure_ascii=False),flush=True)
+    except (network.FetchError,OSError,ValueError,TypeError) as exc:
         print(json.dumps(dict(provider=name,result=str(exc)[:110] or type(exc).__name__)),flush=True)
 
 for record in ('NS','CNAME','A','AAAA'):
@@ -58,12 +60,13 @@ targets={
  'Crossref 2027': radar_search.endpoint('CROSS','"cold fusion"','2027-01-01',today,'*'),
  'Europe PMC 2027': radar_search.endpoint('EPMC','"lattice confinement fusion"','2027-01-01',today,'*'),
  'OpenAlex 2027': radar_search.endpoint('OA','"cold fusion"','2027-01-01',today,'*'),
- 'NTRS': q('https://ntrs.nasa.gov/api/citations/search',q='lattice confinement fusion',**{'page.size':5,'page.from':0}),
- 'OSTI': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=5),
+ 'OSTI page 1': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=1,
+                  publication_date_start='2025-01-01',publication_date_end='2026-12-31'),
+ 'OSTI page 2': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=2,
+                  publication_date_start='2025-01-01',publication_date_end='2026-12-31'),
  'HAL': q('https://api.archives-ouvertes.fr/search/',q='abstract_t:"low energy nuclear reactions"',rows=5),
  'arXiv': q('https://export.arxiv.org/api/query',search_query='all:"lattice confinement fusion"',max_results=5),
  'CiNii': q('https://cir.nii.ac.jp/opensearch/all',q='低エネルギー核反応',count=5,format='json'),
- 'J-STAGE': q('https://api.jstage.jst.go.jp/searchapi/do',service=3,article='低エネルギー核反応',count=5),
 }
 with ThreadPoolExecutor(max_workers=8) as pool:
     list(pool.map(provider,targets.items()))
