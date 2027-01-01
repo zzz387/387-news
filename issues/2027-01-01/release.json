@@ -1,0 +1,338 @@
+{
+  "date": "2027-01-01",
+  "number": 69,
+  "policy_version": "4.4",
+  "article_count": 10,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "6861a0e8422d38827da8e1b3f9d685dc15653494405ef6fffb6b8b5c485ff775",
+      "markdown": "b70d32295aa668a976ad766ab05f6848bfeeefc0b8422550d0b3d1647023f8ec"
+    },
+    "feature-02": {
+      "html": "c6560c0ac274adc8d56ace016e429f9b55b9ccae6d54a4a3992f9961aeb2d98b",
+      "markdown": "a5f9a5c9aab5d7f4e1a30f8ffd751244abc631fcdeef7595097a6a26c8b6c9fe"
+    },
+    "feature-03": {
+      "html": "b2db67e0273d79ee89c79e55441d85afa5dbe61b0bb133c89428fcc36e6059c0",
+      "markdown": "5ff18add8bab38e0d3ca2ea39356d08610ff6a7d5204105e3db3f3ec9c4dcc0a"
+    },
+    "feature-04": {
+      "html": "54335a9fe4d021f9fd63d68c1d97f147c46fbb49c31ea80e1de2801898c87ea1",
+      "markdown": "be77f16fe27427728c7c27745c3b3f2041d0a237ef5cdeb4fb42b9fd8a9d0301"
+    },
+    "feature-05": {
+      "html": "39421aa23da1f11b3a6533c2ae3d0322ef47a81a01370cdb854a997d94cd12ca",
+      "markdown": "6bb85ef9b5b704a83d8712e906bedbef09521230d52e23a3fd19bf9209bead6c"
+    },
+    "feature-06": {
+      "html": "492f8f75776de91abe2c6d418bb4d6e2582c81192733506e95098e82628c5cbc",
+      "markdown": "24275a419f90dbb9dd5bc8a5bdbcf7678cc749c7dd61c6d9e5e7292269198f07"
+    },
+    "feature-07": {
+      "html": "e29445342b77c9d79f6939fbeee851cef0a4c6749b356e2ddd5f24832871788c",
+      "markdown": "59068a2985d88d5badc78d0f01c2c2653e5d671756498e9373bfe4bb443e6dc7"
+    },
+    "feature-08": {
+      "html": "ff7124aa211beb96b9346b59b4c2ba720f1113413a97e8d63436995b79e33fae",
+      "markdown": "c82f5f7ca526ba1cf383772ece5b328d9f3e5eaab176608ce0486da5acb88bf5"
+    },
+    "feature-09": {
+      "html": "b665ad88c847644e644fb345ae8317165203d4a7c5353a3352c27a4875555028",
+      "markdown": "4b8eabf903951cc121a94ca1ae1b251845c51b0c6f9382d09cfde066d583f80b"
+    },
+    "feature-10": {
+      "html": "3763e7f174142ab893335d33e019ff1bc93ac1cb407c7b6ffb1c7238193e9685",
+      "markdown": "3dd0c053a68ab1533ea6000c73c3fc1958e640ec3ce7d59b689e5666d30b57d5"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2027-01-01T06:00:20.932085+03:00",
+  "release_not_before": "2027-01-01T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 10,
+    "light_notes": 9,
+    "released_at": "2027-01-01T06:00:00.000189+03:00",
+    "release_not_before": "2027-01-01T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 10,
+    "topics": {
+      "family": 2,
+      "health": 0,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 0,
+      "health": 2,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 9,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 10,
+    "ready": 0,
+    "missing": 10,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "1972a130701b530786e1357f6ba5c07d81ddc717fd48e9be4c464cd9d5c32670",
+        "date": "2027-01-01",
+        "article_id": "87a8c12c2804f645890343cc7b70678bc88ff5e5e9ac751cb1dec7e3471be12c",
+        "text_hash": "ce902ccfcdbc95f0b28bacc624b0af8f8ac5f037f68263f04605a18140a3b363",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "60d5cceada884df9947aed52a4bc56d641d9b5ccb54c7259a9fa4346b94755b2",
+        "genre": "Импрессионизм",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "7e09b024f0a6731329b2794ae3a93fcd9bde7b17fef93589c32fbe3dca1823be",
+        "date": "2027-01-01",
+        "article_id": "179e9319298170b6264ba8fdbf02c3b99645d6623724ff6f61abebc332cfa4a6",
+        "text_hash": "d631865002d664c6333e54eab6c71802faa5a98f792a3415150407656452611f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "1702b2979818d9067cd45e53bb49c44ed9050aaec1cefe5f2ea1b4487d4c90e9",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "d49f0273a74997ee27a51700dc6f714487ec4ee8f3d4d42b5c2a4595ea984475",
+        "date": "2027-01-01",
+        "article_id": "e07ad4c6c0786e107a75055f051556a06c76a2eca6c2788e5043fdf13e1352c6",
+        "text_hash": "2bc083d7e660ca6a853b045c7ee3557572474034ae7534353b67d54282912f1b",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "36909b7c580172b619edd89481c18276210d19c0366eb709ad04042226949d13",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "d1e9b28ead846f676cb00aba44e284f3d28f629e65b4dbe7ed36ee17ef177fa1",
+        "date": "2027-01-01",
+        "article_id": "dd6e37e429ce686cc26a5fc32c24bacda6120240f084ea22b667bbaa2415aac0",
+        "text_hash": "9084dc32807dd46289a0f843bd5ed3bf0978bcc9556ac9ed6587502791814176",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d884147e2727f55468dff0a119fa79637afd9dc7dbcc71f94bb4377080c9b837",
+        "genre": "Конструктивизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "337dfdd617091e4bf74bcfd6f277c7d1d76439ea6933c9aaa453ebb07883aac8",
+        "date": "2027-01-01",
+        "article_id": "1ffbe46127321280bc7df9b52e4bd03905af081ae00d0b63f9315acaf4568a41",
+        "text_hash": "03318cf4b45d92f5727a1977db429d1a9e3bfac80e53bfc971cf31f089942c50",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "42b5147f6c3e05ef644a006f58960d26ba20264077a9f0ecf4fb570318381060",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "6c368c092500c05b5b917643ef18057a63cfe27fcfa49836dfbf64bed6e0faf4",
+        "date": "2027-01-01",
+        "article_id": "c03630d0c2f5034414e4e5cef06e2c4664a87ec10fe9bd295963d989a8e4a42e",
+        "text_hash": "6651ac27fec3a1f35b0ff163fad2fab138aead28480e7a90b3b839a6ce1742b9",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "8746a0d300dacea06743a486f2343689bb036301f6f63699ce1869031556c792",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "a830ad0698d8136174fea335f779f07780f57057f8e2199a3925f1fbec028a86",
+        "date": "2027-01-01",
+        "article_id": "19d80ba1c1fb5a4c8d566de763c7152e62da597bccc756ffaf2626b750800eac",
+        "text_hash": "bb680f73135f1f82798349acf2e6d8b1ed128dfda7a1c0aa7e708f5135b64aab",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c792af9bdfabf905686dc05badd68cdc25933b5ec16b2820bc2be73e4a479bc8",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "b1e4618af0ea624048a6fd889ef01384b5a435bc7464ff0c2c7ed8456d6194d1",
+        "date": "2027-01-01",
+        "article_id": "2ee18ddbb117a3babfc76b4d2bcfd43a9980d26533b0799e47b44460d82ce9d3",
+        "text_hash": "d3e59b3cf0f51c79bf54af87e5bbe75783d51346ecd2705c24ed5f9dcc63e866",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "5f90fab801f23574edaff29a42464a4add2f2a2685c4ade2bc2f47082573b870",
+        "genre": "Импрессионизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      },
+      {
+        "key": "72756a3cdbaea1c7f9e72cc1a8d59307a602b41ff65b23f18a2198950301f8ff",
+        "date": "2027-01-01",
+        "article_id": "dd2f6194aff96eb9c9d4ac3c3014e415cd92f976b79a6d163d816aae4690d8bc",
+        "text_hash": "f8a9733aa93f743bd6f13c21f854174e6393e4d5d3a3e9eeec23a9eefa481600",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "bd8e7286473c581cc7452f486409034976ed09fcacfdf1e7c7326a536363593d",
+        "genre": "Акварель",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-09"
+      },
+      {
+        "key": "7f40ea911b8b07a112cdfca2167f40c96a1e42a46ad6edc044ee664117abf7b1",
+        "date": "2027-01-01",
+        "article_id": "5bc4876edb2fd6788c6886c1058584efb0c35fdb38b3944ea0bd7b6dfe9bb9f4",
+        "text_hash": "31951769ed99bbe8d3ed2573be8995edd701b1b8bc52979cbab53e25360ddd16",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "504a8f632c1f79f6f953ff2d2c27627906170477ff110c74cc566b9331f39a18",
+        "genre": "Акварель",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-10"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "source_report",
+      "title": "Влияние политических лидеров на мнение о медицинских препаратах",
+      "text": "Исследование показало, что заявления Роберта Ф. Кеннеди-младшего о необходимости ограничения использования антидепрессантов усилили политическую поляризацию мнений по этому вопросу. Даже люди с личным опытом использования данных лекарств демонстрировали повышенную поляризацию после того, как им напоминали о позиции Кеннеди.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+        "title": "Politics overrules personal experience: partisanship and antidepressants",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-29T20:41:40+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Понятие ответственности в литературе",
+      "text": "В классическом произведении Чарльза Диккенса «Рождественская песнь» главный герой приходит к осознанию, что истинным делом человека является забота об окружающих. Этот посыл остается актуальным призывом к милосердию и общественному благу.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/more-like-scrooge-than-assume-christmas-carol/",
+        "title": "We’re More Like Scrooge Than We Assume - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-14T11:00:00+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Наблюдение за неясытями",
+      "text": "В сентябре в лесах на окраине Льюиса (Великобритания) было зафиксировано активное поведение серых неясытей. Самка издавала громкие крики, а самцы ухали, что необычно для этого времени года.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/people/tawny-owl-calls",
+        "title": "I’d just moved into a new house in the woods. Then the eerie calls began…",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-30T16:21:15+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Онлайн-дискуссия о технологических трендах",
+      "text": "Редакция MIT Technology Review провела серию обсуждений, посвященных итогам 2026 года в области искусственного интеллекта и климатических технологий. Участники проанализировали ключевые достижения и сделали прогнозы на следующий год.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/02/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
+        "title": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-02T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Брачные игры колибри",
+      "text": "Самцы колибри-отшельников собираются на коллективные токовища, чтобы привлечь самок песнями и демонстративным поведением. В случае соперничества птицы расправляют горловые мешки и вступают в воздушные схватки.",
+      "source": {
+        "url": "https://www.discoverwildlife.com/animal-facts/birds/hummingbird-lekking-behaviour",
+        "title": "“As the action heats up, males will flash their brightly coloured gapes at each other before resorting to aerial combat if neither backs down”",
+        "publisher": "Discover Wildlife",
+        "language": "en",
+        "published": "2026-12-30T20:32:00+00:00"
+      }
+    },
+    {
+      "kind": "source_report",
+      "title": "Защита лесов в рамках EUDR",
+      "text": "Европейский регламент по обезлесению (EUDR) вступает в силу, вводя новые требования для защиты лесных массивов. Инициатива направлена на снижение влияния потребления на глобальное сокращение биоразнообразия.",
+      "source": {
+        "url": "https://news.mongabay.com/podcast/2026/12/the-eudr-is-set-to-commence-heres-what-it-will-do/",
+        "title": "The EUDR is set to commence. Here’s what it will do.",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-12-29T17:55:17+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Защита яиц гидрогелем",
+      "text": "Китайские ученые разработали гидрогель, способный поглощать энергию удара при падении. Губка, пропитанная этим составом, позволила сырому яйцу остаться целым после сброса с высоты 13 метров.",
+      "source": {
+        "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+        "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+        "publisher": "Ars Technica",
+        "language": "en",
+        "published": "2026-12-29T18:10:01+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Рост использования ядерной энергии в мире",
+      "text": "В настоящее время в 17 странах мира ведется строительство новых объектов ядерной энергетики общей мощностью более 90 гигаватт. Это стало максимальным показателем за последние 35 лет.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+        "title": "Here are the climate highs and lows of 2026",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-30T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Сон как способ борьбы с тревожностью",
+      "text": "В моменты экзистенциальной тревоги эксперты рекомендуют сосредоточиться на базовых физиологических потребностях. Сон, прием пищи и глубокое дыхание помогают успокоить реакции организма, когда человек не может найти логические ответы на мучающие его вопросы.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/when-doubt-strikes-eat-sleep-and-pray/",
+        "title": "When Doubt Strikes, Eat, Sleep, and Pray - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-15T11:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 9,
+  "homepage_hash": "1b542c8137b1cac5fc7b83c4ade5c2991f9b8005324dd26546148112ed497958",
+  "overview_hash": "a9ab0a476ec1f1fa1e5b44323095d44c2d330bb1ee8d5ac1c96ec47aa89abef6",
+  "markdown_hash": "eef0c3b29c8ab9768e5515d65aa6840601e14a4c73bd99900c28d7c9bc76cf4b"
+}
