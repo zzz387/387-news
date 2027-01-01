@@ -1,74 +1,28 @@
 name: 387 News — LENR collection
 on:
   workflow_dispatch:
-    inputs:
-      probe_news:
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
-  verify-live:
-    if: github.ref == 'refs/heads/codex/lenr-fast-live' && !inputs.probe_news
+  radar4-proof:
+    if: github.ref == 'refs/heads/codex/lenr-r4-proof'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - run: git config --global http.version HTTP/1.1
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            /scripts/lenr/live_manual_editor.py
-          sparse-checkout-cone-mode: false
-      - run: python -m pip install playwright
-      - run: python scripts/lenr/live_manual_editor.py
-
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          path: editor-source
-          persist-credentials: false
-          sparse-checkout: |
-            /scripts/
-            /config/lenr/
-          sparse-checkout-cone-mode: false
-      - name: Fetch genuine publication metadata without writing to lenr-data
-        working-directory: editor-source
-        run: |
-          python - <<'PYCODE'
-          from scripts.lenr import manual_editor
-          doi='10.3390/app16125729'
-          response=manual_editor.change({'items':{}},{
-              'id':'editor-https-read-only','operation':'metadata','url':'https://doi.org/'+doi})
-          assert response['status']=='preview'
-          assert response['fields']['doi'].casefold()==doi
-          assert response['fields']['original_title'] and response['fields']['published_at']
-          print('EDITOR_METADATA_VERIFIED',doi,response['fields']['published_at'])
-          PYCODE
-
-  probe-news:
-    if: github.ref == 'refs/heads/codex/lenr-fast-live' && inputs.probe_news
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          path: production
           persist-credentials: false
-      - run: |
-          python - <<'PYCODE'
-          from scripts.lenr import network, parse
-          targets={
-            'Livedoor official article sitemap':'https://news.livedoor.com/sitemaps/articledetails_0.xml',
-            'Wired news sitemap':'https://www.wired.com/sitemap/news',
-            'New Scientist sitemap index':'https://www.newscientist.com/nsj/sitemapindex.xml',
-          }
-          for name,url in targets.items():
-              try:
-                  final,status,headers,body=network.Client(timeout=7,attempts=1).get(url)
-                  rows,links,kind=parse.parse(body,final,headers.get('content-type',''))
-                  print(name,status,kind,'dated news',sum(bool(row.get('date')) for row in rows),
-                        'links',len(links),flush=True)
-              except Exception as error:
-                  print(name,type(error).__name__,str(error),flush=True)
-          PYCODE
+      - uses: actions/checkout@v4
+        with:
+          path: proof
+          persist-credentials: false
+      - name: Read public DNS, editor routes and index responses
+        working-directory: production
+        env:
+          EDITOR_BRIDGE_CONFIGURED: ${{ vars.LENR_EDITOR_BRIDGE != '' }}
+          EDITOR_SECRET_CONFIGURED: ${{ secrets.LENR_EDITOR_BRIDGE_SECRET != '' }}
+          GEMINI_ENABLED: ${{ vars.LENR_GEMINI_ENABLED == 'true' }}
+          GEMINI_FREE_VERIFIED: ${{ vars.LENR_GEMINI_FREE_PLAN_VERIFIED == 'true' }}
+        run: PYTHONPATH=. python ../proof/scripts/lenr/radar4_proof.py
