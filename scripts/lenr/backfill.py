@@ -103,6 +103,12 @@ def next_pages(loc,end,headers,body,method,count):
         if len(rows)==size and page*size<total:
             return [query(loc,page=page+1)],False
         return [],False
+    if method=='API' and host in ('www.osti.gov','osti.gov') and urlsplit(end).path=='/api/v1/records':
+        total=headers.get('x-total-count','')
+        params=dict(parse_qsl(urlsplit(loc).query))
+        page=int(params.get('page',1))
+        size=int(params.get('rows',20))
+        return [],total.isdecimal() and (page-1)*size+count>=int(total)
     if method=='API' and host==parse.openaire.HOST:
         _,total = parse.openaire.envelope(json.loads(body))
         page = int(dict(parse_qsl(urlsplit(loc).query)).get('page',1))

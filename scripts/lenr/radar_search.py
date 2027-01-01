@@ -18,6 +18,8 @@ EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 DATACITE = 'https://api.datacite.org/dois'
 OPENALEX = 'https://api.openalex.org/works'
 OPENAIRE = 'https://api.openaire.eu/search/publications'
+OSTI = 'https://www.osti.gov/api/v1/records'
+OSTI_TERMS = '"lattice confinement fusion"'
 GDELT = 'https://api.gdeltproject.org/api/v2/doc/doc'
 BING = 'https://www.bing.com/news/search'
 REGIONAL_FEEDS = {
@@ -62,6 +64,7 @@ def tasks():
 
     for provider in REGIONAL_FEEDS:
         yield provider.lower(),provider,''
+    yield 'osti-lattice-1', 'OSTI', OSTI_TERMS
 
 
 def due_rounds(history, now, plans=None, *, historical=False):
@@ -117,6 +120,11 @@ def index_rows(source, body, final, content_type):
                 row['url'] = dict(parse_qsl(loc.query)).get('url','')
         return rows
     payload=json.loads(body)
+    if source=='OSTI':
+        if not isinstance(payload,list) or any(not isinstance(row,dict) or not str(row.get('osti_id','')).isdigit()
+                                               for row in payload):
+            raise ValueError('EXPECTED_OSTI_RECORDS')
+        return parse.parse(body,final,content_type)[0]
     if not isinstance(payload,dict):
         raise ValueError('EXPECTED_INDEX_RESPONSE')
     if source=='RADAR-NEWS':
@@ -142,6 +150,9 @@ def index_rows(source, body, final, content_type):
 
 
 def endpoint(source, terms, left, right, cursor, *, historical=False):
+    if source=='OSTI':
+        # This route returns an unfiltered date range. Apply the requested dates to the parsed records.
+        return backfill.query(OSTI,q=terms,rows=20,page=1)
     if source=='CROSS':
         dimension='pub' if historical else 'index'
         field='query.bibliographic' if historical or ' AND ' in terms else 'query.title'
@@ -212,6 +223,9 @@ def archive_tasks(now):
             continue
         left = ARCHIVE_START
         while left <= end:
+            if provider=='OSTI':
+                yield f'{name}:{left}:{end}',provider,terms
+                break
             months = 12 if provider in ('DC','DOAJ') else 3
             following=date(left.year+(left.month+months-1)//12,(left.month+months-1)%12+1,1)
             right=min(end,following-timedelta(days=1))
@@ -344,6 +358,8 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None,
                     count=len(json.loads(body)['message']['items'])
                 elif source=='EPMC':
                     count=len(json.loads(body)['resultList'].get('result',[]))
+                elif source=='OSTI':
+                    count=len(json.loads(body))
                 following,complete=backfill.next_pages(location,final,headers,body,'API',count)
                 if following and (following[0] == location or following[0] == final):
                     following,complete=[],False
@@ -401,7 +417,7 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None,
                               last_success=now.isoformat(),failures=0,
                               pages=prior.get('pages',0)+1,relevant_rows=relevant,duplicate_rows=duplicates,
                               unique_rows=unique)
-            if historical and not complete and left < right and source not in ('DC','DOAJ') and (
+            if historical and not complete and left < right and source not in ('DC','DOAJ','OSTI') and (
                     not following or prior.get('processed_rows',0)>=225):
                 first,last=date.fromisoformat(left),date.fromisoformat(right)
                 middle=first+(last-first)//2

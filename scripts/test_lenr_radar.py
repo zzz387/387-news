@@ -92,7 +92,18 @@ class RadarTests(TestCase):
         first=next(radar_search.due_rounds({},NOW))
         self.assertEqual(len(first),len({provider for _,provider,_ in first}))
         self.assertEqual({provider for _,provider,_ in first},
-                         radar_search.NEWS | {'CROSS','EPMC','DC','OA','OPENAIRE','DOAJ'})
+                         radar_search.NEWS | {'CROSS','EPMC','DC','OA','OPENAIRE','DOAJ','OSTI'})
+
+    def test_osti_requires_dated_records_and_pagination_evidence(self):
+        body=b'[{"osti_id":"2587612","title":"Deuterium fusion in a metal target","publication_date":"2025-08-21"}]'
+        url=radar_search.endpoint('OSTI',radar_search.OSTI_TERMS,'2025-01-01','2026-12-31','*',historical=True)
+        [record]=radar_search.index_rows('OSTI',body,url,'application/json')
+        self.assertEqual((record['url'],record['date']),('https://www.osti.gov/biblio/2587612','2025-08-21'))
+        self.assertEqual(backfill.next_pages(url,url,{},body,'API',1),([],False))
+        self.assertEqual(backfill.next_pages(url,url,{'x-total-count':'1'},body,'API',1),([],True))
+        following=backfill.query(url,page=2)
+        self.assertEqual(backfill.next_pages(url,url,{'link':f'<{following}>; rel="next"'},body,'API',1),
+                         ([following],False))
 
     def test_malformed_provider_data_cannot_close_index_window(self):
         for provider in ('RADAR-NEWS','CROSS','EPMC'):

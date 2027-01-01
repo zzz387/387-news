@@ -384,11 +384,11 @@
     "group": "Репозитории",
     "routes": [
       {
-        "endpoint": "https://www.osti.gov/api/v1/records?search=lattice+confinement+fusion&rows=20",
+        "endpoint": "https://www.osti.gov/api/v1/records?q=%22lattice+confinement+fusion%22&rows=20",
         "scope": "repository",
         "identity": "osti.gov",
         "article_path": "/biblio/\\d+",
-        "activity_endpoint": "https://www.osti.gov/api/v1/records?search=machine+learning&rows=25"
+        "activity_endpoint": "https://www.osti.gov/api/v1/records?q=machine+learning&rows=25"
       }
     ],
     "next_step": "Сверить тематический отчёт с отдельной проверкой свежих датированных карточек официального каталога OSTI."
