@@ -57,16 +57,12 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 today=datetime.now(timezone.utc).date().isoformat()
 q=backfill.query
 targets={
- 'Crossref 2027': radar_search.endpoint('CROSS','"cold fusion"','2027-01-01',today,'*'),
- 'Europe PMC 2027': radar_search.endpoint('EPMC','"lattice confinement fusion"','2027-01-01',today,'*'),
- 'OpenAlex 2027': radar_search.endpoint('OA','"cold fusion"','2027-01-01',today,'*'),
- 'OSTI page 1': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=1,
-                  publication_date_start='2025-01-01',publication_date_end='2026-12-31'),
- 'OSTI page 2': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=2,
-                  publication_date_start='2025-01-01',publication_date_end='2026-12-31'),
- 'HAL': q('https://api.archives-ouvertes.fr/search/',q='abstract_t:"low energy nuclear reactions"',rows=5),
- 'arXiv': q('https://export.arxiv.org/api/query',search_query='all:"lattice confinement fusion"',max_results=5),
- 'CiNii': q('https://cir.nii.ac.jp/opensearch/all',q='低エネルギー核反応',count=5,format='json'),
+ 'OSTI page size': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1),
+ 'OSTI second page': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=2),
+ 'USPTO Open Data': q('https://api.uspto.gov/api/v1/patent/applications/search',q='patentTitleText:"lattice confinement fusion"'),
+ 'Google Patents': q('https://patents.google.com/',q='"lattice confinement fusion"'),
+ 'WIPO public search': 'https://patentscope.wipo.int/search/en/search.jsf',
+ 'Espacenet public search': q('https://worldwide.espacenet.com/patent/search',q='ta="lattice confinement fusion"'),
 }
 with ThreadPoolExecutor(max_workers=8) as pool:
     list(pool.map(provider,targets.items()))
