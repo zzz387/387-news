@@ -397,7 +397,10 @@ def backfill(path,start,end,*,client=None,budget_seconds=180,group=None,rolling=
             http=loc.startswith('http://') and any(str(ids[sid].get(k,'')).startswith('http://'+urlsplit(loc).netloc+'/') for k in ('url','endpoint','monitor_url','archive_url','rss_url'))
             loc=network.url(loc,allow_http=http)
             if loc not in memo:
-                final,_,headers,body=client.get(loc,allow_http=True) if http else client.get(loc)
+                options={'allow_http':True} if http else {}
+                if accept := network.accept_headers(loc):
+                    options['headers']=accept
+                final,_,headers,body=client.get(loc,**options)
                 rows,children,method=parse.parse(body,final,headers.get('content-type',''),historical=True)
                 if len(memo)>=12:
                     memo.pop(next(iter(memo)))

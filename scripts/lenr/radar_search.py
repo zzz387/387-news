@@ -78,6 +78,7 @@ def due_rounds(history, now, plans=None, *, historical=False):
         if historical and prior.get('done'):
             continue
         revised = provider=='OPENAIRE' and prior.get('result')=='AttributeError' and not prior.get('attempted_radar3')
+        revised |= provider=='OSTI' and prior.get('result')=='JSONDecodeError' and not prior.get('attempted_osti_json')
         if revised or not last or now-datetime.fromisoformat(last)>=timedelta(hours=wait):
             by_provider[provider].append(task)
     for lane in by_provider.values():
@@ -152,7 +153,7 @@ def index_rows(source, body, final, content_type):
 def endpoint(source, terms, left, right, cursor, *, historical=False):
     if source=='OSTI':
         # This route returns an unfiltered date range. Apply the requested dates to the parsed records.
-        return backfill.query(OSTI,q=terms,rows=20,page=1)
+        return backfill.query(OSTI,q=terms,rows=20)
     if source=='CROSS':
         dimension='pub' if historical else 'index'
         field='query.bibliographic' if historical or ' AND ' in terms else 'query.title'
@@ -346,6 +347,8 @@ def scan(state, seconds, *, now=None, client=None, historical=False, plans=None,
         prior=data.get(name,{})
         data[name]={**prior,'attempted_at':now.isoformat(),'provider':source,'left':left,'right':right,
                     'terms':terms,'attempted_radar3':True}
+        if source=='OSTI':
+            data[name]['attempted_osti_json']=True
         try:
             if error:
                 raise error
