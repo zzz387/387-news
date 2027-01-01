@@ -17050,6 +17050,30 @@
       "width": 334,
       "height": 480,
       "added_at": "2026-12-31T10:42:10.834036+00:00"
+    },
+    "c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:163554",
+      "title": "Valley of the Stangala, near Quimper",
+      "artist": "Charles Guilloux (French, 1866–1946)",
+      "year": "1896",
+      "source_url": "https://clevelandart.org/art/2004.92",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "Valley of the Stangala, near Quimper watercolor with black and white and colored crayons Guilloux, a modest employee at the Bibliothèque nationale de France, was a self-taught artist who exhibited paintings and drawings in a Symbolist style in fin-de-siècle Paris. Even though he used a combination of watercolor and crayon in this view of a Breton landscape, he was able to mimic the soft velvety qualities of pastel in the luminous emerald valley, the blended shadows on the hillside, and the foreground foliage. ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2027-01-01/watercolor",
+      "id": "c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6",
+      "path": "assets/art/watercolor/c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6.webp",
+      "sha256": "4a636e635dc3d09946b53f9a112f3bd80f3fac0b256602ada0077c5bc3c0dda5",
+      "original_sha256": "86c03c57cd905a5f45384661a6732c81a48e35b4b72f0f548b4a9f4b8b748802",
+      "visual_hash": "3986039031979371625",
+      "perceptual_neighbours": [],
+      "width": 480,
+      "height": 338,
+      "added_at": "2027-01-01T13:00:08.250097+00:00"
     }
   },
   "sets": {
@@ -81709,6 +81733,157 @@
           "api.artic.edu"
         ]
       }
+    },
+    "b72c79cb1411ec59eefa915ad22f54f9c6950324c504e8d66960e53c9d563ec4": {
+      "genre": "Абстракционизм",
+      "at": "2027-01-01T12:59:07.045505+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 77,
+        "smk/abstract": 51,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2027-01-01T18:58:49.980961+00:00",
+      "source_failures": [
+        "HTTP_403",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 77,
+          "smk/abstract": 51,
+          "aic": 17
+        },
+        "retry_after": "2027-01-01T18:58:49.980961+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "290052bd68d7df9cd6ec00fffd9e40c747db5654ce97f1ac25c4750a8e657611": {
+      "genre": "Линогравюра",
+      "at": "2027-01-01T12:59:25.267975+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 75,
+        "smk/linocut": 51
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2027-01-01T18:58:49.980961+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 75,
+          "smk/linocut": 51
+        },
+        "retry_after": "2027-01-01T18:58:49.980961+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "070f6f520573743a04b616b8ce150deb74f15c1d8725f4b8a3250f7c20fa5630": {
+      "genre": "Натурализм",
+      "at": "2027-01-01T12:59:43.496831+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 53,
+        "aic": 17,
+        "cleveland": 75
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2027-01-01T18:58:49.980961+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 53,
+          "aic": 17,
+          "cleveland": 75
+        },
+        "retry_after": "2027-01-01T18:58:49.980961+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "a90854b579332885cba0bab1607706c110a73780513de20105aefd6015b112ee": {
+      "genre": "Ботаническая живопись",
+      "at": "2027-01-01T13:00:01.708569+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 47,
+        "cleveland": 69
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_URLError",
+      "retry_after": "2027-01-01T18:58:49.980961+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE",
+        "URLError"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 47,
+          "cleveland": 69
+        },
+        "retry_after": "2027-01-01T18:58:49.980961+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "c0be3fe42a11bd37788eac2f832da44cefdcb9872695ae2de970739b9d7d9a34": {
+      "genre": "Акварель",
+      "at": "2027-01-01T13:00:16.674770+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:163554"
+      ],
+      "added": [
+        "c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6"
+      ],
+      "code": "ADDED",
+      "retry_after": "2027-01-01T13:28:49.980961+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2027-01-01T13:28:49.980961+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -83366,6 +83541,10 @@
     "2026-12-31/watercolor": {
       "artwork_id": "8c4cbd65bbf2da8bcb5605bf2cff91250dcfa623aa2dfde3530a095f36c1a8f5",
       "completed_at": "2026-12-31T10:42:10.834036+00:00"
+    },
+    "2027-01-01/watercolor": {
+      "artwork_id": "c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6",
+      "completed_at": "2027-01-01T13:00:08.250097+00:00"
     }
   }
 }
