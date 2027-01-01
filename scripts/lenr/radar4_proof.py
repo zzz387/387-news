@@ -28,7 +28,7 @@ def public(route):
 def provider(job):
     name,url=job
     try:
-        final,status,headers,body=network.Client(timeout=7,attempts=1).get(url)
+        final,status,headers,body=network.Client(timeout=7,attempts=1).get(url,network.accept_headers(url))
         rows,_,kind=parse.parse(body,final,headers.get('content-type',''))
         try:
             raw=json.loads(body)
@@ -57,12 +57,7 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 today=datetime.now(timezone.utc).date().isoformat()
 q=backfill.query
 targets={
- 'OSTI page size': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1),
- 'OSTI second page': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=1,page=2),
- 'USPTO Open Data': q('https://api.uspto.gov/api/v1/patent/applications/search',q='patentTitleText:"lattice confinement fusion"'),
- 'Google Patents': q('https://patents.google.com/',q='"lattice confinement fusion"'),
- 'WIPO public search': 'https://patentscope.wipo.int/search/en/search.jsf',
- 'Espacenet public search': q('https://worldwide.espacenet.com/patent/search',q='ta="lattice confinement fusion"'),
+ 'OSTI negotiated production response': q('https://www.osti.gov/api/v1/records',q='"lattice confinement fusion"',rows=20),
 }
 with ThreadPoolExecutor(max_workers=8) as pool:
     list(pool.map(provider,targets.items()))
