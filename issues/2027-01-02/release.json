@@ -1,0 +1,330 @@
+{
+  "date": "2027-01-02",
+  "number": 70,
+  "policy_version": "4.4",
+  "article_count": 8,
+  "kind": "articles",
+  "minimum_articles": 8,
+  "standard_issue": true,
+  "preview": false,
+  "pages": {
+    "feature-01": {
+      "html": "8802f89cbbe7dbf9b2d5641d78335f7e95325d39c8a1beedc250cb1e05d6b342",
+      "markdown": "827f8e473e85a63db0d0bd9467a7f1668599032a18e3ed8c26483ec96da54241"
+    },
+    "feature-02": {
+      "html": "d1be92d8b7154c9535ebd82e177375973f441fb3dbd710bb63e9a23abb9a43ee",
+      "markdown": "6d773e37d3277737fc54f9558346846c4db84ca47946c6472b6b790957fb7fe8"
+    },
+    "feature-03": {
+      "html": "4e059e0838c1a10ed732e8c00a2022032bffbbd2186438da197170a582798ddb",
+      "markdown": "ad2cf26205f797444c3cb3484aea9785dce8d9a0efd6999a10dbd7775e7d8251"
+    },
+    "feature-04": {
+      "html": "d00bdea8f86f56bc0607c8b54145f45812fc344266e15cc7bb40cbeeebde5a1e",
+      "markdown": "b122f8017f31e7ca1acd0b67bc18b9b8b03430f20718a50c7d049b841c2b9097"
+    },
+    "feature-05": {
+      "html": "c1dc9f663c99b7d8e89d192ff20ee118796d6f8eed1b78bdc942f11c2c145369",
+      "markdown": "4c00e279a793e999dce0bd2c0bdb49423505a3e0ef5eec103c8d93ee8ca07bef"
+    },
+    "feature-06": {
+      "html": "a82c1a10844bb9b8ffe0275e1baeef56835b3bd3cd747e5282a0042608523a57",
+      "markdown": "065034d27285bc4981e81348e082892704201b9859775f716ba52f26cf44f22b"
+    },
+    "feature-07": {
+      "html": "c42d88a8dc4a0c6e0751cece8ba8370ac4a53a69ea54f3e6910b644093879803",
+      "markdown": "2b01f9e5e77ba835e73d39f09a688ef762a58d17c120ff4cdfb9198731cf7770"
+    },
+    "feature-08": {
+      "html": "0211f34579b091f6341553eade923ec4c8f99390074b25fbcf848f606b8b4042",
+      "markdown": "dffcb8b6ba5404d3ccbcdbc6b11474414c73437dd51b6afca72689c9dba68de9"
+    }
+  },
+  "source_links_version": 1,
+  "prepared_at": "2027-01-02T06:00:19.876232+03:00",
+  "release_not_before": "2027-01-02T06:00:00+03:00",
+  "brief_policy_revision": 2,
+  "publication44": {
+    "mode": "FULL",
+    "articles": 8,
+    "light_notes": 11,
+    "released_at": "2027-01-02T06:00:00.000185+03:00",
+    "release_not_before": "2027-01-02T06:00:00+03:00"
+  },
+  "publication_mode": "FULL",
+  "editorial_standard": {
+    "policy_version": "4.4",
+    "main_articles": 8,
+    "topics": {
+      "family": 1,
+      "health": 1,
+      "sport": 0
+    },
+    "main_deficit": 0,
+    "topic_deficits": {
+      "family": 1,
+      "health": 1,
+      "sport": 2
+    },
+    "total_topic_deficit": 4,
+    "light_notes": 11,
+    "light_deficit": 0,
+    "light_compliant": true,
+    "strict_compliant": false,
+    "relaxed_compliant": false,
+    "admission_reason": "AFTER_RELEASE_VERIFIED",
+    "admission_status": "TIMED_PUBLICATION_APPROVED",
+    "compliant": true,
+    "goals_met": false,
+    "publication_allowed": true,
+    "publication_mode": "FULL"
+  },
+  "admission_reason": "AFTER_RELEASE_VERIFIED",
+  "mosaic_revision": 3,
+  "illustrations": [],
+  "art44": {
+    "status": "ARTWORK_INCOMPLETE",
+    "required": 8,
+    "ready": 0,
+    "missing": 8,
+    "emergency_text": true,
+    "provider_status": "READY",
+    "bindings": [
+      {
+        "key": "c8d4efffa1003b85cdb7ed827c555a3bae1598834cabfe0686e11ec6ad6f9c7a",
+        "date": "2027-01-02",
+        "article_id": "d1b8244ebea8e01167dc7287b1ec843df32b2be5e4a02736d6b9b40ea3073c08",
+        "text_hash": "22db656294147337afbcac9b038f0d066286304a487fb7c303a863caa3edf161",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d3a6cc859a8d2d7d7cfbbb1776b6faec86b38cedaa38f94e91c9cad97c270273",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-01"
+      },
+      {
+        "key": "63c6e6ac66e6cad032b7bd9fc9a0aeb2bd79bbe0da68c1cb9e820b07fa107c99",
+        "date": "2027-01-02",
+        "article_id": "2a080104f88c67a1fa20b0944b5d513e6cf533c34e702cf468e038207c643f5b",
+        "text_hash": "d1dcd5576b9943c419bdea1f65ee735a374808ecb6c2dfdbb50fad8be0c31122",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "00ef81dffa9d285a8c6215848e937e3ef07c7598c907ed50b9e666beccaee1a5",
+        "genre": "Импрессионизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-02"
+      },
+      {
+        "key": "00878fe9137f173513627ec1248e7ed041f7161835d113acbadfa52d7e507bca",
+        "date": "2027-01-02",
+        "article_id": "76c9fead16a3c50a439a512a10d3662d0b6b7e88716a41d06aa388fb78cddf08",
+        "text_hash": "f5927cea032158b380beede4e99a86bbf54592c07f91d7658f8f6cd36a062e3a",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "5da87f17474861aff781e631348c93f966ead2accd7affbadb509ae7c4d22819",
+        "genre": "Акварель",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-03"
+      },
+      {
+        "key": "893f79aa4eff80b55a17e348bf0ccf10b41edcf38e7e391765fa1de4a6877b68",
+        "date": "2027-01-02",
+        "article_id": "4a39ae7f633468d73345760d8e0fe496663bf6c9a15b3c5d675e4b47f6f2de47",
+        "text_hash": "9ad520e092c82277c40db31eb966a9abda7da15d6e194ce906b70652aae9f569",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "d0d86785f657e575de07380791d855cd53d845a6d9274213b46318d848806a86",
+        "genre": "Импрессионизм",
+        "ratio": "3:4",
+        "protocol": 2,
+        "article_slug": "feature-04"
+      },
+      {
+        "key": "10b4142a52b51768c2a4911caadc8e916d58dd17827a9fbc10dbcc5e4e64b0e7",
+        "date": "2027-01-02",
+        "article_id": "836e08b6af6609dd0cbbed2b9290bf4f01059f3775dd265c35fd232f16ebf225",
+        "text_hash": "0658d5281b45e7aaf396714139acf61dc2b73cdd568a53e1f7467a9d11a34bf5",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "90b4078ae484c026f763c490d31a2b093de727a7372b7c14f6a33d29c63a0cbe",
+        "genre": "Импрессионизм",
+        "ratio": "16:9",
+        "protocol": 2,
+        "article_slug": "feature-05"
+      },
+      {
+        "key": "580c445976895e74b42ce647a5b95c530b45ef9a12a352003f44862b53bb0f68",
+        "date": "2027-01-02",
+        "article_id": "e776c80df251d68adc67053f95098a46cfc57dbc2f6b6bb1b54e39e70a6804e1",
+        "text_hash": "9f2a47c5a8ef8709ff16c8e10fde2d26730319f0bbb1b20a0281b4a1b70f196f",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "35a702dc033c8b35a3ef49f0428996b465fb29d16c298d3bebdff9e38eba9666",
+        "genre": "Акварель",
+        "ratio": "3:2",
+        "protocol": 2,
+        "article_slug": "feature-06"
+      },
+      {
+        "key": "3ea072405273c9df2592155ea25706b5f09f7a643227de699ddc09d26928576c",
+        "date": "2027-01-02",
+        "article_id": "636e4fc3387b791e72b27b4dfc19b24dfb2339d6b13ea59196bb219e9d54bf85",
+        "text_hash": "434ca6c93a02ebc138e62ecad1fc3b559ad855d99115a6c062e75ea771bf984d",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "0faa2f3d5cb93416041ac9e72333180f00882d0672aab9e6ca79ed6d95b39d98",
+        "genre": "Символизм",
+        "ratio": "4:5",
+        "protocol": 2,
+        "article_slug": "feature-07"
+      },
+      {
+        "key": "513d4cd76c1b809d84e1f47c70757b9ca4d86c9e142a8adc59495710cd1c16db",
+        "date": "2027-01-02",
+        "article_id": "4ce7b412d3696ca2b547df041d060d0dad539a9f133ef0277a3773a6f7e86634",
+        "text_hash": "5b42270b2059f21d7a920220be5fcb0c8d1fc708e441ef94e2321dda71417a28",
+        "prompt_version": "387-art-klein-unique14-1",
+        "description_hash": "c8c12c9cca0ff7fd9343fcf246d1e265bfa8776465db121054aa6c643f8a88b1",
+        "genre": "Романтизм",
+        "ratio": "1:1",
+        "protocol": 2,
+        "article_slug": "feature-08"
+      }
+    ]
+  },
+  "light_news": [
+    {
+      "kind": "unusual_fact",
+      "title": "Влияние бактерий на циркадные ритмы",
+      "text": "Биологи из Калифорнийского университета в Санта-Круз случайно выяснили, что термообработанные мертвые бактерии способны изменять фазу биологических часов клеток. Ответственная за это молекула оказалась крайне мала и устойчива к нагреву, однако её точная структура остаётся неизвестной.",
+      "source": {
+        "url": "https://nautil.us/mystery-substance-in-bacteria-can-reset-our-biological-clocks-1288079/",
+        "title": "Mystery Substance in Bacteria Can Reset Our Biological Clocks",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2027-01-01T19:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Статистика выявления уязвимостей в ПО",
+      "text": "Применение искусственного интеллекта для поиска проблем в программных кодах увеличило число зарегистрированных багов более чем вдвое с 2025 по 2026 год. При этом количество кибератак с использованием ИИ заметно выросло.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+        "title": "Four predictions for cybersecurity in 2027",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-29T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Устная традиция знакомства со Священным Писанием",
+      "text": "Практика уединенного чтения библейских текстов по утрам стала массовой относительно недавно. На протяжении большей части истории христианство существовало преимущественно в устной форме, а знакомство с текстами происходило через совместное слушание в общинах.",
+      "source": {
+        "url": "https://www.christianitytoday.com/2026/12/listening-to-an-audio-bible-isnt-cheating/",
+        "title": "Listening to an Audio Bible Isn’t Cheating - Christianity Today",
+        "publisher": "Christianity Today",
+        "language": "en",
+        "published": "2026-12-30T09:00:00+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Исследование майской жары в Южной Азии",
+      "text": "Аналитики климатической организации опубликовали отчет, согласно которому вероятность 15-дневной волны жары в период с 15 по 29 апреля оказалась примерно в три раза выше из-за антропогенных факторов. В доиндустриальный период подобные условия были бы холоднее приблизительно на 1°C.",
+      "source": {
+        "url": "https://news.mongabay.com/short-article/2026/05/climate-change-triples-chance-of-deadly-2026-south-asia-pre-monsoon-heatwave-report/",
+        "title": "Climate change triples chance of deadly 2026 South Asia pre-monsoon heatwave: Report",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-05-21T06:55:33+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Статистика новогодних обещаний жителей США",
+      "text": "Аналитики выяснили, что наиболее частой целью американцев на год является финансовая бережливость: её указали 46% респондентов. На втором месте оказалось правильное питание с 42%, а замыкает тройку лидеров желание больше заниматься спортом, привлешее 41% опрошенных.",
+      "source": {
+        "url": "https://www.mentalfloss.com/holidays/most-popular-new-years-resolutions-2027?utm_source=RSS",
+        "title": "The Most Popular New Year's Resolutions For 2027, Ranked",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-31T23:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Роботы и умные гаджеты на московской стройплощадке",
+      "text": "Компания «Галс-Девелопмент» представила 14 инновационных технологий на строительстве жилого комплекса в Москве. Внедрение смарт-часов для рабочих помогло повысить производительность труда на 10-15%, а дистанционное управление башенными кранами ускорило высотные работы на 10%.",
+      "source": {
+        "url": "https://expert.ru/nedvizhimost/tekhnologii-vykhodyat-na-stroyku/?erid=F7NfYUJCUneVgS2qzRjD",
+        "title": "Технологии выходят на стройку",
+        "publisher": "expert.ru",
+        "language": "ru",
+        "published": "2026-12-30T13:35:00+03:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Обзор популярных публикаций журнала Apollo",
+      "text": "Журнал Apollo публикует материалы о культурных событиях и ключевых выставках. Среди обсуждаемых тем — архитектурные эффекты Брюсселя и секреты древнего гобелена из Байё.",
+      "source": {
+        "url": "https://apollo-magazine.com/paul-thomas-anderson-turns-his-camera-on-a-rock-god-in-training/",
+        "title": "Paul Thomas Anderson turns his camera on a rock god in training",
+        "publisher": "Apollo Magazine",
+        "language": "en",
+        "published": "2026-11-26T12:02:18+00:00"
+      }
+    },
+    {
+      "kind": "historical_fact",
+      "title": "Морской дизель на смену пару",
+      "text": "В 1912 году в солярий вышло судно «Selandia», построенное на судоверфи Копенгагена. Оно стало одним из первых в истории океанских лайнеров, использовавших дизельный двигатель вместо пара от угля или древесины.",
+      "source": {
+        "url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
+        "title": "How Copenhagen charts a path forward for clean shipping",
+        "publisher": "MIT Technology Review",
+        "language": "en",
+        "published": "2026-12-31T05:00:00-05:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Динамика минимальной зарплаты в США",
+      "text": "Федеральный уровень минимальной оплаты труда в США держится на отметке $7.25 в час начиная с 2009 года. При этом 20 штатов страны до сих пор продолжают ориентироваться на этот базовый показатель.",
+      "source": {
+        "url": "https://www.mentalfloss.com/geography/maps/us-states-raising-minimum-wage-2027?utm_source=RSS",
+        "title": "The U.S. States Raising Their Minimum Wage in 2027, Mapped",
+        "publisher": "Mental Floss",
+        "language": "en",
+        "published": "2026-12-27T23:00:00Z"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Влияние Эль-Ниньо и климатических сдвигов на индонезийские леса",
+      "text": "В период с августа по октябрь 2026 года в западной Индонезии выгорело около 1,9 миллиона гектаров торфяников и тропических лесов. Анализ показал, что Эль-Ниньо снизил уровень осадков почти на 50%, а антропогенные изменения климата подняли температуру сезона на 1,6°C.",
+      "source": {
+        "url": "https://news.mongabay.com/short-article/2026/11/el-nino-drove-drought-but-climate-change-intensified-indonesias-fire-crisis-study/",
+        "title": "El Niño drove drought, but climate change intensified Indonesia’s fire crisis: Study",
+        "publisher": "Mongabay Environmental News",
+        "language": "en",
+        "published": "2026-11-13T14:30:40+00:00"
+      }
+    },
+    {
+      "kind": "unusual_fact",
+      "title": "Первый поворот купола гигантского телескопа",
+      "text": "Строящийся в пустыне Атакама Чрезвычайно большой телескоп достиг ключевого этапа: его купол впервые совершил разворот на 180 градусов. Полный ввод астрономического объекта в эксплуатацию запланирован на 2029 год.",
+      "source": {
+        "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912/",
+        "title": "Check Out the World’s Largest Telescope Dome Perform Its First Ever Half-Turn",
+        "publisher": "nautil.us",
+        "language": "en",
+        "published": "2026-12-25T17:00:00+00:00"
+      }
+    }
+  ],
+  "light_count": 11,
+  "homepage_hash": "e4281efd8dd3cc47bad44a459de7991b191827200a00eb86f3acbe0fb3e6089c",
+  "overview_hash": "009ba720e1d5b76edd3246ec03d3c9c30c27a0c89acf26fd7e4093ba0a0a147b",
+  "markdown_hash": "ed3bc209f19d7d6ab8a44f592af726c40ddc4f314289b9047d4b33b55a81966a"
+}
