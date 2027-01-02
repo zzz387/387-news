@@ -17074,6 +17074,30 @@
       "width": 480,
       "height": 338,
       "added_at": "2027-01-01T13:00:08.250097+00:00"
+    },
+    "17785890f4fc5a0345db930df3c3f800dba1452cba23c4c8f491dceb516bceee": {
+      "museum": "Cleveland Museum of Art",
+      "museum_id": "cma:144648",
+      "title": "Sunset Over the Hill",
+      "artist": "Alphonse Legros (French, 1837–1911)",
+      "year": "last half 1800s",
+      "source_url": "https://clevelandart.org/art/1969.276",
+      "license": "CC0",
+      "license_url": "https://www.clevelandart.org/open-access",
+      "search_page": 4,
+      "genre_evidence": "Sunset Over the Hill watercolor and gouache  ['France'] Drawing ",
+      "genre_id": "watercolor",
+      "verified": true,
+      "topup_task_id": "2027-01-02/watercolor",
+      "id": "17785890f4fc5a0345db930df3c3f800dba1452cba23c4c8f491dceb516bceee",
+      "path": "assets/art/watercolor/17785890f4fc5a0345db930df3c3f800dba1452cba23c4c8f491dceb516bceee.webp",
+      "sha256": "1ac4af34056847cc1c841e3f408dfa27ea8ecb3c84d6fc7fce52e77e30bcc51e",
+      "original_sha256": "be7bb72e679e311aa797f8297df0f2b3ef0081b595e26497261ed9d36f904462",
+      "visual_hash": "1112761874769800222",
+      "perceptual_neighbours": [],
+      "width": 400,
+      "height": 480,
+      "added_at": "2027-01-02T11:39:33.031120+00:00"
     }
   },
   "sets": {
@@ -83404,6 +83428,154 @@
           "api.artic.edu"
         ]
       }
+    },
+    "b0c3990a92a867d2e22981681f594846a5738a970375bc79d679dbd0060add17": {
+      "genre": "Абстракционизм",
+      "at": "2027-01-02T11:38:59.408073+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "cleveland": 79,
+        "smk/abstract": 53,
+        "aic": 17
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_HTTP_403",
+      "retry_after": "2027-01-02T17:38:52.610927+00:00",
+      "source_failures": [
+        "HTTP_403"
+      ],
+      "next_search": {
+        "query": "Abstract",
+        "pages": {
+          "cleveland": 79,
+          "smk/abstract": 53,
+          "aic": 17
+        },
+        "retry_after": "2027-01-02T17:38:52.610927+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "3e673bf945456e4aec8d7e65d7f633164fb2da08d492cb362374204c4cfa7db6": {
+      "genre": "Линогравюра",
+      "at": "2027-01-02T11:39:07.547456+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "cleveland": 77,
+        "smk/linocut": 53
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2027-01-02T17:38:52.610927+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Linocut",
+        "pages": {
+          "aic": 17,
+          "cleveland": 77,
+          "smk/linocut": 53
+        },
+        "retry_after": "2027-01-02T17:38:52.610927+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "5431647528eada711abaf44e2542b3d9aed64227b6912c1fb286facd27d98f04": {
+      "genre": "Натурализм",
+      "at": "2027-01-02T11:39:15.690149+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "smk/naturalism": 55,
+        "aic": 17,
+        "cleveland": 77
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2027-01-02T17:38:52.610927+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Naturalism",
+        "pages": {
+          "smk/naturalism": 55,
+          "aic": 17,
+          "cleveland": 77
+        },
+        "retry_after": "2027-01-02T17:38:52.610927+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "99f84127a56265351dee5ba8bd39953688997c9b8561d9ec2e9c5c64c7624a04": {
+      "genre": "Ботаническая живопись",
+      "at": "2027-01-02T11:39:23.952096+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 17,
+        "smk/botanical": 49,
+        "cleveland": 71
+      },
+      "checked_ids": [],
+      "added": [],
+      "code": "SOURCE_FAILURE_ART_SOURCE_UNAVAILABLE",
+      "retry_after": "2027-01-02T17:38:52.610927+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Botanical",
+        "pages": {
+          "aic": 17,
+          "smk/botanical": 49,
+          "cleveland": 71
+        },
+        "retry_after": "2027-01-02T17:38:52.610927+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
+    },
+    "b5b67bb8d32a71b674d9ff16a8b1368f8e8d75ccb3dd60418da290e0bf6dff19": {
+      "genre": "Акварель",
+      "at": "2027-01-02T11:39:43.732990+00:00",
+      "next_page": 1,
+      "next_pages": {
+        "aic": 5,
+        "cleveland": 4
+      },
+      "checked_ids": [
+        "cma:112859",
+        "cma:144648"
+      ],
+      "added": [
+        "17785890f4fc5a0345db930df3c3f800dba1452cba23c4c8f491dceb516bceee"
+      ],
+      "code": "ADDED",
+      "retry_after": "2027-01-02T12:08:52.610927+00:00",
+      "source_failures": [
+        "ART_SOURCE_UNAVAILABLE"
+      ],
+      "next_search": {
+        "query": "Watercolor",
+        "pages": {
+          "aic": 5,
+          "cleveland": 4
+        },
+        "retry_after": "2027-01-02T12:08:52.610927+00:00",
+        "blocked_hosts": [
+          "api.artic.edu"
+        ]
+      }
     }
   },
   "topup_tasks": {
@@ -85085,6 +85257,10 @@
     "2027-01-01/watercolor": {
       "artwork_id": "c19bbac6c44e488fa56af268c40f5e944025acda72a637a2eba38ec542a8f3c6",
       "completed_at": "2027-01-01T13:00:08.250097+00:00"
+    },
+    "2027-01-02/watercolor": {
+      "artwork_id": "17785890f4fc5a0345db930df3c3f800dba1452cba23c4c8f491dceb516bceee",
+      "completed_at": "2027-01-02T11:39:33.031120+00:00"
     }
   }
 }
